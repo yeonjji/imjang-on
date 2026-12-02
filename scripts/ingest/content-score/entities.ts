@@ -17,6 +17,8 @@ import { getPharmacyDong, countSundayClinicsNearby } from '@/lib/pharmacy/contex
 import { parkAreaRankTotals, parkAreaRankShown } from '@/lib/urban/park-context';
 import { parkingFeeComparables, parkingFeeCompareShown } from '@/lib/urban/parking-context';
 import { resolveSigunguFromAddress } from '@/lib/region/from-address';
+import { parkCatchmentBlocks } from '@/lib/park-catchment/blocks';
+import { readParkCatchSnapshot } from '@/lib/park-catchment/snapshot';
 import { resolveAddrPrefix } from '@/lib/urban/_shared';
 
 export type EntityKey = 'hospital' | 'pharmacy' | 'childcare' | 'school' | 'park' | 'parking' | 'charger';
@@ -166,13 +168,19 @@ export const ENTITIES: Record<EntityKey, EntityDef> = {
       const prefixOf = prefixResolver();
       // 접두어(시도 시군구)별 1회 집계 — 공원마다 비교 쿼리를 부르지 않는다(운영 첫 weekly CPU 점유 대응)
       const rankTotals = memoByKey(parkAreaRankTotals);
+      // 생활권 카드: 상세와 같은 스냅샷(시군구 코드 키)·같은 판정 함수
+      const catchSnap = memoByKey(async (addr: string) => {
+        const sgg = await resolveSigunguFromAddress(addr);
+        return sgg ? readParkCatchSnapshot(sgg) : null;
+      });
       const out: ScoredRow[] = [];
       for (const p of rows) {
         let wk: number | undefined;
         if (weekly) {
           const prefix = await prefixOf(p.address);
           const rank = parkAreaRankShown(p, prefix, prefix ? await rankTotals(prefix) : new Map());
-          wk = sum(weeklyPark({ areaRank: rank, ...(near!.get(String(p.id)) ?? NO_FLAG) }));
+          const catchment = parkCatchmentBlocks(p, await catchSnap(p.address)) !== null;
+          wk = sum(weeklyPark({ areaRank: rank, catchment, ...(near!.get(String(p.id)) ?? NO_FLAG) }));
         }
         out.push({ id: p.id, own: sum(ownPark(p, xy.has(String(p.id)))), weekly: wk, seoul: p.address.startsWith('서울') });
       }
