@@ -16,11 +16,11 @@ const park = (sid: string, type: string, area: number, lat: number, lng: number,
      VALUES ($1,$1,$2,${pt(lat, lng)},$3,$4,$5,$6,now())`,
     sid, `테스트시 테스트구 ${sid}`, type, area, play, conv,
   );
-const apt = (name: string, type: string, dLat: number) =>
+const apt = (name: string, type: string, dLat: number, tx12 = 1) =>
   prisma.$executeRawUnsafe(
-    `INSERT INTO "Property"("propertyType",name,"nameNorm","regionCode",address,location,"updatedAt")
-     VALUES ($1::"PropertyType",$2,$2,$3,$4,${pt(A.lat + dLat, A.lng)},now())`,
-    type, name, REGION, `테스트시 테스트구 ${name}`,
+    `INSERT INTO "Property"("propertyType",name,"nameNorm","regionCode",address,location,"txCount12m","updatedAt")
+     VALUES ($1::"PropertyType",$2,$2,$3,$4,${pt(A.lat + dLat, A.lng)},$5,now())`,
+    type, name, REGION, `테스트시 테스트구 ${name}`, tx12,
   );
 
 async function cleanup() {
@@ -47,11 +47,13 @@ describe('공원 생활권 스냅샷', () => {
     await apt('UT-PK-P2', 'APARTMENT', 0.004);
     await apt('UT-PK-P3', 'APARTMENT', 0.006);
     await apt('UT-PK-O1', 'OFFICETEL', 0.001);
+    // 최근 12개월 거래 없는 단지: '주변 아파트' 목록과 같은 기준으로 세지 않는다(사용자 결정 2026-12-02)
+    await apt('UT-PK-Z1', 'APARTMENT', 0.001, 0);
     await prisma.dashboardSnapshot.upsert({ where: { key: STALE }, create: { key: STALE, payload: {} }, update: {} });
   });
   afterAll(cleanup);
 
-  it('유치거리 안 단지 수: 어린이 250m=1, 근린 500m=2, 소공원 없음, 오피스텔 제외', async () => {
+  it('유치거리 안 단지 수: 어린이 250m=1, 근린 500m=2, 소공원 없음, 오피스텔·거래 없는 단지 제외', async () => {
     const s = (await computeParkCatchSnapshots())[SGG];
     const id = async (sid: string) => String((await prisma.park.findUnique({ where: { sourceId: sid } }))!.id);
     expect(s.prefix).toBe('테스트시 테스트구');

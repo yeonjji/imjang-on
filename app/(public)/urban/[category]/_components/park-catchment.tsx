@@ -10,7 +10,7 @@ export function ParkCatchment({ park, snap }: { park: ParkLike; snap: ParkCatchS
   const { scope, groupN, blocks } = r;
   const has = (k: string) => blocks.some((b) => b.kind === k);
   const notes = [
-    has('catchment') ? '유치거리는 공원 위치에서 잰 직선거리입니다. 실제 출입구까지 걷는 거리와 다를 수 있습니다.' : null,
+    has('catchment') ? '유치거리는 공원 위치에서 잰 직선거리입니다. 실제 출입구까지 걷는 거리와 다를 수 있습니다. 최근 12개월 실거래가 있는 아파트 단지만 셉니다.' : null,
     has('area') ? '면적 막대는 공원 크기 차이가 커서 로그 눈금으로 그렸습니다.' : null,
     has('facility') ? '시설은 공공데이터에 기재된 항목 기준입니다. 기재가 없다고 시설이 없는 것은 아닙니다.' : null,
   ].filter((n): n is string => n !== null);

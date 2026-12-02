@@ -37,6 +37,7 @@ describe('ParkCatchment SSR', () => {
     expect(h).toContain('시설이 기재된 강서구 근린공원 22곳 중앙값 4종');
     expect(h).toContain('게이트볼장');
     expect(h).toContain('22곳 중 3곳');
+    expect(h).toContain('최근 12개월 실거래가 있는 아파트 단지만 셉니다');
   });
   it('세대수·판단 문구 없음', () => {
     const h = html(balsan, snap);

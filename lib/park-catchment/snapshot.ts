@@ -72,6 +72,7 @@ export async function computeParkCatchSnapshots(): Promise<Record<string, ParkCa
       CASE WHEN p.location IS NOT NULL AND p."parkType" IN ('어린이공원', '근린공원') THEN (
         SELECT count(*)::int FROM "Property" a
         WHERE a."propertyType" = 'APARTMENT' AND a."redirectToId" IS NULL AND a.location IS NOT NULL
+          AND a."txCount12m" > 0 -- '주변 아파트' 목록(lib/amenity/nearby.ts)과 같은 기준(사용자 결정 2026-12-02)
           AND ST_DWithin(a.location, p.location, CASE p."parkType" WHEN '어린이공원' THEN ${kid} ELSE ${nb} END)
       ) END AS catch
     FROM "Park" p
