@@ -3,6 +3,7 @@ import { prisma } from '@/lib/db';
 import {
   CHILDCARE_ENV_KEY_PREFIX, computeChildcareEnvSnapshots, writeChildcareEnvSnapshots, readChildcareEnvSnapshot,
 } from '@/lib/childcare-env/snapshot';
+import { fmt1 } from '@/lib/childcare-env/tiles';
 
 // 실제 시군구 코드와 겹치지 않는 sentinel. 로컬 테스트 DB는 비어 있다(project memory: env별 DB 타깃).
 const SGG = '88881';
@@ -24,6 +25,10 @@ describe('어린이집 보육환경 스냅샷', () => {
         row({ status: '정상', crType: '국공립', capacity: 0, currentCount: 0, childCntTot: 0, emRoleTeacher: 0, roomSize: 0, waitCntTot: 0 }),
         // 휴지는 집계 제외(충족률 1%라 섞이면 min이 바뀐다)
         row({ status: '휴지', crType: '국공립', capacity: 100, currentCount: 1, childCntTot: 1, emRoleTeacher: 1, roomSize: 10, waitCntTot: 1 }),
+        // 민간 3곳: 교사당 아동 최댓값 76/13 = 5.846… — 저장 정밀도가 낮으면 화면 소수 1자리에서 5.9로 이중 반올림된다
+        row({ status: '정상', crType: '민간', capacity: 50, currentCount: 40, childCntTot: 40, emRoleTeacher: 20, roomSize: 100, waitCntTot: 10 }),
+        row({ status: '정상', crType: '민간', capacity: 50, currentCount: 45, childCntTot: 45, emRoleTeacher: 15, roomSize: 100, waitCntTot: 10 }),
+        row({ status: '정상', crType: '민간', capacity: 100, currentCount: 76, childCntTot: 76, emRoleTeacher: 13, roomSize: 100, waitCntTot: 10 }),
         // 가정 2곳: 표본 3 미만이라 지표가 저장되지 않는다
         row({ status: '정상', crType: '가정', capacity: 20, currentCount: 10, childCntTot: 10, emRoleTeacher: 3, roomSize: 60, waitCntTot: 5 }),
         row({ status: '정상', crType: '가정', capacity: 20, currentCount: 15, childCntTot: 15, emRoleTeacher: 3, roomSize: 60, waitCntTot: 5 }),
@@ -47,6 +52,13 @@ describe('어린이집 보육환경 스냅샷', () => {
     expect(s.byType['국공립'].ratio).toEqual({ n: 3, min: 2, median: 3, max: 4 });
     expect(s.byType['국공립'].room).toEqual({ n: 3, min: 2, median: 3, max: 4 });
     expect(s.byType['국공립'].wait).toEqual({ n: 3, min: 0.5, median: 1, max: 1.5 });
+  });
+
+  it('화면에서 다시 반올림해도 값이 바뀌지 않을 만큼 정밀도를 유지한다(이중 반올림 금지)', async () => {
+    const snaps = await computeChildcareEnvSnapshots();
+    const max = snaps[SGG].byType['민간'].ratio!.max;
+    expect(max).toBeCloseTo(76 / 13, 3);
+    expect(fmt1(max)).toBe('5.8');
   });
 
   it('표본 3 미만 유형은 지표 없음', async () => {

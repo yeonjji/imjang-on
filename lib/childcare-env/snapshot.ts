@@ -29,7 +29,8 @@ const COLS = Prisma.raw(
   }).join(',\n'),
 );
 
-const round2 = (v: unknown) => Math.round(Number(v) * 100) / 100;
+// 화면이 소수 1자리로 다시 반올림하므로 여기서 거칠게 자르면 이중 반올림된다(5.846→5.85→5.9). 4자리 유지.
+const round4 = (v: unknown) => Math.round(Number(v) * 10000) / 10000;
 
 export async function computeChildcareEnvSnapshots(): Promise<Record<string, ChildcareEnvSnapshot>> {
   const rows = await prisma.$queryRaw<Array<Record<string, unknown> & { code: string; type: string; label: string | null }>>`
@@ -46,7 +47,7 @@ export async function computeChildcareEnvSnapshots(): Promise<Record<string, Chi
     for (const k of KEYS) {
       const n = Number(r[`${k}_n`]);
       if (n < MIN_COMPARE) continue;
-      m[k] = { n, min: round2(r[`${k}_min`]), median: round2(r[`${k}_med`]), max: round2(r[`${k}_max`]) };
+      m[k] = { n, min: round4(r[`${k}_min`]), median: round4(r[`${k}_med`]), max: round4(r[`${k}_max`]) };
     }
     snap.byType[r.type] = m;
   }
