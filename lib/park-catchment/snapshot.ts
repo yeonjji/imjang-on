@@ -1,5 +1,5 @@
 import { cache } from 'react';
-import { Prisma } from '@prisma/client';
+import type { Prisma } from '@prisma/client';
 import { prisma } from '@/lib/db';
 import { resolveAddrPrefix } from '@/lib/urban/_shared';
 import {
