@@ -2,8 +2,8 @@ import type { Childcare } from '@prisma/client';
 import { Card } from '@/components/ui/card';
 import { SourceCaption } from '@/components/ui/source-caption';
 import {
-  careEnvTiles, compareWord, rangePos, comparable, fmt1,
-  type ChildcareEnvSnapshot, type Dist,
+  careEnvTiles, compareWord, rangePos, comparable, fmtMetric,
+  type CareEnvMetric, type ChildcareEnvSnapshot, type Dist,
 } from '@/lib/childcare-env/tiles';
 
 const NOTES = {
@@ -12,7 +12,7 @@ const NOTES = {
   wait: '대기 아동에는 여러 어린이집에 함께 신청한 경우가 포함됩니다.',
 } as const;
 
-function RangeBar({ v, d, unit }: { v: number; d: Dist; unit: string }) {
+function RangeBar({ v, d, unit, metric }: { v: number; d: Dist; unit: string; metric: CareEnvMetric }) {
   return (
     <div data-range aria-hidden="true" className="mt-1">
       <div className="relative h-[22px]">
@@ -21,7 +21,7 @@ function RangeBar({ v, d, unit }: { v: number; d: Dist; unit: string }) {
         <span className="absolute top-1 h-3.5 w-3.5 -translate-x-[7px] rounded-full border-2 border-[var(--color-card)] bg-[var(--color-blue)]" style={{ left: `${rangePos(v, d)}%` }} />
       </div>
       <div className="flex justify-between text-xs text-[var(--color-muted-on-soft)]">
-        <span>{`${fmt1(d.min)}${unit}`}</span><span>{`${fmt1(d.max)}${unit}`}</span>
+        <span>{`${fmtMetric(d.min, metric)}${unit}`}</span><span>{`${fmtMetric(d.max, metric)}${unit}`}</span>
       </div>
     </div>
   );
@@ -31,7 +31,7 @@ export function ChildcareCareEnv({ item, snap }: { item: Childcare; snap: Childc
   const tiles = careEnvTiles(item);
   if (tiles.length === 0) return null;
   const type = item.crType;
-  const dists = (type && snap?.byType[type]) || {};
+  const dists = (type && snap?.byType?.[type]) || {};
   const scope = snap?.label && type ? `${snap.label} ${type}` : null;
   const ns = tiles.map((t) => dists[t.metric]).filter(comparable).map((d) => d.n);
   const groupN = scope && ns.length > 0 ? Math.max(...ns) : null;
@@ -52,15 +52,15 @@ export function ChildcareCareEnv({ item, snap }: { item: Childcare; snap: Childc
             <div key={t.metric} className="flex flex-col gap-1.5 rounded-2xl bg-[var(--color-soft)] p-4">
               <p className="text-xs font-bold text-[var(--color-text)]">{t.label}</p>
               <p className="text-xl font-extrabold tabular-nums text-[var(--color-blue-dark)]">
-                {`${fmt1(t.value)}${t.unit}`}
+                {`${fmtMetric(t.value, t.metric)}${t.unit}`}
                 <span className="ml-1.5 text-sm font-semibold text-[var(--color-muted-on-soft)]">{t.detail}</span>
               </p>
               {ok && (
                 <>
                   <p className="text-sm tabular-nums text-[var(--color-text)]">
-                    {`${scope} ${d.n}곳 중앙값 ${fmt1(d.median)}${t.unit} · ${compareWord(t.value, d.median)}`}
+                    {`${scope} ${d.n}곳 중앙값 ${fmtMetric(d.median, t.metric)}${t.unit} · ${compareWord(t.value, d.median)}`}
                   </p>
-                  <RangeBar v={t.value} d={d} unit={t.unit} />
+                  <RangeBar v={t.value} d={d} unit={t.unit} metric={t.metric} />
                 </>
               )}
             </div>
@@ -73,7 +73,7 @@ export function ChildcareCareEnv({ item, snap }: { item: Childcare; snap: Childc
         </p>
       )}
       {notes.length > 0 && (
-        <ul className="mt-3 flex flex-col gap-0.5 rounded-xl bg-[var(--color-soft)] px-4 py-3 text-xs text-[var(--color-muted-on-soft)]">
+        <ul className="mt-3 flex flex-col gap-1 rounded-xl bg-[var(--color-soft)] px-4 py-3 text-sm text-[var(--color-muted-on-soft)]">
           {notes.map((n) => <li key={n}>{n}</li>)}
         </ul>
       )}

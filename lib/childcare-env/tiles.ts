@@ -22,6 +22,12 @@ export function fmt1(v: number): string {
   return (Math.round(v * 10) / 10).toLocaleString('ko-KR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 }
 
+/** 지표별 표시 자릿수. 대기 배수는 0.03처럼 작아 1자리면 대기가 있는데 0.0배로 보인다 → 2자리. */
+export function fmtMetric(v: number, metric: CareEnvMetric): string {
+  if (metric !== 'wait') return fmt1(v);
+  return (Math.round(v * 100) / 100).toLocaleString('ko-KR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
 export function careEnvTiles(c: CareEnvSource): CareEnvTile[] {
   if (c.status !== '정상') return [];
   const out: CareEnvTile[] = [];

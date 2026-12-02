@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
-  careEnvTiles, hasCareEnv, compareWord, rangePos, comparable, fmt1, perClass, MIN_COMPARE,
+  careEnvTiles, hasCareEnv, compareWord, rangePos, comparable, fmt1, fmtMetric, perClass, MIN_COMPARE,
   type CareEnvSource,
 } from '@/lib/childcare-env/tiles';
 
@@ -75,6 +75,14 @@ describe('comparable', () => {
     expect(comparable({ n: 2, min: 1, median: 1, max: 1 })).toBe(false);
     expect(comparable({ n: 3, min: 1, median: 1, max: 1 })).toBe(true);
   });
+});
+
+describe('fmtMetric', () => {
+  it('대기 배수는 소수 2자리 — 대기가 있는데 0.0배로 보이면 안 된다(리뷰 I1)', () => {
+    expect(fmtMetric(3 / 99, 'wait')).toBe('0.03');
+    expect(fmtMetric(168 / 150, 'wait')).toBe('1.12');
+  });
+  it('나머지 지표는 소수 1자리', () => expect(fmtMetric(4.5, 'ratio')).toBe('4.5'));
 });
 
 describe('perClass', () => {

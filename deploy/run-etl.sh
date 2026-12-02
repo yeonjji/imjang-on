@@ -41,9 +41,11 @@ case "${1:?job key required}" in
   property-aggregates) $DC pnpm tsx scripts/ingest/property-aggregates/runner.ts --mode=daily ;;  # 12개월 경계 + 재집계 대기열 비우기(S2)
   property-aggregate-check) $DC pnpm tsx scripts/ingest/property-aggregates/runner.ts --mode=check ;;  # 주간 차이 점검(dry-run, S5 전까지 대기열에 안 넣음)
   content-score-daily)
-    # 어린이집 상세 보육환경 비교(시군구×유형 분포) — 실패해도 점수 갱신은 계속(전날 스냅샷 유지)
-    $DC pnpm tsx scripts/childcare/refresh-env-snapshot.ts || echo "WARN: childcare-env snapshot failed"
-    $DC pnpm tsx scripts/ingest/content-score/runner.ts --mode=daily ;;   # 목록 정렬 점수(자체 정보)
+    # 어린이집 상세 보육환경 비교(시군구×유형 분포) — 실패해도 점수 갱신은 계속하되(전날 스냅샷 유지), 잡은 실패로 끝내 알린다
+    snap_fail=0
+    $DC pnpm tsx scripts/childcare/refresh-env-snapshot.ts || { echo "WARN: childcare-env snapshot failed"; snap_fail=1; }
+    $DC pnpm tsx scripts/ingest/content-score/runner.ts --mode=daily || exit $?   # 목록 정렬 점수(자체 정보)
+    [ "$snap_fail" = 0 ] || exit 1 ;;
   content-score-weekly) $DC pnpm tsx scripts/ingest/content-score/runner.ts --mode=weekly ;;  # 주변·비교 정보(실제 주기는 월 1회 — 잡 키만 weekly), 청크 사이 쉬기
   *) echo "unknown job: $1" >&2; exit 2 ;;
 esac

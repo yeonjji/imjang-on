@@ -34,7 +34,7 @@ describe('ChildcareCareEnv SSR', () => {
     expect(h).toContain('마포구 국공립 79곳 중앙값 76.8% · 중앙값보다 낮음');
     expect(h).toContain('4.5명');
     expect(h).toContain('중앙값 3.6명 · 중앙값보다 높음');
-    expect(h).toContain('1.1배');
+    expect(h).toContain('1.12배'); // 대기 배수는 소수 2자리(리뷰 I1)
     expect(h).toContain('기준일 2026-12-01');
   });
 
@@ -67,6 +67,22 @@ describe('ChildcareCareEnv SSR', () => {
     expect(h).toContain('중앙값 76.8%');
     expect(h).not.toContain('중앙값 3.6명');
     expect((h.match(/data-range/g) ?? []).length).toBe(1);
+  });
+
+  it('대기가 적어도 0.0배로 보이지 않는다(리뷰 I1)', () => {
+    const h = html({ ...item, capacity: 99, waitCntTot: 3 } as Childcare, snap);
+    expect(h).toContain('0.03배');
+    expect(h).not.toContain('0.0배');
+  });
+
+  it('안내 문장은 본문 크기(text-sm) — 한글 본문 14px 이상 원칙(리뷰 M2)', () => {
+    expect(html(item, snap)).toMatch(/<ul class="[^"]*text-sm[^"]*"><li>정원과 현원/);
+  });
+
+  it('스냅샷 payload에 byType이 없어도 페이지가 깨지지 않는다(리뷰 M3)', () => {
+    const h = html(item, {} as unknown as ChildcareEnvSnapshot);
+    expect(h).toContain('66.0%');
+    expect(h).not.toContain('중앙값');
   });
 
   it('대기 타일이 없으면 대기 안내 문구도 없다', () => {
