@@ -35,7 +35,7 @@ export function ChildcareCareEnv({ item, snap }: { item: Childcare; snap: Childc
   const scope = snap?.label && type ? `${snap.label} ${type}` : null;
   const ns = tiles.map((t) => dists[t.metric]).filter(comparable).map((d) => d.n);
   const groupN = scope && ns.length > 0 ? Math.max(...ns) : null;
-  const notes = tiles.map((t) => (t.metric in NOTES ? NOTES[t.metric as keyof typeof NOTES] : null)).filter((n): n is string => !!n);
+  const notes: string[] = tiles.flatMap((t) => (t.metric in NOTES ? [NOTES[t.metric as keyof typeof NOTES]] : []));
   const std = item.dataStdDate ? item.dataStdDate.toISOString().slice(0, 10) : null;
 
   return (

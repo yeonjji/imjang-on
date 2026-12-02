@@ -41,15 +41,21 @@ describe('약국 점수(최대 9)', () => {
   });
 });
 
-const cc0 = { address: 'a', tel: null, fax: null, homepage: null, repName: null, confirmDate: null, vehicleOp: null, services: null, status: null, roomCount: null, roomSize: null, playgroundCount: null, cctvCount: null, staffCount: null, classCntTot: null, childCntTot: null, waitCntTot: null };
+const cc0 = { address: 'a', tel: null, fax: null, homepage: null, repName: null, confirmDate: null, vehicleOp: null, services: null, status: null, roomCount: null, roomSize: null, playgroundCount: null, cctvCount: null, staffCount: null, classCntTot: null, childCntTot: null, waitCntTot: null, capacity: null, currentCount: null, emRoleTeacher: null };
 
-describe('어린이집 점수(최대 14)', () => {
+describe('어린이집 점수(최대 15)', () => {
   it('시설 전부 - 이면 시설 0점', () => {
     expect(ownChildcare(cc0 as never, false).facility).toBe(0);
   });
-  it('전부 → 14', () => {
+  it('전부 → 15 (보육환경 카드 1 포함)', () => {
     const c = { ...cc0, tel: '02', fax: '02', homepage: 'h', repName: 'r', confirmDate: new Date(), vehicleOp: '운영', services: '일반', status: '정상', roomCount: 3, playgroundCount: 1, cctvCount: 5, staffCount: 4, classCntTot: 3, childCntTot: 40, waitCntTot: 2, emRoleTeacher: 4 };
-    expect(sum(ownChildcare(c as never, true)) + sum(weeklyChildcare({ childcare: true, apts: true, subway: true, infra: true }))).toBe(14);
+    expect(sum(ownChildcare(c as never, true)) + sum(weeklyChildcare({ childcare: true, apts: true, subway: true, infra: true }))).toBe(15);
+  });
+  it('보육환경 카드: 화면 판정과 같다(정상+타일≥1이면 1, 휴지면 0)', () => {
+    const c = { ...cc0, status: '정상', capacity: 10, currentCount: 5 };
+    expect(ownChildcare(c as never, false).careEnv).toBe(1);
+    expect(ownChildcare({ ...c, status: '휴지' } as never, false).careEnv).toBe(0);
+    expect(ownChildcare(cc0 as never, false).careEnv).toBe(0);
   });
 });
 
