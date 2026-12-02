@@ -7,7 +7,7 @@ const timers = readFileSync('deploy/systemd/install-timers.sh', 'utf8');
 describe('content-score ETL 배선', () => {
   it('run-etl.sh에 daily·weekly 잡이 있다', () => {
     expect(etl).toMatch(/content-score-daily\)[\s\S]*?\$DC pnpm tsx scripts\/ingest\/content-score\/runner\.ts --mode=daily[\s\S]*?;;/);
-    expect(etl).toMatch(/content-score-weekly\)\s+\$DC pnpm tsx scripts\/ingest\/content-score\/runner\.ts --mode=weekly/);
+    expect(etl).toMatch(/content-score-weekly\)[\s\S]*?\$DC pnpm tsx scripts\/ingest\/content-score\/runner\.ts --mode=weekly/);
   });
   it('daily 잡이 점수 계산 전에 어린이집 보육환경 스냅샷을 갱신하고, 실패해도 점수는 계속한다', () => {
     const arm = etl.slice(etl.indexOf('content-score-daily)'), etl.indexOf('content-score-weekly)'));
@@ -32,5 +32,15 @@ describe('content-score ETL 배선', () => {
     const start = timers.split('\n').find((l) => l.startsWith('sudo systemctl start'))!;
     expect(start).toContain('imjang-etl@content-score-daily.timer');
     expect(start).toContain('imjang-etl@content-score-weekly.timer');
+  });
+  it('weekly 잡이 점수 계산 전에 공원 생활권 스냅샷을 갱신하고, 실패는 잡 실패로 남긴다', () => {
+    const start = etl.indexOf('content-score-weekly)');
+    const arm = etl.slice(start, etl.indexOf(';;', etl.indexOf('[ "$snap_fail" = 0 ]', start)));
+    const snap = arm.indexOf('scripts/park/refresh-catchment-snapshot.ts ||');
+    const score = arm.indexOf('runner.ts --mode=weekly');
+    expect(snap).toBeGreaterThan(-1);
+    expect(snap).toBeLessThan(score);
+    expect(arm).toMatch(/refresh-catchment-snapshot\.ts \|\| \{[^}]*snap_fail=1/);
+    expect(arm.indexOf('exit 1')).toBeGreaterThan(score);
   });
 });

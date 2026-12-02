@@ -46,6 +46,11 @@ case "${1:?job key required}" in
     $DC pnpm tsx scripts/childcare/refresh-env-snapshot.ts || { echo "WARN: childcare-env snapshot failed"; snap_fail=1; }
     $DC pnpm tsx scripts/ingest/content-score/runner.ts --mode=daily || exit $?   # 목록 정렬 점수(자체 정보)
     [ "$snap_fail" = 0 ] || exit 1 ;;
-  content-score-weekly) $DC pnpm tsx scripts/ingest/content-score/runner.ts --mode=weekly ;;  # 주변·비교 정보(실제 주기는 월 1회 — 잡 키만 weekly), 청크 사이 쉬기
+  content-score-weekly)
+    # 공원 상세 생활권·면적·시설 비교(점수가 이 스냅샷을 읽으므로 먼저). 실패해도 점수는 계속하되 잡은 실패로 끝내 알린다
+    snap_fail=0
+    $DC pnpm tsx scripts/park/refresh-catchment-snapshot.ts || { echo "WARN: park-catchment snapshot failed"; snap_fail=1; }
+    $DC pnpm tsx scripts/ingest/content-score/runner.ts --mode=weekly || exit $?  # 주변·비교 정보(실제 주기는 월 1회 — 잡 키만 weekly), 청크 사이 쉬기
+    [ "$snap_fail" = 0 ] || exit 1 ;;
   *) echo "unknown job: $1" >&2; exit 2 ;;
 esac
