@@ -21,6 +21,8 @@ export type ParkBlock =
 
 /** 도시공원법 시행규칙 유치거리(어린이공원 250m 이하, 근린생활권 근린공원 500m 이하). 그 외 유형은 기준 없음. */
 export const CATCH_DISTANCE: Record<string, number> = { 어린이공원: 250, 근린공원: 500 };
+/** 화면 근거 문구의 기준 유형. 근린공원 500m는 근린생활권 근린공원 기준이다(도보권 1km 등은 다름 — 리뷰 M1). */
+export const CATCH_BASIS: Record<string, string> = { 어린이공원: '어린이공원', 근린공원: '근린생활권 근린공원' };
 export const MIN_GROUP = 3;
 export const MIN_FAC_GROUP = 5;
 export const RARE_SHARE = 0.2;
@@ -31,7 +33,7 @@ export function normalizeFacility(s: string): string {
   return s
     .replace(/\([^)]*\)/g, '')
     .replace(/\s+/g, '')
-    .replace(/[0-9]+(개소|개|식|면|기|대|동)?$/, '');
+    .replace(/[0-9.]+(개소|개|식|면|기|대|동|종|곳|세트|set|ea)?$/i, '');
 }
 
 export function parkFacilityKinds(p: FacilityFields): string[] {
@@ -42,25 +44,52 @@ export function parkFacilityKinds(p: FacilityFields): string[] {
   return Array.from(new Set(all));
 }
 
+/** 스냅샷 값이 손상돼도 렌더가 던지지 않게: 네 값이 모두 유한한 숫자일 때만 분포로 본다. */
+function isDist(d: unknown): d is Dist {
+  const x = d as Partial<Dist> | null | undefined;
+  return !!x && [x.n, x.min, x.median, x.max].every((v) => typeof v === 'number' && Number.isFinite(v));
+}
+
+/**
+ * 주소 → 시군구 코드 → 스냅샷. 같은 코드는 한 번만 읽는다(목록 점수 배치에서 공원 1.7만 곳이 주소별로 다르므로
+ * 주소로 메모하면 매번 다시 읽는다 — 리뷰 I2).
+ */
+export function makeParkSnapLookup(
+  resolveCode: (address: string) => Promise<string | null>,
+  readSnap: (code: string) => Promise<ParkCatchSnapshot | null>,
+): (address: string) => Promise<ParkCatchSnapshot | null> {
+  const byCode = new Map<string, Promise<ParkCatchSnapshot | null>>();
+  return async (address) => {
+    const code = await resolveCode(address);
+    if (!code) return null;
+    let p = byCode.get(code);
+    if (!p) {
+      p = readSnap(code);
+      byCode.set(code, p);
+    }
+    return p;
+  };
+}
+
 export function parkCatchmentBlocks(
   p: ParkLike,
   snap: ParkCatchSnapshot | null,
 ): { scope: string; groupN: number | null; blocks: ParkBlock[] } | null {
-  if (!snap?.prefix || !p.parkType || !p.address.startsWith(`${snap.prefix} `)) return null;
+  if (!snap?.prefix || typeof snap.label !== 'string' || !p.parkType || !p.address.startsWith(`${snap.prefix} `)) return null;
   const g: ParkGroupStats = snap.byType?.[p.parkType] ?? {};
   const blocks: ParkBlock[] = [];
 
   const distance = CATCH_DISTANCE[p.parkType];
   const count = snap.catchById?.[String(p.id)];
   if (distance && count != null) {
-    blocks.push({ kind: 'catchment', distance, count, dist: g.catchment && g.catchment.n >= MIN_GROUP ? g.catchment : null });
+    blocks.push({ kind: 'catchment', distance, count, dist: isDist(g.catchment) && g.catchment.n >= MIN_GROUP ? g.catchment : null });
   }
-  if (p.area != null && p.area > 0 && g.area && g.area.n >= MIN_GROUP) {
+  if (p.area != null && p.area > 0 && isDist(g.area) && g.area.n >= MIN_GROUP) {
     blocks.push({ kind: 'area', area: p.area, dist: g.area });
   }
   const kinds = parkFacilityKinds(p);
   const f = g.facility;
-  if (kinds.length > 0 && f && f.withFac >= MIN_FAC_GROUP) {
+  if (kinds.length > 0 && f && f.withFac >= MIN_FAC_GROUP && Number.isFinite(f.medianKinds)) {
     const rare = kinds
       .map((name) => ({ name, count: f.freq?.[name] ?? 0 }))
       .filter((x) => x.count > 0 && x.count / f.withFac <= RARE_SHARE)
@@ -69,7 +98,7 @@ export function parkCatchmentBlocks(
     blocks.push({ kind: 'facility', kinds: kinds.length, withFac: f.withFac, medianKinds: f.medianKinds, rare });
   }
   if (blocks.length === 0) return null;
-  return { scope: `${snap.label} ${p.parkType}`, groupN: g.area?.n ?? null, blocks };
+  return { scope: `${snap.label} ${p.parkType}`, groupN: isDist(g.area) ? g.area.n : null, blocks };
 }
 
 /** 면적은 수백~수십만㎡로 퍼져 있어 로그 눈금으로 막대 위치를 잡는다. */

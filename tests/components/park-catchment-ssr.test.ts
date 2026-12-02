@@ -30,7 +30,7 @@ describe('ParkCatchment SSR', () => {
     expect(h).toContain('8개 단지');
     expect(h).toContain('반경 500m');
     expect(h).toContain('강서구 근린공원 23곳 중앙값 13개 단지');
-    expect(h).toContain('근린공원 유치거리 500m 이하(도시공원법 시행규칙)');
+    expect(h).toMatch(/<p class="[^"]*text-sm[^"]*">근린생활권 근린공원 기준 유치거리 500m 이하\(도시공원법 시행규칙\)<\/p>/); // 리뷰 M1·M6
     expect(h).toContain('17,825.5㎡');
     expect(h).toContain('강서구 근린공원 23곳 중앙값 27,658㎡ · 중앙값보다 좁음');
     expect(h).toContain('5종');

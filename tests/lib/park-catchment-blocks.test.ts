@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
-  normalizeFacility, parkFacilityKinds, parkCatchmentBlocks, logPos, areaWord, fmtArea, withGwa, CATCH_DISTANCE,
+  normalizeFacility, parkFacilityKinds, parkCatchmentBlocks, logPos, areaWord, fmtArea, withGwa, CATCH_DISTANCE, makeParkSnapLookup,
   type ParkCatchSnapshot, type ParkLike,
 } from '@/lib/park-catchment/blocks';
 
@@ -27,6 +27,13 @@ describe('normalizeFacility', () => {
     expect(normalizeFacility('운동기구10')).toBe('운동기구');
     expect(normalizeFacility(' 화장실 ')).toBe('화장실');
     expect(normalizeFacility('어린이놀이시설(조합놀이대)')).toBe('어린이놀이시설');
+  });
+  it('수량 단위가 달라도 같은 시설(리뷰 M3)', () => {
+    expect(normalizeFacility('운동기구 10종')).toBe('운동기구');
+    expect(normalizeFacility('벤치3곳')).toBe('벤치');
+    expect(normalizeFacility('운동기구2세트')).toBe('운동기구');
+    expect(normalizeFacility('파고라2EA')).toBe('파고라');
+    expect(normalizeFacility('평상1.5')).toBe('평상');
   });
   it('네 필드를 합쳐 정규화 후 중복 제거', () => {
     expect(parkFacilityKinds({ ...facNone, facilityPlay: '어린이놀이시설2개소+어린이놀이시설(조합놀이대)', facilityConvenience: '화장실' }))
@@ -72,6 +79,13 @@ describe('parkCatchmentBlocks', () => {
     expect(parkCatchmentBlocks({ ...balsan, ...facNone }, snap)!.blocks.map((b) => b.kind)).toEqual(['catchment', 'area']);
   });
 
+  it('분포 값 일부가 빠지면 그 블록만 숨긴다 — 500 금지(리뷰 I1)', () => {
+    const partial = { ...snap, byType: { 근린공원: { area: { n: 5 }, catchment: { n: 23 }, facility: { withFac: 22, freq: {} } } } } as unknown as ParkCatchSnapshot;
+    const r = parkCatchmentBlocks(balsan, partial)!;
+    expect(r.blocks).toEqual([{ kind: 'catchment', distance: 500, count: 8, dist: null }]);
+    expect(parkCatchmentBlocks(balsan, { ...snap, label: undefined } as unknown as ParkCatchSnapshot)).toBeNull();
+  });
+
   it('payload 필드가 빠져도 던지지 않는다', () => {
     expect(parkCatchmentBlocks(balsan, { label: '강서구', prefix: '서울특별시 강서구' } as unknown as ParkCatchSnapshot)).toBeNull();
   });
@@ -94,5 +108,19 @@ describe('표시 보조', () => {
     expect(fmtArea(27658)).toBe('27,658');
     expect(withGwa('근린공원')).toBe('근린공원과');
     expect(withGwa('기타')).toBe('기타와');
+  });
+});
+
+describe('makeParkSnapLookup', () => {
+  it('같은 시군구 코드는 스냅샷을 한 번만 읽는다(리뷰 I2)', async () => {
+    let reads = 0;
+    const lookup = makeParkSnapLookup(
+      async (addr) => (addr.startsWith('서울특별시 강서구') ? '11500' : null),
+      async () => { reads++; return snap; },
+    );
+    expect(await lookup('서울특별시 강서구 발산동 1')).toBe(snap);
+    expect(await lookup('서울특별시 강서구 마곡동 2')).toBe(snap);
+    expect(await lookup('어딘가')).toBeNull();
+    expect(reads).toBe(1);
   });
 });

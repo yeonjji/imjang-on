@@ -1,6 +1,6 @@
 import { Card } from '@/components/ui/card';
 import {
-  parkCatchmentBlocks, logPos, areaWord, fmtArea, withGwa,
+  parkCatchmentBlocks, logPos, areaWord, fmtArea, withGwa, CATCH_BASIS,
   type ParkCatchSnapshot, type ParkLike,
 } from '@/lib/park-catchment/blocks';
 
@@ -30,7 +30,7 @@ export function ParkCatchment({ park, snap }: { park: ParkLike; snap: ParkCatchS
                   <span className="ml-1.5 text-sm font-semibold text-[var(--color-muted-on-soft)]">{`반경 ${b.distance}m`}</span>
                 </p>
                 {b.dist && <p className="text-sm tabular-nums text-[var(--color-text)]">{`${scope} ${b.dist.n}곳 중앙값 ${fmtArea(b.dist.median)}개 단지`}</p>}
-                <p className="text-xs text-[var(--color-muted-on-soft)]">{`${park.parkType} 유치거리 ${b.distance}m 이하(도시공원법 시행규칙)`}</p>
+                <p className="text-sm text-[var(--color-muted-on-soft)]">{`${CATCH_BASIS[park.parkType ?? ''] ?? park.parkType} 기준 유치거리 ${b.distance}m 이하(도시공원법 시행규칙)`}</p>
               </div>
             );
           }
