@@ -6,8 +6,15 @@ const timers = readFileSync('deploy/systemd/install-timers.sh', 'utf8');
 
 describe('content-score ETL 배선', () => {
   it('run-etl.sh에 daily·weekly 잡이 있다', () => {
-    expect(etl).toMatch(/content-score-daily\)\s+\$DC pnpm tsx scripts\/ingest\/content-score\/runner\.ts --mode=daily/);
+    expect(etl).toMatch(/content-score-daily\)[\s\S]*?\$DC pnpm tsx scripts\/ingest\/content-score\/runner\.ts --mode=daily ;;/);
     expect(etl).toMatch(/content-score-weekly\)\s+\$DC pnpm tsx scripts\/ingest\/content-score\/runner\.ts --mode=weekly/);
+  });
+  it('daily 잡이 점수 계산 전에 어린이집 보육환경 스냅샷을 갱신하고, 실패해도 점수는 계속한다', () => {
+    const arm = etl.slice(etl.indexOf('content-score-daily)'), etl.indexOf('content-score-weekly)'));
+    const snap = arm.indexOf('scripts/childcare/refresh-env-snapshot.ts || echo');
+    const score = arm.indexOf('scripts/ingest/content-score/runner.ts --mode=daily');
+    expect(snap).toBeGreaterThan(-1);
+    expect(snap).toBeLessThan(score);
   });
   it('타이머: daily 매일 04:00, 주변·비교(weekly 잡)는 월 1회 — 시설 수집(매월 1일) 다음 날 2일 04:30 UTC', () => {
     expect(timers).toContain('content-score-daily|*-*-* 04:00:00');
