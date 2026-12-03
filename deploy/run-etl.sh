@@ -44,6 +44,7 @@ case "${1:?job key required}" in
     # 어린이집 상세 보육환경 비교(시군구×유형 분포) — 실패해도 점수 갱신은 계속하되(전날 스냅샷 유지), 잡은 실패로 끝내 알린다
     snap_fail=0
     $DC pnpm tsx scripts/childcare/refresh-env-snapshot.ts || { echo "WARN: childcare-env snapshot failed"; snap_fail=1; }
+    $DC pnpm tsx scripts/hospital/refresh-env-snapshot.ts || { echo "WARN: hospital-env snapshot failed"; snap_fail=1; }  # 병원 상세 진료환경 비교
     $DC pnpm tsx scripts/ingest/content-score/runner.ts --mode=daily || exit $?   # 목록 정렬 점수(자체 정보)
     [ "$snap_fail" = 0 ] || exit 1 ;;
   content-score-weekly)

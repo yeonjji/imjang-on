@@ -43,4 +43,11 @@ describe('content-score ETL 배선', () => {
     expect(arm).toMatch(/refresh-catchment-snapshot\.ts \|\| \{[^}]*snap_fail=1/);
     expect(arm.indexOf('exit 1')).toBeGreaterThan(score);
   });
+  it('daily 잡이 점수 계산 전에 병원 진료환경 스냅샷도 갱신하고, 실패는 잡 실패로 남긴다', () => {
+    const arm = etl.slice(etl.indexOf('content-score-daily)'), etl.indexOf('content-score-weekly)'));
+    const snap = arm.indexOf('scripts/hospital/refresh-env-snapshot.ts ||');
+    expect(snap).toBeGreaterThan(-1);
+    expect(snap).toBeLessThan(arm.indexOf('runner.ts --mode=daily'));
+    expect(arm).toMatch(/hospital\/refresh-env-snapshot\.ts \|\| \{[^}]*snap_fail=1/);
+  });
 });
