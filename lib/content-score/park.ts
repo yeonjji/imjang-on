@@ -1,4 +1,4 @@
-// 공원 상세 내용 점수(최대 10) — 설계 §3.6
+// 공원 상세 내용 점수(최대 11) — 설계 §3.6
 import { parkFacilityGroups, parkInfoRows } from '@/lib/urban/park-display';
 import type { ParkRaw } from '@/lib/urban/adapters/park';
 import { type Breakdown, tier, nearbyPoints, filled } from './core';
@@ -13,6 +13,6 @@ export function ownPark(r: ParkRaw, hasLocation: boolean): Breakdown {
   };
 }
 
-export function weeklyPark(f: { areaRank: boolean; apts: boolean; subway: boolean; infra: boolean }): Breakdown {
-  return { areaRank: f.areaRank ? 2 : 0, nearby: nearbyPoints([f.apts, f.subway, f.infra]) };
+export function weeklyPark(f: { areaRank: boolean; catchment: boolean; apts: boolean; subway: boolean; infra: boolean }): Breakdown {
+  return { areaRank: f.areaRank ? 2 : 0, catchment: f.catchment ? 1 : 0, nearby: nearbyPoints([f.apts, f.subway, f.infra]) };
 }

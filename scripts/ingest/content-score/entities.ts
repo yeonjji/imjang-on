@@ -17,6 +17,12 @@ import { getPharmacyDong, countSundayClinicsNearby } from '@/lib/pharmacy/contex
 import { parkAreaRankTotals, parkAreaRankShown } from '@/lib/urban/park-context';
 import { parkingFeeComparables, parkingFeeCompareShown } from '@/lib/urban/parking-context';
 import { resolveSigunguFromAddress } from '@/lib/region/from-address';
+import { parkCatchmentBlocks, makeParkSnapLookup } from '@/lib/park-catchment/blocks';
+import { hospitalEnvBlocks } from '@/lib/hospital-env/blocks';
+import { readHospitalEnvSnapshot } from '@/lib/hospital-env/snapshot';
+import { readParkCatchSnapshot } from '@/lib/park-catchment/snapshot';
+import { schoolEduBlocks } from '@/lib/school-edu/blocks';
+import { readSchoolEduSnapshot } from '@/lib/school-edu/snapshot';
 import { resolveAddrPrefix } from '@/lib/urban/_shared';
 
 export type EntityKey = 'hospital' | 'pharmacy' | 'childcare' | 'school' | 'park' | 'parking' | 'charger';
@@ -79,12 +85,14 @@ export const ENTITIES: Record<EntityKey, EntityDef> = {
         include: {
           facility: true, detail: true, nemcHours: true,
           depts: { select: { deptName: true } },
+          equipment: { select: { equipName: true } },
           _count: { select: { equipment: true, specialties: true, specialTreatments: true, nursingGrades: true, staff: true, transits: true, mealSurcharges: true } },
         },
       });
       const ids = rows.map((r) => r.id);
       const xy = await coords('Hospital', ids);
       const near = weekly ? await nearbyFlags('Hospital', ids, { infraChildcare: true, nearChildcare: false }) : null;
+      const envSnap = memoByKey(async (code: string) => readHospitalEnvSnapshot(code)); // 시군구 코드별 1회
       const out: ScoredRow[] = [];
       for (const h of rows) {
         const c = xy.get(String(h.id));
@@ -94,7 +102,8 @@ export const ENTITIES: Record<EntityKey, EntityDef> = {
           const dept = primaryDept(h.name, h.depts.map((d) => d.deptName));
           const same = c && dept ? (await getSameDeptNearby(h, dept, c.lat, c.lng)) !== null : false;
           const f = near!.get(String(h.id)) ?? NO_FLAG;
-          wk = sum(weeklyHospital({ sameDept: same, apts: f.apts, subway: f.subway, infra: f.infra }));
+          const careEnv = hospitalEnvBlocks(h, h.sigunguCode ? await envSnap(h.sigunguCode) : null, new Date().getUTCFullYear()) !== null;
+          wk = sum(weeklyHospital({ sameDept: same, careEnv, apts: f.apts, subway: f.subway, infra: f.infra }));
         }
         out.push({ id: h.id, own, weekly: wk, seoul: isSeoulCode(h.sigunguCode) });
       }
@@ -143,17 +152,25 @@ export const ENTITIES: Record<EntityKey, EntityDef> = {
   school: {
     table: 'School',
     async score(afterId, limit, weekly) {
-      const rows = await prisma.school.findMany({ where: { id: { gt: afterId } }, orderBy: { id: 'asc' }, take: limit });
+      const rows = await prisma.school.findMany({
+        where: { id: { gt: afterId } }, orderBy: { id: 'asc' }, take: limit,
+        include: { infoStats: { select: { year: true, students: true, perClass: true, perTeacher: true, grades: true } } },
+      });
       const ids = rows.map((r) => r.id);
       const xy = await coords('School', ids);
       // 학교 상세: cachedNearbyInfraSchool = 옵션 없는 getNearbyInfra → 인프라에 어린이집 미포함. 주변 어린이집 섹션은 별도
       const near = weekly ? await nearbyFlags('School', ids, { infraChildcare: false, nearChildcare: true }) : null;
-      return rows.map((s) => ({
-        id: s.id,
-        own: sum(ownSchool(s, xy.has(String(s.id)))),
-        weekly: weekly ? sum(weeklySchool(near!.get(String(s.id)) ?? NO_FLAG)) : undefined,
-        seoul: isSeoulCode(s.sigunguCode),
-      }));
+      const eduSnap = memoByKey(async (code: string) => readSchoolEduSnapshot(code)); // 시군구 코드별 1회
+      const out: ScoredRow[] = [];
+      for (const s of rows) {
+        let wk: number | undefined;
+        if (weekly) {
+          const eduEnv = schoolEduBlocks(s, s.infoStats, s.sigunguCode ? await eduSnap(s.sigunguCode) : null) !== null;
+          wk = sum(weeklySchool({ eduEnv, ...(near!.get(String(s.id)) ?? NO_FLAG) }));
+        }
+        out.push({ id: s.id, own: sum(ownSchool(s, xy.has(String(s.id)))), weekly: wk, seoul: isSeoulCode(s.sigunguCode) });
+      }
+      return out;
     },
   },
   park: {
@@ -166,13 +183,16 @@ export const ENTITIES: Record<EntityKey, EntityDef> = {
       const prefixOf = prefixResolver();
       // 접두어(시도 시군구)별 1회 집계 — 공원마다 비교 쿼리를 부르지 않는다(운영 첫 weekly CPU 점유 대응)
       const rankTotals = memoByKey(parkAreaRankTotals);
+      // 생활권 카드: 상세와 같은 스냅샷(시군구 코드 키)·같은 판정 함수
+      const catchSnap = makeParkSnapLookup(resolveSigunguFromAddress, readParkCatchSnapshot);
       const out: ScoredRow[] = [];
       for (const p of rows) {
         let wk: number | undefined;
         if (weekly) {
           const prefix = await prefixOf(p.address);
           const rank = parkAreaRankShown(p, prefix, prefix ? await rankTotals(prefix) : new Map());
-          wk = sum(weeklyPark({ areaRank: rank, ...(near!.get(String(p.id)) ?? NO_FLAG) }));
+          const catchment = parkCatchmentBlocks(p, await catchSnap(p.address)) !== null;
+          wk = sum(weeklyPark({ areaRank: rank, catchment, ...(near!.get(String(p.id)) ?? NO_FLAG) }));
         }
         out.push({ id: p.id, own: sum(ownPark(p, xy.has(String(p.id)))), weekly: wk, seoul: p.address.startsWith('서울') });
       }

@@ -6,7 +6,7 @@ export function formatHospitalTime(n: number | null | undefined): string {
 }
 
 /** HHMM 정수가 실재하는 시각인지(0000~2400, 분 < 60). 원자료에 범위 밖 값이 섞여 있다. */
-function isValidHhmm(n: number): boolean {
+export function isValidHhmm(n: number): boolean {
   return Number.isInteger(n) && n >= 0 && n <= 2400 && n % 100 < 60;
 }
 

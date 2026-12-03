@@ -30,6 +30,8 @@ import type { ParkingRaw } from '@/lib/urban/adapters/parking';
 import type { NearbyApartment } from '@/lib/amenity/nearby';
 import { ParkInfo } from '../_components/park-info';
 import { ParkFacilities } from '../_components/park-facilities';
+import { ParkCatchment } from '../_components/park-catchment';
+import { readParkCatchSnapshot } from '@/lib/park-catchment/snapshot';
 import { getParkAreaRank } from '@/lib/urban/park-context';
 import { getParkingFeeComparison } from '@/lib/urban/parking-context';
 import { ParkingFeeCompare } from '../_components/parking-fee-compare';
@@ -138,6 +140,7 @@ export default async function UrbanDetailPage({ params }: Params) {
   const parkRaw = isPark ? (item as UrbanItem<ParkRaw>).raw : null;
   const addrPrefix = sigunguCode ? await resolveAddrPrefix({ sigunguCode }) : null;
   const areaRank = parkRaw ? await getParkAreaRank(parkRaw, addrPrefix) : null;
+  const parkCatch = parkRaw ? await readParkCatchSnapshot(sigunguCode) : null;
   const feeCmp = def.slug === 'parking' ? await getParkingFeeComparison(r, addrPrefix) : null;
   // 범위 이름은 실제로 비교한 접두어에서 뽑는다(region.fullName과 다를 수 있음).
   const scopeName = addrPrefix && addrPrefix !== '__NO_MATCH__' ? addrPrefix.split(' ').pop() ?? '' : '';
@@ -213,6 +216,7 @@ export default async function UrbanDetailPage({ params }: Params) {
           {def.slug === 'park' ? (
             <>
               <ParkInfo item={item as UrbanItem<ParkRaw>} areaRank={areaRankProp} />
+              {parkRaw && <ParkCatchment park={parkRaw} snap={parkCatch} />}
               <ParkFacilities item={item as UrbanItem<ParkRaw>} />
             </>
           ) : (

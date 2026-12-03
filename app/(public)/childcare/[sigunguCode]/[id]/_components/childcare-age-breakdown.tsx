@@ -1,6 +1,7 @@
 import { DetailsCard } from '@/components/ui/details-card';
 import { childcareCount } from '@/lib/childcare';
 import type { Childcare } from '@prisma/client';
+import { perClass } from '@/lib/childcare-env/tiles';
 
 const AGES = [
   ['00', '만 0세'], ['01', '만 1세'], ['02', '만 2세'],
@@ -33,6 +34,7 @@ export function ChildcareAgeBreakdown({ item }: { item: Childcare }) {
               <th className="px-3 py-2 text-left text-[var(--color-muted)]">연령</th>
               <th className="px-3 py-2 text-right text-[var(--color-muted)]">반</th>
               <th className="px-3 py-2 text-right text-[var(--color-muted)]">아동</th>
+              <th className="px-3 py-2 text-right text-[var(--color-muted)]">반당 아동</th>
             </tr>
           </thead>
           <tbody>
@@ -43,6 +45,7 @@ export function ChildcareAgeBreakdown({ item }: { item: Childcare }) {
                   <td className="px-3 py-2">{label}</td>
                   <td className="px-3 py-2 text-right font-mono">{r.cls ?? '-'}</td>
                   <td className="px-3 py-2 text-right font-mono">{r.chd ?? '-'}</td>
+                  <td className="px-3 py-2 text-right font-mono">{perClass(r.chd, r.cls)}</td>
                 </tr>
               );
             })}
@@ -54,6 +57,7 @@ export function ChildcareAgeBreakdown({ item }: { item: Childcare }) {
                   <td className="px-3 py-2 text-[var(--color-muted)]">{label}</td>
                   <td className="px-3 py-2 text-right font-mono">{r.cls ?? '-'}</td>
                   <td className="px-3 py-2 text-right font-mono">{r.chd ?? '-'}</td>
+                  <td className="px-3 py-2 text-right font-mono">{perClass(r.chd, r.cls)}</td>
                 </tr>
               );
             })}
@@ -61,6 +65,7 @@ export function ChildcareAgeBreakdown({ item }: { item: Childcare }) {
               <td className="px-3 py-2 font-bold">합계</td>
               <td className="px-3 py-2 text-right font-mono font-bold">{item.classCntTot ?? '-'}</td>
               <td className="px-3 py-2 text-right font-mono font-bold">{item.childCntTot ?? '-'}</td>
+              <td className="px-3 py-2 text-right font-mono font-bold">{perClass(item.childCntTot, item.classCntTot)}</td>
             </tr>
           </tbody>
         </table>

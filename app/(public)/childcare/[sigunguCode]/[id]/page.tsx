@@ -10,6 +10,8 @@ import { ChildcareFacility } from './_components/childcare-facility';
 import { ChildcareAgeBreakdown } from './_components/childcare-age-breakdown';
 import { ChildcareWaitList } from './_components/childcare-wait-list';
 import { ChildcareStaff } from './_components/childcare-staff';
+import { ChildcareCareEnv } from './_components/childcare-care-env';
+import { readChildcareEnvSnapshot } from '@/lib/childcare-env/snapshot';
 import { ChildcareDetailSidebar } from './_components/childcare-detail-sidebar';
 import { NearbyChildcare } from './_components/nearby-childcare';
 import { NearbyInfra } from '@/components/ui/nearby-infra';
@@ -91,7 +93,7 @@ export default async function ChildcareDetailPage({ params }: Params) {
   const basePath = `/childcare/${sigunguCode}`;
   const coord = await cachedChildcareLatLng(itemId);
 
-  const [apts, infra, nearbyChildren, otherList, subway] = await Promise.all([
+  const [apts, infra, nearbyChildren, otherList, subway, careEnvSnap] = await Promise.all([
     coord ? cachedNearbyApartments(coord.lat, coord.lng) : Promise.resolve([] as Awaited<ReturnType<typeof cachedNearbyApartments>>),
     coord ? cachedNearbyInfraCC(coord.lat, coord.lng) : Promise.resolve([] as Awaited<ReturnType<typeof cachedNearbyInfraCC>>),
     coord ? getNearbyChildcare(coord.lat, coord.lng, 1000, 5, itemId) : Promise.resolve([]),
@@ -99,6 +101,7 @@ export default async function ChildcareDetailPage({ params }: Params) {
     coord
       ? cachedNearbySubwayCC(coord.lat, coord.lng)
       : Promise.resolve({ stations: [], fallback: false }),
+    readChildcareEnvSnapshot(item.sigunguCode),
   ]);
   const others = otherList.rows
     .filter((o) => o.id !== item.id)
@@ -164,6 +167,7 @@ export default async function ChildcareDetailPage({ params }: Params) {
         <main className="flex flex-col gap-6">
           <ChildcareInfo item={item} regionFullName={regionDisplay.fullName} />
           <ChildcareFacility item={item} />
+          <ChildcareCareEnv item={item} snap={careEnvSnap} />
           <ChildcareAgeBreakdown item={item} />
           <ChildcareWaitList item={item} />
           <ChildcareStaff item={item} />

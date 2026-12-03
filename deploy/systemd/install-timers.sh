@@ -18,6 +18,7 @@ property-aggregates|*-*-* 23:30:00
 property-aggregate-check|Sun *-*-* 01:00:00
 content-score-daily|*-*-* 04:00:00
 content-score-weekly|*-*-02 04:30:00
+schoolinfo|*-*-03 03:00:00
 '
 sudo cp /opt/imjang/deploy/systemd/imjang-etl@.service /etc/systemd/system/
 while IFS='|' read -r job cal; do
@@ -36,6 +37,6 @@ EOF
   sudo systemctl enable "imjang-etl@${job}.timer" >/dev/null 2>&1
 done <<< "$JOBS"
 sudo systemctl daemon-reload
-sudo systemctl start imjang-etl@transactions-daily.timer imjang-etl@subscriptions.timer imjang-etl@loan.timer imjang-etl@jeonse-guarantee.timer imjang-etl@amenities.timer imjang-etl@board-posts.timer imjang-etl@seed-regions.timer imjang-etl@subway.timer imjang-etl@apt-maintenance-cost.timer imjang-etl@building-register.timer imjang-etl@hospital-nemc.timer imjang-etl@property-aggregates.timer imjang-etl@property-aggregate-check.timer imjang-etl@content-score-daily.timer imjang-etl@content-score-weekly.timer
+sudo systemctl start imjang-etl@transactions-daily.timer imjang-etl@subscriptions.timer imjang-etl@loan.timer imjang-etl@jeonse-guarantee.timer imjang-etl@amenities.timer imjang-etl@board-posts.timer imjang-etl@seed-regions.timer imjang-etl@subway.timer imjang-etl@apt-maintenance-cost.timer imjang-etl@building-register.timer imjang-etl@hospital-nemc.timer imjang-etl@property-aggregates.timer imjang-etl@property-aggregate-check.timer imjang-etl@content-score-daily.timer imjang-etl@content-score-weekly.timer imjang-etl@schoolinfo.timer
 echo "=== 설치된 타이머 ==="
 systemctl list-timers "imjang-etl@*" --all --no-pager
