@@ -586,11 +586,30 @@ model School {
   /// 정렬 키 = 서울 10000 + contentScore
   listRank      Int @default(0)
   updatedAt  DateTime                              @updatedAt
+  infoStats  SchoolInfoStat[]
 
   @@index([schoolKind])
   @@index([region])
   @@index([sigunguCode, schoolKind])
   @@index([listRank(sort: Desc), id])
+}
+
+/// 학교알리미 공시(학년별·학급별 학생수, apiType 09). 학교 × 공시연도, 과거 연도 누적. 수집: scripts/ingest/schoolinfo
+model SchoolInfoStat {
+  schoolId   BigInt
+  school     School   @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  year       Int
+  schulCode  String   @db.VarChar(20)
+  students   Int?
+  classes    Int?
+  teachers   Int?
+  perClass   Float?
+  perTeacher Float?
+  /// 학년별 학생(초 6칸, 중·고 3칸, 값 없으면 0)
+  grades     Int[]    @default([])
+  fetchedAt  DateTime
+
+  @@id([schoolId, year])
 }
 
 model Childcare {

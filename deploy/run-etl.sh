@@ -40,6 +40,10 @@ case "${1:?job key required}" in
   hospital-nemc)     $DC pnpm tsx scripts/ingest/hospital-nemc/runner.ts ;;  # 주 1회 전국 진료시간
   property-aggregates) $DC pnpm tsx scripts/ingest/property-aggregates/runner.ts --mode=daily ;;  # 12개월 경계 + 재집계 대기열 비우기(S2)
   property-aggregate-check) $DC pnpm tsx scripts/ingest/property-aggregates/runner.ts --mode=check ;;  # 주간 차이 점검(dry-run, S5 전까지 대기열에 안 넣음)
+  schoolinfo)
+    # 학교알리미 공시(학생·학급·교원) 수집 → 학교 상세 교육환경 비교 스냅샷. SCHOOLINFO_API_KEY 필요
+    $DC pnpm tsx scripts/ingest/schoolinfo/runner.ts || exit $?
+    $DC pnpm tsx scripts/school/refresh-edu-snapshot.ts ;;
   content-score-daily)
     # 어린이집 상세 보육환경 비교(시군구×유형 분포) — 실패해도 점수 갱신은 계속하되(전날 스냅샷 유지), 잡은 실패로 끝내 알린다
     snap_fail=0
