@@ -53,7 +53,7 @@ export function HospitalCareEnv({ hospital, snap, nowYear }: { hospital: Hospita
                   {chips.map(([name, on, share]) => (
                     <li key={name} className={`rounded-full border border-[var(--color-line)] bg-[var(--color-card)] px-3 py-1 text-sm ${on ? 'font-semibold text-[var(--color-blue-dark)]' : 'text-[var(--color-muted-on-soft)]'}`}>
                       {`${name} ${on ? '진료' : '없음'}`}
-                      <span className="ml-1.5 font-normal tabular-nums text-[var(--color-muted-on-soft)]">{`같은 그룹 ${pct(share)}`}</span>
+                      <span className="ml-1.5 font-normal tabular-nums text-[var(--color-muted-on-soft)]">{`시간 공개 ${b.dist.n}곳 중 ${pct(share)}`}</span>
                     </li>
                   ))}
                 </ul>

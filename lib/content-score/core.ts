@@ -8,7 +8,7 @@ export const CONTENT_SCORE_SOURCE = 'content-score';
 export type Breakdown = Record<string, number>;
 
 export const NEARBY_CAP = 2;
-// 정렬 키 = 서울 1,000,000 + 점수 × 10,000 + 섞임 값(0~9,999). 점수 최대 22라 자리가 겹치지 않는다.
+// 정렬 키 = 서울 1,000,000 + 점수 × 10,000 + 섞임 값(0~9,999). 점수 최대 23이라 자리가 겹치지 않는다.
 export const SEOUL_RANK = 1_000_000;
 export const SCORE_RANK = 10_000;
 

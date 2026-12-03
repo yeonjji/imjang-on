@@ -29,6 +29,8 @@ describe('병원 진료환경 스냅샷', () => {
     const c = await mk('UT-HE-C', '테스트내과의원C', '의원', '2020-03-01', '내과', ['초음파영상진단기']);
     await mk('UT-HE-D', '테스트내과의원D', '의원', null, '내과', ['초음파영상진단기']);
     await mk('UT-HE-E', '테스트내과의원E', '의원', null, '내과', ['초음파영상진단기']);
+    // 개설일이 미래(데이터 오류) — 연도 분포에서 빼야 범위에 '-1년차'가 안 생긴다(리뷰 #3)
+    await mk('UT-HE-F', '테스트내과의원F', '의원', '2099-01-01', '내과', []);
     await mk('UT-HE-Z', '테스트의원Z', '의원', '2015-01-01', '피부과', []);
     await mk('UT-HE-P', '테스트병원', '병원', '2005-01-01', '내과', ['MRI']);
     // A: 심평원 평일 09~18 + 토 09~13 = 49h. B: 심평원 평일 09~21 = 60h(야간). C: 심평원 행은 있으나 전부 null → 국립중앙의료원 평일 10~17 + 일 10~13 = 38h.
@@ -44,7 +46,7 @@ describe('병원 진료환경 스냅샷', () => {
     const s = (await computeHospitalEnvSnapshots())[SGG];
     expect(s.label).toBe('테스트구');
     expect(s.byGroup['의원|내과']).toEqual({
-      n: 5,
+      n: 6,
       hours: { n: 3, min: 38, median: 49, max: 60, sat: 0.3333, sun: 0.3333, night: 0.3333 },
       openedYear: { n: 3, min: 2000, median: 2010, max: 2020 },
       equip: { 초음파영상진단기: 5, CT: 1 },
@@ -60,7 +62,7 @@ describe('병원 진료환경 스냅샷', () => {
   it('write: 결과 키 쓰고 옛 키 삭제, read는 같은 값', async () => {
     expect(await writeHospitalEnvSnapshots()).toBeGreaterThanOrEqual(1);
     expect(await prisma.dashboardSnapshot.findUnique({ where: { key: STALE } })).toBeNull();
-    expect((await readHospitalEnvSnapshot(SGG))?.byGroup['의원|내과'].n).toBe(5);
+    expect((await readHospitalEnvSnapshot(SGG))?.byGroup['의원|내과'].n).toBe(6);
     expect(await readHospitalEnvSnapshot(null)).toBeNull();
   });
 });

@@ -170,7 +170,7 @@ export default async function HospitalDetailPage({ params }: Params) {
         <div className="flex flex-col gap-6">
           <HospitalTabs hospital={hospital} hours={hoursView} />
           <SourceCaption ids={hours?.source === 'nemc' ? ['hira', 'nemc'] : ['hira']} />
-          <HospitalCareEnv hospital={hospital} snap={envSnap} nowYear={new Date().getFullYear()} />
+          <HospitalCareEnv hospital={hospital} snap={envSnap} nowYear={new Date().getUTCFullYear()} />
           {sameDept && <HospitalSameDept data={sameDept} />}
           {coord && (
             <Card id="map">

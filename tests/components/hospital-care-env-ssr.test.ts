@@ -35,12 +35,13 @@ describe('HospitalCareEnv SSR', () => {
     expect(h).toContain('강서구 내과 의원 78곳 중앙값 49.3시간 · 중앙값보다 김');
     expect(h).toContain('그룹 최고');
     expect(h).toContain('토요일 진료');
-    expect(h).toContain('같은 그룹 99%');
+    expect(h).toContain('시간 공개 78곳 중 99%'); // 비율 기준을 명시(리뷰 #4)
+    expect(h).not.toContain('같은 그룹 99%');
     expect(h).toContain('일요일 없음');
     expect(h).toContain('평일 20시 이후 없음');
-    expect(h).toContain('5년차');
+    expect(h).toContain('6년차');
     expect(h).toContain('2021년 개설');
-    expect(h).toContain('강서구 내과 의원 79곳 중앙값 15년차 · 중앙값보다 최근');
+    expect(h).toContain('강서구 내과 의원 79곳 중앙값 16년차 · 중앙값보다 최근');
     expect(h).toContain('79곳 중 2곳 보유');
     expect(h).not.toContain('유방촬영장치'); // 30/79 = 38% — 드물지 않음
   });

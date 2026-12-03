@@ -6,6 +6,7 @@
 import type { HospitalDetail } from '@prisma/client';
 import { hiraHasHours } from '@/lib/hospital/hours';
 import { primaryDept } from '@/lib/hospital/context';
+import { isValidHhmm } from '@/lib/hospital/utils';
 
 export type Week = Pick<HospitalDetail,
   'openMon' | 'closeMon' | 'openTue' | 'closeTue' | 'openWed' | 'closeWed' | 'openThu' | 'closeThu' |
@@ -42,7 +43,8 @@ export function effectiveWeek(detail: Week | null, nemc: Week | null): Week | nu
   return nemc;
 }
 
-const valid = (o: number | null, c: number | null): o is number => o != null && c != null && o >= 0 && c <= 2400 && c > o;
+// 시간표 탭(formatHospitalHours)과 같은 규칙: 실재 시각(0000~2400, 분 < 60, 정수) + 종료 > 시작.
+const valid = (o: number | null, c: number | null): o is number => o != null && c != null && isValidHhmm(o) && isValidHhmm(c) && c > o;
 const toMin = (v: number) => Math.floor(v / 100) * 60 + (v % 100);
 
 /** 유효 요일이 하나도 없으면 null. 주간 시간에는 점심시간이 포함된다(점심은 자유 문장이라 뺄 수 없음). */
@@ -103,8 +105,9 @@ export function hospitalEnvBlocks(
   const year = h.openedAt ? h.openedAt.getUTCFullYear() : null;
   if (year != null && year <= nowYear && isDist(oy) && oy.n >= MIN_GROUP) {
     blocks.push({
-      kind: 'tenure', years: nowYear - year, openedYear: year,
-      dist: { n: oy.n, min: nowYear - oy.max, median: nowYear - oy.median, max: nowYear - oy.min },
+      // N년차 = N번째 해(개설 연도가 1년차) — 약국 pharmacyYears와 같은 규칙
+      kind: 'tenure', years: nowYear - year + 1, openedYear: year,
+      dist: { n: oy.n, min: nowYear - oy.max + 1, median: nowYear - oy.median + 1, max: nowYear - oy.min + 1 },
     });
   }
 

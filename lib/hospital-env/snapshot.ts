@@ -37,7 +37,9 @@ function buildGroup(rows: Row[]): HospitalGroupStats {
     const share = (f: (s: (typeof stats)[number]) => boolean) => round4(stats.filter(f).length / stats.length);
     g.hours = { ...dist(stats.map((s) => s.hours)), sat: share((s) => s.sat), sun: share((s) => s.sun), night: share((s) => s.night) };
   }
-  const years = rows.filter((r) => r.openedAt).map((r) => r.openedAt!.getUTCFullYear());
+  const thisYear = new Date().getUTCFullYear();
+  // 미래 개설일(데이터 오류)은 빼야 범위에 '-1년차'가 생기지 않는다
+  const years = rows.filter((r) => r.openedAt).map((r) => r.openedAt!.getUTCFullYear()).filter((y) => y <= thisYear);
   if (years.length >= MIN_GROUP) g.openedYear = dist(years);
   if (rows.length >= MIN_EQUIP_GROUP) {
     const equip: Record<string, number> = {};

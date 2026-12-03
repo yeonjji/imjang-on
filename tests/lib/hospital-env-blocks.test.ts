@@ -34,6 +34,10 @@ describe('진료시간 계산', () => {
     expect(weekStats(barun.detail)).toEqual({ hours: 61, sat: true, sun: false, night: false });
     expect(weekStats({ ...empty, ...weekday(900, 2030), openSun: 1000, closeSun: 1300 })).toEqual({ hours: 60.5, sat: false, sun: true, night: true }); // 11.5h×5 + 3h
   });
+  it('분이 60 이상이거나 정수가 아닌 시각은 그 요일 제외 — 시간표 탭과 같은 규칙(리뷰 #2)', () => {
+    expect(weekStats({ ...empty, openMon: 900, closeMon: 1200, openSat: 900, closeSat: 1875 })).toEqual({ hours: 3, sat: false, sun: false, night: false });
+    expect(weekStats({ ...empty, openMon: 900.5, closeMon: 1200 })).toBeNull();
+  });
   it('20:00 정각 종료는 야간 아님, 잘못된 시각은 그 요일 제외', () => {
     expect(weekStats({ ...empty, openMon: 900, closeMon: 2000 })!.night).toBe(false);
     expect(weekStats({ ...empty, openMon: 1800, closeMon: 900, openTue: 900, closeTue: 2500, openWed: 900, closeWed: 1200 })).toEqual({ hours: 3, sat: false, sun: false, night: false });
@@ -59,7 +63,8 @@ describe('hospitalEnvBlocks', () => {
     expect(r.label).toBe('강서구 내과 의원');
     expect(r.n).toBe(79);
     expect(r.blocks.map((b) => b.kind)).toEqual(['hours', 'tenure', 'equip']);
-    expect(r.blocks[1]).toEqual({ kind: 'tenure', years: 5, openedYear: 2021, dist: { n: 79, min: 0, median: 15, max: 41 } });
+    // N년차 = N번째 해(2021년 개설 → 2026년 6년차, 약국 pharmacyYears와 같은 규칙 — 리뷰 #1)
+    expect(r.blocks[1]).toEqual({ kind: 'tenure', years: 6, openedYear: 2021, dist: { n: 79, min: 1, median: 16, max: 42 } });
     expect(r.blocks[2]).toEqual({ kind: 'equip', n: 79, rare: [{ name: 'CT', count: 2 }] });
   });
   it('진료시간 비공개면 시간 블록 없음, 개설일이 미래면 연차 블록 없음', () => {
