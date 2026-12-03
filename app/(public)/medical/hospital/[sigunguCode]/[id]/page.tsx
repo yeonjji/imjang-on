@@ -8,6 +8,8 @@ import { HospitalSummaryCards } from './_components/hospital-summary-cards';
 import { HospitalTabs } from './_components/hospital-tabs';
 import { HospitalSidebar } from './_components/hospital-sidebar';
 import { HospitalSameDept } from './_components/hospital-same-dept';
+import { HospitalCareEnv } from './_components/hospital-care-env';
+import { readHospitalEnvSnapshot } from '@/lib/hospital-env/snapshot';
 import { primaryDept, getSameDeptNearby } from '@/lib/hospital/context';
 import { NearbyApartments } from '@/components/ui/nearby-apartments';
 import { NearbyInfra } from '@/components/ui/nearby-infra';
@@ -71,7 +73,7 @@ export default async function HospitalDetailPage({ params }: Params) {
   const dept = primaryDept(hospital.name, hospital.depts.map((d) => d.deptName));
   const sameDept = coord && dept ? await getSameDeptNearby(hospital, dept, coord.lat, coord.lng) : null;
 
-  const [apts, infra, otherList, subway] = await Promise.all([
+  const [apts, infra, otherList, subway, envSnap] = await Promise.all([
     coord ? cachedNearbyApartmentsHosp(coord.lat, coord.lng) : Promise.resolve([] as NearbyApartment[]),
     coord
       ? cachedNearbyInfraHosp(coord.lat, coord.lng, hospital.id)
@@ -80,6 +82,7 @@ export default async function HospitalDetailPage({ params }: Params) {
     coord
       ? cachedNearbySubwayHosp(coord.lat, coord.lng)
       : Promise.resolve({ stations: [], fallback: false }),
+    readHospitalEnvSnapshot(hospital.sigunguCode),
   ]);
 
   const others = otherList.rows.filter(h => h.id !== hospital.id).slice(0, 4);
@@ -167,6 +170,7 @@ export default async function HospitalDetailPage({ params }: Params) {
         <div className="flex flex-col gap-6">
           <HospitalTabs hospital={hospital} hours={hoursView} />
           <SourceCaption ids={hours?.source === 'nemc' ? ['hira', 'nemc'] : ['hira']} />
+          <HospitalCareEnv hospital={hospital} snap={envSnap} nowYear={new Date().getFullYear()} />
           {sameDept && <HospitalSameDept data={sameDept} />}
           {coord && (
             <Card id="map">

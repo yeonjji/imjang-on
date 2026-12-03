@@ -18,6 +18,8 @@ import { parkAreaRankTotals, parkAreaRankShown } from '@/lib/urban/park-context'
 import { parkingFeeComparables, parkingFeeCompareShown } from '@/lib/urban/parking-context';
 import { resolveSigunguFromAddress } from '@/lib/region/from-address';
 import { parkCatchmentBlocks, makeParkSnapLookup } from '@/lib/park-catchment/blocks';
+import { hospitalEnvBlocks } from '@/lib/hospital-env/blocks';
+import { readHospitalEnvSnapshot } from '@/lib/hospital-env/snapshot';
 import { readParkCatchSnapshot } from '@/lib/park-catchment/snapshot';
 import { resolveAddrPrefix } from '@/lib/urban/_shared';
 
@@ -81,12 +83,14 @@ export const ENTITIES: Record<EntityKey, EntityDef> = {
         include: {
           facility: true, detail: true, nemcHours: true,
           depts: { select: { deptName: true } },
+          equipment: { select: { equipName: true } },
           _count: { select: { equipment: true, specialties: true, specialTreatments: true, nursingGrades: true, staff: true, transits: true, mealSurcharges: true } },
         },
       });
       const ids = rows.map((r) => r.id);
       const xy = await coords('Hospital', ids);
       const near = weekly ? await nearbyFlags('Hospital', ids, { infraChildcare: true, nearChildcare: false }) : null;
+      const envSnap = memoByKey(async (code: string) => readHospitalEnvSnapshot(code)); // 시군구 코드별 1회
       const out: ScoredRow[] = [];
       for (const h of rows) {
         const c = xy.get(String(h.id));
@@ -96,7 +100,8 @@ export const ENTITIES: Record<EntityKey, EntityDef> = {
           const dept = primaryDept(h.name, h.depts.map((d) => d.deptName));
           const same = c && dept ? (await getSameDeptNearby(h, dept, c.lat, c.lng)) !== null : false;
           const f = near!.get(String(h.id)) ?? NO_FLAG;
-          wk = sum(weeklyHospital({ sameDept: same, apts: f.apts, subway: f.subway, infra: f.infra }));
+          const careEnv = hospitalEnvBlocks(h, h.sigunguCode ? await envSnap(h.sigunguCode) : null, new Date().getUTCFullYear()) !== null;
+          wk = sum(weeklyHospital({ sameDept: same, careEnv, apts: f.apts, subway: f.subway, infra: f.infra }));
         }
         out.push({ id: h.id, own, weekly: wk, seoul: isSeoulCode(h.sigunguCode) });
       }

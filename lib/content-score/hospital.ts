@@ -1,4 +1,4 @@
-// 병원 상세 내용 점수(최대 22) — 설계 §3.2. 판정은 상세 탭과 같은 함수(lib/hospital/display).
+// 병원 상세 내용 점수(최대 23) — 설계 §3.2. 판정은 상세 탭과 같은 함수(lib/hospital/display).
 import type { HospitalWithRelations } from '@/lib/hospital';
 import { effectiveHours } from '@/lib/hospital/hours';
 import { hospitalDoctorRows, hospitalDoctorsFrom, hospitalVisibleBeds, hospitalHasHourInfo } from '@/lib/hospital/display';
@@ -42,6 +42,6 @@ export function ownHospital(h: HospitalScoreInput): Breakdown {
 }
 
 /** 주간: 같은 진료과 비교·주변 아파트·지하철·생활 인프라(합계 최대 2) */
-export function weeklyHospital(f: { sameDept: boolean; apts: boolean; subway: boolean; infra: boolean }): Breakdown {
-  return { nearby: nearbyPoints([f.sameDept, f.apts, f.subway, f.infra]) };
+export function weeklyHospital(f: { sameDept: boolean; careEnv: boolean; apts: boolean; subway: boolean; infra: boolean }): Breakdown {
+  return { careEnv: f.careEnv ? 1 : 0, nearby: nearbyPoints([f.sameDept, f.apts, f.subway, f.infra]) };
 }

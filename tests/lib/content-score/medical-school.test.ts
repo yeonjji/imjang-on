@@ -9,16 +9,16 @@ const dr0 = { drMedGeneral: null, drMedIntern: null, drMedResident: null, drMedS
 const zeroCounts = { depts: 0, equipment: 0, specialties: 0, specialTreatments: 0, nursingGrades: 0, staff: 0, transits: 0, mealSurcharges: 0 };
 const emptyHospital = { ...dr0, totalDoctors: null, midwifeCount: null, facility: null, detail: null, nemcHours: null, counts: zeroCounts, hasLocation: false };
 
-describe('병원 점수(최대 22)', () => {
+describe('병원 점수(최대 23)', () => {
   it('정보 없음 → 0', () => {
     expect(sum(ownHospital(emptyHospital as never))).toBe(0);
-    expect(sum(weeklyHospital({ sameDept: false, apts: false, subway: false, infra: false }))).toBe(0);
+    expect(sum(weeklyHospital({ sameDept: false, careEnv: false, apts: false, subway: false, infra: false }))).toBe(0);
   });
   it('병상 0개뿐인 시설 정보는 0점(빈 표)', () => {
     expect(ownHospital({ ...emptyHospital, facility: { foundTypeName: null, generalBedNormal: 0 } } as never).facility).toBe(0);
     expect(ownHospital({ ...emptyHospital, facility: { foundTypeName: '법인' } } as never).facility).toBe(1);
   });
-  it('모든 블록 → 22', () => {
+  it('모든 블록 → 23(진료환경 카드 포함)', () => {
     const full = {
       ...dr0, drMedSpecialist: 12, totalDoctors: 12, midwifeCount: 0,
       facility: { foundTypeName: '법인', generalBedNormal: 100 },
@@ -27,7 +27,7 @@ describe('병원 점수(최대 22)', () => {
       counts: { depts: 8, equipment: 2, specialties: 1, specialTreatments: 0, nursingGrades: 1, staff: 3, transits: 2, mealSurcharges: 1 },
       hasLocation: true,
     };
-    expect(sum(ownHospital(full as never)) + sum(weeklyHospital({ sameDept: true, apts: true, subway: true, infra: true }))).toBe(22);
+    expect(sum(ownHospital(full as never)) + sum(weeklyHospital({ sameDept: true, careEnv: true, apts: true, subway: true, infra: true }))).toBe(23);
   });
 });
 
