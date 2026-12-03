@@ -61,13 +61,13 @@ describe('어린이집 점수(최대 15)', () => {
 
 const sc0 = { schoolKind: '고등학교', foundType: null, coeduType: null, hsType: null, hsTrack: null, specialPurpose: null, admissionPeriod: null, foundedAt: null, anniversaryAt: null, eduOffice: null, tel: null, homepage: null };
 
-describe('학교 점수(고교 최대 9, 초·중 최대 8)', () => {
+describe('학교 점수(고교 최대 10, 초·중 최대 9)', () => {
   it('고교 전부 → 9', () => {
     const s = { ...sc0, foundType: '공립', coeduType: '남여공학', hsType: '일반고', specialPurpose: '과학', admissionPeriod: '전기', foundedAt: new Date(), anniversaryAt: new Date(), eduOffice: '교육청', tel: '02', homepage: 'h' };
-    expect(sum(ownSchool(s as never, true)) + sum(weeklySchool({ childcare: true, apts: true, subway: true, infra: true }))).toBe(9);
+    expect(sum(ownSchool(s as never, true)) + sum(weeklySchool({ eduEnv: true, childcare: true, apts: true, subway: true, infra: true }))).toBe(10);
   });
   it('중학교는 고교 블록 없음 → 최대 8', () => {
     const s = { ...sc0, schoolKind: '중학교', foundType: '공립', coeduType: '남여공학', foundedAt: new Date(), anniversaryAt: new Date(), eduOffice: '교육청', tel: '02' };
-    expect(sum(ownSchool(s as never, true)) + sum(weeklySchool({ childcare: true, apts: true, subway: true, infra: true }))).toBe(8);
+    expect(sum(ownSchool(s as never, true)) + sum(weeklySchool({ eduEnv: true, childcare: true, apts: true, subway: true, infra: true }))).toBe(9);
   });
 });

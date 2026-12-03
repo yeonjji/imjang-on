@@ -7,6 +7,9 @@ import { getNearbyChildcare } from '@/lib/amenity/nearby';
 import { NearbyChildcare } from '../../../childcare/[sigunguCode]/[id]/_components/nearby-childcare';
 import { SchoolHero } from './_components/school-hero';
 import { SchoolInfo } from './_components/school-info';
+import { SchoolEduEnv } from './_components/school-edu-env';
+import { readSchoolEduSnapshot } from '@/lib/school-edu/snapshot';
+import { prisma } from '@/lib/db';
 import { NearbyApartments } from '@/components/ui/nearby-apartments';
 import { NearbyInfra } from '@/components/ui/nearby-infra';
 import { NearbySubway } from '@/components/ui/nearby-subway';
@@ -91,7 +94,7 @@ export default async function SchoolDetailPage({ params }: Params) {
   const basePath = `/school/${sigunguCode}`;
   const coord = await cachedSchoolLatLng(schoolId);
 
-  const [apts, infra, nearbyChildren, otherList, subway] = await Promise.all([
+  const [apts, infra, nearbyChildren, otherList, subway, eduStats, eduSnap] = await Promise.all([
     coord ? cachedNearbyAptsSchool(coord.lat, coord.lng) : Promise.resolve([] as NearbyApartment[]),
     coord ? cachedNearbyInfraSchool(coord.lat, coord.lng) : Promise.resolve([] as Awaited<ReturnType<typeof cachedNearbyInfraSchool>>),
     coord ? getNearbyChildcare(coord.lat, coord.lng, 1000, 5) : Promise.resolve([]),
@@ -99,6 +102,8 @@ export default async function SchoolDetailPage({ params }: Params) {
     coord
       ? cachedNearbySubwaySchool(coord.lat, coord.lng)
       : Promise.resolve({ stations: [], fallback: false }),
+    prisma.schoolInfoStat.findMany({ where: { schoolId: school.id }, select: { year: true, students: true, perClass: true, perTeacher: true, grades: true } }),
+    readSchoolEduSnapshot(school.sigunguCode),
   ]);
 
   const others = otherList.rows.filter((s) => s.id !== school.id).slice(0, 4);
@@ -158,6 +163,7 @@ export default async function SchoolDetailPage({ params }: Params) {
       <div className="mt-7 grid grid-cols-1 gap-7 lg:grid-cols-[minmax(0,1fr)_320px]">
         <main className="flex flex-col gap-6">
           <SchoolInfo school={school} regionFullName={regionDisplay.fullName} />
+          <SchoolEduEnv school={school} stats={eduStats} snap={eduSnap} />
           <SourceCaption ids={['neis']} />
           {coord && (
             <Card id="map">

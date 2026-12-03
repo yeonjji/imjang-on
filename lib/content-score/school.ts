@@ -1,4 +1,4 @@
-// 학교 상세 내용 점수(고교 최대 9, 초·중 8) — 설계 §3.5
+// 학교 상세 내용 점수(고교 최대 10, 초·중 9) — 설계 §3.5
 import type { School } from '@prisma/client';
 import { schoolInfoRows, isHighSchool } from '@/lib/school-display';
 import { type Breakdown, tier, nearbyPoints, filled } from './core';
@@ -17,6 +17,6 @@ export function ownSchool(s: School, hasLocation: boolean): Breakdown {
   };
 }
 
-export function weeklySchool(f: { childcare: boolean; apts: boolean; subway: boolean; infra: boolean }): Breakdown {
-  return { nearby: nearbyPoints([f.childcare, f.apts, f.subway, f.infra]) };
+export function weeklySchool(f: { eduEnv: boolean; childcare: boolean; apts: boolean; subway: boolean; infra: boolean }): Breakdown {
+  return { eduEnv: f.eduEnv ? 1 : 0, nearby: nearbyPoints([f.childcare, f.apts, f.subway, f.infra]) };
 }

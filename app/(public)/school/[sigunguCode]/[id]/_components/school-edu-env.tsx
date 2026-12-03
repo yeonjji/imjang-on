@@ -101,6 +101,7 @@ export function SchoolEduEnv({ school, stats, snap }: { school: { id: bigint; na
               </div>
             );
           }
+          if (b.kind !== 'zone') return null;
           return (
             <div key="zone" className={`${box} sm:col-span-2`}>
               <p className={lab}>배정 구역(학구도) 안 아파트</p>
