@@ -45,4 +45,17 @@ describe('runSchoolInfo', () => {
     await runSchoolInfo(fake, { years: [2025, 2026], sggCodes: SGG, sleepMs: 0 });
     expect((await prisma.schoolInfoStat.findMany({ where: { schoolId } })).map((x) => x.year).sort()).toEqual([2023, 2025, 2026]);
   });
+  it('리뷰 I1: 한 실행에서 다른 학교알리미 코드가 같은 학교를 다시 잡으면 버리고 ambiguous로 센다', async () => {
+    await prisma.schoolInfoStat.deleteMany({ where: { schoolId } });
+    const two = [{ sido: '88', sgg: '88881', sidoName: '테스트시', sggName: '갑구' }, { sido: '88', sgg: '88882', sidoName: '테스트시', sggName: '을구' }];
+    const dup: Fetcher = async (p) => {
+      if (p.schulKndCode !== '02') return { resultCode: 'fail', resultMsg: '정보를 가져오는데 실패했습니다.(FileInfo Empty)' };
+      const code = p.sggCode === '88881' ? 'S-A' : 'S-B';
+      if (p.apiType === '0') return { resultCode: 'success', list: [{ SCHUL_CODE: code, SCHUL_NM: '테스트초등학교', ATPT_OFCDC_ORG_NM: '테스트교육청', SCHUL_KND_SC_CODE: '02' }] };
+      return { resultCode: 'success', list: [{ SCHUL_CODE: code, COL_S_SUM: code === 'S-A' ? 500 : 999 }] };
+    };
+    const r = await runSchoolInfo(dup, { years: [2026], sggCodes: two, sleepMs: 0 });
+    expect(r).toMatchObject({ matched: 1, ambiguous: 1, rows: 1 });
+    expect((await prisma.schoolInfoStat.findMany({ where: { schoolId } })).map((x) => [x.schulCode, x.students])).toEqual([['S-A', 500]]);
+  });
 });

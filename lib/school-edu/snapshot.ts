@@ -88,7 +88,12 @@ export async function computeSchoolEduSnapshots(): Promise<Record<string, School
   const out: Record<string, SchoolEduSnapshot> = {};
   for (const [code, byKind] of acc) {
     const label = labels.get(code);
-    if (!label) continue;
+    if (!label) {
+      // 이름이 없으면 비교는 못 하지만 학구도 단지 수(자기 값)는 남긴다 — 설계 §3
+      const z = zoneById.get(code);
+      if (z && Object.keys(z).length) out[code] = { label: '', byKind: {}, zoneById: z };
+      continue;
+    }
     const snap: SchoolEduSnapshot = { label, byKind: {}, zoneById: zoneById.get(code) ?? {} };
     for (const [kind, a] of byKind) {
       if (!kind) continue;

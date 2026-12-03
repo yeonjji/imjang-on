@@ -44,6 +44,12 @@ describe('학교 교육환경 스냅샷', () => {
     await apt('UT-SE-P2', 37.512, 127.0, 3); // Z2만
     await apt('UT-SE-P3', 37.5, 127.0, 0);   // 거래 없음 — 제외
     await apt('UT-SE-P4', 37.7, 127.2, 1);   // Z3
+    // 리뷰 I3: Region 이름이 없는 시군구 코드의 학교 — 비교는 없어도 학구도 단지 수는 남는다
+    const lone = await prisma.school.create({ data: { sourceId: 'UT-SE-9', name: 'UT초9', address: '테스트시', schoolKind: '초등학교', sigunguCode: '88884' } });
+    ids.push(lone.id);
+    await prisma.$executeRawUnsafe(`INSERT INTO "SchoolZone"("hakgudoId",name,kind,"baseDate",geom) VALUES ('UT-SE-Z4','z4','general','2026-01-01',${square(37.9, 127.4, 0.01)})`);
+    await prisma.$executeRawUnsafe(`INSERT INTO "SchoolZoneSchool"("hakgudoId","schId","schoolName","eduOffice","schoolId","isPrimary") VALUES ('UT-SE-Z4','C','UT초9','테스트',${lone.id},true)`);
+    await apt('UT-SE-P5', 37.9, 127.4, 2);
     await prisma.dashboardSnapshot.upsert({ where: { key: STALE }, create: { key: STALE, payload: {} }, update: {} });
   });
   afterAll(cleanup);
@@ -59,6 +65,10 @@ describe('학교 교육환경 스냅샷', () => {
     });
     expect(s.zoneById).toEqual({ [String(ids[0])]: 2, [String(ids[1])]: 1 });
     expect(s.byKind['초등학교'].zone).toBeUndefined(); // 학구도 있는 학교 2곳 < 3
+  });
+
+  it('리뷰 I3: Region 이름 없는 코드도 zoneById는 남기고 비교는 없음', async () => {
+    expect((await computeSchoolEduSnapshots())['88884']).toEqual({ label: '', byKind: {}, zoneById: { [String(ids[3])]: 1 } });
   });
 
   it('write/read, 옛 키 삭제', async () => {

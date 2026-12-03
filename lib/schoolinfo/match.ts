@@ -4,8 +4,12 @@ import { KIND_NAME, type BasicRow } from './client';
 export type SchoolCand = { id: bigint; name: string; eduOffice: string | null; schoolKind: string | null; lat: number | null; lng: number | null };
 
 const n = (s: string | null) => (s ?? '').replace(/\s+/g, '');
-const key = (name: string, edu: string | null, kind: string | null) => `${n(name)}|${n(edu)}|${kind ?? ''}`;
+// 2026-07 광주·전남 통합: DB는 '전남광주통합특별시교육청(광주)/(전남)', 학교알리미는 접미사 없음 → 괄호 꼬리를 떼고 비교
+const office = (s: string | null) => n(s).replace(/\([^)]*\)$/, '');
+const key = (name: string, edu: string | null, kind: string | null) => `${n(name)}|${office(edu)}|${kind ?? ''}`;
 export const SAME_NAME_RADIUS_M = 500;
+/** 유일 후보도 좌표가 이보다 멀면 다른 학교로 본다(학구도 적재와 같은 10km). */
+export const UNIQUE_MAX_M = 10_000;
 
 export function buildIndex(schools: SchoolCand[]): Map<string, SchoolCand[]> {
   const m = new Map<string, SchoolCand[]>();
@@ -28,7 +32,13 @@ function meters(aLat: number, aLng: number, bLat: number, bLng: number): number 
 export function matchSchool(b: BasicRow, index: Map<string, SchoolCand[]>): { schoolId: bigint } | { reason: 'none' | 'ambiguous' } {
   const cands = index.get(key(b.name, b.eduOffice, KIND_NAME[b.kind])) ?? [];
   if (cands.length === 0) return { reason: 'none' };
-  if (cands.length === 1) return { schoolId: cands[0].id };
+  if (cands.length === 1) {
+    const c = cands[0];
+    if (b.lat != null && b.lng != null && c.lat != null && c.lng != null && meters(b.lat, b.lng, c.lat, c.lng) > UNIQUE_MAX_M) {
+      return { reason: 'ambiguous' };
+    }
+    return { schoolId: c.id };
+  }
   if (b.lat == null || b.lng == null) return { reason: 'ambiguous' };
   const near = cands.filter((c) => c.lat != null && c.lng != null && meters(b.lat!, b.lng!, c.lat, c.lng) <= SAME_NAME_RADIUS_M);
   return near.length === 1 ? { schoolId: near[0].id } : { reason: 'ambiguous' };

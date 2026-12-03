@@ -25,4 +25,13 @@ describe('matchSchool', () => {
     expect(matchSchool(b('서울가양초등학교', null, null, '02', '경기도교육청'), idx)).toEqual({ reason: 'none' });
     expect(matchSchool(b('가양초등학교'), idx)).toEqual({ reason: 'none' });
   });
+  it('리뷰 I2: 통합교육청 — DB "(광주)/(전남)" 접미사와 API 이름이 매칭', () => {
+    const i2 = buildIndex([cand(50, '금구초등학교', null, null, '초등학교', '전남광주통합특별시교육청(광주)')]);
+    expect(matchSchool(b('금구초등학교', null, null, '02', '전남광주통합특별시교육청'), i2)).toEqual({ schoolId: 50n });
+  });
+  it('리뷰 I1: 유일 후보라도 좌표가 10km 넘게 떨어지면 매칭 안 함', () => {
+    const i3 = buildIndex([cand(60, '평화초등학교', 37.5, 127.0)]);
+    expect(matchSchool(b('평화초등학교', 37.6, 127.0), i3)).toEqual({ reason: 'ambiguous' }); // ≈11km
+    expect(matchSchool(b('평화초등학교', 37.55, 127.0), i3)).toEqual({ schoolId: 60n });
+  });
 });

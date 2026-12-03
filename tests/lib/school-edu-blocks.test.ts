@@ -54,6 +54,11 @@ describe('schoolEduBlocks', () => {
   it('공시가 없어도 학구도만 있으면 카드', () => {
     expect(schoolEduBlocks(school, [], snap)!.blocks.map((b) => b.kind)).toEqual(['zone']);
   });
+  it('리뷰 I3: 이름 없는 스냅샷(label "")은 학구도 단지 수만, 비교 없음', () => {
+    const r = schoolEduBlocks(school, [], { label: '', byKind: {}, zoneById: { '9001': 7 } })!;
+    expect(r).toMatchObject({ scope: null, n: null });
+    expect(r.blocks).toEqual([{ kind: 'zone', count: 7, dist: null }]);
+  });
   it('손상 payload는 비교만 숨김', () => {
     const bad = { label: '강서구', byKind: { 초등학교: { n: 35, perClass: { n: 35 } } }, zoneById: { '9001': 'x' } } as unknown as SchoolEduSnapshot;
     const r = schoolEduBlocks(school, sumyeong, bad)!;

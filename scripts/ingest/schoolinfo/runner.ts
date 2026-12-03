@@ -27,6 +27,8 @@ export async function runSchoolInfo(
   const index = buildIndex(schools);
   const r: SchoolInfoResult = { basic: 0, matched: 0, none: 0, ambiguous: 0, rows: 0, calls: 0, errors: 0, skipped: 0 };
   const fetchedAt = new Date();
+  // 한 실행에서 학교 하나는 학교알리미 코드 하나만 — 두 번째 코드가 같은 학교를 잡으면 버린다(남의 수치 덮어쓰기 방지)
+  const claimedBy = new Map<string, string>();
   const pause = () => (opts.sleepMs > 0 ? new Promise((res) => setTimeout(res, opts.sleepMs)) : Promise.resolve());
 
   for (const { sido, sgg } of opts.sggCodes) {
@@ -44,7 +46,12 @@ export async function runSchoolInfo(
       for (const row of parseBasic(b.list, kind)) {
         r.basic++;
         const m = matchSchool(row, index);
-        if ('schoolId' in m) { r.matched++; idByCode.set(row.schulCode, m.schoolId); } else r[m.reason]++;
+        if (!('schoolId' in m)) { r[m.reason]++; continue; }
+        const owner = claimedBy.get(String(m.schoolId));
+        if (owner && owner !== row.schulCode) { r.ambiguous++; continue; }
+        claimedBy.set(String(m.schoolId), row.schulCode);
+        r.matched++;
+        idByCode.set(row.schulCode, m.schoolId);
       }
       for (const year of opts.years) {
         r.calls++;
