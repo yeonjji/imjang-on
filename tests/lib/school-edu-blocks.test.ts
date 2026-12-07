@@ -75,3 +75,11 @@ describe('표시 보조', () => {
     expect(signed(3)).toBe('+3.0');
   });
 });
+
+describe('카드 문구 다듬기', () => {
+  it('비교할 분포가 하나도 없으면(그룹 n<3) 제목·부제에 비교 범위를 쓰지 않음', () => {
+    const small: SchoolEduSnapshot = { label: '어느군', byKind: { 초등학교: { n: 2 } }, zoneById: {} };
+    const r = schoolEduBlocks(school, sumyeong, small)!;
+    expect(r).toMatchObject({ scope: null, n: null });
+  });
+});

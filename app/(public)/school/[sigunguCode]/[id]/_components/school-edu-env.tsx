@@ -66,7 +66,7 @@ export function SchoolEduEnv({ school, stats, snap }: { school: { id: bigint; na
             const max = Math.max(...b.years.map((y) => y.students));
             return (
               <div key="trend" className={box}>
-                <p className={lab}>{`학생 수 ${b.years.length}년 변화`}</p>
+                <p className={lab}>{`학생 수 변화(${first.year}→${last.year})`}</p>
                 <p className={val}>
                   {`${signed(b.change)}%`}
                   <span className="ml-1.5 text-sm font-semibold text-[var(--color-muted-on-soft)]">{`${first.year} ${first.students.toLocaleString('ko-KR')}명 → ${last.year} ${last.students.toLocaleString('ko-KR')}명`}</span>

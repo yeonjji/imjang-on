@@ -53,3 +53,11 @@ describe('SchoolEduEnv SSR', () => {
     expect(renderToStaticMarkup(createElement(SchoolEduEnv, { school: { ...school, id: 1n }, stats: [], snap }))).toBe('');
   });
 });
+
+describe('카드 문구 다듬기', () => {
+  it('학생 수 변화 제목은 실제 기간(첫 공시 → 마지막 공시)', () => {
+    const h = html(snap);
+    expect(h).toContain('학생 수 변화(2024→2026)');
+    expect(h).not.toContain('3년 변화');
+  });
+});

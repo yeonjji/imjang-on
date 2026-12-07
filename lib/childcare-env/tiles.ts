@@ -55,7 +55,7 @@ export function hasCareEnv(c: CareEnvSource): boolean {
 }
 
 export function compareWord(v: number, median: number): '중앙값보다 높음' | '중앙값보다 낮음' | '중앙값과 비슷' {
-  if (Math.abs(v - median) < Math.abs(median) * 0.03) return '중앙값과 비슷';
+  if (v === median || Math.abs(v - median) < Math.abs(median) * 0.03) return '중앙값과 비슷';
   return v > median ? '중앙값보다 높음' : '중앙값보다 낮음';
 }
 

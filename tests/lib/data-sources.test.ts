@@ -74,3 +74,12 @@ describe('sourceCategoryIcon', () => {
     }
   });
 });
+
+describe('학교알리미 출처', () => {
+  it('학교 교육환경 카드의 출처가 레지스트리에 있다', () => {
+    expect(DATA_SOURCES['schoolinfo' as DataSourceId]).toMatchObject({
+      provider: '한국교육학술정보원',
+      category: '교육·보육',
+    });
+  });
+});
