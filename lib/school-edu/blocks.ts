@@ -49,9 +49,11 @@ export function schoolEduBlocks(
   if (kind === '초등학교' && finite(zone)) blocks.push({ kind: 'zone', count: zone, dist: cmpDist(g?.zone) });
 
   if (blocks.length === 0) return null;
+  // 비교 줄이 하나도 없으면(그룹 n<3 등) 제목에 '…와 비교'를 붙이지 않는다
+  const compared = g !== undefined && blocks.some((b) => 'dist' in b && b.dist !== null);
   return {
-    scope: g ? `${snap!.label} ${kind}` : null,
-    n: g && finite(g.n) ? g.n : null,
+    scope: compared ? `${snap!.label} ${kind}` : null,
+    n: compared && finite(g!.n) ? g!.n : null,
     year: latest?.year ?? null,
     blocks,
   };

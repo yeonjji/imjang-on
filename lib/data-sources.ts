@@ -22,6 +22,7 @@ export type DataSourceId =
   | 'molit-apt-complex'
   | 'kapt-maintenance-cost'
   | 'kedi-school-zone'
+  | 'schoolinfo'
   | 'molit-building-register';
 
 export type DataSourceCategory =
@@ -184,6 +185,13 @@ export const DATA_SOURCES: Record<DataSourceId, DataSource> = {
     provider: '재단법인 한국지방교육행정연구재단',
     dataset: '학구도(초등학교 통학구역)',
     url: 'https://www.data.go.kr/data/15099520/fileData.do',
+    category: '교육·보육',
+  },
+  schoolinfo: {
+    id: 'schoolinfo',
+    provider: '한국교육학술정보원',
+    dataset: '학교알리미 공시정보(학년별·학급별 학생 수)',
+    url: 'https://www.schoolinfo.go.kr',
     category: '교육·보육',
   },
   'molit-building-register': {

@@ -94,3 +94,7 @@ describe('perClass', () => {
   it('아동 0명 반은 0.0명(운영 실측: 가온 만 0세 1반 0명)', () => expect(perClass(0, 1)).toBe('0.0명'));
   it('소수 1자리', () => expect(perClass(13, 3)).toBe('4.3명'));
 });
+
+describe('compareWord 0과 0', () => {
+  it('값과 중앙값이 둘 다 0이면 비슷', () => expect(compareWord(0, 0)).toBe('중앙값과 비슷'));
+});
