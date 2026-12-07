@@ -8,6 +8,7 @@ import { fetchAllTraditionalMarkets } from './adapter-traditional-market';
 import { fetchStoresByUpjong, STORE_UPJONG_TARGETS } from './adapter-store';
 import { fetchAllParks } from './adapter-park';
 import { fetchAllSchools } from './adapter-school';
+import { fillSchoolSigunguCodes } from './school-sigungu';
 import { fetchAllChildcare } from './adapter-childcare';
 import { fetchAllParkings } from './adapter-parking';
 import { AMENITY_INGEST_SOURCE } from './types';
@@ -73,6 +74,8 @@ async function main() {
       upserted = await ingestParks();
     } else if (source === 'school') {
       upserted = await ingestSchools();
+      // 새 학교는 시군구 코드 없이 들어온다 → 빈 코드만 주소로 채움(없으면 목록·사이트맵·상세에서 빠짐)
+      logger.info(await fillSchoolSigunguCodes(), 'school sigunguCode fill');
     } else if (source === 'childcare') {
       upserted = await ingestChildcare();
     } else if (source === 'parking') {

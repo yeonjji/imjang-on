@@ -82,6 +82,8 @@ export default async function SchoolDetailPage({ params }: Params) {
     if (to) permanentRedirect(to);
     notFound();
   }
+  // 시군구 코드가 없는 학교는 정식 URL이 없다 — 리다이렉트하면 /school/null/<id>로 무한 반복되므로 404.
+  if (!school.sigunguCode) notFound();
   // sigunguCode 정규화로 옛 URL이 mismatch되면 404 대신 정식 URL로 308 영구 리다이렉트.
   if (school.sigunguCode !== sigunguCode) permanentRedirect(`/school/${school.sigunguCode}/${school.id}`);
   // Region 테이블에 sigunguCode가 없을 경우 School.region(sido)으로 fallback.
