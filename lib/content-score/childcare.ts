@@ -1,6 +1,7 @@
-// 어린이집 상세 내용 점수(최대 14) — 설계 §3.4
+// 어린이집 상세 내용 점수(최대 15) — 설계 §3.4 + 보육환경 카드(2026-12-02)
 import type { Childcare } from '@prisma/client';
 import { childcareInfoRows, childcareStaffRows, childcareFacilityRows } from '@/lib/childcare';
+import { hasCareEnv } from '@/lib/childcare-env/tiles';
 import { type Breakdown, tier, nearbyPoints, filled } from './core';
 
 export function ownChildcare(c: Childcare, hasLocation: boolean): Breakdown {
@@ -16,6 +17,7 @@ export function ownChildcare(c: Childcare, hasLocation: boolean): Breakdown {
     staff: staff.roleRows.length + staff.tenRows.length > 0 ? 2 : 0,
     facility: fac > 0 ? 2 : 0,
     wait: c.waitCntTot != null && c.waitCntTot > 0 ? 1 : 0,
+    careEnv: hasCareEnv(c) ? 1 : 0, // 보육환경 카드가 보이는 조건과 같은 판정(childcare-env/tiles)
     map: hasLocation ? 1 : 0,
   };
 }

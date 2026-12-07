@@ -6,10 +6,11 @@ import { ownCharger, weeklyCharger } from '@/lib/content-score/charger';
 
 const allNear = { apts: true, subway: true, infra: true };
 
-describe('공원(최대 10)', () => {
-  it('전부 → 10, 좌표 없으면 지도 0', () => {
+describe('공원(최대 11)', () => {
+  it('전부 → 11(생활권 카드 포함), 좌표 없으면 지도 0', () => {
     const r = { parkType: '근린공원', area: 5000, designatedAt: new Date(), managingOrg: '구청', tel: '02', facilityPlay: '그네', facilitySport: null, facilityConvenience: null, facilityCulture: null };
-    expect(sum(ownPark(r as never, true)) + sum(weeklyPark({ areaRank: true, ...allNear }))).toBe(10);
+    expect(sum(ownPark(r as never, true)) + sum(weeklyPark({ areaRank: true, catchment: true, ...allNear }))).toBe(11);
+    expect(weeklyPark({ areaRank: false, catchment: true, apts: false, subway: false, infra: false }).catchment).toBe(1);
     expect(ownPark(r as never, false).map).toBe(0);
   });
 });
