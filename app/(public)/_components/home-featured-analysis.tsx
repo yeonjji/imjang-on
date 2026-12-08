@@ -18,11 +18,11 @@ export function HomeFeaturedAnalysis() {
           <h2 id="home-analysis-h" className="text-xl font-black tracking-tight text-[var(--color-blue-dark)] md:text-[22px]">데이터로 읽는 부동산</h2>
           <p className="mt-0.5 text-sm text-[var(--color-muted)]">임장ON이 공공 원자료를 직접 집계한 결과입니다.</p>
         </div>
-        <Link href="/guide" className="shrink-0 text-[13px] font-bold text-[var(--color-blue)] hover:underline">분석 가이드 전체 →</Link>
+        <Link href="/guide" className="shrink-0 text-sm font-bold text-[var(--color-blue)] hover:underline">분석 가이드 전체 →</Link>
       </div>
       <div className="grid grid-cols-1 gap-6 rounded-[22px] border border-[var(--color-line)] bg-white p-5 shadow-[var(--shadow-soft)] md:grid-cols-2 md:gap-8 md:p-7">
         <div>
-          <p className="text-xs font-extrabold text-[var(--color-blue)]">{A.eyebrow}</p>
+          <p className="text-sm font-extrabold text-[var(--color-blue)]">{A.eyebrow}</p>
           <h3 className="mt-1.5 text-lg font-black leading-snug text-[var(--color-blue-dark)] md:text-[22px]">{A.title}</h3>
           <p className="mt-2 text-sm text-[var(--color-muted-on-soft)]">{A.body}</p>
           <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 rounded-xl bg-[var(--color-soft)] px-4 py-3 text-sm">
@@ -54,7 +54,7 @@ export function HomeFeaturedAnalysis() {
           <table className="mt-2 w-full border-collapse text-sm tabular-nums">
             <caption className="sr-only">건물 유형별 등록 건물 수와 1년간 매매 0건 비율</caption>
             <thead>
-              <tr className="text-xs text-[var(--color-muted-on-soft)]">
+              <tr className="text-sm text-[var(--color-muted-on-soft)]">
                 <th scope="col" className="border-b border-[var(--color-line)] px-2 py-1.5 text-left font-bold">구분</th>
                 <th scope="col" className="border-b border-[var(--color-line)] px-2 py-1.5 text-right font-bold">등록 건물</th>
                 <th scope="col" className="border-b border-[var(--color-line)] px-2 py-1.5 text-right font-bold">매매 0건</th>

@@ -9,7 +9,7 @@ const CARDS: { href: string; title: string; desc: string; cta: string; Icon: Luc
   { href: '/list', title: '우리 동네 집값', desc: '최근 계약과 같은 면적의 아파트·오피스텔·연립다세대 실거래가', cta: '실거래가 보기 →', Icon: Home },
   { href: '/subscription', title: '청약 기회 찾기', desc: '접수 일정과 공급 규모, 지난 청약 경쟁률', cta: '청약 일정 보기 →', Icon: CalendarDays },
   { href: '#housing-cost', title: '내 주거비 계산', desc: '대출 이자와 월세·관리비로 매달 부담 확인', cta: '계산해 보기 →', Icon: Calculator },
-  { href: '#life', title: '동네 생활환경', desc: '학교·어린이집·병원·약국·공원을 같은 동네와 비교', cta: '생활시설 보기 →', Icon: MapPin },
+  { href: '#life', title: '동네 생활환경', desc: '학교·어린이집·병원·공원을 같은 동네와 비교', cta: '생활시설 보기 →', Icon: MapPin },
 ];
 
 export function HomePurposeCards() {

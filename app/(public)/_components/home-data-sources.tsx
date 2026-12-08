@@ -22,7 +22,7 @@ export function HomeDataSources() {
         <table className="w-full border-collapse text-sm">
           <caption className="sr-only">주요 데이터와 갱신 주기</caption>
           <thead>
-            <tr className="text-xs text-[var(--color-muted-on-soft)]">
+            <tr className="text-sm text-[var(--color-muted-on-soft)]">
               <th scope="col" className="border-b border-[var(--color-line)] px-2 py-1.5 text-left font-bold">데이터</th>
               <th scope="col" className="border-b border-[var(--color-line)] px-2 py-1.5 text-left font-bold">제공기관</th>
               <th scope="col" className="border-b border-[var(--color-line)] px-2 py-1.5 text-left font-bold">갱신</th>

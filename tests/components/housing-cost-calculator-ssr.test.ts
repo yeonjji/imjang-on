@@ -27,3 +27,18 @@ describe('HousingCostCalculator SSR', () => {
     expect(h).toContain('aria-live="polite"');
   });
 });
+
+describe('리뷰 접근성', () => {
+  const h = renderToStaticMarkup(createElement(HousingCostCalculator));
+  it('M-1: 단위가 label 안에 있어 스크린리더가 함께 읽는다', () => {
+    expect(h).toMatch(/<label for="hc-loan"[^>]*>대출금<span class="sr-only">\(만원\)<\/span><\/label>/);
+    expect(h).toMatch(/<label for="hc-rate"[^>]*>연 금리<span class="sr-only">\(%\)<\/span><\/label>/);
+  });
+  it('M-3: aria-live는 합계에만', () => {
+    expect((h.match(/aria-live="polite"/g) ?? []).length).toBe(1);
+    expect(h).toMatch(/<span[^>]*aria-live="polite"[^>]*>103\.3만원<\/span>/);
+  });
+  it('M-2: 12·13px 한글 글씨 없음', () => {
+    expect(h).not.toContain('text-xs');
+  });
+});

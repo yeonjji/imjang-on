@@ -64,3 +64,15 @@ describe('시안 표시는 운영 화면에 없다', () => {
     for (const t of DEMO_TAGS) expect(all).not.toMatch(new RegExp(`>\\s*${t}(\\s*·[^<]*)?\\s*<`));
   });
 });
+
+describe('리뷰 M-2·M-8', () => {
+  it('새 섹션에 13px·12px 한글 글씨 없음(PRODUCT.md 14px)', () => {
+    const all = [r(createElement(HomeFeaturedAnalysis)), r(createElement(HomeDataSources)),
+      r(createElement(HomeRecommendedGuides, { guides: [{ slug: 'a', title: 't', summary: 's', label: '실거래' }] }))].join('');
+    expect(all).not.toContain('text-[13px]');
+    expect(all).not.toContain('text-xs');
+  });
+  it('약국은 동네 비교 기능이 없어 비교 문구에서 뺀다', () => {
+    expect(r(createElement(HomePurposeCards))).not.toContain('약국');
+  });
+});
