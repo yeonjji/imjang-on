@@ -1024,8 +1024,34 @@ model Pharmacy {
   /// 정렬 키 = 서울 10000 + contentScore
   listRank      Int @default(0)
   updatedAt DateTime @updatedAt
+  nemcHours PharmacyNemcHours?
   @@index([sigunguCode])
   @@index([listRank(sort: Desc), id])
+}
+
+/// 국립중앙의료원 전국 약국 정보 — 요일별 영업시간(원천값 그대로, 유효성은 lib/pharmacy/hours). 수집: scripts/ingest/pharmacy-nemc
+model PharmacyNemcHours {
+  pharmacyId BigInt   @id
+  pharmacy   Pharmacy @relation(fields: [pharmacyId], references: [id], onDelete: Cascade)
+  hpid       String   @db.VarChar(20)
+  openMon  Int?
+  closeMon Int?
+  openTue  Int?
+  closeTue Int?
+  openWed  Int?
+  closeWed Int?
+  openThu  Int?
+  closeThu Int?
+  openFri  Int?
+  closeFri Int?
+  openSat  Int?
+  closeSat Int?
+  openSun  Int?
+  closeSun Int?
+  openHol  Int?
+  closeHol Int?
+  note      String?  @db.VarChar(300)
+  fetchedAt DateTime
 }
 
 enum SubscriptionSource {
