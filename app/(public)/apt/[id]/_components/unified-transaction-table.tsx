@@ -13,9 +13,9 @@ const PER_PAGE = 15;
 
 const DEAL_LABEL: Record<DealType, string> = { SALE: '매매', JEONSE: '전세', WOLSE: '월세' };
 const DEAL_COLOR: Record<DealType, string> = {
-  SALE: 'bg-blue-100 text-blue-700',
-  JEONSE: 'bg-green-100 text-green-700',
-  WOLSE: 'bg-orange-100 text-orange-700',
+  SALE: 'bg-deal-sale-bg text-deal-sale',
+  JEONSE: 'bg-deal-jeonse-bg text-deal-jeonse',
+  WOLSE: 'bg-deal-monthly-bg text-deal-monthly',
 };
 
 function dealBadgeClass(dealType: DealType): string {

@@ -14,7 +14,7 @@ interface Props {
 
 function SummaryCard({ icon, label, value, sub }: { icon: string; label: string; value: string; sub?: string }) {
   return (
-    <div className="rounded-xl bg-[var(--color-soft)] p-4 text-center">
+    <div className="rounded-card border border-line bg-surface p-4 text-center">
       <span className="text-2xl">{icon}</span>
       <p className="mt-1 text-xs text-[var(--color-muted)]">{label}</p>
       <p className="font-bold text-[var(--color-blue-dark)]">{value}</p>

@@ -97,7 +97,7 @@ export function PriceCharts({ data, latest, areaSummary }: Props) {
               </span>
               <span
                 className={`rounded-tag px-2 py-0.5 text-xs font-extrabold ${
-                  trendPct >= 0 ? 'bg-red-100 text-red-600' : 'bg-green-100 text-green-600'
+                  trendPct >= 0 ? 'bg-sub-today-bg text-sub-today' : 'bg-sub-start-bg text-sub-start'
                 }`}
               >
                 {trendPct >= 0 ? '▲' : '▼'} {Math.abs(trendPct).toFixed(1)}%
