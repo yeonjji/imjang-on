@@ -31,13 +31,18 @@ describe('병원 점수(최대 23)', () => {
   });
 });
 
-describe('약국 점수(최대 9)', () => {
-  it('전부 → 9, 주변은 2점 상한', () => {
-    const p = { typeName: '약국', openedAt: new Date('2010-01-01T00:00:00Z'), tel: '02', zipcode: '1', sido: '서울', sigungu: '강남구', eupmyeondong: '역삼동', hasLocation: true };
-    expect(sum(ownPharmacy(p, 2026)) + sum(weeklyPharmacy({ dong: true, sunday: true, apts: true, subway: true, infra: true }))).toBe(9);
+describe('약국 점수(최대 10)', () => {
+  it('전부 → 10, 주변은 2점 상한', () => {
+    const p = { typeName: '약국', openedAt: new Date('2010-01-01T00:00:00Z'), tel: '02', zipcode: '1', sido: '서울', sigungu: '강남구', eupmyeondong: '역삼동', hasLocation: true, hasHours: true };
+    expect(sum(ownPharmacy(p, 2026)) + sum(weeklyPharmacy({ dong: true, sunday: true, apts: true, subway: true, infra: true }))).toBe(10);
   });
   it('기본 정보 2행 이하 → 깊이 0', () => {
-    expect(ownPharmacy({ typeName: '약국', openedAt: null, tel: '02', zipcode: null, sido: null, sigungu: null, eupmyeondong: null, hasLocation: false }, 2026).depth).toBe(0);
+    expect(ownPharmacy({ typeName: '약국', openedAt: null, tel: '02', zipcode: null, sido: null, sigungu: null, eupmyeondong: null, hasLocation: false, hasHours: false }, 2026).depth).toBe(0);
+  });
+  it('영업시간 카드가 보이면 +1', () => {
+    const base = { typeName: '약국', openedAt: null, tel: null, zipcode: null, sido: null, sigungu: null, eupmyeondong: null, hasLocation: false };
+    expect(ownPharmacy({ ...base, hasHours: true }, 2026).hours).toBe(1);
+    expect(ownPharmacy({ ...base, hasHours: false }, 2026).hours).toBe(0);
   });
 });
 

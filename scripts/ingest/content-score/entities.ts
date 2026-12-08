@@ -23,6 +23,7 @@ import { readHospitalEnvSnapshot } from '@/lib/hospital-env/snapshot';
 import { readParkCatchSnapshot } from '@/lib/park-catchment/snapshot';
 import { schoolEduBlocks } from '@/lib/school-edu/blocks';
 import { readSchoolEduSnapshot } from '@/lib/school-edu/snapshot';
+import { pharmacyHoursRows } from '@/lib/pharmacy/hours';
 import { resolveAddrPrefix } from '@/lib/urban/_shared';
 
 export type EntityKey = 'hospital' | 'pharmacy' | 'childcare' | 'school' | 'park' | 'parking' | 'charger';
@@ -113,14 +114,14 @@ export const ENTITIES: Record<EntityKey, EntityDef> = {
   pharmacy: {
     table: 'Pharmacy',
     async score(afterId, limit, weekly) {
-      const rows = await prisma.pharmacy.findMany({ where: { id: { gt: afterId } }, orderBy: { id: 'asc' }, take: limit });
+      const rows = await prisma.pharmacy.findMany({ where: { id: { gt: afterId } }, orderBy: { id: 'asc' }, take: limit, include: { nemcHours: true } });
       const ids = rows.map((r) => r.id);
       const xy = await coords('Pharmacy', ids);
       const near = weekly ? await nearbyFlags('Pharmacy', ids, { infraChildcare: true, nearChildcare: false }) : null;
       const out: ScoredRow[] = [];
       for (const p of rows) {
         const c = xy.get(String(p.id));
-        const own = sum(ownPharmacy({ ...p, hasLocation: !!c }, nowYear()));
+        const own = sum(ownPharmacy({ ...p, hasLocation: !!c, hasHours: pharmacyHoursRows(p.nemcHours).length > 0 }, nowYear()));
         let wk: number | undefined;
         if (weekly) {
           const dong = (await getPharmacyDong(p)) !== null;
