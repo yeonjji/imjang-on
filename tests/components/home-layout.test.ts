@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { heroRowClass } from '@/app/(public)/_components/home-layout';
+import { heroRowClass, HERO_BAND_CLASS, HOME_BODY_CLASS } from '@/app/(public)/_components/home-layout';
 
 describe('heroRowClass', () => {
   // 명시적 31fr 트랙은 콘텐츠가 비어도 자기 몫의 공간을 그대로 차지한다. 패널이
@@ -25,5 +25,15 @@ describe('heroRowClass', () => {
   // 거래 행이 카드 밖으로 넘친다(실측).
   it('lg에서는 나누지 않는다', () => {
     expect(heroRowClass(true)).not.toContain('lg:grid');
+  });
+
+  it('히어로 띠는 xl부터만 흰 바탕 — 그 아래는 히어로·패널이 각자 블록', () => {
+    expect(HERO_BAND_CLASS.split(' ').every((c) => c.startsWith('xl:'))).toBe(true);
+    expect(HERO_BAND_CLASS).toContain('xl:bg-surface');
+  });
+
+  it('본문 컨테이너는 모바일 좌우 패딩이 없다(블록이 꽉 차게)', () => {
+    expect(HOME_BODY_CLASS).toContain('md:px-6');
+    expect(HOME_BODY_CLASS).not.toMatch(/(^| )px-/);
   });
 });

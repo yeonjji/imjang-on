@@ -55,3 +55,22 @@ describe('HeroSection', () => {
     expect(() => html()).not.toThrow();
   });
 });
+
+describe('B안 히어로', () => {
+  it('카드 껍데기 없이 띠·2px brand 검색·유틸리티 색만 쓴다', () => {
+    const out = html();
+    expect(out).not.toContain('rounded-card');
+    for (const c of ['bg-surface', 'border-b', 'xl:bg-transparent', 'xl:border-0', 'md:text-[38px]', 'text-[27px]']) {
+      expect(out).toContain(c);
+    }
+    expect(out).toContain('border-2');
+    expect(out).toContain('border-brand');
+    expect(out).not.toContain('🔍');
+    expect(out).not.toContain('var(--color-');
+    const withRegions = renderToStaticMarkup(
+      <HeroSection popularRegions={[{ sido: '서울', sigungu: '송파구', sigunguCode: '11710' }]} />,
+    );
+    expect(withRegions).toContain('# 송파구');
+    expect(withRegions).toMatch(/rounded-chip[^"]*bg-fill|bg-fill[^"]*rounded-chip/);
+  });
+});

@@ -10,7 +10,8 @@ import { HomeFeaturedAnalysis } from './_components/home-featured-analysis';
 import { HousingCostCalculator } from './_components/housing-cost-calculator';
 import { HomeRecommendedGuides } from './_components/home-recommended-guides';
 import { HomeDataSources } from './_components/home-data-sources';
-import { heroRowClass } from './_components/home-layout';
+import { heroRowClass, HERO_BAND_CLASS, HERO_CONTAINER_CLASS, HOME_BODY_CLASS } from './_components/home-layout';
+import { cn } from '@/lib/cn';
 import { getHomeGuides } from '@/lib/home/recommended-guides';
 import { getHomeWeekBoard } from '@/lib/subscription';
 import { readHomeSnapshot } from '@/lib/dashboard-snapshot';
@@ -92,11 +93,15 @@ export default async function HomePage() {
     ) : null;
 
   return (
-    <section className="mx-auto max-w-[1180px] px-6 py-12">
-      <div className={heroRowClass(panel !== null)}>
-        <HeroSection popularRegions={popularRegions} />
-        {panel}
+    <>
+      <div className={HERO_BAND_CLASS}>
+        <div className={cn(HERO_CONTAINER_CLASS, heroRowClass(panel !== null))}>
+          <HeroSection popularRegions={popularRegions} />
+          {panel}
+        </div>
       </div>
+
+      <div className={HOME_BODY_CLASS}>
 
       {/* 2026-12-08 개편 순서: 목적별 카드 → 대표 분석 → 청약 → 주거비 계산기 → 추천 가이드 → 기존 허브 → 브리핑 → 출처 안내.
           데이터 보유량 통계 바는 비공개 데이터가 섞인 수치라 홈에서 뺐다(lib/stats는 그대로). */}
@@ -126,6 +131,7 @@ export default async function HomePage() {
       <HomeDataSources />
 
       <HomeNews posts={latestPosts} />
-    </section>
+      </div>
+    </>
   );
 }
