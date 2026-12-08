@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import * as React from 'react';
 import { createElement } from 'react';
+import * as fs from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { HousingCostCalculator } from '@/app/(public)/_components/housing-cost-calculator';
 
@@ -40,5 +41,20 @@ describe('리뷰 접근성', () => {
   });
   it('M-2: 12·13px 한글 글씨 없음', () => {
     expect(h).not.toContain('text-xs');
+  });
+});
+
+describe('B안', () => {
+  const h = renderToStaticMarkup(createElement(HousingCostCalculator));
+  it('블록 하나, 결과는 좌측 구분선(회색 상자 없음)', () => {
+    for (const c of ['md:rounded-section', 'md:border-l', 'border-fill', 'rounded-field', 'focus-within:border-brand']) expect(h).toContain(c);
+    expect(h).not.toContain('rounded-[18px]');
+    expect(h).not.toContain('#b91c1c');
+    expect(h).not.toContain('var(--color-');
+  });
+  it('오류 문구는 text-danger 토큰', () => {
+    const src = fs.readFileSync('app/(public)/_components/housing-cost-calculator.tsx', 'utf8');
+    expect(src).not.toContain('#b91c1c');
+    expect(src).toContain('text-danger');
   });
 });

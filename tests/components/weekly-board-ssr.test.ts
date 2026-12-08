@@ -3,6 +3,7 @@ import * as React from 'react';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { WeeklyBoard } from '@/app/(public)/_components/weekly-board';
+import { WeeklySubscriptionBoard } from '@/app/(public)/_components/weekly-subscription-board';
 import type { WeekModelDay, WeeklyBoardItem } from '@/lib/subscription';
 
 (globalThis as unknown as { React: typeof React }).React = React;
@@ -43,5 +44,26 @@ describe('WeeklyBoard SSR', () => {
     const days: WeekModelDay[] = [day({ items: [item('1')] })];
     const html = renderToStaticMarkup(createElement(WeeklyBoard, { days }));
     expect(html.match(/공고1/g)).toHaveLength(1);
+  });
+});
+
+describe('B안', () => {
+  it('7일 보드: 모바일 가로 스크롤 · 데스크톱 한 블록 7열 · 오늘 강조', () => {
+    const days = Array.from({ length: 7 }, (_, i) => day({ md: `12.0${i + 3}`, isToday: i === 3, items: [item(String(i))] }));
+    const h = renderToStaticMarkup(createElement(WeeklyBoard, { days }));
+    for (const c of ['overflow-x-auto', 'snap-x', 'md:grid-cols-7', 'md:overflow-visible', 'basis-[150px]', 'md:border-l', 'md:border-fill']) expect(h).toContain(c);
+    expect(h).toContain('border-brand');
+    expect(h).toContain('md:bg-brand-soft/50');
+    expect(h).toContain('bg-fill-subtle');
+    expect(h).not.toContain('text-[10px]');
+    expect(h).toContain('TODAY');
+  });
+
+  it('WeeklySubscriptionBoard: 요약은 sub-* 배지, 제목은 Section', () => {
+    const board = { summary: { open: 12, upcoming: 5, closed: 4 }, total: 0, days: [] } as unknown as Parameters<typeof WeeklySubscriptionBoard>[0]['board'];
+    const h = renderToStaticMarkup(createElement(WeeklySubscriptionBoard, { board }));
+    for (const c of ['bg-sub-open-bg', 'bg-sub-upcoming-bg', 'bg-sub-closed-bg', 'aria-labelledby="home-subscription-h"']) expect(h).toContain(c);
+    for (const c of ['emerald', 'sky-', 'slate']) expect(h).not.toContain(c);
+    expect(h).toContain('표시할 청약 일정이 없습니다.');
   });
 });

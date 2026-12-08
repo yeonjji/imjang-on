@@ -10,7 +10,9 @@ import { HomeFeaturedAnalysis } from './_components/home-featured-analysis';
 import { HousingCostCalculator } from './_components/housing-cost-calculator';
 import { HomeRecommendedGuides } from './_components/home-recommended-guides';
 import { HomeDataSources } from './_components/home-data-sources';
-import { heroRowClass } from './_components/home-layout';
+import { heroRowClass, HERO_BAND_CLASS, HERO_CONTAINER_CLASS, HOME_BODY_CLASS } from './_components/home-layout';
+import { cn } from '@/lib/cn';
+import { Section } from '@/components/ui/section';
 import { getHomeGuides } from '@/lib/home/recommended-guides';
 import { getHomeWeekBoard } from '@/lib/subscription';
 import { readHomeSnapshot } from '@/lib/dashboard-snapshot';
@@ -92,11 +94,15 @@ export default async function HomePage() {
     ) : null;
 
   return (
-    <section className="mx-auto max-w-[1180px] px-6 py-12">
-      <div className={heroRowClass(panel !== null)}>
-        <HeroSection popularRegions={popularRegions} />
-        {panel}
+    <>
+      <div className={HERO_BAND_CLASS}>
+        <div className={cn(HERO_CONTAINER_CLASS, heroRowClass(panel !== null))}>
+          <HeroSection popularRegions={popularRegions} />
+          {panel}
+        </div>
       </div>
+
+      <div className={HOME_BODY_CLASS}>
 
       {/* 2026-12-08 개편 순서: 목적별 카드 → 대표 분석 → 청약 → 주거비 계산기 → 추천 가이드 → 기존 허브 → 브리핑 → 출처 안내.
           데이터 보유량 통계 바는 비공개 데이터가 섞인 수치라 홈에서 뺐다(lib/stats는 그대로). */}
@@ -106,18 +112,14 @@ export default async function HomePage() {
 
       <WeeklySubscriptionBoard board={weeklyBoard} />
 
-      <section id="housing-cost" className="mt-12 scroll-mt-24" aria-labelledby="home-housing-h">
-        <h2 id="home-housing-h" className="mb-4 text-xl font-black tracking-tight text-[var(--color-blue-dark)] md:text-[22px]">월 주거비 계산기</h2>
+      <Section id="housing-cost" titleId="home-housing-h" title="월 주거비 계산기" caption="만기일시상환 기준">
         <HousingCostCalculator />
-      </section>
+      </Section>
 
       <HomeRecommendedGuides guides={guides} />
 
-      <div className="mt-12">
+      <div className="md:mt-12 md:grid md:grid-cols-2 md:items-start md:gap-4">
         <TypeHub />
-      </div>
-
-      <div id="life" className="scroll-mt-24">
         <AmenityHub />
       </div>
 
@@ -126,6 +128,7 @@ export default async function HomePage() {
       <HomeDataSources />
 
       <HomeNews posts={latestPosts} />
-    </section>
+      </div>
+    </>
   );
 }

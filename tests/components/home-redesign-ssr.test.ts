@@ -76,3 +76,34 @@ describe('리뷰 M-2·M-8', () => {
     expect(r(createElement(HomePurposeCards))).not.toContain('약국');
   });
 });
+
+describe('B안 레이아웃', () => {
+  const purpose = r(createElement(HomePurposeCards));
+  it('목적별: 한 블록 안 4칸(데스크톱 세로 구분선, 모바일 가로 구분선)', () => {
+    for (const c of ['md:rounded-section', 'md:grid-cols-4', 'md:divide-x', 'divide-y', 'divide-fill']) expect(purpose).toContain(c);
+    expect(purpose).not.toContain('rounded-card');
+    expect(purpose).toContain('aria-labelledby="home-purpose-h"');
+  });
+  const fa = r(createElement(HomeFeaturedAnalysis));
+  it('대표 분석: Section + 블록, 막대는 토큰색', () => {
+    expect(fa).toContain('md:rounded-section'); expect(fa).toContain('md:p-7');
+    expect(fa).toContain('bg-brand-soft');
+    expect(fa).toContain('bg-fill');
+    for (const hex of ['#e2ebf8', '#93b4ee']) expect(fa).not.toContain(hex);
+    expect(fa).toContain('href="/guide"');
+  });
+  it('추천 가이드: 카드 그리드 → 블록 안 행', () => {
+    const g = r(createElement(HomeRecommendedGuides, { guides: [{ slug: 'a', title: 't', summary: 's', label: '실거래' }, { slug: 'b', title: 't2', summary: 's2', label: '청약' }] }));
+    expect(g).toContain('md:rounded-section'); expect(g).toContain('first:border-t-0');
+    expect(g).not.toContain('lg:grid-cols-4'); expect(g).not.toContain('rounded-card');
+  });
+  it('출처 안내: 혼자 서는 subtle 블록', () => {
+    const d = r(createElement(HomeDataSources));
+    expect(d.startsWith('<section')).toBe(true);
+    for (const c of ['bg-fill-subtle', 'border-y', 'md:rounded-section', 'aria-labelledby="home-sources-h"']) expect(d).toContain(c);
+  });
+  it('네 섹션 모두 표면 그림자·var() 표기 없음', () => {
+    const all = [purpose, fa, r(createElement(HomeDataSources))].join('');
+    expect(all).not.toMatch(/shadow-/); expect(all).not.toContain('var(--color-');
+  });
+});

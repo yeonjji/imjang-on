@@ -7,6 +7,8 @@ import type { DongTransaction } from '@/lib/transaction/dong';
 import type { DongOption } from '@/lib/dong-options';
 import { formatDongMeta, formatDongPrice } from '@/lib/transaction/dong-format';
 import { SourceCaption } from '@/components/ui/source-caption';
+import { Badge, dealTypeTone, dealTypeLabel } from '@/components/ui/badge';
+import { Chip } from '@/components/ui/chip';
 
 export interface SidoItem {
   code: string;
@@ -34,13 +36,6 @@ const DEAL_TABS: { key: DealType | 'ALL'; label: string }[] = [
   { key: 'JEONSE', label: '전세' },
   { key: 'WOLSE', label: '월세' },
 ];
-
-const DEAL_BADGE: Record<string, string> = {
-  SALE: 'bg-[var(--color-sky-soft)] text-[var(--color-blue-dark)]',
-  JEONSE: 'bg-[#fee2e2] text-[#b91c1c]',
-  WOLSE: 'bg-[#fef3c7] text-[#b45309]',
-};
-const DEAL_LABEL: Record<string, string> = { SALE: '매매', JEONSE: '전세', WOLSE: '월세' };
 
 const SLUG: Record<string, string> = {
   APARTMENT: 'apt', OFFICETEL: 'officetel', MULTIPLEX: 'villa', ROW_HOUSE: 'villa',
@@ -433,20 +428,20 @@ export function DongTransactionPanel({
   return (
     <section
       aria-label="동네별 최근 실거래가"
-      className="rounded-card border border-[var(--color-line)] bg-[var(--color-card)] p-5"
+      className="mt-2.5 border-y border-line bg-surface px-4 py-5 md:mx-6 md:mt-6 md:rounded-section md:border xl:mx-0 xl:mt-0 xl:rounded-card xl:bg-fill-subtle xl:p-5"
     >
-      <h2 className="text-lg font-bold text-[var(--color-blue-dark)]">동네별 최근 실거래가</h2>
-      <p className="mt-1 text-xs text-[var(--color-muted)]">관심 지역의 거래 내역을 확인하세요</p>
+      <h2 className="text-lg font-bold text-ink xl:text-[17px]">동네별 최근 실거래가</h2>
+      <p className="mt-1 text-[13px] text-muted">관심 지역의 거래 내역을 확인하세요</p>
 
       {/* 카드 콘텐츠 폭이 297px이라 3줄로 고정한다. flex-wrap에 맡기면 시도 셀렉트
           폭(최장 옵션 "전남광주통합특별시" 기준 155px)에 따라 줄이 들쭉날쭉해진다. */}
-      <div className="mt-3 flex gap-2 text-sm">
+      <div className="mt-3 flex gap-1.5 text-sm">
         <label className="sr-only" htmlFor="sido-select">시도</label>
         <select
           id="sido-select"
           value={sido}
           onChange={(e) => setSido(e.target.value)}
-          className="rounded-lg border border-[var(--color-line)] bg-white px-3 py-2"
+          className="h-[42px] min-w-0 flex-1 rounded-field border border-line bg-surface px-2.5 text-sm font-semibold xl:h-10"
         >
           {sidoList.map((s) => (
             <option key={s.code} value={s.sido}>{s.fullName}</option>
@@ -459,7 +454,7 @@ export function DongTransactionPanel({
           value={sigunguCode}
           onChange={(e) => { setSigunguCode(e.target.value); setUmd(''); }}
           disabled={sigunguLoading}
-          className="rounded-lg border border-[var(--color-line)] bg-white px-3 py-2"
+          className="h-[42px] min-w-0 flex-1 rounded-field border border-line bg-surface px-2.5 text-sm font-semibold xl:h-10"
         >
           {sigunguList.map((sg) => (
             <option key={sg.code} value={sg.sigunguCode}>{sg.sigungu}</option>
@@ -467,14 +462,14 @@ export function DongTransactionPanel({
         </select>
       </div>
 
-      <div className="mt-2 flex gap-2 text-sm">
+      <div className="mt-1.5 flex gap-1.5 text-sm">
         <label className="sr-only" htmlFor="dong-select">읍·면·동·리</label>
         <select
           id="dong-select"
           value={umd}
           onChange={(e) => setUmd(e.target.value)}
           disabled={cascading}
-          className="rounded-lg border border-[var(--color-line)] bg-white px-3 py-2"
+          className="h-[42px] min-w-0 flex-1 rounded-field border border-line bg-surface px-2.5 text-sm font-semibold xl:h-10"
         >
           {dongs.map((d) => (
             <option key={d.umd} value={d.umd}>{d.umd}</option>
@@ -486,7 +481,7 @@ export function DongTransactionPanel({
           id="type-select"
           value={propertyType}
           onChange={(e) => setPropertyType(e.target.value as PropertyType)}
-          className="rounded-lg border border-[var(--color-line)] bg-white px-3 py-2"
+          className="h-[42px] min-w-0 flex-1 rounded-field border border-line bg-surface px-2.5 text-sm font-semibold xl:h-10"
         >
           {PROPERTY_TYPES.map((t) => (
             <option key={t.key} value={t.key}>{t.label}</option>
@@ -494,31 +489,26 @@ export function DongTransactionPanel({
         </select>
       </div>
 
-      <div className="mt-2">
-        <div className="flex w-fit gap-1 rounded-lg bg-[var(--color-soft)] p-1">
-          {DEAL_TABS.map((t) => (
-            <button
-              key={t.key}
-              type="button"
-              onClick={() => setDeal(t.key)}
-              aria-pressed={deal === t.key}
-              className={`rounded-md px-2.5 py-1 text-xs font-semibold ${
-                deal === t.key ? 'bg-white text-[var(--color-blue-dark)]' : 'text-[var(--color-muted)]'
-              }`}
-            >
-              {t.label}
-            </button>
-          ))}
-        </div>
+      <div className="mt-2.5 flex gap-1">
+        {DEAL_TABS.map((t) => (
+          <Chip
+            key={t.key}
+            active={deal === t.key}
+            onClick={() => setDeal(t.key)}
+            className={deal === t.key ? undefined : 'xl:bg-surface'}
+          >
+            {t.label}
+          </Chip>
+        ))}
       </div>
 
-      <div className="mt-3 border-t border-[var(--color-line)]">
+      <div className="mt-1.5 border-t border-line">
         {(view === 'loading' || view === 'tx-loading') && (
-          <ul className="divide-y divide-[var(--color-line)]" aria-busy="true">
+          <ul className="divide-y divide-line" aria-busy="true">
             {[0, 1, 2, 3].map((i) => (
               <li key={i} className="py-3">
-                <div className="h-4 w-2/3 rounded bg-[var(--color-soft)]" />
-                <div className="mt-2 h-3 w-1/2 rounded bg-[var(--color-soft)]" />
+                <div className="h-4 w-2/3 rounded bg-fill" />
+                <div className="mt-2 h-3 w-1/2 rounded bg-fill" />
               </li>
             ))}
           </ul>
@@ -532,7 +522,7 @@ export function DongTransactionPanel({
               onClick={() =>
                 view === 'sigungu-failed' ? setSidoRetryTick((n) => n + 1) : setSigunguRetryTick((n) => n + 1)
               }
-              className="mt-2 rounded-lg border border-[var(--color-line)] px-3 py-1.5 text-xs font-semibold text-[var(--color-blue-dark)]"
+              className="mt-2 rounded-field border border-line px-3 py-1.5 text-sm font-semibold text-ink"
             >
               다시 시도
             </button>
@@ -551,7 +541,7 @@ export function DongTransactionPanel({
             <button
               type="button"
               onClick={() => setRetryTick((n) => n + 1)}
-              className="mt-2 rounded-lg border border-[var(--color-line)] px-3 py-1.5 text-xs font-semibold text-[var(--color-blue-dark)]"
+              className="mt-2 rounded-field border border-line px-3 py-1.5 text-sm font-semibold text-ink"
             >
               다시 시도
             </button>
@@ -585,26 +575,24 @@ export function DongTransactionPanel({
                   const el = e.currentTarget;
                   setScrollMetrics({ scrollTop: el.scrollTop, scrollHeight: el.scrollHeight, clientHeight: el.clientHeight });
                 }}
-                className={`divide-y divide-[var(--color-line)] ${
+                className={`divide-y divide-line ${
                   expanded ? 'dong-scroll max-h-[285px] overflow-y-auto pr-3' : ''
                 }`}
               >
                 {(expanded ? items : items.slice(0, VISIBLE_COUNT)).map((t) => (
-                  <li key={t.id} className="flex items-start justify-between gap-3 py-3">
+                  <li key={t.id} className="flex items-start justify-between gap-3 py-[11px]">
                     <div className="min-w-0">
                       <Link prefetch={false}
                         href={`/${SLUG[t.propertyType] ?? 'apt'}/${t.propertyId}`}
-                        className="block truncate text-sm font-bold text-[var(--color-blue-dark)] hover:underline"
+                        className="block truncate text-[15px] font-bold text-ink hover:underline"
                       >
                         {t.propertyName}
                       </Link>
-                      <p className="mt-0.5 text-xs text-[var(--color-muted)]">{formatDongMeta(t)}</p>
+                      <p className="mt-0.5 text-[13px] tabular-nums text-muted">{formatDongMeta(t)}</p>
                     </div>
                     <div className="shrink-0 text-right">
-                      <span className={`inline-block rounded-tag px-2 py-0.5 text-[11px] font-bold ${DEAL_BADGE[t.dealType]}`}>
-                        {DEAL_LABEL[t.dealType]}
-                      </span>
-                      <p className="mt-0.5 whitespace-nowrap text-sm font-bold text-[var(--color-blue-dark)]">
+                      <Badge tone={dealTypeTone(t.dealType)}>{dealTypeLabel(t.dealType)}</Badge>
+                      <p className="mt-0.5 whitespace-nowrap text-[15px] font-extrabold tabular-nums text-ink">
                         {formatDongPrice(t)}
                       </p>
                     </div>
@@ -615,10 +603,10 @@ export function DongTransactionPanel({
               {showScrollIndicator && (
                 <div
                   aria-hidden
-                  className="pointer-events-none absolute inset-y-0 right-0 w-1 rounded-full bg-[var(--color-soft)]"
+                  className="pointer-events-none absolute inset-y-0 right-0 w-1 rounded-full bg-fill"
                 >
                   <div
-                    className="absolute right-0 w-1 rounded-full bg-[var(--color-sky)]"
+                    className="absolute right-0 w-1 rounded-full bg-brand"
                     style={{ height: `${thumbHeight}px`, top: `${thumbTop}px` }}
                   />
                 </div>
@@ -630,7 +618,7 @@ export function DongTransactionPanel({
                 type="button"
                 onClick={() => setExpanded((v) => !v)}
                 aria-expanded={expanded}
-                className="mt-3 w-full rounded-lg border border-[var(--color-line)] bg-white py-2 text-xs font-bold text-[var(--color-blue-dark)] hover:bg-[var(--color-soft)]"
+                className="mt-2 w-full rounded-field bg-fill py-2.5 text-sm font-semibold text-ink hover:bg-fill xl:border xl:border-line xl:bg-surface"
               >
                 {expanded ? '거래 내역 접기' : '거래 내역 더보기'}
               </button>

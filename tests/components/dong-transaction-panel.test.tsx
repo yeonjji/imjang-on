@@ -276,3 +276,32 @@ describe('resolvePanelView', () => {
     expect(resolvePanelView({ ...base, itemsCount: 8 })).toBe('results');
   });
 });
+
+describe('B안 표시', () => {
+  const SALE_ITEM: DongTransaction = {
+    id: '3', contractDate: '2026-09-10', propertyId: '12',
+    propertyName: '매매단지', propertyType: 'APARTMENT',
+    exclusiveArea: 59, floor: 3, dealType: 'SALE',
+    dealAmount: 120000, deposit: null, monthlyRent: null,
+  };
+
+  it('거래유형 배지는 deal 토큰이고 옛 hex가 없다', () => {
+    const out = html(ITEMS);
+    expect(out).toContain('bg-deal-jeonse-bg');
+    expect(out).toContain('text-deal-jeonse');
+    expect(out).toContain('bg-deal-monthly-bg');
+    expect(out).toContain('text-deal-monthly');
+    for (const hex of ['#fee2e2', '#b91c1c', '#fef3c7', '#b45309']) expect(out).not.toContain(hex);
+    expect(html([SALE_ITEM])).toContain('bg-deal-sale-bg');
+  });
+
+  it('패널 바탕·칩 탭·셀렉트', () => {
+    const out = html(ITEMS);
+    expect(out).toContain('xl:bg-fill-subtle');
+    expect(out).toContain('border-y');
+    expect(out).toContain('aria-pressed="true"');
+    expect(out).toMatch(/aria-pressed="true"[^>]*bg-brand-soft|bg-brand-soft[^>]*aria-pressed="true"/);
+    expect(out).not.toContain('bg-[var(--color-sky)]');
+    expect(out).toContain('rounded-field');
+  });
+});

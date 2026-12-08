@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import { Section } from '@/components/ui/section';
+import { Block } from '@/components/ui/block';
 import { Home, CalendarDays, Calculator, MapPin, type LucideIcon } from 'lucide-react';
 
 /**
@@ -14,24 +16,23 @@ const CARDS: { href: string; title: string; desc: string; cta: string; Icon: Luc
 
 export function HomePurposeCards() {
   return (
-    <section className="mt-10" aria-labelledby="home-purpose-h">
-      <h2 id="home-purpose-h" className="mb-4 text-xl font-black tracking-tight text-[var(--color-blue-dark)] md:text-[22px]">어떤 정보를 찾고 계세요?</h2>
-      <div className="grid grid-cols-2 gap-2.5 md:grid-cols-4 md:gap-3.5">
+    <Section titleId="home-purpose-h" title="어떤 정보를 찾고 계세요?">
+      <Block className="divide-y divide-fill md:grid md:grid-cols-4 md:divide-x md:divide-y-0">
         {CARDS.map(({ href, title, desc, cta, Icon }) => (
           <Link
             key={title}
             href={href}
-            className="flex flex-col gap-2 rounded-card border border-[var(--color-line)] bg-white p-4 transition-colors hover:border-[var(--color-blue)] md:p-5"
+            className="flex flex-col gap-0.5 py-3 first:pt-0 last:pb-0 hover:bg-fill-subtle md:gap-1.5 md:p-[22px] md:first:pt-[22px] md:last:pb-[22px]"
           >
-            <span aria-hidden="true" className="grid h-10 w-10 place-items-center rounded-xl bg-[var(--color-soft)] text-[var(--color-blue)]">
-              <Icon size={20} />
+            <span aria-hidden="true" className="hidden text-brand md:block">
+              <Icon size={22} />
             </span>
-            <strong className="text-base text-[var(--color-blue-dark)]">{title}</strong>
-            <span className="text-sm text-[var(--color-muted-on-soft)]">{desc}</span>
-            <span className="mt-auto text-sm font-extrabold text-[var(--color-blue)]">{cta}</span>
+            <strong className="text-base font-bold text-ink md:text-[17px]">{title}</strong>
+            <span className="text-sm text-ink-sub">{desc}</span>
+            <span className="mt-auto text-sm font-bold text-brand">{cta}</span>
           </Link>
         ))}
-      </div>
-    </section>
+      </Block>
+    </Section>
   );
 }

@@ -2,60 +2,57 @@ import Link from 'next/link';
 import type { WeekModel } from '@/lib/subscription';
 import { WeeklyBoard } from './weekly-board';
 import { SourceCaption } from '@/components/ui/source-caption';
+import { Badge } from '@/components/ui/badge';
+import { Block } from '@/components/ui/block';
+import { Section } from '@/components/ui/section';
 
-function SummaryHeader({ summary }: { summary: WeekModel['summary'] }) {
+function SummaryBadges({ summary }: { summary: WeekModel['summary'] }) {
   const cards = [
-    { n: summary.open, label: '진행중', cls: 'bg-emerald-50 text-emerald-700 ring-emerald-200', dot: 'bg-emerald-500' },
-    { n: summary.upcoming, label: '예정', cls: 'bg-sky-50 text-sky-700 ring-sky-200', dot: 'bg-sky-500' },
-    { n: summary.closed, label: '마감', cls: 'bg-slate-100 text-slate-600 ring-slate-200', dot: 'bg-slate-400' },
-  ];
+    { n: summary.open, label: '진행중', tone: 'sub-open' },
+    { n: summary.upcoming, label: '예정', tone: 'sub-upcoming' },
+    { n: summary.closed, label: '마감', tone: 'sub-closed' },
+  ] as const;
   return (
-    <div className="flex gap-2">
+    <>
       {cards.map((c) => (
-        <div key={c.label} className={`flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 ring-1 ${c.cls}`}>
-          <strong className="text-lg font-black leading-none">{c.n}</strong>
-          <span className="flex items-center gap-1 text-xs font-bold">
-            <span className={`h-1.5 w-1.5 rounded-full ${c.dot}`} />
-            {c.label}
-          </span>
-        </div>
+        <Badge key={c.label} tone={c.tone}>
+          <strong className="tabular-nums">{c.n}</strong>
+          {c.label}
+        </Badge>
       ))}
-    </div>
+    </>
   );
 }
 
 export function WeeklySubscriptionBoard({ board }: { board: WeekModel }) {
   return (
-    <section className="mt-10">
-      <div className="mb-4 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-        <div>
-          <h2 className="mb-1 text-xl font-bold tracking-tight text-[var(--color-blue-dark)]">
-            청약 일정을 한눈에
-          </h2>
-          <p className="text-sm text-[var(--color-muted)]">
-            오늘 기준 전후 3일 · 진행중·예정·마감 일정
-          </p>
-        </div>
-        <div className="flex items-center gap-3 md:flex-col md:items-end">
-          <SummaryHeader summary={board.summary} />
-          <Link href="/subscription" className="shrink-0 text-xs font-bold text-[var(--color-blue)]">
+    <Section
+      titleId="home-subscription-h"
+      title="청약 일정을 한눈에"
+      caption="오늘 기준 전후 3일 · 진행중·예정·마감 일정"
+      action={
+        <>
+          <SummaryBadges summary={board.summary} />
+          <Link href="/subscription" className="ml-2 text-sm font-semibold text-ink-sub hover:text-ink">
             전체 보기 →
           </Link>
-        </div>
-      </div>
-
+        </>
+      }
+    >
       {board.total === 0 ? (
-        <div className="rounded-2xl border border-[var(--color-line)] bg-white px-5 py-8 text-center">
-          <p className="text-sm font-medium text-[var(--color-muted)]">표시할 청약 일정이 없습니다.</p>
-          <Link href="/subscription" className="mt-2 inline-block text-sm font-bold text-[var(--color-blue)]">
+        <Block className="text-center md:px-5 md:py-8">
+          <p className="text-sm font-medium text-muted">표시할 청약 일정이 없습니다.</p>
+          <Link href="/subscription" className="mt-2 inline-block text-sm font-bold text-brand">
             전체 청약 일정 보기 →
           </Link>
-        </div>
+        </Block>
       ) : (
-        <WeeklyBoard days={board.days} />
+        <Block className="md:overflow-hidden">
+          <WeeklyBoard days={board.days} />
+        </Block>
       )}
 
       <SourceCaption ids={['applyhome', 'lh-presub']} />
-    </section>
+    </Section>
   );
 }
