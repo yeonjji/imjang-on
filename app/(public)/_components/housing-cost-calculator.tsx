@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { Block } from '@/components/ui/block';
 import { parseAmountInput, sanitizeRateInput } from '@/lib/loan/interest';
 import { housingCost, formatManwonFromWon, sanitizeDecimalManwon, parseDecimalManwon, sanitizeLoanManwon } from '@/lib/home/housing-cost';
 
@@ -33,16 +34,15 @@ export function HousingCostCalculator() {
     }));
 
   return (
-    <div className="grid grid-cols-1 gap-6 rounded-card border border-[var(--color-line)] bg-white p-5 md:grid-cols-[1.1fr_0.9fr] md:p-7">
-      <div>
-        <p className="text-sm font-extrabold text-[var(--color-blue)]">만기일시상환 기준</p>
-        <h3 className="mt-1.5 text-xl font-black text-[var(--color-blue-dark)]">매달 얼마를 부담하게 될까요?</h3>
-        <p className="mb-4 mt-1.5 text-sm text-[var(--color-muted-on-soft)]">대출 이자에 월세와 관리비를 더해 한 달 주거비를 어림해 봅니다.</p>
+    <Block className="flex flex-col gap-3.5 md:flex-row md:flex-wrap md:gap-8 md:p-7">
+      <div className="md:min-w-0 md:flex-[1_1_460px]">
+        <h3 className="text-[19px] font-extrabold text-ink">매달 얼마를 부담하게 될까요?</h3>
+        <p className="mb-4 mt-1.5 text-sm text-muted">대출 이자에 월세와 관리비를 더해 한 달 주거비를 어림해 봅니다.</p>
         <div className="grid grid-cols-2 gap-3">
           {FIELDS.map((f) => (
             <div key={f.id}>
-              <label htmlFor={f.id} className="mb-1 block text-sm font-bold text-[var(--color-text)]">{f.label}<span className="sr-only">{`(${f.unit})`}</span></label>
-              <div className="flex items-center rounded-xl border border-[var(--color-line)] bg-white px-3 focus-within:border-[var(--color-blue)]">
+              <label htmlFor={f.id} className="mb-1 block text-sm font-bold text-ink">{f.label}<span className="sr-only">{`(${f.unit})`}</span></label>
+              <div className="flex h-[46px] items-center rounded-field border border-line bg-surface px-3 focus-within:border-brand focus-within:ring-2 focus-within:ring-brand-soft md:h-12 md:px-3.5">
                 <input
                   id={f.id}
                   inputMode={f.mode}
@@ -51,34 +51,34 @@ export function HousingCostCalculator() {
                   onChange={(e) => onChange(f.key, e.target.value)}
                   aria-invalid={errors[f.key] ? true : undefined}
                   aria-describedby={errors[f.key] ? `${f.id}-e` : undefined}
-                  className="min-w-0 flex-1 bg-transparent py-2.5 text-base tabular-nums text-[var(--color-text)] outline-none"
+                  className="min-w-0 flex-1 bg-transparent text-base tabular-nums text-ink outline-none"
                 />
-                <span aria-hidden="true" className="text-sm text-[var(--color-muted)]">{f.unit}</span>
+                <span aria-hidden="true" className="text-sm text-muted">{f.unit}</span>
               </div>
-              {errors[f.key] && <p id={`${f.id}-e`} className="mt-1 text-sm text-[#b91c1c]">{errors[f.key]}</p>}
+              {errors[f.key] && <p id={`${f.id}-e`} className="mt-1 text-sm text-danger">{errors[f.key]}</p>}
             </div>
           ))}
         </div>
       </div>
-      <div className="flex flex-col gap-2.5 rounded-[18px] bg-[var(--color-soft)] p-5">
-        <span className="text-sm font-bold text-[var(--color-text)]">예상 월 주거비</span>
-        <span aria-live="polite" className="text-3xl font-black tabular-nums text-[var(--color-blue-dark)]">{r.ok ? formatManwonFromWon(r.totalWon) : '—'}</span>
-        <dl className="flex flex-col gap-1.5 text-sm tabular-nums">
+      <div className="flex flex-col gap-2.5 border-t border-fill pt-3.5 md:min-w-0 md:flex-[1_1_320px] md:border-l md:border-t-0 md:pl-8 md:pt-0">
+        <span className="text-sm font-medium text-muted">예상 월 주거비</span>
+        <span aria-live="polite" className="text-[30px] font-extrabold leading-[1.1] tracking-[-0.02em] tabular-nums text-ink md:text-[34px]">{r.ok ? formatManwonFromWon(r.totalWon) : '—'}</span>
+        <dl className="flex flex-col gap-1.5 border-t border-fill pt-3 text-[15px] tabular-nums">
           {[
             ['월 대출 이자', r.ok ? formatManwonFromWon(r.interestWon) : '—'],
             ['월세', r.ok ? formatManwonFromWon(r.rentWon) : '—'],
             ['관리비', r.ok ? formatManwonFromWon(r.feeWon) : '—'],
           ].map(([k, val]) => (
-            <div key={k} className="flex justify-between border-b border-[var(--color-line)] pb-1.5">
-              <dt className="text-[var(--color-muted-on-soft)]">{k}</dt>
-              <dd className="font-extrabold text-[var(--color-text)]">{val}</dd>
+            <div key={k} className="flex justify-between">
+              <dt className="text-ink-sub">{k}</dt>
+              <dd className="font-bold text-ink">{val}</dd>
             </div>
           ))}
         </dl>
-        <p className="text-sm text-[var(--color-muted-on-soft)]">
+        <p className="text-sm text-muted">
           만기일시상환 대출의 이자만 계산했습니다. 원금 상환액·보증료·세금 등은 빠져 있고, 실제 금융상품의 견적이 아닙니다. 대출 조건은 금융기관에 확인하세요.
         </p>
       </div>
-    </div>
+    </Block>
   );
 }

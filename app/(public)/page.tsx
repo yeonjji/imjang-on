@@ -12,6 +12,7 @@ import { HomeRecommendedGuides } from './_components/home-recommended-guides';
 import { HomeDataSources } from './_components/home-data-sources';
 import { heroRowClass, HERO_BAND_CLASS, HERO_CONTAINER_CLASS, HOME_BODY_CLASS } from './_components/home-layout';
 import { cn } from '@/lib/cn';
+import { Section } from '@/components/ui/section';
 import { getHomeGuides } from '@/lib/home/recommended-guides';
 import { getHomeWeekBoard } from '@/lib/subscription';
 import { readHomeSnapshot } from '@/lib/dashboard-snapshot';
@@ -111,10 +112,9 @@ export default async function HomePage() {
 
       <WeeklySubscriptionBoard board={weeklyBoard} />
 
-      <section id="housing-cost" className="mt-12 scroll-mt-24" aria-labelledby="home-housing-h">
-        <h2 id="home-housing-h" className="mb-4 text-xl font-black tracking-tight text-[var(--color-blue-dark)] md:text-[22px]">월 주거비 계산기</h2>
+      <Section id="housing-cost" titleId="home-housing-h" title="월 주거비 계산기" caption="만기일시상환 기준">
         <HousingCostCalculator />
-      </section>
+      </Section>
 
       <HomeRecommendedGuides guides={guides} />
 
