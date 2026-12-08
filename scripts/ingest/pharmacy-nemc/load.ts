@@ -4,8 +4,14 @@ import type { NemcHospital } from '@/lib/hospital/nemc';
 
 export interface LoadResult { received: number; matched: number; unmatched: number; duplicate: number; upserted: number; deleted: number }
 
-/** 매칭된 약국만 upsert(원천값 그대로). complete일 때만 이번 실행에서 못 본 행을 지운다(폐업·매칭 해제). */
-export async function loadPharmacyHours(items: NemcHospital[], opts: { complete: boolean; fetchedAt: Date }): Promise<LoadResult> {
+/**
+ * 매칭된 약국만 upsert(원천값 그대로). complete이고 매칭 수가 minMatched 이상일 때만 이번 실행에서 못 본 행을 지운다
+ * (폐업·매칭 해제). 원천 형식이 바뀌어 매칭이 무너진 실행이 기존 영업시간을 지우지 않게 한다(리뷰 I1).
+ */
+export async function loadPharmacyHours(
+  items: NemcHospital[],
+  opts: { complete: boolean; fetchedAt: Date; minMatched?: number },
+): Promise<LoadResult> {
   const ours = await prisma.pharmacy.findMany({ select: { id: true, name: true, address: true, tel: true } });
   const match = buildMatcher(ours);
   const seen = new Map<bigint, NemcHospital>();
@@ -27,7 +33,7 @@ export async function loadPharmacyHours(items: NemcHospital[], opts: { complete:
     }));
   }
   let deleted = 0;
-  if (opts.complete) {
+  if (opts.complete && rows.length >= (opts.minMatched ?? 0)) {
     deleted = (await prisma.pharmacyNemcHours.deleteMany({ where: { fetchedAt: { lt: opts.fetchedAt } } })).count;
   }
   return { received: items.length, matched: rows.length, unmatched, duplicate: collided.size, upserted: rows.length, deleted };

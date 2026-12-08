@@ -22,11 +22,11 @@ export function PharmacyHours({ name, address, hours }: Props) {
                   {r.label}
                   <TodayBadge from={r.from} to={r.to} />
                 </th>
-                <td className={`px-3 py-2 text-sm ${r.kind === 'none' ? 'text-[var(--color-muted)]' : r.kind === 'bad' ? 'font-semibold text-[var(--color-text)]' : 'font-semibold text-[var(--color-blue-dark)]'}`}>
+                <td className={`px-3 py-2 text-sm ${r.kind === 'none' ? 'text-[var(--color-muted-on-soft)]' : r.kind === 'bad' ? 'font-semibold text-[var(--color-text)]' : 'font-semibold text-[var(--color-blue-dark)]'}`}>
                   {/* 경고 빨강은 14px 글자 대비가 부족해 점으로만 쓰고 글자는 본문색(DESIGN.md Alert Red + WCAG AA) */}
                   {r.kind === 'bad' && <span aria-hidden="true" className="mr-1.5 inline-block h-2 w-2 rounded-full bg-[var(--color-red)] align-middle" />}
                   {r.text}
-                  {r.raw && <span className="block text-xs text-[var(--color-muted)]">{`공개값 ${r.raw}`}</span>}
+                  {r.raw && <span className="block text-xs text-[var(--color-muted-on-soft)]">{`공개값 ${r.raw}`}</span>}
                 </td>
               </tr>
             ))}

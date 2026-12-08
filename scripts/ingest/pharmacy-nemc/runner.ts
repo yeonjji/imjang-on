@@ -36,7 +36,9 @@ export async function runPharmacyCollect(
     if (page.items.length === 0) break;
   }
   if (items.length === 0) throw new Error('pharmacy-nemc 수집 0건 — 호출 실패로 본다');
-  const result = await loadPharmacyHours(items, { complete, fetchedAt });
+  // 매칭률 기준은 지우기 전에 건다 — 기준 미달이면 갱신만 하고 정리는 건너뛴다(main이 exit 1)
+  const minMatched = Math.ceil((await prisma.pharmacy.count()) * MIN_MATCH_RATE);
+  const result = await loadPharmacyHours(items, { complete, fetchedAt, minMatched });
   return { complete, pages, result };
 }
 

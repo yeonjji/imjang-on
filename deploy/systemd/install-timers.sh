@@ -14,7 +14,7 @@ subway|*-01,04,07,10-01 03:00:00
 apt-maintenance-cost|*-*-* 17:00:00
 building-register|*-*-* 21:00:00
 hospital-nemc|Sat *-*-* 19:00:00
-pharmacy-nemc|Sat *-*-* 21:00:00
+pharmacy-nemc|Sat *-*-* 23:00:00
 property-aggregates|*-*-* 23:30:00
 property-aggregate-check|Sun *-*-* 01:00:00
 content-score-daily|*-*-* 04:00:00

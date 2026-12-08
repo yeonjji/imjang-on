@@ -42,6 +42,12 @@ describe('loadPharmacyHours', () => {
     expect(r).toMatchObject({ matched: 0, duplicate: 1 });
     expect(await prisma.pharmacyNemcHours.findUnique({ where: { pharmacyId: b } })).toBeNull();
   });
+  it('리뷰 I1: 완주라도 매칭이 기준(minMatched)보다 적으면 지우지 않는다', async () => {
+    await loadPharmacyHours([n('UT가나약국', 'UT도 UT시 가나로 1')], { complete: false, fetchedAt: new Date() });
+    const r = await loadPharmacyHours([n('UT다라약국', 'UT도 UT시 다라로 2')], { complete: true, fetchedAt: new Date(), minMatched: 2 });
+    expect(r.deleted).toBe(0);
+    expect(await prisma.pharmacyNemcHours.findUnique({ where: { pharmacyId: a } })).not.toBeNull();
+  });
   it('완주면 이번에 못 본 행을 지운다', async () => {
     const r = await loadPharmacyHours([n('UT다라약국', 'UT도 UT시 다라로 2')], { complete: true, fetchedAt: new Date() });
     expect(r.deleted).toBeGreaterThanOrEqual(1);

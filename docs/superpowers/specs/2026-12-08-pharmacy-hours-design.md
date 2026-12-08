@@ -35,7 +35,7 @@
 - **매칭:** 병원 `buildMatcher`(lib/hospital/nemc-match.ts) 그대로 — 이름+도로명 주소, 안 되면 이름+전화, 1:1일 때만. 우리 약국 하나를 두 기관이 잡으면 둘 다 버림. 실측(2026-12-08): 우리 25,760곳 중 24,354곳(94.5%), 두 기관 충돌 55곳.
 - 저장: 새 `PharmacyNemcHours`(`HospitalNemcHours`와 같은 모양: `pharmacyId` PK, `hpid`, open/close × Mon~Sun·Hol, `note`, `fetchedAt`, `onDelete: Cascade`). 원천값은 그대로 저장하고(잘못된 값 포함) 유효성은 화면에서 판정.
 - 삭제: **완주(받은 수 ≥ totalCount > 0)일 때만** 이번에 못 본 행을 지운다(병원 리뷰 I2 교훈 — 빈 중간 페이지를 완주로 보면 대량 삭제).
-- 실행: 새 잡 `pharmacy-nemc`, 타이머 **토 21:00 UTC**(일 06:00 KST — 병원 19:00·실거래 19:00과 겹치지 않게). 타이머는 `install-timers.sh`의 JOBS와 하드코딩 start 목록 둘 다에 추가하되, **운영 설치는 이 타이머만 수동으로**(스크립트 전체 실행 금지 — 다른 보류 타이머를 켤 수 있음, 2026-12-07 교훈).
+- 실행: 새 잡 `pharmacy-nemc`, 타이머 **토 23:00 UTC**(일 08:00 KST — 병원·실거래 19:00, 매일 21:00 building-register(100분)와 겹치지 않게, 23:30 property-aggregates 전에 끝남. 리뷰에서 21:00 충돌 발견해 변경). 타이머는 `install-timers.sh`의 JOBS와 하드코딩 start 목록 둘 다에 추가하되, **운영 설치는 이 타이머만 수동으로**(스크립트 전체 실행 금지 — 다른 보류 타이머를 켤 수 있음, 2026-12-07 교훈).
 - 실패: 저장 0행이거나 매칭률 < 80%면 exit 1.
 
 ## 3. 목록 정렬 점수
