@@ -31,9 +31,9 @@ export function Pagination({
   return (
     <nav className="py-3" aria-label="페이지네이션">
       {/* 위치 캡션 (중앙) */}
-      <p className="mb-3 text-center text-xs text-[var(--color-muted)]">
+      <p className="mb-3 text-center text-xs text-muted">
         {totalItems.toLocaleString('ko-KR')}건 중{' '}
-        <span className="font-semibold text-[var(--color-blue-dark)]">
+        <span className="font-semibold text-ink">
           {start.toLocaleString('ko-KR')}–{end.toLocaleString('ko-KR')}
         </span>{' '}
         표시중
@@ -66,10 +66,10 @@ export function Pagination({
             disabled={disabled}
             aria-current={p === current ? 'page' : undefined}
             className={cn(
-              'h-11 min-w-[44px] rounded-xl px-2 text-sm font-bold',
+              'h-11 min-w-[44px] rounded-chip px-2 text-sm font-bold',
               p === current
-                ? 'bg-[var(--color-blue)] text-white'
-                : 'text-[var(--color-muted)] hover:bg-[var(--color-soft)]',
+                ? 'bg-brand-soft text-brand-strong shadow-[inset_0_0_0_1px_#C3D3F7]'
+                : 'bg-fill text-ink-sub hover:text-ink',
             )}
           >
             {p}
@@ -85,7 +85,7 @@ export function Pagination({
         </StepBtn>
 
         {(pager.next10 != null || pager.last != null) && (
-          <span className="mx-1 h-6 w-px bg-[var(--color-line)]" aria-hidden />
+          <span className="mx-1 h-6 w-px bg-line" aria-hidden />
         )}
         {pager.next10 != null && (
           <JumpBtn label="10페이지 앞으로" onClick={() => onChange(pager.next10!)} disabled={disabled}>
@@ -118,7 +118,7 @@ function StepBtn({
       aria-label={label}
       onClick={onClick}
       disabled={disabled}
-      className="flex h-11 items-center gap-1 rounded-xl border border-[var(--color-blue)] px-4 text-sm font-bold text-[var(--color-blue)] hover:bg-[var(--color-soft)] disabled:border-[var(--color-line)] disabled:text-[var(--color-muted)] disabled:opacity-50"
+      className="flex h-11 items-center gap-1 rounded-field border border-brand px-4 text-sm font-bold text-brand hover:bg-brand-soft disabled:border-line disabled:text-muted disabled:opacity-50"
     >
       {children}
     </button>
@@ -141,7 +141,7 @@ function JumpBtn({
       aria-label={label}
       onClick={onClick}
       disabled={disabled}
-      className="h-11 rounded-xl border border-[var(--color-line)] bg-[var(--color-soft)] px-3 text-xs font-semibold text-[var(--color-muted)] hover:bg-white disabled:opacity-50"
+      className="h-11 rounded-field border border-line bg-fill px-3 text-xs font-semibold text-muted hover:bg-surface disabled:opacity-50"
     >
       {children}
     </button>
@@ -175,7 +175,7 @@ function MobilePager({
         aria-label="이전 페이지"
         onClick={() => onChange(current - 1)}
         disabled={disabled || current === 1}
-        className="flex h-11 items-center gap-1 rounded-xl border border-[var(--color-blue)] px-4 text-sm font-bold text-[var(--color-blue)] disabled:border-[var(--color-line)] disabled:text-[var(--color-muted)] disabled:opacity-50"
+        className="flex h-11 items-center gap-1 rounded-field border border-brand px-4 text-sm font-bold text-brand disabled:border-line disabled:text-muted disabled:opacity-50"
       >
         <ChevronLeft size={16} /> 이전
       </button>
@@ -192,11 +192,11 @@ function MobilePager({
             onKeyDown={(e) => e.key === 'Enter' && submit()}
             placeholder={String(current)}
             aria-label="페이지 번호 입력"
-            className="h-9 w-16 rounded-lg border border-[var(--color-line)] px-2 text-center text-sm"
+            className="h-9 w-16 rounded-field border border-line px-2 text-center text-sm"
           />
           <button
             onClick={submit}
-            className="h-9 rounded-lg bg-[var(--color-blue)] px-3 text-sm font-bold text-white"
+            className="h-9 rounded-field bg-brand px-3 text-sm font-bold text-white"
           >
             이동
           </button>
@@ -205,7 +205,7 @@ function MobilePager({
         <button
           onClick={() => setOpen(true)}
           aria-label="페이지 이동"
-          className="flex h-11 items-center text-sm font-bold text-[var(--color-blue-dark)]"
+          className="flex h-11 items-center text-sm font-bold text-ink"
         >
           {current.toLocaleString('ko-KR')} / {totalPages.toLocaleString('ko-KR')}
         </button>
@@ -215,7 +215,7 @@ function MobilePager({
         aria-label="다음 페이지"
         onClick={() => onChange(current + 1)}
         disabled={disabled || current === totalPages}
-        className="flex h-11 items-center gap-1 rounded-xl border border-[var(--color-blue)] px-4 text-sm font-bold text-[var(--color-blue)] disabled:border-[var(--color-line)] disabled:text-[var(--color-muted)] disabled:opacity-50"
+        className="flex h-11 items-center gap-1 rounded-field border border-brand px-4 text-sm font-bold text-brand disabled:border-line disabled:text-muted disabled:opacity-50"
       >
         다음 <ChevronRight size={16} />
       </button>
