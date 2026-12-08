@@ -83,3 +83,9 @@ describe('학교알리미 출처', () => {
     });
   });
 });
+
+describe('국립중앙의료원 약국 출처', () => {
+  it('약국 영업시간 출처가 레지스트리에 있다', () => {
+    expect(DATA_SOURCES['nemc-pharmacy' as DataSourceId]).toMatchObject({ provider: '국립중앙의료원', category: '의료' });
+  });
+});

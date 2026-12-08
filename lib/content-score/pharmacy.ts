@@ -1,4 +1,4 @@
-// 약국 상세 내용 점수(최대 9) — 설계 §3.3
+// 약국 상세 내용 점수(최대 10) — 설계 §3.3
 import { buildPharmacyInfoRows } from '@/lib/pharmacy/utils';
 import { pharmacyYears } from '@/lib/pharmacy/context';
 import { type Breakdown, tier, nearbyPoints } from './core';
@@ -6,6 +6,8 @@ import { type Breakdown, tier, nearbyPoints } from './core';
 export interface PharmacyScoreInput {
   typeName: string | null; openedAt: Date | null; tel: string | null; zipcode: string | null;
   sido: string | null; sigungu: string | null; eupmyeondong: string | null; hasLocation: boolean;
+  /** 요일별 영업시간 카드가 보이는지(pharmacyHoursRows 행 ≥ 1) */
+  hasHours: boolean;
 }
 
 export function ownPharmacy(p: PharmacyScoreInput, nowYear: number): Breakdown {
@@ -13,6 +15,7 @@ export function ownPharmacy(p: PharmacyScoreInput, nowYear: number): Breakdown {
     depth: tier(buildPharmacyInfoRows(p).length, [3, 4]),
     years: pharmacyYears(p.openedAt, nowYear) !== null ? 2 : 0,
     map: p.hasLocation ? 1 : 0,
+    hours: p.hasHours ? 1 : 0,
   };
 }
 

@@ -7,6 +7,7 @@ export type DataSourceId =
   | 'lh-presub'
   | 'hira'
   | 'nemc'
+  | 'nemc-pharmacy'
   | 'neis'
   | 'childcare'
   | 'kepco-ev'
@@ -80,6 +81,13 @@ export const DATA_SOURCES: Record<DataSourceId, DataSource> = {
     provider: '국립중앙의료원',
     dataset: '전국 병·의원 찾기',
     url: 'https://www.data.go.kr/data/15000736/openapi.do',
+    category: '의료',
+  },
+  'nemc-pharmacy': {
+    id: 'nemc-pharmacy',
+    provider: '국립중앙의료원',
+    dataset: '전국 약국 정보 조회 서비스',
+    url: 'https://www.data.go.kr/data/15000576/openapi.do',
     category: '의료',
   },
   neis: {
