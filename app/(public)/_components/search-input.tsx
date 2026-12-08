@@ -53,7 +53,7 @@ export function SearchInput() {
             }
           }}
           placeholder="단지/지역명 검색"
-          className="pl-8"
+          className="bg-fill pl-8"
         />
       </div>
       {open && results && (results.properties.length > 0 || results.regions.length > 0) && (

@@ -41,7 +41,7 @@ export default function AboutPage() {
         임장ON은 <strong className="font-semibold text-[var(--color-blue-dark)]">{EDITORIAL.name}</strong>
         ({EDITORIAL.role}) 1인이 운영합니다. 회원가입·결제 기능은 제공하지 않습니다.
         문의는{' '}
-        <a href={`mailto:${EDITORIAL.email}`} className="underline hover:text-[var(--color-blue-dark)]">
+        <a href={`mailto:${EDITORIAL.email}`} className="underline hover:text-brand">
           {EDITORIAL.email}
         </a>
         으로 받습니다.

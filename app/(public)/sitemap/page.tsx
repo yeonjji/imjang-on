@@ -62,7 +62,7 @@ export default function SitemapPage() {
             <ul className="mt-3 space-y-2">
               {group.links.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="underline hover:text-[var(--color-blue-dark)]">
+                  <Link href={l.href} className="underline hover:text-brand">
                     {l.label}
                   </Link>
                 </li>
@@ -76,7 +76,7 @@ export default function SitemapPage() {
           <div className="mt-3 space-y-4">
             {LIFE_GROUPS.map((g) => (
               <div key={g.slug}>
-                <Link href={g.items[0].href} className="font-semibold underline hover:text-[var(--color-blue-dark)]">
+                <Link href={g.items[0].href} className="font-semibold underline hover:text-brand">
                   {g.label}
                 </Link>
                 <ul className="mt-2 space-y-2 pl-4">
@@ -84,7 +84,7 @@ export default function SitemapPage() {
                     .filter((item) => item.live)
                     .map((item) => (
                       <li key={item.href}>
-                        <Link href={item.href} className="underline hover:text-[var(--color-blue-dark)]">
+                        <Link href={item.href} className="underline hover:text-brand">
                           {item.label}
                         </Link>
                       </li>

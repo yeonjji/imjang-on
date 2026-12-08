@@ -103,7 +103,7 @@ export function ComplexInfoSection({
                 <div
                   key={b.label}
                   style={{ width: `${b.pct}%` }}
-                  className={i % 2 === 0 ? 'bg-[var(--color-blue)]' : 'bg-[var(--color-blue-dark)]'}
+                  className={i % 2 === 0 ? 'bg-brand' : 'bg-brand-strong'}
                 />
               ))}
           </div>

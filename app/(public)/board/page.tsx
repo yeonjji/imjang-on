@@ -109,7 +109,7 @@ export default async function BoardListPage({ searchParams }: Props) {
               아직 게시된 글이 없습니다.
             </div>
           ) : (
-            <div className="overflow-hidden border-t-2 border-[var(--color-blue-dark)] bg-white">
+            <div className="overflow-hidden border-t-2 border-brand bg-white">
               <table className="w-full table-fixed">
                 <caption className="sr-only">임장ON 브리핑 목록</caption>
                 <thead>

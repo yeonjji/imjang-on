@@ -62,7 +62,7 @@ export function MobileFilterSheet({ sidoList }: Props) {
           setPendingParams(new URLSearchParams(searchParams.toString()));
           setOpen(true);
         }}
-        className="flex items-center gap-1.5 rounded-xl bg-[var(--color-blue-dark)] px-4 py-2 text-sm font-semibold text-white"
+        className="flex items-center gap-1.5 rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-white"
       >
         필터
         {activeCount > 0 && (

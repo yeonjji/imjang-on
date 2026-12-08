@@ -29,7 +29,7 @@ export function HospitalTabs({ hospital, hours }: Props) {
             className={`-mb-px border-b-2 px-4 py-2.5 text-sm font-semibold transition ${
               active === t.key
                 ? 'border-[var(--color-blue)] text-[var(--color-blue)]'
-                : 'border-transparent text-[var(--color-muted)] hover:text-[var(--color-blue-dark)]'
+                : 'border-transparent text-[var(--color-muted)] hover:text-brand'
             }`}
           >
             {t.label}

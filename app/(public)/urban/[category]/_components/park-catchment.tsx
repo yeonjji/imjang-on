@@ -44,7 +44,7 @@ export function ParkCatchment({ park, snap }: { park: ParkLike; snap: ParkCatchS
                 </p>
                 <div data-range aria-hidden="true" className="relative mt-1 h-[22px]">
                   <span className="absolute inset-x-0 top-[9px] h-1 rounded bg-[var(--color-line)]" />
-                  <span className="absolute top-1 h-3.5 w-0.5 -translate-x-px bg-[var(--color-blue-dark)]" style={{ left: `${logPos(b.dist.median, b.dist)}%` }} />
+                  <span className="absolute top-1 h-3.5 w-0.5 -translate-x-px bg-brand" style={{ left: `${logPos(b.dist.median, b.dist)}%` }} />
                   <span className="absolute top-1 h-3.5 w-3.5 -translate-x-[7px] rounded-full border-2 border-[var(--color-card)] bg-[var(--color-blue)]" style={{ left: `${logPos(b.area, b.dist)}%` }} />
                 </div>
                 <div className="flex justify-between text-xs tabular-nums text-[var(--color-muted-on-soft)]">

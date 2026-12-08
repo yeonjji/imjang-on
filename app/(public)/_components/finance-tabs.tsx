@@ -23,7 +23,7 @@ export function FinanceTabs({ currentHref }: Props) {
           const base = '-mb-px py-3 text-sm whitespace-nowrap';
           const cls = active
             ? `${base} border-b-2 border-[var(--color-blue)] text-[var(--color-blue-dark)] font-extrabold`
-            : `${base} border-b-2 border-transparent text-[var(--color-muted)] font-semibold hover:text-[var(--color-blue-dark)]`;
+            : `${base} border-b-2 border-transparent text-[var(--color-muted)] font-semibold hover:text-brand`;
           if (active) {
             return (
               <span key={item.href} aria-current="page" className={cls}>

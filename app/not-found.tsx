@@ -25,7 +25,7 @@ export default function NotFound() {
       actions={
         <Link
           href="/"
-          className="inline-flex items-center justify-center gap-1.5 rounded-field bg-[var(--color-blue)] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[var(--color-blue-dark)]"
+          className="inline-flex items-center justify-center gap-1.5 rounded-field bg-[var(--color-blue)] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-brand-strong"
         >
           홈으로
         </Link>

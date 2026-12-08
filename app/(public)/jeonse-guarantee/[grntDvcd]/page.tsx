@@ -220,7 +220,7 @@ export default async function JeonseGuaranteeDetailPage({ params }: { params: Pr
                 href={product.guidUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block rounded-field bg-[var(--color-blue)] px-4 py-3 text-center text-sm font-bold text-white transition hover:bg-[var(--color-blue-dark)]"
+                className="block rounded-field bg-[var(--color-blue)] px-4 py-3 text-center text-sm font-bold text-white transition hover:bg-brand-strong"
               >
                 HF에서 신청·자세히 보기 ↗
               </a>
