@@ -21,7 +21,7 @@ export function HomePurposeCards() {
           <Link
             key={title}
             href={href}
-            className="flex flex-col gap-2 rounded-[22px] border border-[var(--color-line)] bg-white p-4 shadow-[var(--shadow-soft)] transition-colors hover:border-[var(--color-blue)] md:p-5"
+            className="flex flex-col gap-2 rounded-card border border-[var(--color-line)] bg-white p-4 transition-colors hover:border-[var(--color-blue)] md:p-5"
           >
             <span aria-hidden="true" className="grid h-10 w-10 place-items-center rounded-xl bg-[var(--color-soft)] text-[var(--color-blue)]">
               <Icon size={20} />

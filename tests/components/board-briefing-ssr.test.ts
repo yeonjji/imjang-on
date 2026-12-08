@@ -39,16 +39,16 @@ describe('BoardBriefingView SSR', () => {
     expect(html).not.toContain('최신 부동산·청약·금융 소식');
   });
 
-  it('섹션 전체를 Card(흰 배경 + shadow-soft)로 감싼다', () => {
+  it('섹션 전체를 Card(흰 배경 + line 테두리)로 감싼다', () => {
     const html = renderToStaticMarkup(createElement(BoardBriefingView, { posts }));
-    expect(html).toMatch(/^<div class="[^"]*bg-\[var\(--color-card\)\]/);
-    expect(html).toMatch(/^<div class="[^"]*shadow-\[var\(--shadow-soft\)\]/);
+    expect(html).toMatch(/^<div class="[^"]*bg-surface/);
+    expect(html).toMatch(/^<div class="[^"]*border-line/);
   });
 
   it('타일은 연한 배경, 카테고리 배지는 흰 배경으로 대비를 유지한다', () => {
     const html = renderToStaticMarkup(createElement(BoardBriefingView, { posts }));
     expect(html).toContain('bg-[var(--color-soft)]');
-    expect(html).toContain('rounded-full bg-white');
+    expect(html).toContain('rounded-tag bg-white');
   });
 
   it('글이 없으면 아무것도 렌더하지 않는다', () => {

@@ -51,7 +51,7 @@ export function HospitalCareEnv({ hospital, snap, nowYear }: { hospital: Hospita
                 </div>
                 <ul className="mt-1 flex flex-wrap gap-2">
                   {chips.map(([name, on, share]) => (
-                    <li key={name} className={`rounded-full border border-[var(--color-line)] bg-[var(--color-card)] px-3 py-1 text-sm ${on ? 'font-semibold text-[var(--color-blue-dark)]' : 'text-[var(--color-muted-on-soft)]'}`}>
+                    <li key={name} className={`rounded-tag border border-[var(--color-line)] bg-[var(--color-card)] px-3 py-1 text-sm ${on ? 'font-semibold text-[var(--color-blue-dark)]' : 'text-[var(--color-muted-on-soft)]'}`}>
                       {`${name} ${on ? '진료' : '없음'}`}
                       <span className="ml-1.5 font-normal tabular-nums text-[var(--color-muted-on-soft)]">{`시간 공개 ${b.dist.n}곳 중 ${pct(share)}`}</span>
                     </li>
@@ -73,7 +73,7 @@ export function HospitalCareEnv({ hospital, snap, nowYear }: { hospital: Hospita
                 </p>
                 <div data-range aria-hidden="true" className="relative mt-1 h-[22px]">
                   <span className="absolute inset-x-0 top-[9px] h-1 rounded bg-[var(--color-line)]" />
-                  <span className="absolute top-1 h-3.5 w-0.5 -translate-x-px bg-[var(--color-blue-dark)]" style={{ left: `${pos(b.dist.median, b.dist.min, b.dist.max)}%` }} />
+                  <span className="absolute top-1 h-3.5 w-0.5 -translate-x-px bg-ink" style={{ left: `${pos(b.dist.median, b.dist.min, b.dist.max)}%` }} />
                   <span className="absolute top-1 h-3.5 w-3.5 -translate-x-[7px] rounded-full border-2 border-[var(--color-card)] bg-[var(--color-blue)]" style={{ left: `${pos(b.years, b.dist.min, b.dist.max)}%` }} />
                 </div>
                 <div className="flex justify-between text-xs tabular-nums text-[var(--color-muted-on-soft)]">
@@ -87,7 +87,7 @@ export function HospitalCareEnv({ hospital, snap, nowYear }: { hospital: Hospita
               <p className="text-xs font-bold text-[var(--color-text)]">같은 그룹에서 드문 장비</p>
               <ul className="flex flex-wrap gap-2">
                 {b.rare.map((x) => (
-                  <li key={x.name} className="rounded-full border border-[var(--color-line)] bg-[var(--color-card)] px-3 py-1 text-sm font-semibold text-[var(--color-blue-dark)]">
+                  <li key={x.name} className="rounded-tag border border-[var(--color-line)] bg-[var(--color-card)] px-3 py-1 text-sm font-semibold text-[var(--color-blue-dark)]">
                     {x.name}
                     <span className="ml-1.5 font-normal tabular-nums text-[var(--color-muted-on-soft)]">{`${b.n}곳 중 ${x.count}곳 보유`}</span>
                   </li>

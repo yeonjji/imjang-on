@@ -43,7 +43,7 @@ export default async function SchoolListPage({ searchParams }: Props) {
         <span className="font-semibold text-[var(--color-blue-dark)]">학교찾기</span>
       </nav>
 
-      <div className="mb-6 rounded-[22px] border border-[var(--color-line)] bg-white p-5 shadow-[var(--shadow-soft)] md:p-7">
+      <div className="mb-6 rounded-card border border-[var(--color-line)] bg-white p-5 md:p-7">
         <p className="mb-1 text-xs font-bold text-[var(--color-blue)]">생활편의 · 학교찾기</p>
         <h1 className="text-2xl font-black tracking-tight text-[var(--color-blue-dark)] md:text-3xl">학교찾기</h1>
         <p className="mt-2 text-sm text-[var(--color-muted)]">지역·학교급으로 좁혀보세요. 학교를 누르면 주변 아파트 실거래가까지 확인할 수 있어요.</p>
@@ -61,22 +61,22 @@ export default async function SchoolListPage({ searchParams }: Props) {
 
       <div className="flex items-start gap-6">
         <aside className="sticky top-[88px] hidden w-[280px] shrink-0 md:block">
-          <div className="rounded-[22px] border border-[var(--color-line)] bg-white p-5 shadow-[var(--shadow-soft)]">
+          <div className="rounded-card border border-[var(--color-line)] bg-white p-5">
             <Suspense fallback={<div className="h-80 animate-pulse rounded-xl bg-[var(--color-soft)]" />}>
               <SchoolFilterPanel basePath={basePath} sidoList={sidoList} />
             </Suspense>
           </div>
           {/* 광고 영역 (AdSense 미연동 — 연동 후 활성화)
-          <div className="mt-4 rounded-[22px] border border-dashed border-[#93c5fd] bg-white/65 p-5 text-center text-xs text-[var(--color-muted)]">광고 영역</div>
+          <div className="mt-4 rounded-card border border-dashed border-[#93c5fd] bg-white/65 p-5 text-center text-xs text-[var(--color-muted)]">광고 영역</div>
           */}
         </aside>
 
         <main className="min-w-0 flex-1">
-          <div className="mb-4 rounded-[22px] border border-[var(--color-line)] bg-white px-5 py-3 shadow-[var(--shadow-soft)]">
+          <div className="mb-4 rounded-card border border-[var(--color-line)] bg-white px-5 py-3">
             <p className="text-base font-bold text-[var(--color-blue-dark)]"><span className="text-[var(--color-blue)]">{total.toLocaleString('ko-KR')}</span>개 학교</p>
           </div>
           {rows.length === 0 ? (
-            <div className="rounded-[22px] border border-[var(--color-line)] bg-white p-12 text-center text-[var(--color-muted)]">조건에 맞는 학교가 없습니다.</div>
+            <div className="rounded-card border border-[var(--color-line)] bg-white p-12 text-center text-[var(--color-muted)]">조건에 맞는 학교가 없습니다.</div>
           ) : (
             <div className="flex flex-col gap-3">
               {rows.map((s) => <SchoolCard key={String(s.id)} school={s} />)}

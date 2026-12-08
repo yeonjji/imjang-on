@@ -63,7 +63,7 @@ export default async function GuideDetailPage({ params }: Params) {
           ]),
         ]}
       />
-      <span className="inline-block rounded-full bg-[var(--color-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--color-blue)]">
+      <span className="inline-block rounded-tag bg-[var(--color-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--color-blue)]">
         {guideCategoryLabel(guide.category)}
       </span>
       <h1 className="mt-3 text-2xl font-black tracking-tight text-[var(--color-blue-dark)] md:text-3xl">

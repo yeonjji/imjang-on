@@ -77,13 +77,13 @@ export default async function BoardDetailPage({ params }: Params) {
           ]),
         ]}
       />
-      <div className="mb-6 rounded-[22px] border border-[var(--color-line)] bg-[var(--color-soft)] px-5 py-4">
+      <div className="mb-6 rounded-card border border-[var(--color-line)] bg-[var(--color-soft)] px-5 py-4">
         <p className="text-sm font-black tracking-tight text-[var(--color-blue)]">임장ON 브리핑</p>
         <p className="mt-1 text-xs font-bold text-[var(--color-muted)]">
           {categoryLabel(post.category)} · {canonicalizeSourceName(post.sourceName)}
         </p>
       </div>
-      <span className="inline-block rounded-full bg-[var(--color-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--color-blue)]">
+      <span className="inline-block rounded-tag bg-[var(--color-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--color-blue)]">
         {categoryLabel(post.category)}
       </span>
       <h1 className="mt-3 text-2xl font-black tracking-tight text-[var(--color-blue-dark)] md:text-3xl">

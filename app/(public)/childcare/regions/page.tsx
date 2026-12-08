@@ -42,7 +42,7 @@ export default async function ChildcareRegionsPage() {
                 <Link
                   key={it.sigunguCode}
                   href={`/childcare/${it.sigunguCode}`}
-                  className="flex items-center justify-between rounded-xl border border-[var(--color-line)] bg-white px-4 py-3 text-sm shadow-[var(--shadow-soft)] hover:border-[var(--color-sky)]"
+                  className="flex items-center justify-between rounded-xl border border-[var(--color-line)] bg-white px-4 py-3 text-sm hover:border-[var(--color-sky)]"
                 >
                   <span className="font-semibold text-[var(--color-blue-dark)]">{it.sigungu}</span>
                   <span className="text-xs text-[var(--color-muted)]">

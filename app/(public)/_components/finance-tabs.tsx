@@ -15,15 +15,15 @@ export function FinanceTabs({ currentHref }: Props) {
   return (
     <div
       data-testid="finance-tabs"
-      className="mb-4 rounded-[22px] border border-[var(--color-line)] bg-white px-4 shadow-[var(--shadow-soft)]"
+      className="mb-4 rounded-card border border-[var(--color-line)] bg-white px-4"
     >
       <nav aria-label="금융정보 카테고리" className="flex gap-6 overflow-x-auto overflow-y-hidden">
         {FINANCE_ITEMS.map((item) => {
           const active = item.href === currentHref;
           const base = '-mb-px py-3 text-sm whitespace-nowrap';
           const cls = active
-            ? `${base} border-b-2 border-[var(--color-blue)] text-[var(--color-blue-dark)] font-extrabold`
-            : `${base} border-b-2 border-transparent text-[var(--color-muted)] font-semibold hover:text-[var(--color-blue-dark)]`;
+            ? `${base} border-b-2 border-[var(--color-blue)] text-brand font-extrabold`
+            : `${base} border-b-2 border-transparent text-[var(--color-muted)] font-semibold hover:text-brand`;
           if (active) {
             return (
               <span key={item.href} aria-current="page" className={cls}>

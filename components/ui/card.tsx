@@ -5,7 +5,7 @@ export function Card({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return (
     <div
       className={cn(
-        'rounded-[var(--radius-card)] bg-[var(--color-card)] shadow-[var(--shadow-soft)] p-6',
+        'rounded-card border border-line bg-surface p-6',
         className,
       )}
       {...props}
@@ -20,7 +20,7 @@ export function CardHeader({ className, ...props }: HTMLAttributes<HTMLDivElemen
 export function CardTitle({ className, ...props }: HTMLAttributes<HTMLHeadingElement>) {
   return (
     <h3
-      className={cn('text-lg font-bold text-[var(--color-blue-dark)]', className)}
+      className={cn('text-lg font-bold text-ink', className)}
       {...props}
     />
   );

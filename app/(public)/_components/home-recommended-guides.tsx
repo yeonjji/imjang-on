@@ -19,9 +19,9 @@ export function HomeRecommendedGuides({ guides }: { guides: HomeGuideCard[] }) {
           <Link
             key={g.slug}
             href={`/guide/${g.slug}`}
-            className="flex flex-col gap-1.5 rounded-[22px] border border-[var(--color-line)] bg-white p-5 shadow-[var(--shadow-soft)] transition-colors hover:border-[var(--color-blue)]"
+            className="flex flex-col gap-1.5 rounded-card border border-[var(--color-line)] bg-white p-5 transition-colors hover:border-[var(--color-blue)]"
           >
-            <span className="self-start rounded-full bg-[var(--color-sky-soft)] px-2.5 py-px text-sm font-extrabold text-[var(--color-blue-dark)]">{g.label}</span>
+            <span className="self-start rounded-tag bg-[var(--color-sky-soft)] px-2.5 py-px text-sm font-extrabold text-[var(--color-blue-dark)]">{g.label}</span>
             <strong className="text-base leading-snug text-[var(--color-blue-dark)]">{g.title}</strong>
             <span className="line-clamp-3 text-sm text-[var(--color-muted-on-soft)]">{g.summary}</span>
             <span className="mt-auto pt-1 text-sm font-extrabold text-[var(--color-blue)]">읽어 보기 →</span>

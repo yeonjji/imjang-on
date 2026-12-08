@@ -23,7 +23,7 @@ function DayCell({ day, perDay }: { day: WeekModelDay; perDay: number }) {
         <strong className="text-sm font-black text-[var(--color-blue-dark)]">{day.weekday}</strong>
         <span className="text-xs font-medium text-[var(--color-muted)]">{day.md}</span>
         {day.isToday && (
-          <span className="mt-1 inline-block rounded-full bg-[var(--color-blue-dark)] px-1.5 py-0.5 text-[10px] font-black leading-none text-white md:ml-auto md:mt-0">
+          <span className="mt-1 inline-block rounded-tag bg-brand px-1.5 py-0.5 text-[10px] font-black leading-none text-white md:ml-auto md:mt-0">
             TODAY
           </span>
         )}

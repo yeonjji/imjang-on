@@ -17,7 +17,7 @@ export function ParkFacilities({ item }: { item: UrbanItem<ParkRaw> }) {
               {g.items.map((it) => (
                 <li
                   key={it}
-                  className="rounded-full border border-[var(--color-line)] bg-[var(--color-card)] px-3 py-1.5 text-sm font-semibold text-[var(--color-blue-dark)]"
+                  className="rounded-tag border border-[var(--color-line)] bg-[var(--color-card)] px-3 py-1.5 text-sm font-semibold text-[var(--color-blue-dark)]"
                 >{it}</li>
               ))}
             </ul>

@@ -32,7 +32,7 @@ export default function DataSourcePage() {
                       href={s.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="underline hover:text-[var(--color-blue-dark)]"
+                      className="underline hover:text-brand"
                     >
                       {s.dataset}
                     </a>

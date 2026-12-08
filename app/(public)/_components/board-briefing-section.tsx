@@ -49,7 +49,7 @@ export function BoardBriefingView({
             href={boardPath(p.id)}
             className="flex flex-col rounded-[16px] border border-[var(--color-line)] bg-[var(--color-soft)] p-4 transition hover:border-[var(--color-blue)] hover:bg-[var(--color-sky-soft)]"
           >
-            <span className="inline-block w-fit rounded-full bg-white px-2.5 py-0.5 text-xs font-bold text-[var(--color-blue)]">
+            <span className="inline-block w-fit rounded-tag bg-white px-2.5 py-0.5 text-xs font-bold text-[var(--color-blue)]">
               {categoryLabel(p.category)}
             </span>
             <h3 className="mt-2.5 line-clamp-2 text-[15px] font-black leading-snug tracking-tight text-[var(--color-blue-dark)]">

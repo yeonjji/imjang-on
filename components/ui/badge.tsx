@@ -1,25 +1,40 @@
 import { cn } from '@/lib/cn';
 import type { HTMLAttributes } from 'react';
 
-type Tone = 'blue' | 'green' | 'orange' | 'red' | 'gray';
+type Tone =
+  | 'blue' | 'green' | 'orange' | 'red' | 'gray'
+  | 'deal-sale' | 'deal-jeonse' | 'deal-monthly'
+  | 'neutral' | 'brand'
+  | 'sub-today' | 'sub-d1' | 'sub-open' | 'sub-start' | 'sub-upcoming' | 'sub-closed';
 
 export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
   tone?: Tone;
 }
 
 const toneClasses: Record<Tone, string> = {
-  blue: 'bg-[var(--color-sky-soft)] text-[var(--color-blue-dark)]',
-  green: 'bg-emerald-50 text-emerald-700',
-  orange: 'bg-orange-50 text-orange-700',
-  red: 'bg-red-50 text-red-700',
-  gray: 'bg-slate-100 text-slate-700',
+  blue: 'bg-brand-soft text-brand-strong',
+  green: 'bg-deal-jeonse-bg text-deal-jeonse',
+  orange: 'bg-deal-monthly-bg text-deal-monthly',
+  red: 'bg-sub-today-bg text-sub-today',
+  gray: 'bg-fill text-ink-sub',
+  'deal-sale': 'bg-deal-sale-bg text-deal-sale',
+  'deal-jeonse': 'bg-deal-jeonse-bg text-deal-jeonse',
+  'deal-monthly': 'bg-deal-monthly-bg text-deal-monthly',
+  neutral: 'bg-fill text-ink-sub',
+  brand: 'bg-brand-soft text-brand-strong',
+  'sub-today': 'bg-sub-today-bg text-sub-today',
+  'sub-d1': 'bg-sub-d1-bg text-sub-d1',
+  'sub-open': 'bg-sub-open-bg text-sub-open',
+  'sub-start': 'bg-sub-start-bg text-sub-start',
+  'sub-upcoming': 'bg-sub-upcoming-bg text-sub-upcoming',
+  'sub-closed': 'bg-sub-closed-bg text-sub-closed',
 };
 
 export function Badge({ className, tone = 'gray', ...props }: BadgeProps) {
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-bold',
+        'inline-flex items-center gap-1 rounded-tag px-2 py-0.5 text-xs font-bold',
         toneClasses[tone],
         className,
       )}
@@ -29,7 +44,7 @@ export function Badge({ className, tone = 'gray', ...props }: BadgeProps) {
 }
 
 export function dealTypeTone(dealType: 'SALE' | 'JEONSE' | 'WOLSE'): Tone {
-  return dealType === 'SALE' ? 'blue' : dealType === 'JEONSE' ? 'green' : 'orange';
+  return dealType === 'SALE' ? 'deal-sale' : dealType === 'JEONSE' ? 'deal-jeonse' : 'deal-monthly';
 }
 
 export function dealTypeLabel(dealType: 'SALE' | 'JEONSE' | 'WOLSE'): string {

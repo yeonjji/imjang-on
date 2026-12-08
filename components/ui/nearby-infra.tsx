@@ -36,7 +36,7 @@ export function NearbyInfra({ categories }: { categories: InfraCategory[] }) {
           {categories.map((c) => (
             <span
               key={c.key}
-              className="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-[var(--color-line)] bg-[var(--color-soft)] px-3 py-1.5 text-xs font-bold text-[var(--color-blue-dark)]"
+              className="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-tag border border-[var(--color-line)] bg-[var(--color-soft)] px-3 py-1.5 text-xs font-bold text-[var(--color-blue-dark)]"
             >
               <span>{c.icon}</span>
               {c.label}
@@ -75,7 +75,7 @@ function InfraRow({ item: it }: { item: InfraItem }) {
         {it.sub && <p className="truncate text-xs text-[var(--color-muted)]">{it.sub}</p>}
       </div>
       <div className="flex shrink-0 items-center gap-1">
-        <span className="rounded-full bg-[var(--color-sky-soft)] px-2 py-0.5 text-xs font-bold text-[var(--color-blue)]">
+        <span className="rounded-tag bg-[var(--color-sky-soft)] px-2 py-0.5 text-xs font-bold text-[var(--color-blue)]">
           {it.distanceMeters}m
         </span>
         {it.href && <span aria-hidden className="text-[var(--color-muted)]">›</span>}

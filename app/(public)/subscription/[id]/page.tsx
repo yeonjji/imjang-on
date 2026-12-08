@@ -159,7 +159,7 @@ export default async function SubscriptionDetailPage({ params }: Params) {
               <NearbyInfra categories={infra} />
             </>
           ) : (
-            <div className="rounded-[22px] border border-dashed border-[var(--color-line)] bg-white p-8 text-center text-sm text-[var(--color-muted)]">
+            <div className="rounded-card border border-dashed border-[var(--color-line)] bg-white p-8 text-center text-sm text-[var(--color-muted)]">
               위치 정보가 없어 주변 실거래가·편의시설 정보를 제공하지 않습니다.
             </div>
           )}

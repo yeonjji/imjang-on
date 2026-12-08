@@ -12,10 +12,10 @@ export const Chip = forwardRef<HTMLButtonElement, ChipProps>(
       type="button"
       aria-pressed={active}
       className={cn(
-        'rounded-full px-3 py-1.5 text-sm font-semibold transition',
+        'rounded-chip px-3 py-1.5 text-sm font-semibold transition',
         active
-          ? 'bg-[var(--color-blue)] text-white'
-          : 'bg-white text-[var(--color-muted)] border border-[var(--color-line)] hover:text-[var(--color-text)]',
+          ? 'bg-brand-soft text-brand-strong shadow-[inset_0_0_0_1px_#C3D3F7]'
+          : 'bg-fill text-ink-sub hover:text-ink',
         className,
       )}
       {...props}

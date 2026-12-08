@@ -33,7 +33,7 @@ export function HousingCostCalculator() {
     }));
 
   return (
-    <div className="grid grid-cols-1 gap-6 rounded-[22px] border border-[var(--color-line)] bg-white p-5 shadow-[var(--shadow-soft)] md:grid-cols-[1.1fr_0.9fr] md:p-7">
+    <div className="grid grid-cols-1 gap-6 rounded-card border border-[var(--color-line)] bg-white p-5 md:grid-cols-[1.1fr_0.9fr] md:p-7">
       <div>
         <p className="text-sm font-extrabold text-[var(--color-blue)]">만기일시상환 기준</p>
         <h3 className="mt-1.5 text-xl font-black text-[var(--color-blue-dark)]">매달 얼마를 부담하게 될까요?</h3>

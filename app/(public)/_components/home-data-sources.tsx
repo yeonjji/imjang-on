@@ -5,7 +5,7 @@ import { HOME_UPDATE_ROWS } from '@/lib/data-update-cycles';
 export function HomeDataSources() {
   return (
     <section
-      className="mt-12 grid grid-cols-1 gap-6 rounded-[22px] border border-[var(--color-line)] bg-white p-5 shadow-[var(--shadow-soft)] md:grid-cols-[0.8fr_1.2fr] md:p-6"
+      className="mt-12 grid grid-cols-1 gap-6 rounded-card border border-[var(--color-line)] bg-white p-5 md:grid-cols-[0.8fr_1.2fr] md:p-6"
       aria-labelledby="home-sources-h"
     >
       <div>

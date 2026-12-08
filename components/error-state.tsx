@@ -50,7 +50,7 @@ export function ErrorState({ code, title, description, icon, actions, links, dig
               <Link
                 key={l.href}
                 href={l.href}
-                className="inline-flex items-center justify-center rounded-full border border-[var(--color-line)] bg-white px-4 py-2 text-sm font-semibold text-[var(--color-blue-dark)] transition hover:bg-[var(--color-soft)]"
+                className="inline-flex items-center justify-center rounded-field border border-[var(--color-line)] bg-white px-4 py-2 text-sm font-semibold text-[var(--color-blue-dark)] transition hover:bg-[var(--color-soft)]"
               >
                 {l.label}
               </Link>

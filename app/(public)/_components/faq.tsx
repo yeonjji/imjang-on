@@ -19,7 +19,7 @@ export function FaqList({
         {items.map((it) => (
           <details
             key={it.q}
-            className="rounded-[var(--radius-card)] border border-[var(--color-line)] bg-white p-5 shadow-[var(--shadow-soft)]"
+            className="rounded-card border border-[var(--color-line)] bg-white p-5"
           >
             <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-base font-bold text-[var(--color-blue-dark)]">
               <span className="break-keep">{it.q}</span>

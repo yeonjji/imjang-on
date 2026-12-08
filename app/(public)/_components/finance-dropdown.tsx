@@ -41,7 +41,7 @@ export function FinanceDropdown() {
       {open && (
         <div
           aria-label="금융정보 메뉴"
-          className="absolute left-0 top-[calc(100%+14px)] z-30 flex w-[220px] flex-col gap-1 rounded-2xl border border-[var(--color-line)] bg-white p-3 shadow-[var(--shadow-soft)]"
+          className="absolute left-0 top-[calc(100%+14px)] z-30 flex w-[220px] flex-col gap-1 rounded-2xl border border-[var(--color-line)] bg-white p-3 shadow-overlay"
         >
           {FINANCE_ITEMS.map((it) => (
             <Link

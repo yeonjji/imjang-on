@@ -34,7 +34,7 @@ export function MainSourceBlock({ id, className }: MainSourceBlockProps) {
           <span className="text-xs font-bold tracking-wide text-[var(--color-muted)]">
             메인 데이터 출처
           </span>
-          <span className="rounded-full bg-[var(--color-sky-soft)] px-2 py-0.5 text-[11px] font-bold text-[var(--color-blue-dark)]">
+          <span className="rounded-tag bg-[var(--color-sky-soft)] px-2 py-0.5 text-[11px] font-bold text-[var(--color-blue-dark)]">
             공공데이터
           </span>
         </div>

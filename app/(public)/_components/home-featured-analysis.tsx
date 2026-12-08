@@ -20,7 +20,7 @@ export function HomeFeaturedAnalysis() {
         </div>
         <Link href="/guide" className="shrink-0 text-sm font-bold text-[var(--color-blue)] hover:underline">분석 가이드 전체 →</Link>
       </div>
-      <div className="grid grid-cols-1 gap-6 rounded-[22px] border border-[var(--color-line)] bg-white p-5 shadow-[var(--shadow-soft)] md:grid-cols-2 md:gap-8 md:p-7">
+      <div className="grid grid-cols-1 gap-6 rounded-card border border-[var(--color-line)] bg-white p-5 md:grid-cols-2 md:gap-8 md:p-7">
         <div>
           <p className="text-sm font-extrabold text-[var(--color-blue)]">{A.eyebrow}</p>
           <h3 className="mt-1.5 text-lg font-black leading-snug text-[var(--color-blue-dark)] md:text-[22px]">{A.title}</h3>

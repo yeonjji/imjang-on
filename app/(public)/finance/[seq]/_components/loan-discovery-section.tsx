@@ -13,7 +13,7 @@ export function LoanDiscoverySection({ discovery }: { discovery: LoanDiscovery }
   const moreHref = regionScope.sido ? `/list?sido=${encodeURIComponent(regionScope.sido)}` : '/list';
 
   return (
-    <section className="mt-10 rounded-[22px] bg-[var(--color-soft)] p-6">
+    <section className="mt-10 rounded-card bg-[var(--color-soft)] p-6">
       <h2 className="mb-4 text-lg font-bold text-[var(--color-blue-dark)]">임장ON에서 더 살펴보기</h2>
 
       {hasProperties && (

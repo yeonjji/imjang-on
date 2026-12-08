@@ -8,7 +8,7 @@ const HUB_ITEMS = [
 
 export function TypeHub() {
   return (
-    <div className="flex flex-col rounded-[22px] border border-[var(--color-line)] bg-white p-6 shadow-[var(--shadow-soft)]">
+    <div className="flex flex-col rounded-card border border-[var(--color-line)] bg-white p-6">
       <h2 className="mb-4 text-2xl font-black tracking-tight text-[var(--color-blue-dark)]">
         실거래가 보러가기
       </h2>

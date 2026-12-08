@@ -28,7 +28,7 @@ export function LoanFilterBar({ facets, criteria, onChange }: Props) {
     !!criteria.usage || !!criteria.inst || !!criteria.target || !!criteria.region || criteria.query !== '';
 
   return (
-    <div className="rounded-[22px] border border-[var(--color-line)] bg-white p-5 shadow-[var(--shadow-soft)] sm:p-6">
+    <div className="rounded-card border border-[var(--color-line)] bg-white p-5 sm:p-6">
       <div className="mb-4 flex items-center gap-3">
         <input
           type="search"

@@ -17,7 +17,7 @@ export function ParkingHoursTable({ row }: { row: ParkingRaw }) {
     <Card id="hours">
       <h2 className="mb-3 text-lg font-bold text-[var(--color-blue-dark)]">운영시간</h2>
       {row.operDay && (
-        <p className="mb-3 inline-block rounded-full bg-[var(--color-sky-soft)] px-3 py-1 text-xs font-semibold text-[var(--color-blue)]">
+        <p className="mb-3 inline-block rounded-tag bg-[var(--color-sky-soft)] px-3 py-1 text-xs font-semibold text-[var(--color-blue)]">
           운영 요일: {row.operDay}
         </p>
       )}

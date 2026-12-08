@@ -41,7 +41,7 @@ export function PriceComparisonView({
   const groupLabel = local && typeof local.label === 'string' && local.label.length > 0 ? local.label : FALLBACK_LABEL;
 
   return (
-    <section className="my-8 rounded-[22px] border border-[var(--color-line)] bg-white p-5 shadow-[var(--shadow-soft)]">
+    <section className="my-8 rounded-card border border-[var(--color-line)] bg-white p-5">
       <h2 className="text-base font-bold text-[var(--color-blue-dark)]">
         {newbuild ? '분양가와 주변 신축 시세' : `같은 ${groupLabel} 실거래 시세`}
       </h2>

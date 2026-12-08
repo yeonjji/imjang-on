@@ -45,7 +45,7 @@ export function InsightSection({ sentences }: { sentences: string[] }) {
   return (
     <section
       aria-label="한눈에 보기"
-      className="mt-5 rounded-[var(--radius-card)] border border-[var(--color-line)] bg-[var(--color-soft)] p-5 sm:p-6"
+      className="mt-5 rounded-card border border-[var(--color-line)] bg-[var(--color-soft)] p-5 sm:p-6"
     >
       <h2 className="mb-3 text-lg font-bold text-[var(--color-blue-dark)]">한눈에 보기</h2>
       <div className="flex flex-col gap-2">

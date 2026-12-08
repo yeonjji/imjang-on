@@ -17,7 +17,7 @@ export function Nav() {
 
   return (
     <>
-      <header className="sticky top-0 z-20 border-b border-[var(--color-line)] bg-white/85 backdrop-blur">
+      <header className="sticky top-0 z-20 border-b border-line bg-surface">
         <nav className="mx-auto flex h-[72px] max-w-[1180px] items-center gap-6 px-6">
           <Link href="/" className="flex items-center">
             <Image

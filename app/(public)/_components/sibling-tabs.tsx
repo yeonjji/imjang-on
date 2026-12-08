@@ -20,15 +20,15 @@ export function SiblingTabs({ currentHref }: Props) {
     <>
       <div
         data-testid="sibling-tabs"
-        className="mb-4 rounded-[22px] border border-[var(--color-line)] bg-white px-4 shadow-[var(--shadow-soft)]"
+        className="mb-4 rounded-card border border-[var(--color-line)] bg-white px-4"
       >
         <nav aria-label="형제 카테고리" className="flex gap-6 overflow-x-auto overflow-y-hidden">
           {tabs.items.map((item) => {
             const active = item.href === currentHref;
             const base = '-mb-px py-3 text-sm whitespace-nowrap';
             const cls = active
-              ? `${base} border-b-2 border-[var(--color-blue)] text-[var(--color-blue-dark)] font-extrabold`
-              : `${base} border-b-2 border-transparent text-[var(--color-muted)] font-semibold hover:text-[var(--color-blue-dark)]`;
+              ? `${base} border-b-2 border-[var(--color-blue)] text-brand font-extrabold`
+              : `${base} border-b-2 border-transparent text-[var(--color-muted)] font-semibold hover:text-brand`;
             if (item.live) {
               if (active) {
                 return (

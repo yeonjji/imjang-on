@@ -29,13 +29,13 @@ export function NearbySubway({ data }: { data: NearbySubwayResult }) {
         </div>
       ) : (
         <div className="mb-3 flex gap-2 overflow-x-auto border-b border-[var(--color-line)] pb-3.5">
-          <span className="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-[var(--color-line)] bg-[var(--color-soft)] px-3 py-1.5 text-xs font-bold text-[var(--color-blue-dark)]">
+          <span className="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-tag border border-[var(--color-line)] bg-[var(--color-soft)] px-3 py-1.5 text-xs font-bold text-[var(--color-blue-dark)]">
             🚇 {stations.length}개 역 <span className="text-[var(--color-blue)]">· 최단 {formatDistance(stations[0].distanceMeters)}</span>
           </span>
           {transferCount > 0 && (
-            <span className="flex shrink-0 items-center rounded-full border border-[var(--color-line)] bg-[var(--color-soft)] px-3 py-1.5 text-xs font-bold text-[var(--color-blue-dark)]">환승역 {transferCount}곳</span>
+            <span className="flex shrink-0 items-center rounded-tag border border-[var(--color-line)] bg-[var(--color-soft)] px-3 py-1.5 text-xs font-bold text-[var(--color-blue-dark)]">환승역 {transferCount}곳</span>
           )}
-          <span className="flex shrink-0 items-center rounded-full border border-[var(--color-line)] bg-[var(--color-soft)] px-3 py-1.5 text-xs font-bold text-[var(--color-blue-dark)]">노선 {lineCount}개</span>
+          <span className="flex shrink-0 items-center rounded-tag border border-[var(--color-line)] bg-[var(--color-soft)] px-3 py-1.5 text-xs font-bold text-[var(--color-blue-dark)]">노선 {lineCount}개</span>
         </div>
       )}
 
@@ -79,7 +79,7 @@ function StationRow({ station }: { station: NearbySubwayStation }) {
         </div>
       </div>
       <div className="flex shrink-0 flex-col items-end gap-0.5">
-        <span className="rounded-full bg-[var(--color-sky-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--color-blue)]">
+        <span className="rounded-tag bg-[var(--color-sky-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--color-blue)]">
           {formatDistance(station.distanceMeters)}
         </span>
         <span className="text-[11px] text-[var(--color-muted)]">도보 {walkMinutes(station.distanceMeters)}분</span>

@@ -25,7 +25,7 @@ export function PropertyListCard({ property: p, deal }: Props) {
 
   return (
     <Link prefetch={false} href={href}>
-      <article className="grid grid-cols-1 md:grid-cols-[1fr_200px] gap-4 md:gap-6 items-start md:items-center rounded-[22px] border border-[var(--color-line)] bg-white px-6 py-5 shadow-[var(--shadow-soft)] transition hover:border-[var(--color-sky)]">
+      <article className="grid grid-cols-1 md:grid-cols-[1fr_200px] gap-4 md:gap-6 items-start md:items-center rounded-card border border-[var(--color-line)] bg-white px-6 py-5 transition hover:border-[var(--color-sky)]">
         {/* 왼쪽 */}
         <div>
           {/* 뱃지 */}

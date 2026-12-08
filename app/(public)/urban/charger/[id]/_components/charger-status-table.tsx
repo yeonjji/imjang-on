@@ -96,7 +96,7 @@ export function ChargerStatusTable({ units, statId }: Props) {
             type="button"
             onClick={load}
             disabled={state.kind === 'loading'}
-            className="rounded-full bg-[var(--color-blue)] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[var(--color-blue-dark)] disabled:opacity-60"
+            className="rounded-field bg-[var(--color-blue)] px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-strong disabled:opacity-60"
           >
             {state.kind === 'loading' ? '불러오는 중…' : '현재 충전 상태 보기'}
           </button>

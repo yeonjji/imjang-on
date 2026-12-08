@@ -13,18 +13,18 @@ const PER_PAGE = 15;
 
 const DEAL_LABEL: Record<DealType, string> = { SALE: '매매', JEONSE: '전세', WOLSE: '월세' };
 const DEAL_COLOR: Record<DealType, string> = {
-  SALE: 'bg-blue-100 text-blue-700',
-  JEONSE: 'bg-green-100 text-green-700',
-  WOLSE: 'bg-orange-100 text-orange-700',
+  SALE: 'bg-deal-sale-bg text-deal-sale',
+  JEONSE: 'bg-deal-jeonse-bg text-deal-jeonse',
+  WOLSE: 'bg-deal-monthly-bg text-deal-monthly',
 };
 
 function dealBadgeClass(dealType: DealType): string {
-  return `inline-block whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-bold ${DEAL_COLOR[dealType]}`;
+  return `inline-block whitespace-nowrap rounded-tag px-2 py-0.5 text-xs font-bold ${DEAL_COLOR[dealType]}`;
 }
 
 // 해제 거래: 회색 테두리 배지로 거래유형 배지(색)와 구분한다. 행 글자는 흐리게 하지 않고 금액만 취소선.
 const CANCELLED_BADGE =
-  'ml-1 inline-block whitespace-nowrap rounded-full border border-slate-300 bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-600';
+  'ml-1 inline-block whitespace-nowrap rounded-tag border border-slate-300 bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-600';
 const CANCELLED_NOTE = '계약 후 해제 신고된 거래예요. 시세·평균·거래 건수 통계에는 넣지 않아요.';
 const NO_CANCELLED: Record<DealType, number> = { SALE: 0, JEONSE: 0, WOLSE: 0 };
 
@@ -125,7 +125,7 @@ export function UnifiedTransactionTable({
               className={`rounded-md px-3 py-1 text-sm font-semibold transition-colors ${
                 tab === t.key
                   ? 'bg-white text-[var(--color-blue-dark)] shadow-sm'
-                  : 'text-[var(--color-muted)] hover:text-[var(--color-blue-dark)]'
+                  : 'text-[var(--color-muted)] hover:text-brand'
               }`}
             >
               {t.label}

@@ -35,7 +35,7 @@ export default async function AdminPostsPage({ searchParams }: Props) {
             href={`/board?preview=${previewToken}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full border border-[var(--color-line)] px-3 py-1.5 text-sm font-semibold text-[var(--color-blue)] hover:border-[var(--color-blue)]"
+            className="rounded-field border border-[var(--color-line)] px-3 py-1.5 text-sm font-semibold text-[var(--color-blue)] hover:border-[var(--color-blue)]"
           >
             게시판 미리보기 ↗
           </a>
@@ -49,7 +49,7 @@ export default async function AdminPostsPage({ searchParams }: Props) {
           <Link
             key={t.value}
             href={`/admin/posts?status=${t.value}`}
-            className={`rounded-full px-3.5 py-1.5 text-sm font-semibold ${
+            className={`rounded-chip px-3.5 py-1.5 text-sm font-semibold ${
               status === t.value ? 'bg-[var(--color-blue)] text-white' : 'border border-[var(--color-line)] text-[var(--color-muted)]'
             }`}
           >

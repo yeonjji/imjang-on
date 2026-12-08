@@ -44,7 +44,7 @@ export default function ContactPage() {
       <p className="mt-4 text-lg font-bold text-[var(--color-text)]">
         <a
           href={`mailto:${EDITORIAL.email}`}
-          className="underline hover:text-[var(--color-blue-dark)]"
+          className="underline hover:text-brand"
         >
           {EDITORIAL.email}
         </a>

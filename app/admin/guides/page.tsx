@@ -31,7 +31,7 @@ export default async function AdminGuidesPage({ searchParams }: Props) {
           <Link
             key={t.value}
             href={`/admin/guides?status=${t.value}`}
-            className={`rounded-full px-3.5 py-1.5 text-sm font-semibold ${
+            className={`rounded-chip px-3.5 py-1.5 text-sm font-semibold ${
               status === t.value ? 'bg-[var(--color-blue)] text-white' : 'border border-[var(--color-line)] text-[var(--color-muted)]'
             }`}
           >

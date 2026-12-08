@@ -196,7 +196,7 @@ export function ListFilterPanel({ sidoList, params: externalParams, onParamsChan
               className="w-full rounded-xl border border-[var(--color-line)] px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--color-blue)]"
             />
             {stationOpts.length > 0 && (
-              <div className="absolute left-0 right-0 z-20 mt-1 rounded-xl border border-[var(--color-line)] bg-white p-1 shadow-[var(--shadow-soft)]">
+              <div className="absolute left-0 right-0 z-20 mt-1 rounded-xl border border-[var(--color-line)] bg-white p-1 shadow-overlay">
                 {stationOpts.map((s) => (
                   <button
                     key={s.id}

@@ -42,7 +42,7 @@ export function NearbyPriceComparison({
               className={`rounded-md px-3 py-1 text-sm font-semibold transition-colors ${
                 tab === t.key
                   ? 'bg-white text-[var(--color-blue-dark)] shadow-sm'
-                  : 'text-[var(--color-muted)] hover:text-[var(--color-blue-dark)]'
+                  : 'text-[var(--color-muted)] hover:text-brand'
               }`}
             >
               {t.label}

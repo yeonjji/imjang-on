@@ -3,7 +3,7 @@ import type { LoanProduct } from '@prisma/client';
 
 export function LoanHero({ product }: { product: LoanProduct }) {
   return (
-    <div className="flex items-center gap-5 rounded-[var(--radius-card)] border border-[var(--color-line)] bg-white p-6 shadow-[var(--shadow-soft)] md:p-7">
+    <div className="flex items-center gap-5 rounded-card border border-[var(--color-line)] bg-white p-6 md:p-7">
       <div aria-hidden="true" className="grid h-12 w-12 shrink-0 place-items-center rounded-[14px] border border-[var(--color-line)] bg-[var(--color-sky-soft)] text-2xl md:h-16 md:w-16 md:text-3xl">🏦</div>
       <div className="min-w-0">
         <p className="mb-2 text-xs font-bold text-[var(--color-muted)]">주거금융 · 대출상품</p>
@@ -19,7 +19,7 @@ export function LoanHero({ product }: { product: LoanProduct }) {
             {product.usageTags.map((t) => (
               <span
                 key={t}
-                className="inline-block rounded-full bg-[var(--color-sky-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--color-blue-dark)]"
+                className="inline-block rounded-tag bg-[var(--color-sky-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--color-blue-dark)]"
               >
                 {t}
               </span>
