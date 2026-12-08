@@ -47,3 +47,8 @@ export async function getPharmacyRegions(): Promise<{ sido: string; sigungu: str
     WHERE sido IS NOT NULL AND sigungu IS NOT NULL AND "sigunguCode" IS NOT NULL
     ORDER BY sido, sigungu`;
 }
+
+/** 약국 상세 영업시간(국립중앙의료원). 없으면 null. */
+export async function getPharmacyHours(id: bigint) {
+  return prisma.pharmacyNemcHours.findUnique({ where: { pharmacyId: id } });
+}

@@ -1,11 +1,12 @@
 import { notFound, permanentRedirect } from 'next/navigation';
 import Link from 'next/link';
-import { getPharmacyById, getPharmacyLatLng, getPharmacyList } from '@/lib/pharmacy';
+import { getPharmacyById, getPharmacyHours, getPharmacyLatLng, getPharmacyList } from '@/lib/pharmacy';
 import { getNearbyApartments, getNearbyInfra } from '@/lib/amenity/nearby';
 import { getNearbySubwayStations } from '@/lib/subway/nearby';
 import type { NearbyApartment } from '@/lib/amenity/nearby';
 import { PharmacyHero } from './_components/pharmacy-hero';
 import { PharmacyInfo } from './_components/pharmacy-info';
+import { PharmacyHours } from './_components/pharmacy-hours';
 import { PharmacySidebar } from './_components/pharmacy-sidebar';
 import { PharmacyNeighborhood } from './_components/pharmacy-neighborhood';
 import { getPharmacyDong, countSundayClinicsNearby, pharmacyYears } from '@/lib/pharmacy/context';
@@ -68,7 +69,7 @@ export default async function PharmacyDetailPage({ params }: Params) {
 
   const coord = await getPharmacyLatLng(pharmacyId);
 
-  const [apts, infra, otherList, subway, dong, sundayClinics] = await Promise.all([
+  const [apts, infra, otherList, subway, dong, sundayClinics, hours] = await Promise.all([
     coord ? getNearbyApartments(coord.lat, coord.lng) : Promise.resolve([] as NearbyApartment[]),
     coord
       ? getNearbyInfra(coord.lat, coord.lng, { excludePharmacyId: pharmacy.id, includeChildcare: true })
@@ -79,6 +80,7 @@ export default async function PharmacyDetailPage({ params }: Params) {
       : Promise.resolve({ stations: [], fallback: false }),
     getPharmacyDong(pharmacy),
     coord ? countSundayClinicsNearby(coord.lat, coord.lng) : Promise.resolve(0),
+    getPharmacyHours(pharmacy.id),
   ]);
 
   const others = otherList.rows.filter(p => p.id !== pharmacy.id).slice(0, 4);
@@ -130,6 +132,7 @@ export default async function PharmacyDetailPage({ params }: Params) {
         <div className="flex flex-col gap-6">
           <PharmacyInfo pharmacy={pharmacy} />
           <SourceCaption ids={['hira']} />
+          <PharmacyHours name={pharmacy.name} address={pharmacy.address} hours={hours} />
           <PharmacyNeighborhood
             years={years}
             openedYear={openedYear}
