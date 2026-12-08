@@ -12,6 +12,7 @@ import {
 import { prisma } from '@/lib/db';
 import { PropertyType, DealType } from '@prisma/client';
 import { createHash } from 'node:crypto';
+import { __resetRegionCatalogCacheForTests } from '@/lib/region/from-address';
 
 describe('kstDayStartUtc', () => {
   it('KST 자정의 UTC 시각(전날 15:00Z)을 반환', () => {
@@ -97,6 +98,8 @@ const SGG_HOT = '99901';
 const SGG_LOW = '99902';
 const RC_HOT = '9990100000';
 const RC_LOW = '9990200000';
+// 다른 시도의 같은 이름 '저가군' — 브리핑 라벨이 시도 축약으로 갈려야 한다(홈 개편 요청: '북구' 구분)
+const RC_DUP = '9990300000';
 let hotPropId: bigint;
 let lowPropId: bigint;
 const NOW = new Date(); // createdAt = now() → '오늘' 창에 잡힘
@@ -112,6 +115,12 @@ beforeAll(async () => {
     update: {},
     create: { code: RC_LOW, sido: '전남', sigungu: '저가군', fullName: '전라남도 저가군', level: 2, sourceVersion: 'test' },
   });
+  await prisma.region.upsert({
+    where: { code: RC_DUP },
+    update: {},
+    create: { code: RC_DUP, sido: '충남', sigungu: '저가군', fullName: '충청남도 저가군', level: 2, sourceVersion: 'test' },
+  });
+  __resetRegionCatalogCacheForTests();
   const hot = await prisma.property.create({ data: { propertyType: PropertyType.APARTMENT, name: '시드아파트', nameNorm: '시드아파트', regionCode: RC_HOT, address: '경기도 시드시 1' } });
   const low = await prisma.property.create({ data: { propertyType: PropertyType.APARTMENT, name: '저가아파트', nameNorm: '저가아파트', regionCode: RC_LOW, address: '전라남도 저가군 1' } });
   hotPropId = hot.id;
@@ -140,7 +149,7 @@ beforeAll(async () => {
 afterAll(async () => {
   await prisma.transaction.deleteMany({ where: { sigunguCode: { in: [SGG_HOT, SGG_LOW] } } });
   await prisma.property.deleteMany({ where: { id: { in: [hotPropId, lowPropId] } } });
-  await prisma.region.deleteMany({ where: { code: { in: [RC_HOT, RC_LOW] } } });
+  await prisma.region.deleteMany({ where: { code: { in: [RC_HOT, RC_LOW, RC_DUP] } } });
   await prisma.$disconnect();
 });
 
@@ -160,5 +169,9 @@ describe('getMarketBriefing 집계', () => {
     expect(b!.summary.topAreaBand?.areaRange).toBe('medium');
     expect(b!.popularRegions.some((r) => r.label === '시드시' && r.sigunguCode === SGG_HOT)).toBe(true);
     expect(b!.hashtags).toContain('#오늘의실거래');
+  });
+  it('다른 시도에 같은 이름이 있으면 시도 축약을 붙인다(예: 북구)', async () => {
+    const b = await getMarketBriefing(NOW);
+    expect(b!.summary.lowest?.regionLabel).toBe('전남 저가군');
   });
 });
