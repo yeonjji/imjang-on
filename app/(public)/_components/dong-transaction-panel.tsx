@@ -433,7 +433,7 @@ export function DongTransactionPanel({
   return (
     <section
       aria-label="동네별 최근 실거래가"
-      className="rounded-[var(--radius-card)] border border-[var(--color-line)] bg-[var(--color-card)] p-5"
+      className="rounded-card border border-[var(--color-line)] bg-[var(--color-card)] p-5"
     >
       <h2 className="text-lg font-bold text-[var(--color-blue-dark)]">동네별 최근 실거래가</h2>
       <p className="mt-1 text-xs text-[var(--color-muted)]">관심 지역의 거래 내역을 확인하세요</p>

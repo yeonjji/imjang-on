@@ -21,7 +21,7 @@ export function JeonseDiscoverySection({ briefing, weeklySubscriptions, relatedL
   const hasLoans = relatedLoans.length > 0;
 
   return (
-    <section className="mt-10 rounded-[22px] bg-[var(--color-soft)] p-5 sm:p-6">
+    <section className="mt-10 rounded-card bg-[var(--color-soft)] p-5 sm:p-6">
       <h2 className="mb-4 text-lg font-bold text-[var(--color-blue-dark)]">임장ON에서 더 살펴보기</h2>
 
       {hasTx && (

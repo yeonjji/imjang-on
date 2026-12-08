@@ -66,7 +66,7 @@ export default async function ChildcareSigunguListPage({ params, searchParams }:
         <span className="font-semibold text-[var(--color-blue-dark)]">{region.fullName}</span>
       </nav>
 
-      <div className="mb-6 rounded-[22px] border border-[var(--color-line)] bg-white p-7 shadow-[var(--shadow-soft)]">
+      <div className="mb-6 rounded-card border border-[var(--color-line)] bg-white p-7">
         <p className="mb-1 text-xs font-bold text-[var(--color-blue)]">어린이집찾기 · {region.fullName}</p>
         <h1 className="text-3xl font-black tracking-tight text-[var(--color-blue-dark)]">{region.sigungu} 어린이집</h1>
         <p className="mt-2 text-sm text-[var(--color-muted)]">전체 {typeCounts.total.toLocaleString('ko-KR')}개 · <Link href="/childcare" className="font-semibold text-[var(--color-blue)]">전국에서 검색 →</Link></p>
@@ -76,22 +76,22 @@ export default async function ChildcareSigunguListPage({ params, searchParams }:
 
       <div className="flex items-start gap-6">
         <aside className="sticky top-[88px] hidden w-[280px] shrink-0 md:block">
-          <div className="rounded-[22px] border border-[var(--color-line)] bg-white p-5 shadow-[var(--shadow-soft)]">
+          <div className="rounded-card border border-[var(--color-line)] bg-white p-5">
             <Suspense fallback={<div className="h-80 animate-pulse rounded-xl bg-[var(--color-soft)]" />}>
               <ChildcareFilterPanel basePath={basePath} />
             </Suspense>
           </div>
           {/* 광고 영역 (AdSense 미연동 — 연동 후 활성화)
-          <div className="mt-4 rounded-[22px] border border-dashed border-[#93c5fd] bg-white/65 p-5 text-center text-xs text-[var(--color-muted)]">광고 영역</div>
+          <div className="mt-4 rounded-card border border-dashed border-[#93c5fd] bg-white/65 p-5 text-center text-xs text-[var(--color-muted)]">광고 영역</div>
           */}
         </aside>
 
         <main className="min-w-0 flex-1">
-          <div className="mb-4 rounded-[22px] border border-[var(--color-line)] bg-white px-5 py-3 shadow-[var(--shadow-soft)]">
+          <div className="mb-4 rounded-card border border-[var(--color-line)] bg-white px-5 py-3">
             <p className="text-base font-bold text-[var(--color-blue-dark)]"><span className="text-[var(--color-blue)]">{total.toLocaleString('ko-KR')}</span>개 어린이집</p>
           </div>
           {rows.length === 0 ? (
-            <div className="rounded-[22px] border border-[var(--color-line)] bg-white p-12 text-center text-[var(--color-muted)]">조건에 맞는 어린이집이 없습니다.</div>
+            <div className="rounded-card border border-[var(--color-line)] bg-white p-12 text-center text-[var(--color-muted)]">조건에 맞는 어린이집이 없습니다.</div>
           ) : (
             <div className="flex flex-col gap-3">
               {rows.map((c) => <ChildcareCard key={String(c.id)} item={c} />)}

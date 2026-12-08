@@ -40,7 +40,7 @@ export function PropertyDetailHero({
   ];
 
   return (
-    <div className="overflow-hidden rounded-[var(--radius-card)] border border-[var(--color-line)] bg-white shadow-[var(--shadow-soft)]">
+    <div className="overflow-hidden rounded-card border border-[var(--color-line)] bg-white">
       <div className="flex items-center gap-5 p-6 md:p-7">
         <div aria-hidden="true" className="grid h-12 w-12 shrink-0 place-items-center rounded-[14px] border border-[var(--color-line)] bg-[var(--color-sky-soft)] text-2xl md:h-16 md:w-16 md:text-3xl">🏢</div>
         <div className="min-w-0">

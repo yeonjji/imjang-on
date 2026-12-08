@@ -80,7 +80,7 @@ export default async function BoardListPage({ searchParams }: Props) {
 
   return (
     <div className="mx-auto max-w-[1180px] px-6 py-10">
-      <div className="mb-6 rounded-[22px] border border-[var(--color-line)] bg-white p-5 shadow-[var(--shadow-soft)] md:p-7">
+      <div className="mb-6 rounded-card border border-[var(--color-line)] bg-white p-5 md:p-7">
         <p className="mb-1 text-xs font-bold text-[var(--color-blue)]">소식</p>
         <h1 className="text-2xl font-black tracking-tight text-[var(--color-blue-dark)] md:text-3xl">
           임장ON 브리핑
@@ -105,7 +105,7 @@ export default async function BoardListPage({ searchParams }: Props) {
       <div className="lg:flex lg:items-start lg:gap-6">
         <div className="min-w-0 flex-1">
           {rows.length === 0 ? (
-            <div className="rounded-[22px] border border-[var(--color-line)] bg-white p-12 text-center text-[var(--color-muted)]">
+            <div className="rounded-card border border-[var(--color-line)] bg-white p-12 text-center text-[var(--color-muted)]">
               아직 게시된 글이 없습니다.
             </div>
           ) : (
@@ -164,14 +164,14 @@ export default async function BoardListPage({ searchParams }: Props) {
         </div>
 
         <aside className="mt-8 flex flex-col gap-3 lg:mt-0 lg:w-[230px] lg:shrink-0">
-          <div className="rounded-[22px] border border-[var(--color-line)] bg-white p-5 shadow-[var(--shadow-soft)]">
+          <div className="rounded-card border border-[var(--color-line)] bg-white p-5">
             <p className="mb-2 text-xs font-bold text-[var(--color-blue-dark)]">이 게시판은</p>
             <p className="text-sm leading-relaxed text-[var(--color-muted)]">
               공공기관 보도자료·고시를 토대로 사실만 정리합니다. 전망·투자 추천은 담지 않습니다.
             </p>
           </div>
 
-          <div className="rounded-[22px] border border-[var(--color-line)] bg-white p-5 shadow-[var(--shadow-soft)]">
+          <div className="rounded-card border border-[var(--color-line)] bg-white p-5">
             <p className="mb-2 text-xs font-bold text-[var(--color-blue-dark)]">분야별 글</p>
             <ul className="text-sm">
               {BOARD_CATEGORIES.map((c) => (
@@ -189,7 +189,7 @@ export default async function BoardListPage({ searchParams }: Props) {
           </div>
 
           {orgs.length > 0 && (
-            <div className="rounded-[22px] border border-[var(--color-line)] bg-white p-5 shadow-[var(--shadow-soft)]">
+            <div className="rounded-card border border-[var(--color-line)] bg-white p-5">
               <p className="mb-2 text-xs font-bold text-[var(--color-blue-dark)]">출처 기관</p>
               <div className="flex flex-wrap gap-1.5">
                 {orgs.map((o) => (

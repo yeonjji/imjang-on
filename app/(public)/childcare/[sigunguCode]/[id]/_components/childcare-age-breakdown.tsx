@@ -18,7 +18,7 @@ function row(item: Childcare, key: string): { cls: number | null; chd: number | 
 export function ChildcareAgeBreakdown({ item }: { item: Childcare }) {
   if (item.classCntTot == null && item.childCntTot == null) {
     return (
-      <div className="rounded-[22px] border border-[var(--color-line)] bg-white p-5 text-sm text-[var(--color-muted)] shadow-[var(--shadow-soft)] md:p-7">
+      <div className="rounded-card border border-[var(--color-line)] bg-white p-5 text-sm text-[var(--color-muted)] md:p-7">
         <h2 className="mb-2 text-lg font-bold text-[var(--color-blue-dark)]">연령별 현황</h2>
         공시 데이터 없음
       </div>

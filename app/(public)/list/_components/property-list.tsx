@@ -49,14 +49,14 @@ export async function PropertyList({
 
   return (
     <>
-      <div className="mb-4 rounded-[22px] border border-[var(--color-line)] bg-white px-5 py-3 shadow-[var(--shadow-soft)]">
+      <div className="mb-4 rounded-card border border-[var(--color-line)] bg-white px-5 py-3">
         <p className="text-base font-bold text-[var(--color-blue-dark)]">
           검색 결과 <span className="text-[var(--color-blue)]">{totalCapped ? '1,000+' : total.toLocaleString('ko-KR')}</span>건
         </p>
       </div>
 
       {items.length === 0 ? (
-        <div className="rounded-[22px] border border-[var(--color-line)] bg-white p-12 text-center text-[var(--color-muted)]">
+        <div className="rounded-card border border-[var(--color-line)] bg-white p-12 text-center text-[var(--color-muted)]">
           조건에 맞는 매물이 없습니다.
         </div>
       ) : (

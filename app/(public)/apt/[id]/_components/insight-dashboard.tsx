@@ -17,7 +17,7 @@ export function InsightDashboard({ narrative }: { narrative: Narrative }) {
   return (
     <section
       aria-label="한눈에 보기"
-      className="mt-5 rounded-[var(--radius-card)] border border-[var(--color-line)] bg-[var(--color-soft)] p-5 sm:p-6"
+      className="mt-5 rounded-card border border-[var(--color-line)] bg-[var(--color-soft)] p-5 sm:p-6"
     >
       <h2 className="mb-3 text-lg font-bold text-[var(--color-blue-dark)]">한눈에 보기</h2>
 
@@ -41,7 +41,7 @@ export function InsightDashboard({ narrative }: { narrative: Narrative }) {
           {tiles.map((t) => (
             <div
               key={t.key}
-              className="flex-1 rounded-[var(--radius-card)] bg-[var(--color-card)] p-4"
+              className="flex-1 rounded-card bg-[var(--color-card)] p-4"
             >
               <p className="text-xs text-[var(--color-muted)]">{t.label}</p>
               <p
@@ -64,7 +64,7 @@ export function InsightDashboard({ narrative }: { narrative: Narrative }) {
       {blocks.length > 0 && (
         <div className="mt-3 flex flex-col gap-3">
           {blocks.map((b) => (
-            <div key={b.key} className="rounded-[var(--radius-card)] bg-[var(--color-card)] p-4">
+            <div key={b.key} className="rounded-card bg-[var(--color-card)] p-4">
               <p className="text-xs font-bold text-[var(--color-blue-dark)]">{b.label}</p>
               {b.shape === 'chips' ? (
                 <ul className="mt-2 flex flex-wrap gap-2">
@@ -91,7 +91,7 @@ export function InsightDashboard({ narrative }: { narrative: Narrative }) {
       {alerts.map((a) => (
         <div
           key={a.key}
-          className="mt-3 rounded-[var(--radius-card)] border border-[var(--color-line)] bg-[var(--color-card)] p-4"
+          className="mt-3 rounded-card border border-[var(--color-line)] bg-[var(--color-card)] p-4"
         >
           <p className="text-xs font-bold text-[var(--color-blue-dark)]">{a.label}</p>
           <p className="mt-1 break-keep text-sm text-[var(--color-text)]">{a.value}</p>

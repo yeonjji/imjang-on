@@ -45,7 +45,7 @@ export default async function HospitalListPage({ searchParams }: Props) {
         <span className="font-semibold text-[var(--color-blue-dark)]">병원·의원</span>
       </nav>
 
-      <div className="mb-6 rounded-[22px] border border-[var(--color-line)] bg-white p-5 shadow-[var(--shadow-soft)] md:p-7">
+      <div className="mb-6 rounded-card border border-[var(--color-line)] bg-white p-5 md:p-7">
         <p className="mb-1 text-xs font-bold text-[var(--color-blue)]">의료시설 · 병원·의원</p>
         <h1 className="text-2xl font-black tracking-tight text-[var(--color-blue-dark)] md:text-3xl">
           병원·의원
@@ -63,7 +63,7 @@ export default async function HospitalListPage({ searchParams }: Props) {
 
       <div className="flex items-start gap-6">
         <aside className="sticky top-[88px] hidden w-[280px] shrink-0 md:block">
-          <div className="rounded-[22px] border border-[var(--color-line)] bg-white p-5 shadow-[var(--shadow-soft)]">
+          <div className="rounded-card border border-[var(--color-line)] bg-white p-5">
             <Suspense fallback={<div className="h-60 animate-pulse rounded-xl bg-[var(--color-soft)]" />}>
               <HospitalFilterPanel regions={regions} typeCodes={typeCodes} />
             </Suspense>
@@ -71,14 +71,14 @@ export default async function HospitalListPage({ searchParams }: Props) {
         </aside>
 
         <main className="min-w-0 flex-1">
-          <div className="mb-4 rounded-[22px] border border-[var(--color-line)] bg-white px-5 py-3 shadow-[var(--shadow-soft)]">
+          <div className="mb-4 rounded-card border border-[var(--color-line)] bg-white px-5 py-3">
             <p className="text-base font-bold text-[var(--color-blue-dark)]">
               <span className="text-[var(--color-blue)]">{total.toLocaleString('ko-KR')}</span>개 병원·의원
             </p>
           </div>
 
           {rows.length === 0 ? (
-            <div className="rounded-[22px] border border-[var(--color-line)] bg-white p-12 text-center text-[var(--color-muted)]">
+            <div className="rounded-card border border-[var(--color-line)] bg-white p-12 text-center text-[var(--color-muted)]">
               조건에 맞는 병원·의원이 없습니다.
             </div>
           ) : (

@@ -12,7 +12,7 @@ import type { PopularRegion } from '@/lib/region';
  */
 export function HeroSection({ popularRegions }: { popularRegions: PopularRegion[] }) {
   return (
-    <section className="rounded-[22px] border border-[var(--color-line)] bg-white shadow-[var(--shadow-soft)] p-6 md:p-10">
+    <section className="rounded-card border border-[var(--color-line)] bg-white p-6 md:p-10">
       <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-[var(--color-sky-soft)] px-3.5 py-2 text-xs font-extrabold text-[var(--color-blue-dark)]">
         집을 고르는 데 필요한 공공 기록
       </span>

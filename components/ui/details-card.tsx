@@ -34,7 +34,7 @@ export function DetailsCard({ id, title, summary, defaultOpenMobile = false, chi
       ref={ref}
       id={id}
       open={defaultOpenMobile}
-      className="rounded-[22px] border border-[var(--color-line)] bg-white p-5 shadow-[var(--shadow-soft)] md:p-7"
+      className="rounded-card border border-[var(--color-line)] bg-white p-5 md:p-7"
     >
       <summary className="flex cursor-pointer list-none items-center justify-between gap-3 md:cursor-default md:pointer-events-none">
         <h2 className="text-base font-bold text-[var(--color-blue-dark)] md:text-lg">{title}</h2>

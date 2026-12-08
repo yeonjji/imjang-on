@@ -9,7 +9,7 @@ export function PharmacyCard({ pharmacy }: Props) {
   return (
     <Link prefetch={false}
       href={href}
-      className="flex items-center gap-4 rounded-[var(--radius-card)] border border-[var(--color-line)] bg-white px-5 py-4 shadow-[var(--shadow-soft)] transition hover:border-[var(--color-sky)]"
+      className="flex items-center gap-4 rounded-card border border-[var(--color-line)] bg-white px-5 py-4 transition hover:border-[var(--color-sky)]"
     >
       <div aria-hidden="true" className="grid h-12 w-12 shrink-0 place-items-center rounded-[14px] bg-[var(--color-sky-soft)] text-2xl">💊</div>
       <div className="min-w-0 flex-1">

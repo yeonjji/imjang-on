@@ -27,14 +27,14 @@ export async function SubscriptionList({ categories, sido, status, sort, page }:
 
   return (
     <>
-      <div className="mb-4 rounded-[22px] border border-[var(--color-line)] bg-white px-5 py-3 shadow-[var(--shadow-soft)]">
+      <div className="mb-4 rounded-card border border-[var(--color-line)] bg-white px-5 py-3">
         <p className="text-base font-bold text-[var(--color-blue-dark)]">
           청약 공고 <span className="text-[var(--color-blue)]">{total.toLocaleString('ko-KR')}</span>건
         </p>
       </div>
 
       {rows.length === 0 ? (
-        <div className="rounded-[22px] border border-[var(--color-line)] bg-white p-12 text-center text-[var(--color-muted)]">
+        <div className="rounded-card border border-[var(--color-line)] bg-white p-12 text-center text-[var(--color-muted)]">
           조건에 맞는 청약 공고가 없습니다.
         </div>
       ) : (
