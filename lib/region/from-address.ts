@@ -82,5 +82,14 @@ export async function resolveSigunguLabelFromAddress(addr: string | null | undef
   return (await matchRow(addr))?.label ?? null;
 }
 
+/**
+ * sigunguCode → 표시 라벨(주소 라벨과 같은 규칙: 동명 시군구는 시도 축약, 세종은 '세종').
+ * 카탈로그(level-2)에 없는 코드(통합시 일반구 등)는 null — 호출부가 기존 라벨을 쓴다.
+ */
+export async function resolveSigunguLabelByCode(code: string | null | undefined): Promise<string | null> {
+  if (!code) return null;
+  return (await loadCatalog()).find((r) => r.sigunguCode === code)?.label ?? null;
+}
+
 /** for test cleanup */
 export function __resetRegionCatalogCacheForTests() { cache = null; }

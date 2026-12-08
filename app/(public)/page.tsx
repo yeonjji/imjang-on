@@ -1,13 +1,17 @@
 import { TypeHub } from './_components/type-hub';
 import { HeroSection } from './_components/hero-section';
-import { StatsBar } from './_components/stats-bar';
 import { AmenityHub } from './_components/amenity-hub';
 import { MarketBriefing } from './_components/market-briefing';
 import { WeeklySubscriptionBoard } from './_components/weekly-subscription-board';
 import { HomeNews } from './_components/home-news';
 import { DongTransactionPanel } from './_components/dong-transaction-panel';
+import { HomePurposeCards } from './_components/home-purpose-cards';
+import { HomeFeaturedAnalysis } from './_components/home-featured-analysis';
+import { HousingCostCalculator } from './_components/housing-cost-calculator';
+import { HomeRecommendedGuides } from './_components/home-recommended-guides';
+import { HomeDataSources } from './_components/home-data-sources';
 import { heroRowClass } from './_components/home-layout';
-import { getHomeStats } from '@/lib/stats';
+import { getHomeGuides } from '@/lib/home/recommended-guides';
 import { getHomeWeekBoard } from '@/lib/subscription';
 import { readHomeSnapshot } from '@/lib/dashboard-snapshot';
 import { getHomeLatestPosts } from '@/lib/board/post';
@@ -19,7 +23,7 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: '전국 아파트·오피스텔·연립다세대 실거래가',
-  description: '아파트·오피스텔·빌라 실거래가부터 청약·학군·생활편의까지. 공공데이터로 보는 전국 부동산 시세를 한 곳에서 확인하세요.',
+  description: '집값부터 생활환경까지. 아파트·오피스텔·빌라 실거래가, 청약 일정, 월 주거비 계산과 학교·병원 등 주변 생활시설을 공공 기록으로 확인하고 같은 동네끼리 비교해 보세요.',
 };
 
 // 홈 데이터는 일일 ETL 스냅샷/추정치라 ISR로 캐시한다(15분). 매 요청 원본 렌더 대신
@@ -41,8 +45,7 @@ async function safe<T>(p: Promise<T>, fallback: T): Promise<T> {
 }
 
 export default async function HomePage() {
-  const [stats, snapshot, weeklyBoard, latestPosts, sidoList] = await Promise.all([
-    safe(getHomeStats(), { transactions: 0, properties: 0, schools: 0, lifeFacilities: 0 }),
+  const [snapshot, weeklyBoard, latestPosts, sidoList, guides] = await Promise.all([
     // 브리핑·인기지역은 5M행 집계라 요청 경로에서 너무 느리다. 일일 ingest가 미리 계산해 둔 스냅샷을 즉시 읽는다.
     safe(readHomeSnapshot(), { briefing: null, popularRegions: [] }),
     safe(getHomeWeekBoard(), {
@@ -52,6 +55,7 @@ export default async function HomePage() {
     }),
     safe(isBoardPublic() ? getHomeLatestPosts(5) : Promise.resolve([]), []),
     safe(getSidoList(), []),
+    safe(getHomeGuides(), []),
   ]);
   const { briefing, popularRegions } = snapshot;
 
@@ -94,21 +98,32 @@ export default async function HomePage() {
         {panel}
       </div>
 
-      {/* 통계는 두 영역 아래 전체폭(1132px) 밴드다. 히어로 안에 있으면 히어로가
-          길어져 오른쪽 카드와의 높이 균형이 무너진다. */}
-      <div className="mt-6">
-        <StatsBar stats={stats} />
+      {/* 2026-12-08 개편 순서: 목적별 카드 → 대표 분석 → 청약 → 주거비 계산기 → 추천 가이드 → 기존 허브 → 브리핑 → 출처 안내.
+          데이터 보유량 통계 바는 비공개 데이터가 섞인 수치라 홈에서 뺐다(lib/stats는 그대로). */}
+      <HomePurposeCards />
+
+      <HomeFeaturedAnalysis />
+
+      <WeeklySubscriptionBoard board={weeklyBoard} />
+
+      <section id="housing-cost" className="mt-12 scroll-mt-24" aria-labelledby="home-housing-h">
+        <h2 id="home-housing-h" className="mb-4 text-xl font-black tracking-tight text-[var(--color-blue-dark)] md:text-[22px]">월 주거비 계산기</h2>
+        <HousingCostCalculator />
+      </section>
+
+      <HomeRecommendedGuides guides={guides} />
+
+      <div className="mt-12">
+        <TypeHub />
+      </div>
+
+      <div id="life" className="scroll-mt-24">
+        <AmenityHub />
       </div>
 
       <MarketBriefing briefing={briefing} />
 
-      <WeeklySubscriptionBoard board={weeklyBoard} />
-
-      <div className="mt-10">
-        <TypeHub />
-      </div>
-
-      <AmenityHub />
+      <HomeDataSources />
 
       <HomeNews posts={latestPosts} />
     </section>

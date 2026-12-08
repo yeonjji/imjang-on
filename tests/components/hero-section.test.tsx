@@ -32,12 +32,23 @@ describe('HeroSection', () => {
     expect(out).not.toContain('생활편의시설');
   });
 
-  it('검색·버튼·카테고리는 그대로 있다', () => {
+  it('검색·버튼은 그대로 있다', () => {
     const out = html();
-    expect(out).toContain('임장ON');
+    expect(out).toContain('단지명·지역명으로 검색');
     expect(out).toContain('실거래가 찾기');
     expect(out).toContain('청약 일정 보기');
-    expect(out).toContain('EV충전소');
+  });
+
+  // 2026-12-08 홈 개편: 검색 중심 문구 → 주거 선택·비교 문구. 이모지 아이콘 8개는 목적별 카드(히어로 밖)로 바뀌고
+  // 각 경로는 실거래 허브·생활권 허브에 남는다.
+  it('서비스 가치 문구로 바뀌고, 이모지 아이콘 그리드는 히어로에 없다', () => {
+    const out = html();
+    expect(out).toContain('살고 싶은 동네');
+    expect(out).toContain('실제 거래가격, 청약 일정, 주거비와 주변 생활시설을 한곳에서 확인하고 비교해 보세요.');
+    expect(out).not.toContain('어디든');
+    expect(out).not.toContain('EV충전소');
+    // 검색창 안 돋보기(🔍)는 기존 검색 컴포넌트 그대로 — 버튼·배지의 이모지만 뺐다
+    expect(out).not.toMatch(/📅|📍|🔍 실거래가 찾기/);
   });
 
   it('popularRegions가 비어 있어도 렌더가 죽지 않는다', () => {

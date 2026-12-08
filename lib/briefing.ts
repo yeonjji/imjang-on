@@ -3,6 +3,7 @@ import { withValidDeal } from '@/lib/transaction/valid-deal';
 import { DealType, Prisma } from '@prisma/client';
 import { formatDate } from '@/lib/format';
 import { typeToSlug, type AreaRange, type PropertyTypeSlug } from '@/lib/property';
+import { resolveSigunguLabelByCode } from '@/lib/region/from-address';
 
 const KST_OFFSET_MS = 9 * 60 * 60 * 1000;
 
@@ -143,7 +144,11 @@ async function resolveRegions(codes: string[]): Promise<Map<string, { code: stri
   });
   const map = new Map<string, { code: string; sido: string; label: string }>();
   for (const r of rows) {
-    if (r.sigunguCode) map.set(r.sigunguCode, { code: r.code, sido: r.sido, label: regionLabel(r.fullName) });
+    if (!r.sigunguCode) continue;
+    // 동명 시군구('북구'는 4개 시도)는 시도 축약을 붙이고 세종은 '세종' — 주소 라벨과 같은 규칙.
+    // 카탈로그에 없는 통합시 일반구('수원시 영통구')는 기존 라벨 그대로.
+    const label = (await resolveSigunguLabelByCode(r.sigunguCode)) ?? regionLabel(r.fullName);
+    map.set(r.sigunguCode, { code: r.code, sido: r.sido, label });
   }
   return map;
 }

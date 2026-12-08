@@ -3,6 +3,7 @@ import { prisma } from '@/lib/db';
 import {
   resolveSigunguFromAddress,
   resolveSigunguLabelFromAddress,
+  resolveSigunguLabelByCode,
   __resetRegionCatalogCacheForTests,
 } from '@/lib/region/from-address';
 
@@ -140,5 +141,19 @@ describe('resolveSigunguLabelFromAddress', () => {
     expect(await resolveSigunguLabelFromAddress('미상지역 어딘가')).toBeNull();
     expect(await resolveSigunguLabelFromAddress(null)).toBeNull();
     expect(await resolveSigunguLabelFromAddress('')).toBeNull();
+  });
+});
+
+// 홈 브리핑·인기 지역은 주소가 아니라 sigunguCode로 라벨을 붙인다(2026-12-08 홈 개편).
+describe('resolveSigunguLabelByCode', () => {
+  it('주소 라벨과 같은 규칙 — 유일하면 시군구, 동명이면 시도 축약, 세종은 세종', async () => {
+    expect(await resolveSigunguLabelByCode('11650')).toBe('서초구');
+    expect(await resolveSigunguLabelByCode('26170')).toBe('부산 북구');
+    expect(await resolveSigunguLabelByCode('12200')).toBe('광주 북구');
+    expect(await resolveSigunguLabelByCode('36110')).toBe('세종');
+  });
+  it('카탈로그에 없는 코드(일반구 등)는 null — 호출부가 기존 라벨을 쓴다', async () => {
+    expect(await resolveSigunguLabelByCode('41117')).toBeNull();
+    expect(await resolveSigunguLabelByCode('')).toBeNull();
   });
 });

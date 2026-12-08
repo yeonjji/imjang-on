@@ -2,24 +2,13 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { EDITORIAL } from '@/lib/editorial';
 import { isAmenityPublic } from '@/lib/amenity/visibility';
+import { updateCycles } from '@/lib/data-update-cycles';
 
 export const metadata: Metadata = {
   title: '서비스 소개',
   description: '임장ON 서비스 소개 — 공공데이터 기반 부동산 실거래가·생활편의 정보를 제공하는 방식과 운영 안내.',
   alternates: { canonical: '/about' },
 };
-
-// deploy/systemd/install-timers.sh의 OnCalendar(UTC)를 KST로 환산한 값.
-// 타이머를 바꾸면 이 표도 함께 고쳐야 한다.
-const UPDATE_CYCLES = [
-  { data: '아파트·오피스텔·연립다세대 실거래가', cycle: '매일 2회 (00시·04시)' },
-  { data: '청약·분양 공고', cycle: '매일 1회 (03:30)' },
-  { data: '서민금융 대출상품', cycle: '매월 1회' },
-  { data: '전세보증 상품', cycle: '매월 1회' },
-  { data: '상권·편의시설', cycle: '매월 1회' },
-  { data: '지하철역', cycle: '분기 1회' },
-  { data: '병원·약국', cycle: '원 제공기관의 공개 파일 갱신 시 수동 반영' },
-];
 
 const HISTORY = [
   { when: '2026년 5월', what: '아파트 실거래가 목록·상세 공개' },
@@ -94,7 +83,7 @@ export default function AboutPage() {
       <div className="mt-3 overflow-x-auto">
         <table className="w-full text-sm">
           <tbody>
-            {UPDATE_CYCLES.map((r) => (
+            {updateCycles(isAmenityPublic()).map((r) => (
               <tr key={r.data} className="border-b border-[var(--color-line)] last:border-b-0">
                 <th className="py-2.5 pr-4 text-left align-top font-normal text-[var(--color-muted)]">
                   {r.data}
