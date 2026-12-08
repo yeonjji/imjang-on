@@ -6,6 +6,9 @@ import {
 } from 'lucide-react';
 import { LIFE_GROUPS, type LifeGroupSlug } from './life-menu';
 import { isAmenityPublic } from '@/lib/amenity/visibility';
+import { Section } from '@/components/ui/section';
+import { Block, rowClass } from '@/components/ui/block';
+import { cn } from '@/lib/cn';
 
 export const GROUP_ICONS: Record<LifeGroupSlug, LucideIcon> = {
   education: GraduationCap,
@@ -30,61 +33,48 @@ export const ITEM_ICONS: Record<string, LucideIcon> = {
 
 export function AmenityHub() {
   return (
-    <section className="mt-10">
-      <h2 className="mb-1 text-xl font-bold tracking-tight text-[var(--color-blue-dark)]">
-        생활권까지 함께 보기
-      </h2>
-      <p className="mb-6 text-sm text-[var(--color-muted)]">
-        {isAmenityPublic() ? '학교·병원·상권·도시인프라' : '학교·병원·도시인프라'} — 우리 동네 편의시설을 카테고리별로 둘러보세요.
-      </p>
-
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+    <Section
+      id="life"
+      titleId="home-life-h"
+      title="생활권까지 함께 보기"
+      caption={`${isAmenityPublic() ? '학교·병원·상권·도시인프라' : '학교·병원·도시인프라'} — 우리 동네 편의시설을 카테고리별로 둘러보세요.`}
+      className="md:mt-0"
+    >
+      <Block className="md:px-6 md:py-1.5">
         {LIFE_GROUPS.map((group) => {
           const GroupIcon = GROUP_ICONS[group.slug] ?? MapPin;
           return (
-            <article
-              key={group.slug}
-              className="rounded-card border border-[var(--color-line)] bg-white p-5"
-            >
-              <Link
-                href={group.items[0].href}
-                aria-label={`${group.label} 전체 보기`}
-                className="group flex items-center gap-3"
-              >
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[11px] bg-[var(--color-soft)] text-[var(--color-muted)]">
-                  <GroupIcon size={20} aria-hidden />
-                </span>
-                <span className="text-base font-bold text-[var(--color-blue-dark)]">
-                  {group.label}
-                </span>
-                <span className="ml-auto text-xs font-bold text-[var(--color-blue)] transition group-hover:translate-x-0.5">
-                  더보기 →
-                </span>
-              </Link>
-
-              <div className="mt-4 flex flex-wrap gap-2">
+            <div key={group.slug} className={cn(rowClass, 'flex-wrap py-3.5')}>
+              <strong className="flex items-center gap-1.5 text-base font-bold text-ink">
+                <GroupIcon size={18} className="text-muted" aria-hidden />
+                {group.label}
+              </strong>
+              <div className="flex flex-wrap items-center gap-1.5">
                 {group.items.map((item) => {
                   const ItemIcon = ITEM_ICONS[item.label] ?? MapPin;
                   return (
                     <Link
                       key={item.label}
                       href={item.href}
-                      className="group inline-flex items-center gap-1.5 rounded-chip border border-[var(--color-line)] px-3 py-1.5 text-sm font-medium text-[var(--color-muted)] transition hover:border-[var(--color-blue)] hover:text-[var(--color-blue)]"
+                      className="inline-flex items-center gap-1.5 rounded-chip bg-fill px-[11px] py-1.5 text-sm font-semibold text-ink-sub hover:text-ink"
                     >
-                      <ItemIcon
-                        size={15}
-                        className="text-[var(--color-muted)] transition group-hover:text-[var(--color-blue)]"
-                        aria-hidden
-                      />
+                      <ItemIcon size={15} className="text-muted" aria-hidden />
                       {item.label}
                     </Link>
                   );
                 })}
+                <Link
+                  href={group.items[0].href}
+                  aria-label={`${group.label} 전체 보기`}
+                  className="ml-1.5 text-sm font-semibold text-ink-sub hover:text-ink"
+                >
+                  더보기 →
+                </Link>
               </div>
-            </article>
+            </div>
           );
         })}
-      </div>
-    </section>
+      </Block>
+    </Section>
   );
 }

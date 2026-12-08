@@ -118,11 +118,8 @@ export default async function HomePage() {
 
       <HomeRecommendedGuides guides={guides} />
 
-      <div className="mt-12">
+      <div className="md:mt-12 md:grid md:grid-cols-2 md:items-start md:gap-4">
         <TypeHub />
-      </div>
-
-      <div id="life" className="scroll-mt-24">
         <AmenityHub />
       </div>
 
