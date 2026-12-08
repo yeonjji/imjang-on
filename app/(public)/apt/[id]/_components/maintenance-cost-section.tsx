@@ -46,7 +46,7 @@ export function MaintenanceCostSection({ view, id }: { view: MaintenanceView | n
       <div className="mt-3 grid grid-cols-1 gap-6 md:grid-cols-2">
         <ItemBars title={`공용관리비 ${won(v.commonAmount)}`} items={v.commonItems} max={v.barMax} color="bg-[var(--color-blue)]" />
         <div>
-          <ItemBars title={`개별사용료 ${won(v.individualTotal)}`} items={v.individualItems} max={v.barMax} color="bg-brand" />
+          <ItemBars title={`개별사용료 ${won(v.individualTotal)}`} items={v.individualItems} max={v.barMax} color="bg-[#9DB4EC]" />
           <p className="mt-2 text-[13px] leading-relaxed text-[var(--color-muted)]">
             개별사용료는 단지마다 포함 항목이 달라(개별난방·한전 직접 계약 등) 다른 단지와 비교하지 않습니다.
           </p>

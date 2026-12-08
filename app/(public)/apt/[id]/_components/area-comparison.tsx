@@ -98,7 +98,7 @@ function RegionPosition({ row, label }: { row: AreaRegionRow; label: string }) {
           className="absolute top-1 h-2 rounded bg-[var(--color-sky-soft)]"
           style={{ left: at(p25), width: `calc(${at(p75)} - ${at(p25)})` }}
         />
-        <div className="absolute top-0.5 h-3 w-0.5 bg-brand" style={{ left: at(p50) }} />
+        <div className="absolute top-0.5 h-3 w-0.5 bg-ink" style={{ left: at(p50) }} />
         <div
           className="absolute top-0 h-3.5 w-3.5 -translate-x-1/2 rounded-full border-2 border-[var(--color-card)] bg-[var(--color-blue)]"
           style={{ left: at(row.ppa) }}
