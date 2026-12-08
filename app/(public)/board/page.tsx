@@ -56,7 +56,7 @@ function buildHref(opts: { category?: PostCategory; page?: number; preview?: str
 }
 
 function chipClass(active: boolean): string {
-  return `rounded-full px-3.5 py-1.5 text-sm font-semibold transition ${
+  return `rounded-chip px-3.5 py-1.5 text-sm font-semibold transition ${
     active
       ? 'bg-[var(--color-blue)] text-white'
       : 'border border-[var(--color-line)] text-[var(--color-muted)] hover:border-[var(--color-blue)]'
@@ -127,7 +127,7 @@ export default async function BoardListPage({ searchParams }: Props) {
                       className="border-b border-[var(--color-line)] transition last:border-b-0 hover:bg-[var(--color-soft)]"
                     >
                       <td className="px-4 py-3 align-middle">
-                        <span className="inline-block whitespace-nowrap rounded-full bg-[var(--color-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--color-blue)]">
+                        <span className="inline-block whitespace-nowrap rounded-tag bg-[var(--color-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--color-blue)]">
                           {categoryLabel(p.category)}
                         </span>
                       </td>
@@ -195,7 +195,7 @@ export default async function BoardListPage({ searchParams }: Props) {
                 {orgs.map((o) => (
                   <span
                     key={o}
-                    className="rounded-full bg-[var(--color-soft)] px-2.5 py-0.5 text-xs font-semibold text-[var(--color-blue-dark)]"
+                    className="rounded-tag bg-[var(--color-soft)] px-2.5 py-0.5 text-xs font-semibold text-[var(--color-blue-dark)]"
                   >
                     {o}
                   </span>

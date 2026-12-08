@@ -69,7 +69,7 @@ export function AmenityHub() {
                     <Link
                       key={item.label}
                       href={item.href}
-                      className="group inline-flex items-center gap-1.5 rounded-full border border-[var(--color-line)] px-3 py-1.5 text-sm font-medium text-[var(--color-muted)] transition hover:border-[var(--color-blue)] hover:text-[var(--color-blue)]"
+                      className="group inline-flex items-center gap-1.5 rounded-chip border border-[var(--color-line)] px-3 py-1.5 text-sm font-medium text-[var(--color-muted)] transition hover:border-[var(--color-blue)] hover:text-[var(--color-blue)]"
                     >
                       <ItemIcon
                         size={15}

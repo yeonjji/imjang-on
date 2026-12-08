@@ -26,7 +26,7 @@ export function SchoolZoneSection({ view, id }: { view: SchoolZoneView | null; i
         <>
           <p className="mb-2.5 text-sm leading-relaxed">
             {v.kindLabel && (
-              <span className="mr-1.5 inline-block rounded-full bg-[var(--color-sky-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--color-blue-dark)]">
+              <span className="mr-1.5 inline-block rounded-tag bg-[var(--color-sky-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--color-blue-dark)]">
                 {v.kindLabel}
               </span>
             )}

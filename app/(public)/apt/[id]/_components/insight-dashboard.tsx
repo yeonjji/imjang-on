@@ -28,7 +28,7 @@ export function InsightDashboard({ narrative }: { narrative: Narrative }) {
           {badges.map((b) => (
             <li
               key={b}
-              className="rounded-full border border-[var(--color-line)] bg-[var(--color-card)] px-3 py-1 text-xs font-bold text-[var(--color-blue-dark)]"
+              className="rounded-tag border border-[var(--color-line)] bg-[var(--color-card)] px-3 py-1 text-xs font-bold text-[var(--color-blue-dark)]"
             >
               {b}
             </li>
@@ -71,7 +71,7 @@ export function InsightDashboard({ narrative }: { narrative: Narrative }) {
                   {b.chips.map((c) => (
                     <li
                       key={c.label}
-                      className="rounded-full bg-[var(--color-soft)] px-3 py-1 text-sm text-[var(--color-text)]"
+                      className="rounded-tag bg-[var(--color-soft)] px-3 py-1 text-sm text-[var(--color-text)]"
                     >
                       {c.label} {c.value}
                     </li>

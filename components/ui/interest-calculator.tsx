@@ -41,7 +41,7 @@ function initialRate(rate: LoanRateSpec): string {
 }
 
 const chipBase =
-  'min-h-[36px] rounded-full border px-3 py-1.5 text-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-sky)] disabled:cursor-not-allowed disabled:opacity-40';
+  'min-h-[36px] rounded-chip border px-3 py-1.5 text-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-sky)] disabled:cursor-not-allowed disabled:opacity-40';
 const chipOn = 'border-[var(--color-blue)] bg-[var(--color-blue)] font-semibold text-white';
 const chipOff = 'border-[var(--color-line)] bg-white text-[var(--color-muted)] hover:border-[var(--color-sky)]';
 const fieldBox =

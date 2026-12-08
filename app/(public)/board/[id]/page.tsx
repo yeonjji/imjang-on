@@ -83,7 +83,7 @@ export default async function BoardDetailPage({ params }: Params) {
           {categoryLabel(post.category)} · {canonicalizeSourceName(post.sourceName)}
         </p>
       </div>
-      <span className="inline-block rounded-full bg-[var(--color-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--color-blue)]">
+      <span className="inline-block rounded-tag bg-[var(--color-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--color-blue)]">
         {categoryLabel(post.category)}
       </span>
       <h1 className="mt-3 text-2xl font-black tracking-tight text-[var(--color-blue-dark)] md:text-3xl">

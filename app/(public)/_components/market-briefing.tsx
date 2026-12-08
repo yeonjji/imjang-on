@@ -26,7 +26,7 @@ export function MarketBriefing({ briefing }: { briefing: MarketBriefing | null }
       </div>
       <div className="mt-3 flex flex-wrap gap-2">
         {hashtags.map((t) => (
-          <span key={t} className="rounded-full border border-[var(--color-line)] bg-[var(--color-sky-soft)] px-2.5 py-1.5 text-xs font-bold text-[var(--color-blue-dark)]">
+          <span key={t} className="rounded-tag border border-[var(--color-line)] bg-[var(--color-sky-soft)] px-2.5 py-1.5 text-xs font-bold text-[var(--color-blue-dark)]">
             {t}
           </span>
         ))}
@@ -86,7 +86,7 @@ export function MarketBriefing({ briefing }: { briefing: MarketBriefing | null }
                     📍 {s.label}
                     <small className="mt-0.5 block font-medium text-[var(--color-muted)]">최근 30일 {s.recent}건 (직전 {s.prev}건)</small>
                   </Link>
-                  <span className="rounded-full bg-[#e8f8f1] px-2.5 py-1 text-[15px] font-black text-[var(--color-green)]">+{s.changePct}%</span>
+                  <span className="rounded-tag bg-[#e8f8f1] px-2.5 py-1 text-[15px] font-black text-[var(--color-green)]">+{s.changePct}%</span>
                 </li>
               ))}
             </ul>

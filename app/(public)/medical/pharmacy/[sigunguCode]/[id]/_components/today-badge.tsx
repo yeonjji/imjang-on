@@ -9,5 +9,5 @@ export function TodayBadge({ from, to }: { from: number; to: number }) {
     setToday(from <= 6 && d >= from && d <= to);
   }, [from, to]);
   if (!today) return null;
-  return <span data-today className="ml-2 rounded-full bg-[var(--color-blue)] px-2 py-px align-[1px] text-xs font-extrabold text-white">오늘</span>;
+  return <span data-today className="ml-2 rounded-tag bg-[var(--color-blue)] px-2 py-px align-[1px] text-xs font-extrabold text-white">오늘</span>;
 }

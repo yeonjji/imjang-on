@@ -38,7 +38,7 @@ function buildHref(opts: { category?: GuideCategory; page?: number }): string {
 }
 
 function chipClass(active: boolean): string {
-  return `rounded-full px-3.5 py-1.5 text-sm font-semibold transition ${
+  return `rounded-chip px-3.5 py-1.5 text-sm font-semibold transition ${
     active ? 'bg-[var(--color-blue)] text-white' : 'border border-[var(--color-line)] text-[var(--color-muted)] hover:border-[var(--color-blue)]'
   }`;
 }
@@ -102,7 +102,7 @@ async function SectionContent() {
           <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {section.items.map((g) => (
               <li key={g.slug} className="rounded-card border border-[var(--color-line)] bg-white p-5 transition hover:border-[var(--color-blue)]">
-                <span className="inline-block rounded-full bg-[var(--color-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--color-blue)]">
+                <span className="inline-block rounded-tag bg-[var(--color-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--color-blue)]">
                   {guideCategoryLabel(g.category)}
                 </span>
                 <Link href={`/guide/${g.slug}`} className="mt-2 block text-lg font-bold text-[var(--color-blue-dark)] hover:underline">
@@ -131,7 +131,7 @@ async function GridContent({ page, category }: { page: number; category: GuideCa
         <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           {rows.map((g) => (
             <li key={g.slug} className="rounded-card border border-[var(--color-line)] bg-white p-5 transition hover:border-[var(--color-blue)]">
-              <span className="inline-block rounded-full bg-[var(--color-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--color-blue)]">
+              <span className="inline-block rounded-tag bg-[var(--color-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--color-blue)]">
                 {guideCategoryLabel(g.category)}
               </span>
               <Link href={`/guide/${g.slug}`} className="mt-2 block text-lg font-bold text-[var(--color-blue-dark)] hover:underline">

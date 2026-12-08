@@ -242,12 +242,12 @@ function ResultCard({ row }: { row: Row }) {
         {kind && <Badge>{kind}</Badge>}
         {target && target !== '전체' && <Badge>{target}</Badge>}
         {row.within === true && (
-          <span className="ml-auto rounded-full bg-green-50 px-2.5 py-1 text-xs font-semibold text-green-700">
+          <span className="ml-auto rounded-tag bg-green-50 px-2.5 py-1 text-xs font-semibold text-green-700">
             신청 가능
           </span>
         )}
         {row.within === false && (
-          <span className="ml-auto rounded-full bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-700">
+          <span className="ml-auto rounded-tag bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-700">
             지역 한도 초과
           </span>
         )}
@@ -263,7 +263,7 @@ function ResultCard({ row }: { row: Row }) {
 
 function Badge({ children }: { children: ReactNode }) {
   return (
-    <span className="rounded-full bg-[var(--color-sky-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--color-blue)]">
+    <span className="rounded-tag bg-[var(--color-sky-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--color-blue)]">
       {children}
     </span>
   );

@@ -201,7 +201,7 @@ export default async function JeonseGuaranteeDetailPage({ params }: { params: Pr
                   {banks.map((b) => (
                     <span
                       key={b}
-                      className="rounded-full bg-[var(--color-soft)] px-2.5 py-1 text-xs text-[var(--color-text)]"
+                      className="rounded-tag bg-[var(--color-soft)] px-2.5 py-1 text-xs text-[var(--color-text)]"
                     >
                       {b}
                     </span>
@@ -220,7 +220,7 @@ export default async function JeonseGuaranteeDetailPage({ params }: { params: Pr
                 href={product.guidUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block rounded-full bg-[var(--color-blue)] px-4 py-3 text-center text-sm font-bold text-white transition hover:bg-[var(--color-blue-dark)]"
+                className="block rounded-field bg-[var(--color-blue)] px-4 py-3 text-center text-sm font-bold text-white transition hover:bg-[var(--color-blue-dark)]"
               >
                 HF에서 신청·자세히 보기 ↗
               </a>
@@ -251,7 +251,7 @@ export default async function JeonseGuaranteeDetailPage({ params }: { params: Pr
 
 function Badge({ children }: { children: React.ReactNode }) {
   return (
-    <span className="rounded-full bg-[var(--color-sky-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--color-blue)]">
+    <span className="rounded-tag bg-[var(--color-sky-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--color-blue)]">
       {children}
     </span>
   );

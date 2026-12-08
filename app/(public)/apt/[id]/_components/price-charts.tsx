@@ -65,7 +65,7 @@ export function PriceCharts({ data, latest, areaSummary }: Props) {
           <button
             key={d.key}
             onClick={() => setDeal(d.key)}
-            className={`shrink-0 rounded-full px-3.5 py-1.5 text-sm font-bold ${
+            className={`shrink-0 rounded-chip px-3.5 py-1.5 text-sm font-bold ${
               d.key === deal ? 'bg-[#2563eb] text-white' : 'bg-[var(--color-soft)] text-[var(--color-muted)]'
             }`}
           >
@@ -96,7 +96,7 @@ export function PriceCharts({ data, latest, areaSummary }: Props) {
                 {areaTrend.area}평 12개월 변동
               </span>
               <span
-                className={`rounded-full px-2 py-0.5 text-xs font-extrabold ${
+                className={`rounded-tag px-2 py-0.5 text-xs font-extrabold ${
                   trendPct >= 0 ? 'bg-red-100 text-red-600' : 'bg-green-100 text-green-600'
                 }`}
               >

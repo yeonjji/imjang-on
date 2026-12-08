@@ -601,7 +601,7 @@ export function DongTransactionPanel({
                       <p className="mt-0.5 text-xs text-[var(--color-muted)]">{formatDongMeta(t)}</p>
                     </div>
                     <div className="shrink-0 text-right">
-                      <span className={`inline-block rounded-full px-2 py-0.5 text-[11px] font-bold ${DEAL_BADGE[t.dealType]}`}>
+                      <span className={`inline-block rounded-tag px-2 py-0.5 text-[11px] font-bold ${DEAL_BADGE[t.dealType]}`}>
                         {DEAL_LABEL[t.dealType]}
                       </span>
                       <p className="mt-0.5 whitespace-nowrap text-sm font-bold text-[var(--color-blue-dark)]">

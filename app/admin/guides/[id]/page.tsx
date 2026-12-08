@@ -23,7 +23,7 @@ export default async function AdminGuideEditPage({ params }: Params) {
       <Link href="/admin/guides" className="text-sm text-[var(--color-muted)] underline">← 목록</Link>
       <div className="mt-3 flex items-center gap-2">
         <h1 className="text-xl font-bold text-[var(--color-blue-dark)]">가이드 검토</h1>
-        <span className="rounded-full bg-[var(--color-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--color-blue)]">{guide.status}</span>
+        <span className="rounded-tag bg-[var(--color-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--color-blue)]">{guide.status}</span>
       </div>
 
       <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_300px]">

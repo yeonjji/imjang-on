@@ -35,7 +35,7 @@ export function HomeNews({ posts }: { posts: HomePostItem[] }) {
           href={boardPath(featured.id)}
           className="flex flex-col rounded-card border border-[var(--color-line)] bg-[var(--color-soft)] p-5 transition hover:border-[var(--color-blue)]"
         >
-          <span className="inline-block w-fit rounded-full bg-white px-2.5 py-0.5 text-xs font-bold text-[var(--color-blue)]">
+          <span className="inline-block w-fit rounded-tag bg-white px-2.5 py-0.5 text-xs font-bold text-[var(--color-blue)]">
             {categoryLabel(featured.category)}
           </span>
           <h3 className="mt-2.5 text-[17px] font-black leading-snug tracking-tight text-[var(--color-blue-dark)] md:text-lg">
@@ -60,7 +60,7 @@ export function HomeNews({ posts }: { posts: HomePostItem[] }) {
                   href={boardPath(p.id)}
                   className="flex items-center gap-2.5 px-2 py-3 transition hover:bg-[var(--color-soft)]"
                 >
-                  <span className="inline-block flex-none rounded-full bg-[var(--color-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--color-blue)]">
+                  <span className="inline-block flex-none rounded-tag bg-[var(--color-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--color-blue)]">
                     {categoryLabel(p.category)}
                   </span>
                   <span className="min-w-0 flex-1 truncate text-sm font-bold text-[var(--color-blue-dark)]">

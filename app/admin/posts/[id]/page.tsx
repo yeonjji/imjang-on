@@ -25,7 +25,7 @@ export default async function AdminPostEditPage({ params }: Params) {
       <Link href="/admin/posts" className="text-sm text-[var(--color-muted)] underline">← 목록</Link>
       <div className="mt-3 flex items-center gap-2">
         <h1 className="text-xl font-bold text-[var(--color-blue-dark)]">초안 검토</h1>
-        <span className="rounded-full bg-[var(--color-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--color-blue)]">{post.status}</span>
+        <span className="rounded-tag bg-[var(--color-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--color-blue)]">{post.status}</span>
         {previewToken && post.status === 'PUBLISHED' && (
           <a
             href={`${boardPath(post.id)}?preview=${previewToken}`}

@@ -19,7 +19,7 @@ export function LoanHero({ product }: { product: LoanProduct }) {
             {product.usageTags.map((t) => (
               <span
                 key={t}
-                className="inline-block rounded-full bg-[var(--color-sky-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--color-blue-dark)]"
+                className="inline-block rounded-tag bg-[var(--color-sky-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--color-blue-dark)]"
               >
                 {t}
               </span>

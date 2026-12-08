@@ -46,7 +46,7 @@ export function HospitalTabDiagnosis({ depts, staff, specialties, specialTreatme
               <div key={String(d.id)} className="flex items-center justify-between rounded-lg bg-[var(--color-soft)] px-3 py-2 text-sm">
                 <span>{d.deptName}</span>
                 {d.specialistCount != null && (
-                  <span className="rounded-full bg-[var(--color-sky-soft)] px-2 py-0.5 text-xs font-bold text-[var(--color-blue)]">
+                  <span className="rounded-tag bg-[var(--color-sky-soft)] px-2 py-0.5 text-xs font-bold text-[var(--color-blue)]">
                     전문의 {d.specialistCount}명
                   </span>
                 )}
@@ -72,7 +72,7 @@ export function HospitalTabDiagnosis({ depts, staff, specialties, specialTreatme
           <h3 className="mb-3 text-sm font-bold text-[var(--color-blue-dark)]">특수클리닉</h3>
           <div className="flex flex-wrap gap-2">
             {specialties.map(s => (
-              <span key={String(s.id)} className="rounded-full border border-[var(--color-line)] px-3 py-1 text-xs">{s.searchName}</span>
+              <span key={String(s.id)} className="rounded-tag border border-[var(--color-line)] px-3 py-1 text-xs">{s.searchName}</span>
             ))}
           </div>
         </section>
@@ -82,7 +82,7 @@ export function HospitalTabDiagnosis({ depts, staff, specialties, specialTreatme
           <h3 className="mb-3 text-sm font-bold text-[var(--color-blue-dark)]">특수치료</h3>
           <div className="flex flex-wrap gap-2">
             {specialTreatments.map(s => (
-              <span key={String(s.id)} className="rounded-full border border-[var(--color-line)] px-3 py-1 text-xs">{s.searchName}</span>
+              <span key={String(s.id)} className="rounded-tag border border-[var(--color-line)] px-3 py-1 text-xs">{s.searchName}</span>
             ))}
           </div>
         </section>

@@ -48,7 +48,7 @@ describe('BoardBriefingView SSR', () => {
   it('타일은 연한 배경, 카테고리 배지는 흰 배경으로 대비를 유지한다', () => {
     const html = renderToStaticMarkup(createElement(BoardBriefingView, { posts }));
     expect(html).toContain('bg-[var(--color-soft)]');
-    expect(html).toContain('rounded-full bg-white');
+    expect(html).toContain('rounded-tag bg-white');
   });
 
   it('글이 없으면 아무것도 렌더하지 않는다', () => {
