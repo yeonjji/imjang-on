@@ -21,34 +21,50 @@ colors:
   deal-jeonse-bg: "#e3f6f4"
   deal-monthly: "#b23c0a"
   deal-monthly-bg: "#fff1e6"
+  sub-today: "#b42318"
+  sub-today-bg: "#fdecea"
+  sub-d1: "#8a5300"
+  sub-d1-bg: "#fff4d4"
+  sub-open: "#1d44ae"
+  sub-open-bg: "#ebf1ff"
+  sub-start: "#18794e"
+  sub-start-bg: "#e6f6ec"
+  sub-upcoming: "#5b3fc4"
+  sub-upcoming-bg: "#f1edfd"
+  sub-closed: "#646f7c"
+  sub-closed-bg: "#f2f4f6"
 typography:
   display:
     fontFamily: "Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif"
-    fontSize: "2.25rem"
+    fontSize: "2.375rem"
     fontWeight: 800
-    lineHeight: 1.15
-    letterSpacing: "-0.02em"
-  headline:
+    letterSpacing: "-0.035em"
+  page-title:
     fontFamily: "Pretendard, sans-serif"
-    fontSize: "1.5rem"
+    fontSize: "2rem"
+    fontWeight: 800
+    letterSpacing: "-0.03em"
+  section:
+    fontFamily: "Pretendard, sans-serif"
+    fontSize: "1.25rem"
     fontWeight: 700
-    lineHeight: 1.25
-    letterSpacing: "-0.01em"
   title:
     fontFamily: "Pretendard, sans-serif"
-    fontSize: "1.125rem"
+    fontSize: "1.0625rem"
     fontWeight: 700
-    lineHeight: 1.3
   body:
+    fontFamily: "Pretendard, sans-serif"
+    fontSize: "0.9375rem"
+    fontWeight: 400
+    lineHeight: 1.6
+  body-sm:
     fontFamily: "Pretendard, sans-serif"
     fontSize: "0.875rem"
     fontWeight: 400
-    lineHeight: 1.6
-  label:
+  caption:
     fontFamily: "Pretendard, sans-serif"
-    fontSize: "0.75rem"
-    fontWeight: 700
-    lineHeight: 1.3
+    fontSize: "0.8125rem"
+    fontWeight: 500
 rounded:
   section: "20px"
   card: "14px"
@@ -163,6 +179,9 @@ imjang-on은 흩어진 정부 부동산 데이터(실거래가, 청약, 학군·
 - 예정 `sub-upcoming` #5b3fc4 / #f1edfd
 - 마감 `sub-closed` #646f7c / #f2f4f6
 
+### 금융 자금용도 태그 (PR8(T7)에서 적용, 아직 토큰 아님)
+글자 / 바탕: 주거 #1d44ae / #ebf1ff · 생계 #18794e / #e6f6ec · 운영·시설·운전 #5b3fc4 / #f1edfd · 창업 #8a5300 / #fff4d4 · 학자금 #a8174e / #fdeef4 · 저금리전환 #3f5266 / #eef2f6. 그 밖의 용도(의료비 등)는 중립 회색.
+
 ### 옛 이름 별칭
 점진 치환용으로 `--color-card`·`soft`·`text`·`blue-dark`·`muted-on-soft`·`blue`·`sky`·`sky-soft`·`green`·`red`가 새 토큰을 가리킨다. 새 코드는 새 이름을 쓰고, 별칭은 마지막 PR에서 정리한다.
 
@@ -175,19 +194,23 @@ imjang-on은 흩어진 정부 부동산 데이터(실거래가, 청약, 학군·
 
 ## 3. Typography
 
-**Display / Body / Label Font:** Pretendard (fallback: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", sans-serif)
+**Font:** Pretendard 단일 패밀리 (fallback: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", sans-serif)
 
-**Character:** 단일 한글 최적화 산세리프를 굵기 대비로만 운용한다. 별도의 디스플레이 서체를 더하지 않는다. 위계는 폰트 교체가 아니라 크기·굵기 단계로 만든다(`font-black`/`bold`/`semibold`/`normal`). 한글 본문 가독성을 위해 본문은 14px 이상을 기본으로 한다.
+**Character:** 한글 최적화 산세리프 하나를 굵기 대비로만 운용한다. 별도의 디스플레이 서체를 더하지 않는다. 위계는 폰트 교체가 아니라 크기·굵기 단계로 만든다.
 
 ### Hierarchy
-- **Display** (800, 2.25rem / `text-4xl`, lh 1.15, -0.02em): 히어로·페이지 최상단 헤딩. 큰 한글 단어가 좁은 그리드에서 넘치지 않는지 모든 브레이크포인트에서 확인.
-- **Headline** (700, 1.5rem / `text-2xl`, lh 1.25): 섹션 대제목.
-- **Title** (700, 1.125rem / `text-lg`, lh 1.3, Ink): 카드 제목(`CardTitle`)·서브섹션.
-- **Body** (400, 0.875rem / `text-sm`~`15px`, lh 1.6): 본문·설명. 긴 산문은 65–75ch로 제한.
-- **Label** (700, 0.75rem / `text-xs`, lh 1.3): 메타·캡션·배지 텍스트. 한글이므로 ALL CAPS는 쓰지 않는다.
+- **Display** (38px/800, -0.035em, 모바일 27px): 홈 히어로.
+- **Page-title** (30–34px/800, -0.03em, 모바일 24–27px): 페이지 h1.
+- **Section** (19–20px/700): 섹션 제목(블록 바깥).
+- **Title** (17px/700): 블록 안 소제목·카드 제목.
+- **Body** (15px/400, lh 1.6): 본문. 긴 산문은 65–75ch로 제한.
+- **Body-sm** (14px/400–600): 표·목록 행.
+- **Caption** (13px/500): 출처·라벨·메타. 읽어야 하는 문장에는 쓰지 않는다. 한글이므로 ALL CAPS 금지.
+
+숫자는 `font-variant-numeric: tabular-nums`.
 
 ### Named Rules
-**The 14px Floor Rule.** 한글 본문 텍스트는 14px 미만으로 두지 않는다. `text-xs`(12px)는 라벨·캡션·배지에 한정하고 읽어야 하는 문장에는 쓰지 않는다.
+**The 14px Floor Rule.** 한글 본문 텍스트는 14px 미만으로 두지 않는다. Caption(13px)은 출처·라벨·메타에 한정하고, 읽어야 하는 문장에는 쓰지 않는다.
 
 **The Weight-Not-Family Rule.** 위계와 강조는 두 번째 서체가 아니라 굵기·크기로만 만든다. 폰트 패밀리는 하나다.
 
@@ -235,7 +258,10 @@ radius 토큰: section 20px(섹션 블록) / card 14px(카드·상자) / field 1
 - Modal·BottomSheet·Dropdown·서랍은 `--shadow-overlay`. 시트 상단에 핸들.
 
 ### Navigation
-- 헤더·푸터는 흰 바탕 + Line 구분. 네비 활성은 Brand, 탭 활성은 Brand 글자 + 2px Brand 밑줄, 사이드 목차 활성은 Brand Soft 면 + Brand Strong 글자. 모바일은 햄버거 + 서랍(하단 탭바 없음).
+- 헤더·푸터는 흰 바탕 + Line 구분. 네비 활성은 Brand, 탭 활성은 Brand 글자 + 2px Brand 밑줄, 사이드 목차 활성은 Brand Soft 면 + Brand Strong 글자. 모바일은 햄버거 + 서랍(하단 탭바 없음). 진행 단계의 지난 단계는 `#9db4ec`, 검색창은 Fill 면.
+
+### Mobile
+섹션 블록은 좌우를 꽉 채우고(테두리는 위아래만), 블록 사이에 10px 회색(Bg) 간격을 둔다.
 
 ### 예정 컴포넌트 (PR2·PR4)
 아직 코드에 없다. `SegmentedControl`(Fill 트랙 + 흰 선택 면), `PageHeader`(전폭 흰 띠), `Section`(블록 바깥 제목줄 + 흰 블록), `Block`/`Row`, `AdSlot`(회색 점선 + "광고" 라벨)은 후속 PR에서 추가된다. 명세는 `docs/superpowers/specs/2026-12-08-design-system-b-rollout.md` §3.
@@ -250,7 +276,7 @@ radius 토큰: section 20px(섹션 블록) / card 14px(카드·상자) / field 1
 - **Do** 강조는 위계·여백·굵기로 만든다. 색 강조는 Brand 하나로 절제한다.
 - **Do** 표면은 그림자 없이 1px Line 테두리로 구획하고, 떠 있는 레이어만 `--shadow-overlay`를 쓴다.
 - **Do** 한글 본문은 14px 이상. `text-xs`는 라벨·캡션·배지에만.
-- **Do** 거래유형·상태는 색 + 라벨/아이콘을 함께 써서 색에만 의존하지 않는다(매매=blue, 전세=green, 월세=orange).
+- **Do** 거래유형·상태는 색 + 라벨/아이콘을 함께 써서 색에만 의존하지 않는다(매매=deal-sale, 전세=deal-jeonse, 월세=deal-monthly).
 - **Do** radius는 토큰으로 통일한다(버튼·입력 field, 칩 chip, 태그 tag, 카드 card).
 
 ### Don't:
