@@ -47,7 +47,7 @@ export default async function PharmacyListPage({ searchParams }: Props) {
       countLabel={<><span className="tabular-nums">{total.toLocaleString('ko-KR')}</span>개 약국</>}
       isEmpty={rows.length === 0}
       emptyText="조건에 맞는 약국이 없습니다."
-      pagination={<MedicalPageLinks basePath="/medical/pharmacy" current={page} totalPages={totalPages} query={{ region: sigunguCode }} />}
+      pagination={totalPages > 1 ? <MedicalPageLinks basePath="/medical/pharmacy" current={page} totalPages={totalPages} query={{ region: sigunguCode }} /> : null}
       source={<SourceCaption ids={['hira']} className="px-4 md:px-0" />}
       faq={<CategoryFaq category="pharmacy" variant="block" />}
     >

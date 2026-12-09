@@ -63,7 +63,7 @@ export default async function SchoolSigunguListPage({ params, searchParams }: Pa
       header={
         <PageHeader
           breadcrumb={<ListBreadcrumb items={[{ label: '홈', href: '/' }, { label: '학교찾기', href: '/school' }, { label: regionDisplay.fullName }]} />}
-          eyebrow={`생활편의 · 학교찾기 · ${regionDisplay.fullName}`}
+          eyebrow={`학교찾기 · ${regionDisplay.fullName}`}
           title={`${regionDisplay.sigungu} 학교`}
           description={<>전체 <span className="tabular-nums">{kindCounts.total.toLocaleString('ko-KR')}</span>개 · <Link href="/school" className="font-semibold text-brand">전국에서 검색 →</Link></>}
         />
@@ -72,7 +72,7 @@ export default async function SchoolSigunguListPage({ params, searchParams }: Pa
       filterPanel={<Suspense fallback={<div className="h-80 animate-pulse rounded-card bg-fill" />}><SchoolFilterPanel basePath={basePath} /></Suspense>}
       countLabel={<><span className="tabular-nums">{total.toLocaleString('ko-KR')}</span>개 학교</>}
       isEmpty={rows.length === 0}
-      emptyText="조건에 맞는 학교이 없습니다."
+      emptyText="조건에 맞는 학교가 없습니다."
       pagination={totalPages > 1 ? <Suspense><SchoolPagination basePath={basePath} current={page} totalPages={totalPages} totalItems={total} perPage={perPage} /></Suspense> : null}
       source={<SourceCaption ids={['neis']} className="px-4 md:px-0" />}
     >

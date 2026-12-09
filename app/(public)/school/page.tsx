@@ -58,7 +58,7 @@ export default async function SchoolListPage({ searchParams }: Props) {
       filterPanel={<Suspense fallback={<div className="h-80 animate-pulse rounded-card bg-fill" />}><SchoolFilterPanel basePath={basePath} sidoList={sidoList} /></Suspense>}
       countLabel={<><span className="tabular-nums">{total.toLocaleString('ko-KR')}</span>개 학교</>}
       isEmpty={rows.length === 0}
-      emptyText="조건에 맞는 학교이 없습니다."
+      emptyText="조건에 맞는 학교가 없습니다."
       pagination={totalPages > 1 ? <Suspense><SchoolPagination basePath={basePath} current={page} totalPages={totalPages} totalItems={total} perPage={perPage} /></Suspense> : null}
       faq={<CategoryFaq category="school" variant="block" />}
     >

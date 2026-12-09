@@ -49,7 +49,7 @@ export default async function HospitalListPage({ searchParams }: Props) {
       countLabel={<><span className="tabular-nums">{total.toLocaleString('ko-KR')}</span>개 병원·의원</>}
       isEmpty={rows.length === 0}
       emptyText="조건에 맞는 병원·의원이 없습니다."
-      pagination={<MedicalPageLinks basePath="/medical/hospital" current={page} totalPages={totalPages} query={{ region: sigunguCode, type: typeCode }} />}
+      pagination={totalPages > 1 ? <MedicalPageLinks basePath="/medical/hospital" current={page} totalPages={totalPages} query={{ region: sigunguCode, type: typeCode }} /> : null}
       source={<SourceCaption ids={['hira']} className="px-4 md:px-0" />}
       faq={<CategoryFaq category="hospital" variant="block" />}
     >

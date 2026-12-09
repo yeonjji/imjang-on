@@ -11,7 +11,7 @@ for (const path of PATHS) {
   });
 }
 
-test('데스크톱: 형제 탭이 머리 띠 안, 결과 행은 a > article', async ({ page }) => {
+test('데스크톱: 결과 행은 a > article, 학교 형제 탭 활성', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/childcare/11710');
   await expect(page.locator('a:has(article)').first()).toBeVisible();

@@ -65,7 +65,7 @@ export default async function ChildcareSigunguListPage({ params, searchParams }:
       header={
         <PageHeader
           breadcrumb={<ListBreadcrumb items={[{ label: '홈', href: '/' }, { label: '어린이집찾기', href: '/childcare' }, { label: region.fullName }]} />}
-          eyebrow={`생활편의 · 학교찾기 · ${region.fullName}`}
+          eyebrow={`어린이집찾기 · ${region.fullName}`}
           title={`${region.sigungu} 어린이집`}
           description={<>전체 <span className="tabular-nums">{typeCounts.total.toLocaleString('ko-KR')}</span>개 · <Link href="/childcare" className="font-semibold text-brand">전국에서 검색 →</Link></>}
         />
