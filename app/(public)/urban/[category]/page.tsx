@@ -1,5 +1,4 @@
 import { notFound, redirect } from 'next/navigation';
-import Link from 'next/link';
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { getSidoList, getSigunguByCode, sidoFromPrefix } from '@/lib/region';
@@ -12,6 +11,8 @@ import { UrbanPagination } from './_components/urban-pagination';
 import { SiblingTabs } from '../../_components/sibling-tabs';
 import { CategoryFaq } from '../../_components/faq';
 import { SourceCaption } from '@/components/ui/source-caption';
+import { FacilityListLayout, ListBreadcrumb } from '@/app/(public)/_components/facility-list-layout';
+import { PageHeader } from '@/components/ui/page-header';
 
 export const revalidate = 21_600;
 
@@ -73,64 +74,26 @@ export default async function UrbanListPage({ params, searchParams }: Params) {
   const defView = toUrbanCategoryView(def);
 
   return (
-    <div className="mx-auto max-w-[1180px] px-6 py-8">
-      <nav className="mb-6 flex flex-wrap items-center gap-2 text-sm text-[var(--color-muted)]">
-        <Link href="/">홈</Link><span>›</span>
-        <Link href="/urban/parking">도시인프라</Link><span>›</span>
-        <span className="font-semibold text-[var(--color-blue-dark)]">{def.breadcrumbLabel}</span>
-      </nav>
-
-      <div className="mb-6 rounded-card border border-[var(--color-line)] bg-white p-5 md:p-7">
-        <p className="mb-1 text-xs font-bold text-[var(--color-blue)]">도시인프라 · {def.breadcrumbLabel}</p>
-        <h1 className="text-2xl font-black tracking-tight text-[var(--color-blue-dark)] md:text-3xl">
-          {def.label}
-        </h1>
-        <p className="mt-2 break-keep text-sm text-[var(--color-muted)]">
-          {def.label} {total.toLocaleString('ko-KR')}곳의 위치를 지역별로 찾고, 주변 아파트 실거래가까지 함께 확인하세요.
-        </p>
-      </div>
-
-      <SiblingTabs currentHref={`/urban/${category}`} />
-
-      <Suspense><UrbanMobileFilterSheet def={defView} basePath={basePath} sidoList={sidoList} /></Suspense>
-
-      <div className="flex items-start gap-6">
-        <aside className="sticky top-[88px] hidden w-[280px] shrink-0 md:block">
-          <div className="rounded-card border border-[var(--color-line)] bg-white p-5">
-            <Suspense fallback={<div className="h-80 animate-pulse rounded-xl bg-[var(--color-soft)]" />}>
-              <UrbanFilterPanel def={defView} basePath={basePath} sidoList={sidoList} />
-            </Suspense>
-          </div>
-          {/* 광고 영역 (AdSense 미연동 — 연동 후 활성화)
-          <div className="mt-4 rounded-card border border-dashed border-[#93c5fd] bg-white/65 p-5 text-center text-xs text-[var(--color-muted)]">광고 영역</div>
-          */}
-        </aside>
-
-        <main className="min-w-0 flex-1">
-          <div className="mb-4 rounded-card border border-[var(--color-line)] bg-white px-5 py-3">
-            <p className="text-base font-bold text-[var(--color-blue-dark)]">
-              <span className="text-[var(--color-blue)]">{total.toLocaleString('ko-KR')}</span>개 {def.label}
-            </p>
-          </div>
-          {rows.length === 0 ? (
-            <div className="rounded-card border border-[var(--color-line)] bg-white p-12 text-center text-[var(--color-muted)]">
-              조건에 맞는 {def.label}이 없습니다.
-            </div>
-          ) : (
-            <div className="flex flex-col gap-3">
-              {rows.map((it) => <UrbanCard key={String(it.id)} item={it} def={def} />)}
-            </div>
-          )}
-          {totalPages > 1 && (
-            <div className="mt-6">
-              <Suspense><UrbanPagination basePath={basePath} current={page} totalPages={totalPages} totalItems={total} perPage={perPage} /></Suspense>
-            </div>
-          )}
-          <SourceCaption ids={[URBAN_SOURCE[def.slug]]} />
-        </main>
-      </div>
-
-      <CategoryFaq category={def.slug} />
-    </div>
+    <FacilityListLayout
+      header={
+        <PageHeader
+          breadcrumb={<ListBreadcrumb items={[{ label: '홈', href: '/' }, { label: '도시인프라', href: '/urban/parking' }, { label: def.breadcrumbLabel }]} />}
+          eyebrow={`도시인프라 · ${def.breadcrumbLabel}`}
+          title={def.label}
+          description={<>{def.label} <b className="font-bold text-ink tabular-nums">{total.toLocaleString('ko-KR')}</b>곳의 위치를 지역별로 찾고, 주변 아파트 실거래가까지 함께 확인하세요.</>}
+          tabs={<SiblingTabs currentHref={`/urban/${category}`} />}
+        />
+      }
+      mobileFilter={<Suspense><UrbanMobileFilterSheet def={defView} basePath={basePath} sidoList={sidoList} /></Suspense>}
+      filterPanel={<Suspense fallback={<div className="h-80 animate-pulse rounded-card bg-fill" />}><UrbanFilterPanel def={defView} basePath={basePath} sidoList={sidoList} /></Suspense>}
+      countLabel={<><span className="tabular-nums">{total.toLocaleString('ko-KR')}</span>개 {def.label}</>}
+      isEmpty={rows.length === 0}
+      emptyText={<>조건에 맞는 {def.label}이 없습니다.</>}
+      pagination={totalPages > 1 ? <Suspense><UrbanPagination basePath={basePath} current={page} totalPages={totalPages} totalItems={total} perPage={perPage} /></Suspense> : null}
+      source={<SourceCaption ids={[URBAN_SOURCE[def.slug]]} className="px-4 md:px-0" />}
+      faq={<CategoryFaq category={def.slug} variant="block" />}
+    >
+      {rows.map((it) => <UrbanCard key={String(it.id)} item={it} def={def} />)}
+    </FacilityListLayout>
   );
 }
