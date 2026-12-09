@@ -1,4 +1,6 @@
-import Link from 'next/link';
+import { ListBreadcrumb } from '@/app/(public)/_components/facility-list-layout';
+import { RegionIndex } from '@/app/(public)/_components/region-index';
+import { PageHeader } from '@/components/ui/page-header';
 import { getSigunguList } from '@/lib/region';
 import { getSchoolCountsBySigungu } from '@/lib/school';
 import type { Metadata } from 'next';
@@ -25,38 +27,21 @@ export default async function SchoolRegionsPage() {
     bySido.set(s.sido, arr);
   }
 
+  const groups = [...bySido.entries()].map(([sido, list]) => ({
+    sido,
+    items: list.map((sg) => ({ sigunguCode: sg.sigunguCode!, sigungu: sg.sigungu, count: counts.get(sg.sigunguCode!) ?? 0 })),
+  }));
+
   return (
-    <section className="mx-auto max-w-[1180px] px-6 py-12">
-      <nav className="mb-6 flex flex-wrap items-center gap-2 text-sm text-[var(--color-muted)]">
-        <Link href="/">홈</Link><span>›</span>
-        <Link href="/school">학교찾기</Link><span>›</span>
-        <span className="font-semibold text-[var(--color-blue-dark)]">지역별</span>
-      </nav>
-
-      <h1 className="mb-2 text-3xl font-black text-[var(--color-blue-dark)] md:text-4xl">지역별 학교 찾기</h1>
-      <p className="mb-8 text-sm text-[var(--color-muted)]">시·군·구를 선택하면 해당 지역의 학교 목록으로 이동합니다.</p>
-
-      <div className="flex flex-col gap-8">
-        {[...bySido.entries()].map(([sido, list]) => (
-          <div key={sido}>
-            <h2 className="mb-3 text-lg font-bold text-[var(--color-blue-dark)]">{sido}</h2>
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-5">
-              {list.map((sg) => (
-                <Link
-                  key={sg.sigunguCode}
-                  href={`/school/${sg.sigunguCode}`}
-                  className="rounded-xl border border-[var(--color-line)] bg-white px-3 py-2.5 text-sm transition hover:border-[var(--color-sky)]"
-                >
-                  <span className="font-semibold text-[var(--color-blue-dark)]">{sg.sigungu}</span>
-                  <span className="ml-1 text-xs text-[var(--color-muted)]">
-                    {(counts.get(sg.sigunguCode!) ?? 0).toLocaleString('ko-KR')}
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </div>
-        ))}
+    <>
+      <PageHeader
+        breadcrumb={<ListBreadcrumb items={[{ label: '홈', href: '/' }, { label: '학교찾기', href: '/school' }, { label: '지역별' }]} />}
+        title="지역별 학교 찾기"
+        description="시·군·구를 선택하면 해당 지역의 학교 목록으로 이동합니다."
+      />
+      <div className="mx-auto max-w-[1180px] pb-16 md:px-6">
+        <RegionIndex groups={groups} hrefBase="/school" gridClassName={'sm:grid-cols-3 md:grid-cols-5'} />
       </div>
-    </section>
+    </>
   );
 }

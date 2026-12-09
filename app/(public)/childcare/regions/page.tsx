@@ -1,4 +1,6 @@
-import Link from 'next/link';
+import { ListBreadcrumb } from '@/app/(public)/_components/facility-list-layout';
+import { RegionIndex } from '@/app/(public)/_components/region-index';
+import { PageHeader } from '@/components/ui/page-header';
 import { getSigunguList } from '@/lib/region';
 import { getChildcareCountsBySigungu } from '@/lib/childcare';
 import type { Metadata } from 'next';
@@ -25,35 +27,20 @@ export default async function ChildcareRegionsPage() {
     bySido.set(sg.sido, arr);
   }
 
+  const groups = [...bySido.entries()].map(([sido, items]) => ({
+    sido,
+    items: items.map((it) => ({ sigunguCode: it.sigunguCode!, sigungu: it.sigungu, count: counts.get(it.sigunguCode!) ?? 0 })),
+  }));
+
   return (
-    <div className="mx-auto max-w-[1180px] px-6 py-8">
-      <nav className="mb-6 flex flex-wrap items-center gap-2 text-sm text-[var(--color-muted)]">
-        <Link href="/">홈</Link><span>›</span>
-        <Link href="/childcare">어린이집찾기</Link><span>›</span>
-        <span className="font-semibold text-[var(--color-blue-dark)]">지역별</span>
-      </nav>
-      <h1 className="mb-6 text-3xl font-black tracking-tight text-[var(--color-blue-dark)]">지역별 어린이집</h1>
-      <div className="flex flex-col gap-8">
-        {[...bySido.entries()].map(([sido, items]) => (
-          <section key={sido}>
-            <h2 className="mb-3 text-lg font-bold text-[var(--color-blue-dark)]">{sido}</h2>
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-              {items.map((it) => (
-                <Link
-                  key={it.sigunguCode}
-                  href={`/childcare/${it.sigunguCode}`}
-                  className="flex items-center justify-between rounded-xl border border-[var(--color-line)] bg-white px-4 py-3 text-sm hover:border-[var(--color-sky)]"
-                >
-                  <span className="font-semibold text-[var(--color-blue-dark)]">{it.sigungu}</span>
-                  <span className="text-xs text-[var(--color-muted)]">
-                    {(counts.get(it.sigunguCode!) ?? 0).toLocaleString('ko-KR')}
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </section>
-        ))}
+    <>
+      <PageHeader
+        breadcrumb={<ListBreadcrumb items={[{ label: '홈', href: '/' }, { label: '어린이집찾기', href: '/childcare' }, { label: '지역별' }]} />}
+        title="지역별 어린이집"
+      />
+      <div className="mx-auto max-w-[1180px] pb-16 md:px-6">
+        <RegionIndex groups={groups} hrefBase="/childcare" gridClassName={'sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5'} />
       </div>
-    </div>
+    </>
   );
 }
