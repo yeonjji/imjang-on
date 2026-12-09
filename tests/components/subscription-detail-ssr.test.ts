@@ -9,6 +9,9 @@ import { UnitSupplyTable } from '@/app/(public)/subscription/[id]/_components/un
 import { SpecialSupplyBreakdown } from '@/app/(public)/subscription/[id]/_components/special-supply-breakdown';
 import { specialSupplyBreakdown } from '@/lib/subscription/apt-detail';
 import { SubscriptionHero } from '@/app/(public)/subscription/[id]/_components/subscription-hero';
+import { SubscriptionResultsSection } from '@/app/(public)/subscription/[id]/_components/subscription-results-section';
+import { PriceComparisonView } from '@/app/(public)/subscription/[id]/_components/price-comparison';
+import { buildResultsView } from '@/lib/insights/subscription-results';
 import type { SubscriptionUnit } from '@prisma/client';
 import type { SubscriptionDetail } from '@/lib/subscription';
 
@@ -104,6 +107,37 @@ describe('UnitSupplyTable / SpecialSupplyBreakdown', () => {
     expect(r(createElement(SpecialSupplyBreakdown, { data: null }))).toBe('');
   });
 });
+const cmpRow = (ty: string, rank: number, secd: string, rate: string, req: string, supply: number) => ({
+  HOUSE_TY: ty, SUBSCRPT_RANK_CODE: rank, RESIDE_SECD: secd, CMPET_RATE: rate, REQ_CNT: req, SUPLY_HSHLDCO: supply,
+});
+const RESULTS_APT = buildResultsView(
+  'APT',
+  [cmpRow('059.9800 ', 1, '01', '1692.33', '10154', 6), cmpRow('059.9800 ', 1, '02', '-', '0', 6)],
+  [{ HOUSE_TY: '059.9800 ', RESIDE_SENM: '해당지역', LWET_SCORE: '70', AVRG_SCORE: '70', TOP_SCORE: '70' }],
+  [{ HOUSE_TY: '059.9800 ', LFE_FRST_HSHLDCO: 1, CRSPAREA_LFE_FRST_CNT: 3431 }],
+);
+const PEERS = {
+  sido: '부산', lo: 872.6, hi: 1308.9, n: 27, med: 0.39, own: null,
+  top: [{ id: '2977', name: '가야역 롯데캐슬 스카이엘', ym: '2025.07', ppa: 1094.9, rate: 0.24 }],
+};
+
+describe('결과·시세 섹션', () => {
+  it('SubscriptionResultsSection: DetailSection #results, caption, 토큰 표, 문구 그대로', () => {
+    const h = r(createElement(SubscriptionResultsSection, { data: { view: RESULTS_APT!, fetchedLabel: '2026-10-20' }, category: 'APT' }));
+    expect(h).toContain('<section id="results" aria-labelledby="results-h"');
+    expect(h).toContain('>일반공급 기준</p>');
+    for (const c of ['text-[13px] font-medium text-muted', 'border-b border-fill', 'rounded-card bg-fill']) expect(h).toContain(c);
+    for (const bad of ['var(--color-', 'text-[12.5px]', 'text-xs', 'rounded-2xl']) expect(h).not.toContain(bad);
+  });
+  it('PriceComparisonView: DetailSection 제목, 경쟁률은 블록 안 구분선 + h3, 상자 없음', () => {
+    const h = r(createElement(PriceComparisonView, { local: { median: 61100, count: 5338, label: '연수구' }, peers: PEERS, guide: { slug: 'g', title: '분양가는 주변 시세보다 정말 쌀까' } }));
+    expect(h).toContain('aria-labelledby="price-compare-h"');
+    expect(h).toContain('>같은 연수구 실거래 시세</h2>');
+    expect(h).toMatch(/mt-5 border-t border-fill pt-5"><h3[^>]*>같은 가격대 공고 경쟁률</);
+    for (const bad of ['rounded-2xl', 'my-8', 'var(--color-', 'text-xs']) expect(h).not.toContain(bad);
+  });
+  it('빈 결과는 렌더하지 않음', () => expect(r(createElement(SubscriptionResultsSection, { data: null, category: 'APT' }))).toBe(''));
+});
 describe('상세 페이지 셸(소스)', () => {
   const s = readFileSync(join(process.cwd(), 'app/(public)/subscription/[id]/page.tsx'), 'utf8');
   it('PR4 셸, items-start 없음, 섹션 순서 그대로', () => {
@@ -113,5 +147,9 @@ describe('상세 페이지 셸(소스)', () => {
     const order = ['<ScheduleTimeline', '<UnitSupplyTable', '<SpecialSupplyBreakdown', '<SubscriptionResultsSection', '<PriceComparison', '<SourceCaption', 'id="map"', '<NearbyApartments', '<NearbySubway', '<NearbyInfra', '<BoardBriefingSection', '<RelatedGuides', '<Faq', '<MainSourceBlock', '<SubscriptionSidebar'].map((m) => s.indexOf(m));
     expect(order.every((v) => v >= 0)).toBe(true); expect(order).toEqual([...order].sort((a, b) => a - b));
     for (const m of ['export const revalidate = 21_600;', 'generateStaticParams', 'notFound()', 'subscriptionPageSchema', "{ name: '청약·분양', url: `${SITE_URL}/subscription` }"]) expect(s).toContain(m);
+  });
+  it('페이지: 공용 섹션은 section variant, FAQ block, 좌표 없음 Block standalone', () => {
+    for (const m of ['<NearbyApartments items={nearbyApts} variant="section" />', '<NearbySubway data={subway} variant="section" />', '<NearbyInfra categories={infra} variant="section" />', '<RelatedGuides pageKey="subscription" variant="section" />', '<Faq items={subscriptionFaq} variant="block" />', '<MainSourceBlock id={subscriptionSource(notice.category)} variant="section" />', 'id="map" titleId="map-h" title="위치"', '<Block standalone', '위치 정보가 없어 주변 실거래가·편의시설 정보를 제공하지 않습니다.']) expect(s).toContain(m);
+    expect(s).not.toContain('var(--color-');
   });
 });

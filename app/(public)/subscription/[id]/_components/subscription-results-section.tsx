@@ -1,4 +1,4 @@
-import { Card } from '@/components/ui/card';
+import { DetailSection } from '@/components/ui/detail-section';
 import { SourceCaption } from '@/components/ui/source-caption';
 import type {
   AptResultsView,
@@ -17,12 +17,12 @@ const SIMPLE_LABEL: Record<string, string> = {
   ARBITRARY: '임의공급',
 };
 
-const th = 'whitespace-nowrap border-b border-[var(--color-line)] px-1.5 py-2 text-right text-[12.5px] font-medium text-[var(--color-muted)] first:text-left';
-const td = 'whitespace-nowrap border-b border-[var(--color-soft)] px-1.5 py-2.5 text-right first:text-left';
+const th = 'whitespace-nowrap border-b border-line px-1.5 py-2 text-right text-[13px] font-medium text-muted first:text-left';
+const td = 'whitespace-nowrap border-b border-fill px-1.5 py-2.5 text-right tabular-nums first:text-left';
 
 function cellClass(v: string): string {
   if (v.startsWith('미달')) return `${td} text-orange-800`;
-  if (v === '—') return `${td} text-[var(--color-muted)]`;
+  if (v === '—') return `${td} text-muted`;
   return td;
 }
 
@@ -55,8 +55,8 @@ function Table({ head, rows }: { head: string[]; rows: string[][] }) {
   );
 }
 
-const h3 = 'mb-2 mt-5 text-[15px] font-bold';
-const note = 'mt-1.5 text-[13px] text-[var(--color-muted)]';
+const h3 = 'mb-2 mt-5 text-[15px] font-bold text-ink';
+const note = 'mt-1.5 text-[13px] text-muted';
 
 function AptBlocks({ v }: { v: AptResultsView }) {
   const s = v.summary;
@@ -66,16 +66,16 @@ function AptBlocks({ v }: { v: AptResultsView }) {
   return (
     <>
       {(s.overall || summaryTop || s.shortfall > 0) && (
-        <div className="rounded-2xl bg-[var(--color-soft)] px-[18px] py-4 text-[15px] leading-relaxed">
+        <div className="rounded-card bg-fill px-[18px] py-4 text-[15px] leading-relaxed">
           {[
             s.overall && (
               <span key="o">
-                1순위 해당지역 전체 <b className="text-xl text-[var(--color-blue-dark)]">{s.overall}대 1</b>
+                1순위 해당지역 전체 <b className="text-xl text-ink">{s.overall}대 1</b>
               </span>
             ),
             summaryTop && (
               <span key="t">
-                최고 {summaryTop.type} <b className="text-xl text-[var(--color-blue-dark)]">{summaryTop.rate}대 1</b>
+                최고 {summaryTop.type} <b className="text-xl text-ink">{summaryTop.rate}대 1</b>
               </span>
             ),
             s.shortfall > 0 && (
@@ -90,7 +90,7 @@ function AptBlocks({ v }: { v: AptResultsView }) {
           {s.overall && (
             <>
               <br />
-              <span className="text-xs text-[var(--color-muted)]">
+              <span className="text-[13px] text-muted">
                 임장ON 계산: 1순위 해당지역 접수 합 {s.requests.toLocaleString('ko-KR')}건 ÷ 일반공급{' '}
                 {s.supply.toLocaleString('ko-KR')}세대{s.shortfall > 0 ? ' · 미달 세대는 청약홈 공식 집계' : ''}
               </span>
@@ -116,7 +116,7 @@ function AptBlocks({ v }: { v: AptResultsView }) {
         <>
           <h3 className={h3}>
             당첨 가점{' '}
-            <span className="text-[13px] font-normal text-[var(--color-muted)]">
+            <span className="text-[13px] font-normal text-muted">
               {v.scores.showRegion ? '가점제 당첨자가 있는 주택형만' : `${v.scores.region} · 가점제 당첨자`}
             </span>
           </h3>
@@ -160,17 +160,15 @@ export function SubscriptionResultsSection({
   const { view, fetchedLabel } = data;
   const apt = view.kind === 'apt';
   return (
-    <Card id="results">
-      <div className="mb-3.5 flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="text-xl font-bold text-[var(--color-blue-dark)]">청약 결과</h2>
-        <span className="text-[13px] text-[var(--color-muted)]">
-          {apt ? '일반공급 기준' : (SIMPLE_LABEL[category] ?? '')}
-        </span>
-      </div>
-
+    <DetailSection
+      id="results"
+      titleId="results-h"
+      title="청약 결과"
+      caption={apt ? '일반공급 기준' : (SIMPLE_LABEL[category] ?? '')}
+    >
       {view.kind === 'apt' ? <AptBlocks v={view} /> : <SimpleBlock v={view} />}
 
-      <div className="mt-4 border-t border-[var(--color-line)] pt-3 text-xs leading-relaxed text-[var(--color-muted)]">
+      <div className="mt-4 border-t border-fill pt-3 text-[13px] leading-relaxed text-muted">
         <p>
           출처: 한국부동산원 청약홈 · {fetchedLabel} 조회
           {view.kind === 'apt' && view.special ? ' · 특별공급 경쟁률은 임장ON 계산(접수 ÷ 배정, 기관추천 제외)' : ''}
@@ -178,6 +176,6 @@ export function SubscriptionResultsSection({
         <p className="mt-1">은행 전산 사정으로 접수건수가 일부 변동될 수 있으며, 최종 결과는 청약홈에서 확인하세요.</p>
         <SourceCaption ids={['applyhome']} className="mt-1" />
       </div>
-    </Card>
+    </DetailSection>
   );
 }

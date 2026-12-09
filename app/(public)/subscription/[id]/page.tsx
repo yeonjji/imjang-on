@@ -6,6 +6,8 @@ import {
 } from '@/lib/subscription';
 import { getNearbyApartments, getNearbyInfra } from '@/lib/amenity/nearby';
 import { getNearbySubwayStations } from '@/lib/subway/nearby';
+import { DetailSection } from '@/components/ui/detail-section';
+import { Block } from '@/components/ui/block';
 import { LocationViewer } from '@/components/ui/location-viewer';
 import { NearbyApartments } from '@/components/ui/nearby-apartments';
 import { NearbyInfra } from '@/components/ui/nearby-infra';
@@ -144,8 +146,7 @@ export default async function SubscriptionDetailPage({ params }: Params) {
 
           {coord ? (
             <>
-              <section id="map">
-                <h2 className="mb-4 text-lg font-bold text-[var(--color-blue-dark)]">위치</h2>
+              <DetailSection id="map" titleId="map-h" title="위치">
                 <LocationViewer
                   lat={coord.lat}
                   lng={coord.lng}
@@ -153,20 +154,20 @@ export default async function SubscriptionDetailPage({ params }: Params) {
                   mapId={notice.id}
                   name={notice.name}
                 />
-              </section>
-              <NearbyApartments items={nearbyApts} />
-              <NearbySubway data={subway} />
-              <NearbyInfra categories={infra} />
+              </DetailSection>
+              <NearbyApartments items={nearbyApts} variant="section" />
+              <NearbySubway data={subway} variant="section" />
+              <NearbyInfra categories={infra} variant="section" />
             </>
           ) : (
-            <div className="rounded-card border border-dashed border-[var(--color-line)] bg-white p-8 text-center text-sm text-[var(--color-muted)]">
+            <Block standalone className="py-8 text-center text-sm text-muted md:mt-9">
               위치 정보가 없어 주변 실거래가·편의시설 정보를 제공하지 않습니다.
-            </div>
+            </Block>
           )}
           <BoardBriefingSection />
-          <RelatedGuides pageKey="subscription" />
-          {subscriptionFaq && <Faq items={subscriptionFaq} />}
-          <MainSourceBlock id={subscriptionSource(notice.category)} />
+          <RelatedGuides pageKey="subscription" variant="section" />
+          {subscriptionFaq && <Faq items={subscriptionFaq} variant="block" />}
+          <MainSourceBlock id={subscriptionSource(notice.category)} variant="section" />
         </main>
         <aside className="min-w-0">
           <SubscriptionSidebar notice={notice} />
