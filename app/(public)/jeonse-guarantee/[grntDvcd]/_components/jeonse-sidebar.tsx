@@ -42,7 +42,7 @@ export function JeonseSidebar({
           HF에서 신청·자세히 보기 ↗
         </a>
       )}
-      <p className="mt-3 rounded-field bg-fill-subtle px-3.5 py-3 text-[13px] leading-relaxed text-muted">
+      <p className="mt-3 rounded-field bg-fill-subtle px-3.5 py-3 text-sm leading-relaxed text-muted">
         데이터 기준일 {formatAsOf(updatedAt)} · 상품 운영 여부와 세부 조건은 변경될 수 있어{' '}
         <strong className="font-semibold">실제와 다를 수 있습니다</strong>. 실제 보증·대출 한도와 금리는 소득·부채 등
         개인 상황에 따라 달라지니, 정확한 내용은 한국주택금융공사(HF)에서 확인하세요.

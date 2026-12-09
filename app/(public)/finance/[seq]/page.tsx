@@ -130,7 +130,7 @@ export default async function LoanDetailPage({ params }: { params: Promise<{ seq
 
           <div className="mt-2.5 px-4 md:mt-4 md:px-0">
             <SourceCaption ids={['kinfa-loan']} />
-            <p className="mt-2 rounded-field bg-fill-subtle px-3.5 py-3 text-[13px] leading-relaxed text-muted">
+            <p className="mt-2 rounded-field bg-fill-subtle px-3.5 py-3 text-sm leading-relaxed text-muted">
               데이터 기준일 {formatAsOf(product.updatedAt)} · 대출한도·금리·상환조건은 상품 안내 기준이며 변경될 수 있어{' '}
               <strong className="font-semibold">실제와 다를 수 있습니다</strong>. 실제 한도·금리는 소득·부채 등 개인
               상황에 따라 달라지니, 정확한 내용은 취급기관·서민금융진흥원에서 확인하세요.

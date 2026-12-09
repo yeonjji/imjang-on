@@ -37,7 +37,7 @@ export default async function JeonseGuaranteePage() {
           <>
             지역과 전세보증금 등 내 조건을 입력하면, 한국주택금융공사(HF) 전세자금보증 상품 중 신청 가능한 상품을 찾아드립니다.
             한도는 상품 기준 상한이며, 정확한 금액은 소득·부채 등에 따라 달라집니다.
-            <span className="mt-1.5 block text-[13px] font-medium text-muted">
+            <span className="mt-1.5 block text-sm font-medium text-muted">
               {dataAsOf && <>데이터 기준일 {formatAsOf(dataAsOf)} · </>}상품 운영 여부와 세부 조건은 변경될 수 있어{' '}
               <strong className="font-semibold">실제와 다를 수 있습니다</strong>. 신청 전 한국주택금융공사(HF)에서 확인하세요.
             </span>

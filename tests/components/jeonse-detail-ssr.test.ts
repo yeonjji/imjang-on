@@ -41,11 +41,11 @@ describe('JeonseHero', () => {
 });
 
 describe('JeonseSidebar', () => {
-  it('흰 블록, 은행 neutral, HF 링크 lg만, 면책 13px fill-subtle', () => {
+  it('흰 블록, 은행 neutral, HF 링크 lg만, 면책 14px fill-subtle', () => {
     const h = r(createElement(JeonseSidebar, { banks: ['우리은행', '국민은행'], contact: 'HF 1688-8114', guidUrl: 'https://hf.go.kr/x', updatedAt: new Date('2026-12-02T00:00:00Z') }));
     expect(h).toContain('bg-fill text-ink-sub">우리은행');
     expect(h).toMatch(/class="hidden lg:block[^"]*bg-brand[^"]*"[^>]*>HF에서 신청·자세히 보기 ↗/);
-    expect(h).toContain('rounded-field bg-fill-subtle');
+    expect(h).toMatch(/rounded-field bg-fill-subtle[^"]*text-sm[^"]*text-muted[^"]*">[^<]*2026\.12\.02/);
     expect(h).toContain('lg:mt-0 md:p-5');
     expect(h).not.toContain('md:mt-0');
     expect(h).toContain('실제와 다를 수 있습니다');

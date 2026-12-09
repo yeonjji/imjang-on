@@ -184,7 +184,7 @@ export function JeonseFinder({
         </Block>
       )}
 
-      <p className="mx-4 mt-3 rounded-field bg-fill-subtle px-4 py-3 text-[13px] leading-relaxed text-muted md:mx-0">
+      <p className="mx-4 mt-3 rounded-field bg-fill-subtle px-4 py-3 text-sm leading-relaxed text-muted md:mx-0">
         한도 상한은 ‘임차보증금 × 상품별 한도비율’로 계산한 <strong>상품 기준 최대치</strong>입니다. 실제 보증·대출
         한도는 소득·부채 등 개인 상황에 따라 낮아질 수 있으며, 정확한 금액은 각 상품 안내(HF)에서 확인하세요.
       </p>

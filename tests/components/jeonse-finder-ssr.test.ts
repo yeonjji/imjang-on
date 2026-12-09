@@ -32,11 +32,12 @@ describe('JeonseFinder 목록', () => {
     expect(h).toMatch(/aria-pressed="true" class="[^"]*bg-brand-soft[^"]*">전체</);
     for (const c of ['md:h-[42px]', 'placeholder="상품명 검색 (예: 청년, 신혼)"', 'w-[260px]', 'md:hidden']) expect(h).toContain(c);
   });
-  it('결과는 한 블록 안 행, 건수 문구 그대로, 안내 상자 13px', () => {
+  it('결과는 한 블록 안 행, 건수 문구 그대로, 안내 상자 14px', () => {
     expect(h).toMatch(/전체 <strong class="[^"]*tabular-nums[^"]*">2<\/strong>개 상품/);
     expect((h.match(/href="\/jeonse-guarantee\//g) ?? []).length).toBe(2);
     expect(h).toContain('border-t border-fill');
-    expect(h).toContain('rounded-field bg-fill-subtle');
+    expect(h).toMatch(/rounded-field bg-fill-subtle[^"]*text-sm[^"]*text-muted[^"]*">한도 상한은/);
+    expect(h).not.toMatch(/text-\[13px\][^"]*">한도 상한은/);
     expect(h).toContain('상품 기준 최대치');
     expect(h.indexOf('상품 기준 최대치')).toBeLessThan(h.indexOf('FAQ-SLOT'));
     for (const bad of ['var(--color-', 'rounded-xl', 'text-[11px]', 'text-[12px]', 'green-', 'amber-', 'bg-[var']) expect(h).not.toContain(bad);

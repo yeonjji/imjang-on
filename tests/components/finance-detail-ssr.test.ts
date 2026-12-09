@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, it, expect } from 'vitest';
 import * as React from 'react';
 import { createElement } from 'react';
@@ -52,5 +53,17 @@ describe('finance detail', () => {
   it('MobileStickyCta: lg 미만 하단 고정, brand 1차 버튼', () => {
     const h = r(createElement(MobileStickyCta, { href: 'https://x.kr', children: '관련 사이트에서 보기 →' }));
     for (const c of ['sticky bottom-0', 'lg:hidden', 'bg-brand', 'target="_blank"', 'rel="noopener noreferrer"']) expect(h).toContain(c);
+  });
+});
+
+describe('읽어야 하는 안내 문장 14px (spec §2.3)', () => {
+  const src = (p: string) => readFileSync(p, 'utf8');
+  it('대출 상세 면책 상자는 text-sm', () => {
+    const t = src('app/(public)/finance/[seq]/page.tsx');
+    expect(t).toMatch(/rounded-field bg-fill-subtle[^"]*text-sm[^"]*text-muted">\s*데이터 기준일/);
+  });
+  it('전세보증 목록 헤더 면책 span은 text-sm', () => {
+    const t = src('app/(public)/jeonse-guarantee/page.tsx');
+    expect(t).toMatch(/block text-sm font-medium text-muted">\s*\{dataAsOf/);
   });
 });
