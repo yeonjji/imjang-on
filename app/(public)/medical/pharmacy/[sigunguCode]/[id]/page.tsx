@@ -1,5 +1,4 @@
 import { notFound, permanentRedirect } from 'next/navigation';
-import Link from 'next/link';
 import { getPharmacyById, getPharmacyHours, getPharmacyLatLng, getPharmacyList } from '@/lib/pharmacy';
 import { getNearbyApartments, getNearbyInfra } from '@/lib/amenity/nearby';
 import { getNearbySubwayStations } from '@/lib/subway/nearby';
@@ -14,7 +13,8 @@ import { NearbyApartments } from '@/components/ui/nearby-apartments';
 import { NearbyInfra } from '@/components/ui/nearby-infra';
 import { NearbySubway } from '@/components/ui/nearby-subway';
 import { LocationViewer } from '@/components/ui/location-viewer';
-import { Card } from '@/components/ui/card';
+import { DetailSection } from '@/components/ui/detail-section';
+import { FacilityDetailLayout } from '@/app/(public)/_components/facility-detail-layout';
 import { SourceCaption } from '@/components/ui/source-caption';
 import { MainSourceBlock } from '@/components/ui/main-source-block';
 import { BoardBriefingSection } from '@/app/(public)/_components/board-briefing-section';
@@ -90,8 +90,18 @@ export default async function PharmacyDetailPage({ params }: Params) {
     buildPharmacyFaq({ name: pharmacy.name, tel: pharmacy.tel, years, openedYear, dong, sundayClinics }),
   );
 
+  const breadcrumb = [
+    { label: '홈', href: '/' },
+    { label: '의료시설', href: '/medical/hospital' },
+    { label: '약국', href: '/medical/pharmacy' },
+    ...(pharmacy.sigunguCode
+      ? [{ label: pharmacy.sigungu ?? pharmacy.sido, href: `/medical/pharmacy?region=${pharmacy.sigunguCode}` }]
+      : []),
+    { label: pharmacy.name },
+  ];
+
   return (
-    <div className="mx-auto max-w-[1180px] px-6 py-10">
+    <>
       <JsonLd
         data={[
           placeSchema({
@@ -111,58 +121,38 @@ export default async function PharmacyDetailPage({ params }: Params) {
           ]),
         ]}
       />
-      <nav className="mb-5 flex flex-wrap items-center gap-2 text-sm text-[var(--color-muted)]">
-        <Link href="/">홈</Link><span>›</span>
-        <Link href="/medical/hospital">의료시설</Link><span>›</span>
-        <Link href="/medical/pharmacy">약국</Link><span>›</span>
-        {pharmacy.sigunguCode && (
-          <>
-            <Link href={`/medical/pharmacy?region=${pharmacy.sigunguCode}`}>
-              {pharmacy.sigungu ?? pharmacy.sido}
-            </Link>
-            <span>›</span>
-          </>
+      <FacilityDetailLayout
+        hero={<PharmacyHero pharmacy={pharmacy} breadcrumb={breadcrumb} />}
+        sidebar={<PharmacySidebar pharmacies={others} sigunguCode={sigunguCode} />}
+      >
+        <PharmacyInfo pharmacy={pharmacy} />
+        <SourceCaption ids={['hira']} className="px-4 md:px-1" />
+        <PharmacyHours name={pharmacy.name} address={pharmacy.address} hours={hours} />
+        <PharmacyNeighborhood
+          years={years}
+          openedYear={openedYear}
+          dong={dong}
+          sundayClinics={sundayClinics}
+        />
+        {coord && (
+          <DetailSection id="map" titleId="map-h" title="위치">
+            <LocationViewer
+              lat={coord.lat}
+              lng={coord.lng}
+              mapKind="pharmacy"
+              mapId={pharmacy.id}
+              name={pharmacy.name}
+            />
+          </DetailSection>
         )}
-        <span className="truncate font-semibold text-[var(--color-blue-dark)]">{pharmacy.name}</span>
-      </nav>
-
-      <PharmacyHero pharmacy={pharmacy} />
-
-      <div className="mt-7 grid grid-cols-1 gap-7 lg:grid-cols-[minmax(0,1fr)_320px]">
-        <div className="flex flex-col gap-6">
-          <PharmacyInfo pharmacy={pharmacy} />
-          <SourceCaption ids={['hira']} />
-          <PharmacyHours name={pharmacy.name} address={pharmacy.address} hours={hours} />
-          <PharmacyNeighborhood
-            years={years}
-            openedYear={openedYear}
-            dong={dong}
-            sundayClinics={sundayClinics}
-          />
-          {coord && (
-            <Card id="map">
-              <h2 className="mb-4 text-lg font-bold text-[var(--color-blue-dark)]">위치</h2>
-              <LocationViewer
-                lat={coord.lat}
-                lng={coord.lng}
-                mapKind="pharmacy"
-                mapId={pharmacy.id}
-                name={pharmacy.name}
-              />
-            </Card>
-          )}
-          <NearbyApartments items={apts} />
-          {coord && <NearbySubway data={subway} />}
-          {coord && <NearbyInfra categories={infra} />}
-          <BoardBriefingSection />
-          <RelatedGuides pageKey="medical/pharmacy" />
-          {pharmacyFaq && <Faq items={pharmacyFaq} />}
-          <MainSourceBlock id="hira" />
-        </div>
-        <aside>
-          <PharmacySidebar pharmacies={others} sigunguCode={sigunguCode} />
-        </aside>
-      </div>
-    </div>
+        <NearbyApartments items={apts} variant="section" />
+        {coord && <NearbySubway data={subway} variant="section" />}
+        {coord && <NearbyInfra categories={infra} variant="section" />}
+        <BoardBriefingSection />
+        <RelatedGuides pageKey="medical/pharmacy" variant="section" />
+        {pharmacyFaq && <Faq items={pharmacyFaq} variant="block" />}
+        <MainSourceBlock id="hira" variant="section" />
+      </FacilityDetailLayout>
+    </>
   );
 }
