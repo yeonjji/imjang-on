@@ -115,7 +115,7 @@ export default async function SubscriptionDetailPage({ params }: Params) {
   ]);
 
   return (
-    <div className="mx-auto max-w-[1180px] px-6 py-12">
+    <>
       <JsonLd
         data={[
           subscriptionPageSchema({ id: notice.id, name: notice.name, regionName: notice.regionName }),
@@ -127,8 +127,8 @@ export default async function SubscriptionDetailPage({ params }: Params) {
         ]}
       />
       <SubscriptionHero notice={notice} />
-      <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
-        <main className="flex min-w-0 flex-col gap-8">
+      <div className="mx-auto max-w-[1180px] pb-16 md:px-6 md:pt-7 lg:grid lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-5">
+        <main className="flex min-w-0 flex-col">
           <ScheduleTimeline notice={notice} />
           <UnitSupplyTable
             units={notice.units}
@@ -140,7 +140,7 @@ export default async function SubscriptionDetailPage({ params }: Params) {
           <SpecialSupplyBreakdown data={special} />
           <SubscriptionResultsSection data={results} category={notice.category} />
           <PriceComparison address={notice.address} rental={rental} newbuild={newbuild} peers={peers} guide={(guides as Awaited<ReturnType<typeof getSectionGuides>>).subscriptions?.[0] ?? null} />
-          <SourceCaption ids={['applyhome', 'lh-presub']} />
+          <SourceCaption ids={['applyhome', 'lh-presub']} className="px-4 md:px-1" />
 
           {coord ? (
             <>
@@ -172,6 +172,6 @@ export default async function SubscriptionDetailPage({ params }: Params) {
           <SubscriptionSidebar notice={notice} />
         </aside>
       </div>
-    </div>
+    </>
   );
 }

@@ -2,6 +2,12 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import * as React from 'react';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { ScheduleTimeline } from '@/app/(public)/subscription/[id]/_components/schedule-timeline';
+import { UnitSupplyTable } from '@/app/(public)/subscription/[id]/_components/unit-supply-table';
+import { SpecialSupplyBreakdown } from '@/app/(public)/subscription/[id]/_components/special-supply-breakdown';
+import { specialSupplyBreakdown } from '@/lib/subscription/apt-detail';
 import { SubscriptionHero } from '@/app/(public)/subscription/[id]/_components/subscription-hero';
 import type { SubscriptionUnit } from '@prisma/client';
 import type { SubscriptionDetail } from '@/lib/subscription';
@@ -67,5 +73,45 @@ describe('SubscriptionHero', () => {
   it('히어로에 "오늘" 진행 표시를 새로 만들지 않는다(상태 배지 문구 외)', () => {
     const h = r(createElement(SubscriptionHero, { notice: notice('APT', apt) }));
     expect(h.replace('오늘 마감', '')).not.toContain('오늘');
+  });
+});
+
+describe('ScheduleTimeline', () => {
+  it('지역 날짜가 다르면(APT 펼침) 세로만: xl:flex 없음, 펼침 상자 rounded-card bg-fill', () => {
+    const h = r(createElement(ScheduleTimeline, { notice: notice('APT', apt) }));
+    expect(h).toContain('id="schedule"'); expect(h).toContain('aria-labelledby="schedule-h"');
+    for (const t of ['특별공급 접수', '일반공급 1순위', '해당지역', '기타지역', '당첨자 발표', '입주 예정']) expect(h).toContain(t);
+    expect(h).not.toContain('xl:flex'); expect(h).toContain('rounded-card bg-fill');
+  });
+  it('비APT: 가로 단계(xl) + 연결선, 점은 장식', () => {
+    const h = r(createElement(ScheduleTimeline, { notice: notice('REMNANT', {}) }));
+    for (const t of ['모집공고', '접수 시작', '접수 마감', '2026-11-12']) expect(h).toContain(t);
+    expect(h).toContain('xl:flex'); expect(h).toMatch(/<span aria-hidden="true" class="absolute left-4 right-4 top-\[5px\] hidden h-0\.5 bg-line xl:block"><\/span>/);
+    for (const bad of ['var(--color-', 'rounded-xl', 'rounded-card border border-line', '오늘']) expect(h).not.toContain(bad);
+  });
+});
+describe('UnitSupplyTable / SpecialSupplyBreakdown', () => {
+  it('DetailSection + 표 토큰, 문구 그대로', () => {
+    const h = r(createElement(UnitSupplyTable, { units: [unit], perPyeong: { '7': 2501 }, special: specialSupplyBreakdown([unit]) }));
+    expect(h).toContain('id="units"'); expect(h).toContain('>주택형별 공급</h2>');
+    for (const c of ['border-b border-line text-left text-[13px] text-muted', 'border-b border-fill', 'tabular-nums', 'text-[13px] font-bold text-brand']) expect(h).toContain(c);
+    for (const bad of ['!p-0', 'var(--color-', 'rounded-xl', 'text-xs', 'h-2"']) expect(h).not.toContain(bad);
+  });
+  it('특별공급: 데스크톱 래퍼에 md:mt-9, 합계 caption, 없으면 빈 문자열', () => {
+    const h = r(createElement(SpecialSupplyBreakdown, { data: specialSupplyBreakdown([unit]) }));
+    expect(h).toMatch(/^<div class="hidden sm:block md:mt-9"><section id="special-supply"/);
+    expect(h).toContain('특별공급 합계 205세대'); expect(h).toContain('bg-fill-subtle font-bold text-ink');
+    expect(r(createElement(SpecialSupplyBreakdown, { data: null }))).toBe('');
+  });
+});
+describe('상세 페이지 셸(소스)', () => {
+  const s = readFileSync(join(process.cwd(), 'app/(public)/subscription/[id]/page.tsx'), 'utf8');
+  it('PR4 셸, items-start 없음, 섹션 순서 그대로', () => {
+    expect(s).toContain('lg:grid lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-5');
+    expect(s).toContain('<main className="flex min-w-0 flex-col">');
+    expect(s).not.toMatch(/items-start|max-w-\[1180px\] px-6 py-12|_320px/);
+    const order = ['<ScheduleTimeline', '<UnitSupplyTable', '<SpecialSupplyBreakdown', '<SubscriptionResultsSection', '<PriceComparison', '<SourceCaption', 'id="map"', '<NearbyApartments', '<NearbySubway', '<NearbyInfra', '<BoardBriefingSection', '<RelatedGuides', '<Faq', '<MainSourceBlock', '<SubscriptionSidebar'].map((m) => s.indexOf(m));
+    expect(order.every((v) => v >= 0)).toBe(true); expect(order).toEqual([...order].sort((a, b) => a - b));
+    for (const m of ['export const revalidate = 21_600;', 'generateStaticParams', 'notFound()', 'subscriptionPageSchema', "{ name: '청약·분양', url: `${SITE_URL}/subscription` }"]) expect(s).toContain(m);
   });
 });
