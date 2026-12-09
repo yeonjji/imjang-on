@@ -199,7 +199,7 @@ export default async function VillaDetailPage({ params }: Params) {
     addr.street !== null ? await cachedHasSingleJibun(propId).catch(() => false) : false;
 
   return (
-    <div className="mx-auto max-w-[1180px] px-6 py-12">
+    <>
       <JsonLd
         data={[
           residenceSchema({
@@ -232,9 +232,9 @@ export default async function VillaDetailPage({ params }: Params) {
         confirmed={jibunConfirmed}
         builtYear={resolveBuiltYear(property.builtYear, complexFacts?.usedate ?? null)}
       />
-      {narrative && <InsightSection sentences={narrative.sentences} />}
-      <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
-        <main className="flex flex-col gap-8">
+      <div className="mx-auto max-w-[1180px] pb-16 md:px-6 md:pt-7 lg:grid lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-5">
+        <main className="flex min-w-0 flex-col">
+          {narrative && <InsightSection sentences={narrative.sentences} />}
           <DealSummarySection id="summary" property={property} />
           {coord && (
             <Card id="map">
@@ -285,10 +285,10 @@ export default async function VillaDetailPage({ params }: Params) {
           {villaFaq && <Faq items={villaFaq} />}
           <MainSourceBlock id="molit-rtms" />
         </main>
-        <aside>
+        <aside className="mt-2.5 md:mt-9 lg:mt-0">
           <DetailSidebar property={property} showComplex={showComplex} showDong={dongTx.length > 0} showBuilding={building !== null} />
         </aside>
       </div>
-    </div>
+    </>
   );
 }

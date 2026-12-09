@@ -230,7 +230,7 @@ export default async function AptDetailPage({ params }: Params) {
     addr.street !== null ? await cachedHasSingleJibun(propId).catch(() => false) : false;
 
   return (
-    <div className="mx-auto max-w-[1180px] px-6 py-12">
+    <>
       <JsonLd
         data={[
           residenceSchema({
@@ -263,9 +263,9 @@ export default async function AptDetailPage({ params }: Params) {
         confirmed={jibunConfirmed}
         builtYear={resolveBuiltYear(property.builtYear, complexFacts?.usedate ?? null)}
       />
-      {narrative && <InsightDashboard narrative={narrative} />}
-      <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
-        <main className="flex flex-col gap-8">
+      <div className="mx-auto max-w-[1180px] pb-16 md:px-6 md:pt-7 lg:grid lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-5">
+        <main className="flex min-w-0 flex-col">
+          {narrative && <InsightDashboard narrative={narrative} />}
           <DealSummarySection id="summary" property={property} volume={volume} rent={rent} rentGuide={guides.rent} />
           {coord && (
             <Card id="map">
@@ -331,10 +331,10 @@ export default async function AptDetailPage({ params }: Params) {
           {aptFaq && <Faq items={aptFaq} />}
           <MainSourceBlock id="molit-rtms" />
         </main>
-        <aside>
+        <aside className="mt-2.5 md:mt-9 lg:mt-0">
           <DetailSidebar property={property} showComplex={showComplex} showDong={dongTx.length > 0} showMaintenance={maintenance !== null} showSchoolZone={schoolZone !== null} showBuilding={building !== null} />
         </aside>
       </div>
-    </div>
+    </>
   );
 }
