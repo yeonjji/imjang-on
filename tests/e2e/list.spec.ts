@@ -64,3 +64,10 @@ test('무한 스크롤: 끝까지 로드 시 종료 문구', async ({ page }) =>
   }
   await expect(page.getByText('모든 결과를 불러왔습니다')).toBeVisible({ timeout: 15000 });
 });
+
+test('모바일 390: 페이지 가로 넘침 없음', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/list?type=apt');
+  await expect(page.getByText(/검색 결과/)).toBeVisible();
+  expect(await page.evaluate(() => document.scrollingElement!.scrollWidth)).toBe(390);
+});

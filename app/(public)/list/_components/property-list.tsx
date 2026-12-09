@@ -1,6 +1,7 @@
 import type { PropertyType } from '@prisma/client';
 import { getPropertyList, serializeProperty } from '@/lib/property';
 import type { DealFilter, AreaRange, SortOption } from '@/lib/property';
+import { Block } from '@/components/ui/block';
 import { ListSortChips } from './list-sort-chips';
 import { InfinitePropertyList } from './infinite-property-list';
 
@@ -58,9 +59,9 @@ export async function PropertyList({
       </div>
 
       {items.length === 0 ? (
-        <div className="rounded-card border border-[var(--color-line)] bg-white p-12 text-center text-[var(--color-muted)]">
+        <Block className="border-y border-line bg-surface px-4 py-12 text-center text-muted">
           조건에 맞는 매물이 없습니다.
-        </div>
+        </Block>
       ) : (
         <InfinitePropertyList
           key={query}
