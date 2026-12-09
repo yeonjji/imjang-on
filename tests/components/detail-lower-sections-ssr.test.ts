@@ -31,9 +31,30 @@ describe('detail lower sections', () => {
     const h = r(createElement(C as never, props as never));
     expect(h).toContain(`aria-labelledby="${tid}"`);
     expect(h).toContain('md:rounded-section');
-    expect(h).toContain('text-[13px]');
     expect(h).not.toContain('var(--color-');
     expect(h).not.toContain('text-xs');
+  });
+
+  it('동일 조건 안내 문장은 14px(text-sm), 13px 캡션 아님', () => {
+    const h = r(createElement(SameFloorObservation as never, { id: 'same-floor', pair: PAIR } as never));
+    expect(h).toMatch(/<p class="mt-2 text-sm text-muted">같은 평형/);
+    expect(h).not.toContain('text-[13px]');
+  });
+
+  it('FloorPremium·TransactionFlags 메타 캡션은 13px', () => {
+    expect(r(createElement(FloorPremiumView as never, { data: FP } as never))).toContain('text-[13px]');
+    expect(r(createElement(TransactionFlagsView as never, { data: FLAGS } as never))).toContain('text-[13px]');
+  });
+
+  it('NearbySubscriptions: 상태 배지는 sub-* 톤(마감일 sub-today, 접수중 sub-open, 예정 sub-upcoming, 마감 sub-closed)', () => {
+    const day = 86400000;
+    const mk = (b: number, e: number) => [{ ...SUBS[0], receiptBegin: new Date(Date.now() + b * day), receiptEnd: new Date(Date.now() + e * day) }];
+    const h = (items: unknown) => r(createElement(NearbySubscriptions, { items, scopeLabel: 'x', sido: '경기' } as never));
+    expect(h(mk(-5, 10))).toContain('bg-sub-open-bg text-sub-open');
+    expect(h(mk(-5, 0))).toContain('bg-sub-today-bg text-sub-today');
+    expect(h(mk(5, 10))).toContain('bg-sub-upcoming-bg text-sub-upcoming');
+    expect(h(mk(-10, -5))).toContain('bg-sub-closed-bg text-sub-closed');
+    expect(h(mk(-5, 10))).not.toMatch(/bg-deal-jeonse-bg|bg-fill text-ink-sub/);
   });
 
   it.each([

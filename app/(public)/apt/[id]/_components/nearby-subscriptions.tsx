@@ -1,17 +1,26 @@
 import Link from 'next/link';
 import { DetailSection } from '@/components/ui/detail-section';
-import { Badge } from '@/components/ui/badge';
+import { Badge, type BadgeProps } from '@/components/ui/badge';
 import { SourceCaption } from '@/components/ui/source-caption';
 import {
   deriveStatus,
   ddayLabel,
   STATUS_LABEL,
-  STATUS_TONE,
   formatPriceRange,
   formatAreaRange,
+  type DerivedStatus,
   type SubscriptionListItem,
 } from '@/lib/subscription';
 import { formatReceiptPeriodShort } from '@/lib/format';
+
+// 홈 주간 보드(boardBadgeTone)와 같은 상태 톤. 이 목록에는 '접수시작' 배지가 없어 sub-start는 쓰지 않는다.
+function statusTone(st: DerivedStatus): NonNullable<BadgeProps['tone']> {
+  if (st.status === 'CLOSED') return 'sub-closed';
+  if (st.status === 'UPCOMING') return 'sub-upcoming';
+  if (st.dday === 0) return 'sub-today';
+  if (st.dday === 1) return 'sub-d1';
+  return 'sub-open';
+}
 
 interface NearbySubscriptionsProps {
   id?: string;
@@ -36,7 +45,7 @@ export function NearbySubscriptions({ id, items, scopeLabel, sido }: NearbySubsc
                 className="flex flex-col gap-1 py-3 transition hover:opacity-80"
               >
                 <div className="flex min-w-0 items-center gap-2">
-                  <Badge tone={STATUS_TONE[st.status]} className="whitespace-nowrap">
+                  <Badge tone={statusTone(st)} className="whitespace-nowrap">
                     {STATUS_LABEL[st.status]}
                     {dday ? ` · ${dday}` : ''}
                   </Badge>

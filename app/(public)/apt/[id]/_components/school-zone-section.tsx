@@ -39,7 +39,7 @@ export function SchoolZoneSection({ view, id }: { view: SchoolZoneView | null; i
         </div>
       )}
 
-      <p className="mt-5 rounded-card border border-fill px-4 py-3.5 text-[13px] leading-relaxed text-muted">
+      <p className="mt-5 rounded-card border border-fill px-4 py-3.5 text-sm leading-relaxed text-ink-sub">
         통학구역은 교육청이 조정할 수 있고 동·호수에 따라 다를 수 있습니다. 실제 배정 학교는{' '}
         <strong className="text-ink">{v.eduName ?? '관할 교육지원청'}</strong>에 확인하세요.
       </p>
@@ -59,8 +59,8 @@ export function SchoolZoneSection({ view, id }: { view: SchoolZoneView | null; i
 function PrimaryCard({ school, zoneName }: { school: ZoneSchool; zoneName: string }) {
   const sub = [school.distanceLabel ? `직선거리 ${school.distanceLabel}` : null, zoneName].filter(Boolean).join(' · ');
   const body = (
-    <div>
-      <p className="min-w-0 break-words text-[17px] font-bold text-ink md:text-lg">{school.name}</p>
+    <div className="min-w-0">
+      <p className="break-words text-[17px] font-bold text-ink md:text-lg">{school.name}</p>
       <p className="mt-0.5 text-[13px] text-muted">{sub}</p>
     </div>
   );

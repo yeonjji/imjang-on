@@ -87,4 +87,9 @@ describe('SchoolZoneSection', () => {
     expect(h).toContain('bg-brand-soft text-brand-strong');
     expect(h).not.toContain('var(--color-');
   });
+  it('B안: 안내 문장은 14px, 대표 학교 카드 텍스트 컬럼은 min-w-0', () => {
+    const h = html(general);
+    expect(h).toMatch(/<p class="mt-5[^"]*text-sm[^"]*text-ink-sub">통학구역은/);
+    expect(h).toContain('<div class="min-w-0"><p class="break-words');
+  });
 });
