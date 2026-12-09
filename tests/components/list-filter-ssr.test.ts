@@ -47,6 +47,14 @@ describe('필터 패널 B안', () => {
     expect(h).toContain('ring-line');
     expect(h).toContain('bg-surface');
   });
+  it('ListSortChips: 활성 칩은 brand-soft 유지, 비활성만 흰 면', () => {
+    const h = r(createElement(ListSortChips, { sort: 'volume' }));
+    const btns = h.match(/<button[^>]*>[^<]*<\/button>/g) ?? [];
+    const cls = (label: string) => btns.find((b) => b.includes('>' + label + '<'))?.match(/class="([^"]*)"/)?.[1] ?? '';
+    expect(cls('거래많은순')).toContain('bg-brand-soft');
+    expect(cls('거래많은순')).not.toContain('bg-surface');
+    expect(cls('최신거래순')).toContain('bg-surface');
+  });
   it('결과 머리줄: ink 건수 tabular-nums + 정렬 칩', async () => {
     vi.mocked(getPropertyList).mockResolvedValueOnce({ rows: [], total: 1234, totalCapped: false, totalPages: 1 } as never);
     const h = r(await PropertyList({ types: [], deal: 'all', sort: 'recent', query: '' }));

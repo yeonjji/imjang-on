@@ -29,7 +29,7 @@ export function ListSortChips({ sort }: { sort: SortOption }) {
           key={o.key}
           active={sort === o.key}
           onClick={() => select(o.key)}
-          className="bg-surface ring-1 ring-inset ring-line"
+          className={sort === o.key ? undefined : 'bg-surface ring-1 ring-inset ring-line'}
         >
           {o.label}
         </Chip>
