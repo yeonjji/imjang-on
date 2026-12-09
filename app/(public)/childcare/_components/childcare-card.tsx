@@ -34,7 +34,7 @@ export function ChildcareCard({ item }: { item: ChildcareCardItem }) {
       tags={
         <>
           {item.crType && <Badge tone="neutral">{item.crType}</Badge>}
-          {item.status === '휴지' && <Badge tone="gray">휴지</Badge>}
+          {item.status === '휴지' && <Badge tone="sub-d1">휴지</Badge>}
           {item.status === '재개' && <Badge tone="green">재개</Badge>}
         </>
       }

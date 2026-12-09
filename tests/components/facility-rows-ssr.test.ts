@@ -31,6 +31,7 @@ describe('시설 목록 행(FacilityRow)', () => {
     for (const c of ['min-w-0 break-words', 'xl:grid-cols-[minmax(0,1fr)_300px]', 'border-b border-fill', 'hover:bg-fill-subtle', 'tabular-nums', 'text-[13px] font-medium text-muted', 'text-sm text-ink-sub']) expect(h).toContain(c);
     for (const bad of ['truncate', 'var(--color-', 'rounded-card', '🏥', 'text-xs text-', 'grid h-12 w-12']) expect(h).not.toContain(bad);
     expect(h).toContain('상세 →');
+    expect(h).toContain('xl:basis-full xl:text-right'); expect(h).toContain('whitespace-nowrap');
   });
   it('병원: 태그 neutral + 응급실 brand(이름 뒤), 수치 문구 그대로', () => {
     const h = r(createElement(HospitalCard, { hospital: HOSP }));
@@ -57,9 +58,9 @@ describe('시설 목록 행(FacilityRow)', () => {
     expect(text(h)).toContain(t);
     for (const bad of ['var(--color-', 'grid h-12 w-12', 'truncate']) expect(h).not.toContain(bad);
   });
-  it('어린이집: 휴지 gray·재개 green 유지, 전화는 메타 줄, 수치 항목', () => {
+  it('어린이집: 휴지 주의 톤·재개 green 유지, 전화는 메타 줄, 수치 항목', () => {
     const h = r(createElement(ChildcareCard, { item: { ...CC, status: '휴지' } }));
-    expect(h).toMatch(/bg-fill text-ink-sub[^"]*">휴지</); expect(h).toContain(`${CC.address} · ${CC.tel}`);
+    expect(h).toMatch(/bg-sub-d1-bg text-sub-d1[^"]*">휴지</); expect(h).toContain(`${CC.address} · ${CC.tel}`);
     expect(text(h)).toMatch(/대기 2명.*보육교사 9명.*CCTV 6대.*통학차량/);
   });
   it('주차장: 이름이 태그 앞, 무료 green·♿ orange, 요약은 def 계산값', () => {

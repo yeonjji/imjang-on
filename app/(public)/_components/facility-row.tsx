@@ -24,9 +24,9 @@ export function FacilityRow({ href, title, tags, meta, sub, stats = [] }: Facili
         </div>
         <div className="mt-1 flex flex-wrap items-center gap-x-3.5 gap-y-1 text-[13px] text-ink-sub tabular-nums xl:mt-0 xl:justify-end xl:gap-x-[18px] xl:text-sm">
           {stats.filter(Boolean).map((s, i) => (
-            <span key={i}>{s}</span>
+            <span key={i} className="whitespace-nowrap">{s}</span>
           ))}
-          <span className="ml-auto text-[13px] text-muted xl:ml-0">상세 →</span>
+          <span className="ml-auto whitespace-nowrap text-[13px] text-muted xl:ml-0 xl:basis-full xl:text-right">상세 →</span>
         </div>
       </article>
     </Link>
