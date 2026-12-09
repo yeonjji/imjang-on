@@ -18,17 +18,14 @@ export function SiblingTabs({ currentHref }: Props) {
 
   return (
     <>
-      <div
-        data-testid="sibling-tabs"
-        className="mb-4 rounded-card border border-[var(--color-line)] bg-white px-4"
-      >
-        <nav aria-label="형제 카테고리" className="flex gap-6 overflow-x-auto overflow-y-hidden">
+      <div data-testid="sibling-tabs" className="-mb-px">
+        <nav aria-label="형제 카테고리" className="flex gap-5 overflow-x-auto overflow-y-hidden md:gap-6">
           {tabs.items.map((item) => {
             const active = item.href === currentHref;
-            const base = '-mb-px py-3 text-sm whitespace-nowrap';
+            const base = 'whitespace-nowrap border-b-2 pb-2.5 text-[15px] font-bold md:pb-3 md:text-base';
             const cls = active
-              ? `${base} border-b-2 border-[var(--color-blue)] text-brand font-extrabold`
-              : `${base} border-b-2 border-transparent text-[var(--color-muted)] font-semibold hover:text-brand`;
+              ? `${base} border-brand text-brand`
+              : `${base} border-transparent text-muted hover:text-ink`;
             if (item.live) {
               if (active) {
                 return (
