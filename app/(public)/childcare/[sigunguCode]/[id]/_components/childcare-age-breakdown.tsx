@@ -1,3 +1,4 @@
+import { DetailSection } from '@/components/ui/detail-section';
 import { DetailsCard } from '@/components/ui/details-card';
 import { childcareCount } from '@/lib/childcare';
 import type { Childcare } from '@prisma/client';
@@ -18,34 +19,33 @@ function row(item: Childcare, key: string): { cls: number | null; chd: number | 
 export function ChildcareAgeBreakdown({ item }: { item: Childcare }) {
   if (item.classCntTot == null && item.childCntTot == null) {
     return (
-      <div className="rounded-card border border-[var(--color-line)] bg-white p-5 text-sm text-[var(--color-muted)] md:p-7">
-        <h2 className="mb-2 text-lg font-bold text-[var(--color-blue-dark)]">연령별 현황</h2>
-        공시 데이터 없음
-      </div>
+      <DetailSection titleId="age-breakdown-h" title="연령별 현황">
+        <p className="text-sm text-muted">공시 데이터 없음</p>
+      </DetailSection>
     );
   }
   const summary = `반 ${item.classCntTot ?? '-'} · 아동 ${item.childCntTot ?? '-'}명`;
   return (
     <DetailsCard id="age-breakdown" title="연령별 현황" summary={summary} defaultOpenMobile>
-      <div className="overflow-hidden rounded-xl border border-[var(--color-line)]">
+      <div className="overflow-x-auto">
         <table className="w-full text-sm">
-          <thead className="bg-[var(--color-soft)] text-xs">
+          <thead>
             <tr>
-              <th className="px-3 py-2 text-left text-[var(--color-muted)]">연령</th>
-              <th className="px-3 py-2 text-right text-[var(--color-muted)]">반</th>
-              <th className="px-3 py-2 text-right text-[var(--color-muted)]">아동</th>
-              <th className="px-3 py-2 text-right text-[var(--color-muted)]">반당 아동</th>
+              <th className="border-b border-line px-3 py-2 text-left text-[13px] font-semibold text-muted">연령</th>
+              <th className="border-b border-line px-3 py-2 text-right text-[13px] font-semibold text-muted">반</th>
+              <th className="border-b border-line px-3 py-2 text-right text-[13px] font-semibold text-muted">아동</th>
+              <th className="border-b border-line px-3 py-2 text-right text-[13px] font-semibold text-muted">반당 아동</th>
             </tr>
           </thead>
           <tbody>
             {AGES.map(([k, label]) => {
               const r = row(item, k);
               return (
-                <tr key={k} className="border-t border-[var(--color-line)]">
+                <tr key={k} className="border-t border-fill">
                   <td className="px-3 py-2">{label}</td>
-                  <td className="px-3 py-2 text-right font-mono">{r.cls ?? '-'}</td>
-                  <td className="px-3 py-2 text-right font-mono">{r.chd ?? '-'}</td>
-                  <td className="px-3 py-2 text-right font-mono">{perClass(r.chd, r.cls)}</td>
+                  <td className="px-3 py-2 text-right tabular-nums">{r.cls ?? '-'}</td>
+                  <td className="px-3 py-2 text-right tabular-nums">{r.chd ?? '-'}</td>
+                  <td className="px-3 py-2 text-right tabular-nums">{perClass(r.chd, r.cls)}</td>
                 </tr>
               );
             })}
@@ -53,19 +53,19 @@ export function ChildcareAgeBreakdown({ item }: { item: Childcare }) {
               const r = row(item, k);
               if (r.cls == null && r.chd == null) return null;
               return (
-                <tr key={k} className="border-t border-[var(--color-line)]">
-                  <td className="px-3 py-2 text-[var(--color-muted)]">{label}</td>
-                  <td className="px-3 py-2 text-right font-mono">{r.cls ?? '-'}</td>
-                  <td className="px-3 py-2 text-right font-mono">{r.chd ?? '-'}</td>
-                  <td className="px-3 py-2 text-right font-mono">{perClass(r.chd, r.cls)}</td>
+                <tr key={k} className="border-t border-fill">
+                  <td className="px-3 py-2 text-muted">{label}</td>
+                  <td className="px-3 py-2 text-right tabular-nums">{r.cls ?? '-'}</td>
+                  <td className="px-3 py-2 text-right tabular-nums">{r.chd ?? '-'}</td>
+                  <td className="px-3 py-2 text-right tabular-nums">{perClass(r.chd, r.cls)}</td>
                 </tr>
               );
             })}
-            <tr className="border-t border-[var(--color-line)] bg-[var(--color-soft)]">
+            <tr className="border-t border-fill bg-fill-subtle">
               <td className="px-3 py-2 font-bold">합계</td>
-              <td className="px-3 py-2 text-right font-mono font-bold">{item.classCntTot ?? '-'}</td>
-              <td className="px-3 py-2 text-right font-mono font-bold">{item.childCntTot ?? '-'}</td>
-              <td className="px-3 py-2 text-right font-mono font-bold">{perClass(item.childCntTot, item.classCntTot)}</td>
+              <td className="px-3 py-2 text-right tabular-nums font-bold">{item.classCntTot ?? '-'}</td>
+              <td className="px-3 py-2 text-right tabular-nums font-bold">{item.childCntTot ?? '-'}</td>
+              <td className="px-3 py-2 text-right tabular-nums font-bold">{perClass(item.childCntTot, item.classCntTot)}</td>
             </tr>
           </tbody>
         </table>

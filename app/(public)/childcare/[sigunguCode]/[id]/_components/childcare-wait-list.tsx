@@ -16,9 +16,9 @@ export function ChildcareWaitList({ item }: { item: Childcare }) {
           const v = childcareCount(item, `waitCnt${k}`) ?? 0;
           if (v === 0) return null;
           return (
-            <li key={k} className="flex items-center justify-between rounded-xl border border-[var(--color-line)] bg-[var(--color-soft)] px-3 py-2">
-              <span className="text-[var(--color-muted)]">{label}</span>
-              <span className="font-mono font-bold text-[var(--color-blue-dark)]">{v}명</span>
+            <li key={k} className="flex min-w-0 items-center justify-between gap-2 rounded-card border border-fill px-3 py-2">
+              <span className="text-ink-sub">{label}</span>
+              <span className="font-bold text-ink tabular-nums">{v}명</span>
             </li>
           );
         })}

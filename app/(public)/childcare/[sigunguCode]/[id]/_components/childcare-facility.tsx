@@ -1,20 +1,20 @@
-import { Card } from '@/components/ui/card';
+import { DetailSection } from '@/components/ui/detail-section';
+import { TILE, TILE_LABEL } from '@/app/(public)/_components/facility-detail-ui';
 import type { Childcare } from '@prisma/client';
 import { childcareFacilityRows } from '@/lib/childcare';
 
 export function ChildcareFacility({ item }: { item: Childcare }) {
   const items = childcareFacilityRows(item);
   return (
-    <Card id="facility">
-      <h2 className="mb-4 text-lg font-bold text-[var(--color-blue-dark)]">시설</h2>
+    <DetailSection id="facility" titleId="facility-h" title="시설">
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {items.map((it) => (
-          <div key={it.label} className="rounded-xl border border-[var(--color-line)] bg-[var(--color-soft)] p-3 text-center">
-            <div className="text-xs text-[var(--color-muted)]">{it.label}</div>
-            <div className="mt-1 text-base font-bold text-[var(--color-blue-dark)]">{it.value}</div>
+          <div key={it.label} className={`${TILE} text-center`}>
+            <div className={TILE_LABEL}>{it.label}</div>
+            <div className="text-base font-bold text-ink">{it.value}</div>
           </div>
         ))}
       </div>
-    </Card>
+    </DetailSection>
   );
 }

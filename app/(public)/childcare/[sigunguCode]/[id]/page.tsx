@@ -1,5 +1,4 @@
 import { notFound, permanentRedirect } from 'next/navigation';
-import Link from 'next/link';
 import { getChildcareList } from '@/lib/childcare';
 import { getSigunguByCode } from '@/lib/region';
 import { getNearbyChildcare } from '@/lib/amenity/nearby';
@@ -18,7 +17,8 @@ import { NearbyInfra } from '@/components/ui/nearby-infra';
 import { NearbySubway } from '@/components/ui/nearby-subway';
 import { NearbyApartments } from '@/components/ui/nearby-apartments';
 import { LocationViewer } from '@/components/ui/location-viewer';
-import { Card } from '@/components/ui/card';
+import { DetailSection } from '@/components/ui/detail-section';
+import { FacilityDetailLayout } from '@/app/(public)/_components/facility-detail-layout';
 import { SourceCaption } from '@/components/ui/source-caption';
 import { MainSourceBlock } from '@/components/ui/main-source-block';
 import { BoardBriefingSection } from '@/app/(public)/_components/board-briefing-section';
@@ -122,8 +122,15 @@ export default async function ChildcareDetailPage({ params }: Params) {
     }),
   );
 
+  const breadcrumb = [
+    { label: '홈', href: '/' },
+    { label: '어린이집찾기', href: '/childcare' },
+    { label: regionDisplay.fullName, href: basePath },
+    { label: item.name },
+  ];
+
   return (
-    <div className="mx-auto max-w-[1180px] px-6 py-10">
+    <>
       <JsonLd
         data={[
           placeSchema({
@@ -154,47 +161,37 @@ export default async function ChildcareDetailPage({ params }: Params) {
           }),
         ]}
       />
-      <nav className="mb-5 flex flex-wrap items-center gap-2 text-sm text-[var(--color-muted)]">
-        <Link href="/">홈</Link><span>›</span>
-        <Link href="/childcare">어린이집찾기</Link><span>›</span>
-        <Link href={basePath}>{regionDisplay.fullName}</Link><span>›</span>
-        <span className="font-semibold text-[var(--color-blue-dark)] truncate max-w-[40vw]">{item.name}</span>
-      </nav>
-
-      <ChildcareHero item={item} />
-
-      <div className="mt-7 grid grid-cols-1 gap-7 lg:grid-cols-[minmax(0,1fr)_320px]">
-        <main className="flex flex-col gap-6">
-          <ChildcareInfo item={item} regionFullName={regionDisplay.fullName} />
-          <ChildcareFacility item={item} />
-          <ChildcareCareEnv item={item} snap={careEnvSnap} />
-          <ChildcareAgeBreakdown item={item} />
-          <ChildcareWaitList item={item} />
-          <ChildcareStaff item={item} />
-          <SourceCaption ids={['childcare']} />
-          {coord && (
-            <Card id="map">
-              <h2 className="mb-4 text-lg font-bold text-[var(--color-blue-dark)]">위치</h2>
-              <LocationViewer
-                lat={coord.lat}
-                lng={coord.lng}
-                mapKind="childcare"
-                mapId={item.id}
-                name={item.name}
-              />
-            </Card>
-          )}
-          <NearbyApartments items={apts} />
-          {coord && <NearbyChildcare items={nearbyChildren} />}
-          {coord && <NearbySubway data={subway} />}
-          {coord && <NearbyInfra categories={infra} />}
-          <BoardBriefingSection />
-          <RelatedGuides pageKey="childcare" />
-          {childcareFaq && <Faq items={childcareFaq} />}
-          <MainSourceBlock id="childcare" />
-        </main>
-        <aside><ChildcareDetailSidebar basePath={basePath} others={others} /></aside>
-      </div>
-    </div>
+      <FacilityDetailLayout
+        hero={<ChildcareHero item={item} breadcrumb={breadcrumb} />}
+        sidebar={<ChildcareDetailSidebar basePath={basePath} others={others} />}
+      >
+        <ChildcareInfo item={item} regionFullName={regionDisplay.fullName} />
+        <ChildcareFacility item={item} />
+        <ChildcareCareEnv item={item} snap={careEnvSnap} />
+        <ChildcareAgeBreakdown item={item} />
+        <ChildcareWaitList item={item} />
+        <ChildcareStaff item={item} />
+        <SourceCaption className="px-4 md:px-1" ids={['childcare']} />
+        {coord && (
+          <DetailSection id="map" titleId="map-h" title="위치">
+            <LocationViewer
+              lat={coord.lat}
+              lng={coord.lng}
+              mapKind="childcare"
+              mapId={item.id}
+              name={item.name}
+            />
+          </DetailSection>
+        )}
+        <NearbyApartments items={apts} variant="section" />
+        {coord && <NearbyChildcare items={nearbyChildren} />}
+        {coord && <NearbySubway data={subway} variant="section" />}
+        {coord && <NearbyInfra categories={infra} variant="section" />}
+        <BoardBriefingSection />
+        <RelatedGuides pageKey="childcare" variant="section" />
+        {childcareFaq && <Faq items={childcareFaq} variant="block" />}
+        <MainSourceBlock id="childcare" variant="section" />
+      </FacilityDetailLayout>
+    </>
   );
 }

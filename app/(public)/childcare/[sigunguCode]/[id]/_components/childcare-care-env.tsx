@@ -1,5 +1,6 @@
 import type { Childcare } from '@prisma/client';
-import { Card } from '@/components/ui/card';
+import { DetailSection } from '@/components/ui/detail-section';
+import { TILE, TILE_LABEL, TILE_VALUE, TILE_TEXT, NOTE_LIST, FOOT_NOTE, RANGE_TRACK, RANGE_MEDIAN, RANGE_DOT } from '@/app/(public)/_components/facility-detail-ui';
 import { SourceCaption } from '@/components/ui/source-caption';
 import {
   careEnvTiles, compareWord, rangePos, comparable, fmtMetric,
@@ -16,11 +17,11 @@ function RangeBar({ v, d, unit, metric }: { v: number; d: Dist; unit: string; me
   return (
     <div data-range aria-hidden="true" className="mt-1">
       <div className="relative h-[22px]">
-        <span className="absolute inset-x-0 top-[9px] h-1 rounded bg-[var(--color-line)]" />
-        <span className="absolute top-1 h-3.5 w-0.5 -translate-x-px bg-ink" style={{ left: `${rangePos(d.median, d)}%` }} />
-        <span className="absolute top-1 h-3.5 w-3.5 -translate-x-[7px] rounded-full border-2 border-[var(--color-card)] bg-[var(--color-blue)]" style={{ left: `${rangePos(v, d)}%` }} />
+        <span className={RANGE_TRACK} />
+        <span className={RANGE_MEDIAN} style={{ left: `${rangePos(d.median, d)}%` }} />
+        <span className={RANGE_DOT} style={{ left: `${rangePos(v, d)}%` }} />
       </div>
-      <div className="flex justify-between text-xs text-[var(--color-muted-on-soft)]">
+      <div className="flex justify-between text-[13px] tabular-nums text-muted">
         <span>{`${fmtMetric(d.min, metric)}${unit}`}</span><span>{`${fmtMetric(d.max, metric)}${unit}`}</span>
       </div>
     </div>
@@ -39,25 +40,26 @@ export function ChildcareCareEnv({ item, snap }: { item: Childcare; snap: Childc
   const std = item.dataStdDate ? item.dataStdDate.toISOString().slice(0, 10) : null;
 
   return (
-    <Card id="care-env">
-      <h2 className="mb-1 text-lg font-bold text-[var(--color-blue-dark)]">
-        {groupN ? `보육환경, ${scope} 어린이집과 비교` : '보육환경'}
-      </h2>
-      {groupN && <p className="mb-4 text-sm text-[var(--color-muted)]">{`${item.name} · 같은 유형 ${groupN}곳과 비교`}</p>}
-      <div className={`grid grid-cols-1 gap-3 sm:grid-cols-2 ${groupN ? '' : 'mt-3'}`}>
+    <DetailSection
+      id="care-env"
+      titleId="care-env-h"
+      title={groupN ? `보육환경, ${scope} 어린이집과 비교` : '보육환경'}
+      caption={groupN ? `${item.name} · 같은 유형 ${groupN}곳과 비교` : undefined}
+    >
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {tiles.map((t) => {
           const d = dists[t.metric];
           const ok = scope && comparable(d);
           return (
-            <div key={t.metric} className="flex flex-col gap-1.5 rounded-2xl bg-[var(--color-soft)] p-4">
-              <p className="text-xs font-bold text-[var(--color-text)]">{t.label}</p>
-              <p className="text-xl font-extrabold tabular-nums text-[var(--color-blue-dark)]">
+            <div key={t.metric} className={TILE}>
+              <p className={TILE_LABEL}>{t.label}</p>
+              <p className={TILE_VALUE}>
                 {`${fmtMetric(t.value, t.metric)}${t.unit}`}
-                <span className="ml-1.5 text-sm font-semibold text-[var(--color-muted-on-soft)]">{t.detail}</span>
+                <span className="ml-1.5 text-sm font-semibold text-muted">{t.detail}</span>
               </p>
               {ok && (
                 <>
-                  <p className="text-sm tabular-nums text-[var(--color-text)]">
+                  <p className={TILE_TEXT}>
                     {`${scope} ${d.n}곳 중앙값 ${fmtMetric(d.median, t.metric)}${t.unit} · ${compareWord(t.value, d.median)}`}
                   </p>
                   <RangeBar v={t.value} d={d} unit={t.unit} metric={t.metric} />
@@ -68,19 +70,19 @@ export function ChildcareCareEnv({ item, snap }: { item: Childcare; snap: Childc
         })}
       </div>
       {groupN && (
-        <p className="mt-3 text-xs text-[var(--color-muted)]">
+        <p className={FOOT_NOTE}>
           ● 이 어린이집 · ┃ 중앙값 · 막대 양 끝은 같은 유형의 최솟값·최댓값
         </p>
       )}
       {notes.length > 0 && (
-        <ul className="mt-3 flex flex-col gap-1 rounded-xl bg-[var(--color-soft)] px-4 py-3 text-sm text-[var(--color-muted-on-soft)]">
+        <ul className={NOTE_LIST}>
           {notes.map((n) => <li key={n}>{n}</li>)}
         </ul>
       )}
-      <p className="mt-3 text-xs text-[var(--color-muted)]">
+      <p className={FOOT_NOTE}>
         {[std ? `기준일 ${std}` : null, groupN ? '비교: 같은 시군구, 같은 유형, 운영 중인 곳' : null].filter(Boolean).join(' · ')}
       </p>
       <SourceCaption ids={['childcare']} className="mt-1" />
-    </Card>
+    </DetailSection>
   );
 }
