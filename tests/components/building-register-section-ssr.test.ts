@@ -40,3 +40,15 @@ describe('BuildingRegisterSection', () => {
     expect(html({ ...villa, formula: null })).not.toContain('임장ON 계산');
   });
 });
+
+describe('B안 BuildingRegisterSection', () => {
+  const BAD = ['var(--color-', 'rounded-2xl', 'rounded-xl', 'text-[11px]', '<div class="rounded-card border border-line bg-surface p-6'];
+  it('B안: DetailSection·타일 토큰', () => {
+    const h = html(villa);
+    expect(h).toContain('aria-labelledby="building-register-h"');
+    expect(h).toContain('md:rounded-section');
+    for (const c of ['rounded-card border border-fill', 'border-t border-fill', 'text-[13px]']) expect(h).toContain(c);
+    for (const bad of BAD) expect(h).not.toContain(bad);
+    expect(html(null)).toBe('');
+  });
+});

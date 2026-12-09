@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { PropertyType } from '@prisma/client';
-import { Card } from '@/components/ui/card';
+import { Badge, dealTypeTone } from '@/components/ui/badge';
+import { DetailSection } from '@/components/ui/detail-section';
 import { SourceCaption } from '@/components/ui/source-caption';
 import type { DongTransaction } from '@/lib/transaction/dong';
 import { formatDongDate, formatDongPrice } from '@/lib/transaction/dong-format';
@@ -37,42 +38,44 @@ export function DongTransactionSection({
   const unitWord = propertyType === 'APARTMENT' ? '다른 단지' : '다른 건물';
 
   return (
-    <Card id={id}>
-      <h2 className="text-xl font-bold text-[var(--color-blue-dark)]">{dongLabel} 최근 거래</h2>
-      <p className="mt-1 text-sm text-[var(--color-muted)]">
-        같은 동네 {unitWord}의 계약일순 내역입니다
-      </p>
-
-      <div className="mt-4 overflow-x-auto">
+    <DetailSection
+      id={id}
+      titleId="dong-h"
+      title={`${dongLabel} 최근 거래`}
+      caption={`같은 동네 ${unitWord}의 계약일순 내역입니다`}
+    >
+      <div className="overflow-x-auto">
         <table className="w-full min-w-[560px] text-sm">
           <thead>
-            <tr className="border-b border-[var(--color-line)] text-left text-xs text-[var(--color-muted)]">
-              <th scope="col" className="py-2 font-normal">계약일</th>
-              <th scope="col" className="py-2 font-normal">건물명</th>
-              <th scope="col" className="py-2 font-normal">전용면적</th>
-              <th scope="col" className="py-2 font-normal">거래유형</th>
-              <th scope="col" className="py-2 text-right font-normal">거래가</th>
-              <th scope="col" className="py-2 text-right font-normal">층</th>
+            <tr className="border-b border-line text-left text-[13px] font-semibold text-muted">
+              <th scope="col" className="py-2.5 font-semibold">계약일</th>
+              <th scope="col" className="py-2.5 font-semibold">건물명</th>
+              <th scope="col" className="py-2.5 font-semibold">전용면적</th>
+              <th scope="col" className="py-2.5 font-semibold">거래유형</th>
+              <th scope="col" className="py-2.5 text-right font-semibold">거래가</th>
+              <th scope="col" className="py-2.5 text-right font-semibold">층</th>
             </tr>
           </thead>
           <tbody>
             {items.map((t) => (
-              <tr key={t.id} className="border-b border-[var(--color-line)] last:border-0">
-                <td className="py-3 text-[var(--color-muted)]">{formatDongDate(t.contractDate)}</td>
+              <tr key={t.id} className="border-b border-fill last:border-0">
+                <td className="py-3 text-ink-sub tabular-nums">{formatDongDate(t.contractDate)}</td>
                 <td className="py-3">
                   <Link prefetch={false}
                     href={`/${SLUG[t.propertyType] ?? 'apt'}/${t.propertyId}`}
-                    className="font-semibold text-[var(--color-blue-dark)] hover:underline"
+                    className="break-words font-semibold text-ink hover:underline"
                   >
                     {t.propertyName}
                   </Link>
                 </td>
-                <td className="py-3 text-[var(--color-muted)]">{Math.round(t.exclusiveArea)}㎡</td>
-                <td className="py-3 text-[var(--color-muted)]">{DEAL_LABEL[t.dealType]}</td>
-                <td className="py-3 text-right font-bold text-[var(--color-blue-dark)]">
+                <td className="py-3 text-ink-sub tabular-nums">{Math.round(t.exclusiveArea)}㎡</td>
+                <td className="py-3">
+                  <Badge tone={dealTypeTone(t.dealType)}>{DEAL_LABEL[t.dealType]}</Badge>
+                </td>
+                <td className="py-3 text-right font-bold text-ink tabular-nums">
                   {formatDongPrice(t)}
                 </td>
-                <td className="py-3 text-right text-[var(--color-muted)]">
+                <td className="py-3 text-right text-ink-sub tabular-nums">
                   {t.floor != null ? `${t.floor}층` : ''}
                 </td>
               </tr>
@@ -82,6 +85,6 @@ export function DongTransactionSection({
       </div>
 
       <SourceCaption ids={['molit-rtms']} />
-    </Card>
+    </DetailSection>
   );
 }

@@ -74,3 +74,16 @@ describe('MaintenanceCostSection', () => {
     expect(h).not.toContain('적립요율');
   });
 });
+
+describe('B안 MaintenanceCostSection', () => {
+  const BAD = ['var(--color-', 'rounded-2xl', 'rounded-xl', 'text-[11px]', '<div class="rounded-card border border-line bg-surface p-6'];
+  it('B안: DetailSection·토큰 유틸리티', () => {
+    const h = html(base);
+    expect(h).toContain('aria-labelledby="maintenance-cost-h"');
+    expect(h).toContain('md:rounded-section');
+    for (const c of ['bg-fill', 'bg-[#C3D3F7]', 'bg-brand', 'border-fill', 'bg-ink-sub', 'text-[13px]']) expect(h).toContain(c);
+    for (const bad of BAD) expect(h).not.toContain(bad);
+    expect(h).toContain('부과분');
+    expect(html(null)).toBe('');
+  });
+});

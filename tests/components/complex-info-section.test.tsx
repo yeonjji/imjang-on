@@ -116,3 +116,15 @@ describe('ComplexInfoSection — 면적 구성', () => {
     expect(out).toContain('단지 정보');
   });
 });
+
+describe('B안 ComplexInfoSection', () => {
+  const BAD = ['var(--color-', 'rounded-2xl', 'rounded-xl', 'text-[11px]', '<div class="rounded-card border border-line bg-surface p-6'];
+  it('B안: DetailSection·타일 토큰', () => {
+    const h = html(HELIO, MIX);
+    expect(h).toContain('aria-labelledby="complex-h"');
+    expect(h).toContain('md:rounded-section');
+    for (const c of ['rounded-card border border-fill', 'lg:grid-cols-4', 'text-[13px]']) expect(h).toContain(c);
+    for (const bad of BAD) expect(h).not.toContain(bad);
+    expect(html(null)).toBe('');
+  });
+});
