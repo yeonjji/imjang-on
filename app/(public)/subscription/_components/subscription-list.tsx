@@ -5,6 +5,8 @@ import {
 } from '@/lib/subscription';
 import type { SubscriptionCategory } from '@prisma/client';
 import { SubscriptionCard } from './subscription-card';
+import { SubscriptionSortChips } from './subscription-sort-chips';
+import { Block } from '@/components/ui/block';
 import { SubscriptionPagination } from './subscription-pagination';
 
 interface Props {
@@ -27,26 +29,29 @@ export async function SubscriptionList({ categories, sido, status, sort, page }:
 
   return (
     <>
-      <div className="mb-4 rounded-card border border-[var(--color-line)] bg-white px-5 py-3">
-        <p className="text-base font-bold text-[var(--color-blue-dark)]">
-          청약 공고 <span className="text-[var(--color-blue)]">{total.toLocaleString('ko-KR')}</span>건
+      <div className="flex items-center justify-between gap-3 px-4 pb-2 pt-3 md:px-0 md:pb-3 md:pt-0">
+        <p className="text-sm font-bold text-ink md:text-base">
+          청약 공고 <span className="tabular-nums">{total.toLocaleString('ko-KR')}</span>건
         </p>
+        <Suspense>
+          <SubscriptionSortChips sort={sort} />
+        </Suspense>
       </div>
 
       {rows.length === 0 ? (
-        <div className="rounded-card border border-[var(--color-line)] bg-white p-12 text-center text-[var(--color-muted)]">
+        <Block className="border-y border-line bg-surface px-4 py-12 text-center text-muted">
           조건에 맞는 청약 공고가 없습니다.
-        </div>
+        </Block>
       ) : (
-        <div className="flex flex-col gap-3">
+        <Block className="border-y border-line bg-surface md:overflow-hidden">
           {rows.map((item) => (
             <SubscriptionCard key={item.id} item={item} />
           ))}
-        </div>
+        </Block>
       )}
 
       {totalPages > 1 && (
-        <div className="mt-6">
+        <div className="mt-4 px-4 md:mt-6 md:px-0">
           <Suspense>
             <SubscriptionPagination
               current={page}
