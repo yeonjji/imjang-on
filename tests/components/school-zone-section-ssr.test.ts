@@ -71,4 +71,20 @@ describe('SchoolZoneSection', () => {
     expect(html(general)).toContain('2026-10-21 조회');
     expect(html({ ...general, loadedAtLabel: null })).not.toContain(' 조회');
   });
+  it('B안: DetailSection·토큰만, 단일 학교 카드', () => {
+    const h = html(general);
+    expect(h).toContain('aria-labelledby="school-zone-h"');
+    expect(h).toMatch(/<p class="text-sm text-muted">학구도 기준일 2025-09-22<\/p>/);
+    expect(h).toContain('rounded-card border border-fill');
+    expect(h).toContain('text-brand');
+    expect(h).not.toContain('var(--color-');
+  });
+  it('B안: 종류 배지는 brand 톤', () => {
+    const h = html({
+      ...general, kind: 'shared', kindLabel: '공동통학구역',
+      primary: [{ name: '가람초등학교', href: '/school/1/1', distanceLabel: '약 300m' }, { name: '나래초등학교', href: null, distanceLabel: null }],
+    });
+    expect(h).toContain('bg-brand-soft text-brand-strong');
+    expect(h).not.toContain('var(--color-');
+  });
 });
