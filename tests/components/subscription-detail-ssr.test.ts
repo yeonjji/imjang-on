@@ -1,0 +1,71 @@
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+import * as React from 'react';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { SubscriptionHero } from '@/app/(public)/subscription/[id]/_components/subscription-hero';
+import type { SubscriptionUnit } from '@prisma/client';
+import type { SubscriptionDetail } from '@/lib/subscription';
+
+(globalThis as unknown as { React: typeof React }).React = React;
+
+const r = renderToStaticMarkup;
+
+const unitRaw = {
+  SUPLY_AR: '81.0969', SPSPLY_HSHLDCO: 205, NWBB_HSHLDCO: 49, LFE_FRST_HSHLDCO: 36, INSTT_RECOMEND_HSHLDCO: 36,
+  MNYCH_HSHLDCO: 24, NWWDS_HSHLDCO: 24, OLD_PARNTS_SUPORT_HSHLDCO: 12, YGMN_HSHLDCO: 0,
+  TRANSR_INSTT_ENFSN_HSHLDCO: 0, ETC_HSHLDCO: 24,
+};
+const unit = {
+  id: BigInt(7), noticeId: BigInt(1), modelNo: '01', houseType: '059.7100A', area: 81.0969,
+  generalSupply: 37, specialSupply: 205, topAmount: 61345, rawJson: unitRaw,
+} as unknown as SubscriptionUnit;
+
+const notice = (category: string, rawJson: Record<string, unknown>) =>
+  ({
+    id: BigInt(1), category, name: '테스트', regionName: '경기', developer: '주식회사 대광', rawJson,
+    noticeDate: new Date('2026-11-12'), receiptBegin: new Date('2026-11-23'), receiptEnd: new Date('2026-11-25'),
+    winnerDate: new Date('2026-12-15'), contractBegin: null, contractEnd: null, moveInYm: null,
+    totalSupply: 592, units: [unit],
+  }) as unknown as SubscriptionDetail;
+
+const apt = {
+  RENT_SECD_NM: '분양주택', HOUSE_DTL_SECD_NM: '민영', SPECLT_RDN_EARTH_AT: 'Y',
+  SPSPLY_RCEPT_BGNDE: '2026-11-23', SPSPLY_RCEPT_ENDDE: '2026-11-23',
+  GNRL_RNK1_CRSPAREA_RCPTDE: '2026-11-24', GNRL_RNK1_CRSPAREA_ENDDE: '2026-11-24',
+  GNRL_RNK1_ETC_AREA_RCPTDE: '2026-11-25', GNRL_RNK1_ETC_AREA_ENDDE: '2026-11-25',
+};
+
+beforeEach(() => {
+  vi.useFakeTimers();
+  vi.setSystemTime(new Date('2026-11-24T03:00:00Z'));
+});
+afterEach(() => {
+  vi.useRealTimers();
+});
+
+describe('SubscriptionHero', () => {
+  it('PageHeader 띠: 상태(sub-d1) → 유형 배지, h1, 설명, 공고 배지, 수치 4칸', () => {
+    const h = r(createElement(SubscriptionHero, { notice: notice('APT', apt) }));
+    expect(h).toContain('border-b border-line bg-surface');
+    expect(h).toMatch(/bg-sub-d1-bg text-sub-d1[^>]*>접수중 · D-1<\/span><span class="[^"]*bg-fill text-ink-sub[^"]*">아파트</);
+    expect(h).toMatch(/<h1 [^>]*>테스트<\/h1>/);
+    expect(h).toContain('경기 · 시행 주식회사 대광');
+    for (const t of ['민영주택', '투기과열지구', '청약홈 공고 기준']) expect(h).toContain(t);
+    const dts = [...h.matchAll(/<dt[^>]*>([^<]+)<\/dt><dd[^>]*>([^<]+)<\/dd>/g)].map((m) => [m[1], m[2]]);
+    expect(dts).toEqual([['총 공급', '592세대'], ['분양가', '6.13억'], ['접수기간', '11.23~11.25'], ['당첨발표', '2026-12-15']]);
+    for (const c of ['md:border-l md:border-fill', 'min-w-0', 'break-words', 'tabular-nums']) expect(h).toContain(c);
+    for (const bad of ['📋', 'rounded-card', 'var(--color-', 'tone="blue"', 'bg-brand-soft text-brand-strong">아파트']) expect(h).not.toContain(bad);
+  });
+  it('임대·값 없음: 공급금액 라벨, -, 일정 미정, 공고 배지 줄 없음', () => {
+    const n = { ...notice('PUB_PRIV_RENT', {}), totalSupply: null, winnerDate: null, receiptBegin: null, receiptEnd: null, units: [] } as unknown as SubscriptionDetail;
+    const h = r(createElement(SubscriptionHero, { notice: n }));
+    const dts = [...h.matchAll(/<dt[^>]*>([^<]+)<\/dt><dd[^>]*>([^<]+)<\/dd>/g)].map((m) => [m[1], m[2]]);
+    expect(dts).toEqual([['총 공급', '-'], ['공급금액', '-'], ['접수기간', '일정 미정'], ['당첨발표', '-']]);
+    expect(h).not.toContain('청약홈 공고 기준');
+    expect(h).toContain('bg-sub-closed-bg');
+  });
+  it('히어로에 "오늘" 진행 표시를 새로 만들지 않는다(상태 배지 문구 외)', () => {
+    const h = r(createElement(SubscriptionHero, { notice: notice('APT', apt) }));
+    expect(h.replace('오늘 마감', '')).not.toContain('오늘');
+  });
+});

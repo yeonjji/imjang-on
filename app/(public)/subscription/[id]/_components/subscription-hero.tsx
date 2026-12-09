@@ -1,48 +1,78 @@
 import { Badge } from '@/components/ui/badge';
+import { PageHeader } from '@/components/ui/page-header';
+import { formatDate, formatReceiptPeriodShort } from '@/lib/format';
 import {
   categoryLabel,
   deriveStatus,
   ddayLabel,
+  formatPriceRange,
   STATUS_LABEL,
   subscriptionStatusTone,
   type SubscriptionDetail,
 } from '@/lib/subscription';
 import { aptNoticeBadges } from '@/lib/subscription/apt-detail';
+import { isRentalNotice, supplyAmountLabel } from '@/lib/subscription/rental';
 
 export function SubscriptionHero({ notice }: { notice: SubscriptionDetail }) {
   const st = deriveStatus(notice.receiptBegin, notice.receiptEnd);
   const dday = ddayLabel(st);
   const facts = aptNoticeBadges(notice.category, notice.rawJson);
+  const amounts = notice.units.map((u) => u.topAmount).filter((a): a is number => a != null);
+  const boxes = [
+    { label: '총 공급', value: notice.totalSupply ? `${notice.totalSupply.toLocaleString('ko-KR')}세대` : '-' },
+    {
+      label: supplyAmountLabel(isRentalNotice(notice.category, notice.rawJson)),
+      value: formatPriceRange(
+        amounts.length ? Math.min(...amounts) : null,
+        amounts.length ? Math.max(...amounts) : null,
+      ),
+    },
+    { label: '접수기간', value: formatReceiptPeriodShort(notice.receiptBegin, notice.receiptEnd) },
+    { label: '당첨발표', value: formatDate(notice.winnerDate) },
+  ];
 
   return (
-    <div className="flex items-center gap-5 rounded-card border border-[var(--color-line)] bg-white p-6 md:p-7">
-      <div aria-hidden="true" className="grid h-12 w-12 shrink-0 place-items-center rounded-[14px] border border-[var(--color-line)] bg-[var(--color-sky-soft)] text-2xl md:h-16 md:w-16 md:text-3xl">📋</div>
-      <div className="min-w-0">
-        <div className="mb-2 flex flex-wrap items-center gap-2">
-          <Badge tone="blue" className="whitespace-nowrap">
-            {categoryLabel(notice.category)}
-          </Badge>
+    <PageHeader
+      eyebrow={
+        <span className="flex flex-wrap gap-1.5">
           <Badge tone={subscriptionStatusTone(st)} className="whitespace-nowrap">
             {STATUS_LABEL[st.status]}
             {dday ? ` · ${dday}` : ''}
           </Badge>
-        </div>
-        <h1 className="break-keep text-2xl font-black tracking-tight text-[var(--color-blue-dark)] md:text-3xl">{notice.name}</h1>
-        <p className="mt-2 break-keep text-sm text-[var(--color-muted)]">
-          {notice.regionName ?? '지역 미정'}
-          {notice.developer ? ` · 시행 ${notice.developer}` : ''}
-        </p>
-        {facts.length > 0 && (
-          <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-dashed border-[var(--color-line)] pt-3">
+          <Badge tone="neutral" className="whitespace-nowrap">
+            {categoryLabel(notice.category)}
+          </Badge>
+        </span>
+      }
+      title={notice.name}
+      description={`${notice.regionName ?? '지역 미정'}${notice.developer ? ` · 시행 ${notice.developer}` : ''}`}
+      actions={
+        facts.length > 0 ? (
+          <>
             {facts.map((f) => (
-              <Badge key={f} tone="gray" className="whitespace-nowrap">
+              <Badge key={f} tone="neutral" className="whitespace-nowrap">
                 {f}
               </Badge>
             ))}
-            <span className="pl-1 text-xs text-[var(--color-muted)]">청약홈 공고 기준</span>
-          </div>
-        )}
-      </div>
-    </div>
+            <span className="self-center text-[13px] text-muted">청약홈 공고 기준</span>
+          </>
+        ) : undefined
+      }
+      stats={
+        <dl className="grid grid-cols-2 gap-x-2.5 gap-y-3.5 md:flex md:gap-0">
+          {boxes.map((box) => (
+            <div
+              key={box.label}
+              className="min-w-0 md:flex-1 md:border-l md:border-fill md:pl-[22px] md:first:border-l-0 md:first:pl-0"
+            >
+              <dt className="text-[13px] font-medium text-muted">{box.label}</dt>
+              <dd className="break-words text-[20px] font-extrabold leading-tight tracking-[-0.02em] text-ink tabular-nums md:text-2xl">
+                {box.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      }
+    />
   );
 }
