@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
-import { Card } from '@/components/ui/card';
+import { Block } from '@/components/ui/block';
+import { SegmentedControl } from '@/components/ui/segmented-control';
 import { HospitalTabDiagnosis } from './hospital-tab-diagnosis';
 import { HospitalTabFacility } from './hospital-tab-facility';
 import { HospitalTabOperation } from './hospital-tab-operation';
@@ -20,22 +21,8 @@ interface Props { hospital: HospitalWithRelations; hours: HoursView | null; }
 export function HospitalTabs({ hospital, hours }: Props) {
   const [active, setActive] = useState<TabKey>('diagnosis');
   return (
-    <Card>
-      <div className="mb-4 flex gap-1 border-b border-[var(--color-line)]">
-        {TABS.map(t => (
-          <button
-            key={t.key}
-            onClick={() => setActive(t.key)}
-            className={`-mb-px border-b-2 px-4 py-2.5 text-sm font-semibold transition ${
-              active === t.key
-                ? 'border-[var(--color-blue)] text-[var(--color-blue)]'
-                : 'border-transparent text-[var(--color-muted)] hover:text-brand'
-            }`}
-          >
-            {t.label}
-          </button>
-        ))}
-      </div>
+    <Block standalone className="md:mt-9 md:first:mt-0 md:p-6">
+      <SegmentedControl ariaLabel="병원 정보" options={TABS} value={active} onChange={setActive} className="mb-4" />
       <div hidden={active !== 'diagnosis'}>
         <HospitalTabDiagnosis
           depts={hospital.depts}
@@ -61,6 +48,6 @@ export function HospitalTabs({ hospital, hours }: Props) {
       <div hidden={active !== 'operation'}>
         <HospitalTabOperation detail={hospital.detail} transits={hospital.transits} hours={hours} tel={hospital.tel} />
       </div>
-    </Card>
+    </Block>
   );
 }

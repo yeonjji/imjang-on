@@ -1,4 +1,5 @@
-import { Card } from '@/components/ui/card';
+import { DetailSection } from '@/components/ui/detail-section';
+import { TILE, TILE_LABEL, TILE_VALUE, TILE_TEXT, TAG, NOTE_LIST, FOOT_NOTE, RANGE_TRACK, RANGE_MEDIAN, RANGE_DOT, BAR_TRACK } from '@/app/(public)/_components/facility-detail-ui';
 import { withGwa } from '@/lib/park-catchment/blocks';
 import {
   hospitalEnvBlocks, cmpWord, fmtH, pct,
@@ -19,9 +20,7 @@ export function HospitalCareEnv({ hospital, snap, nowYear }: { hospital: Hospita
   ].filter((x): x is string => x !== null);
 
   return (
-    <Card id="care-env">
-      <h2 className="mb-1 text-lg font-bold text-[var(--color-blue-dark)]">{`진료환경, ${withGwa(label)} 비교`}</h2>
-      <p className="mb-4 text-sm text-[var(--color-muted)]">{`${hospital.name} · 같은 그룹 ${n}곳`}</p>
+    <DetailSection id="care-env" titleId="care-env-h" title={`진료환경, ${withGwa(label)} 비교`} caption={`${hospital.name} · 같은 그룹 ${n}곳`}>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {blocks.map((b) => {
           if (b.kind === 'hours') {
@@ -32,28 +31,28 @@ export function HospitalCareEnv({ hospital, snap, nowYear }: { hospital: Hospita
               ['토요일', b.stats.sat, b.share.sat], ['일요일', b.stats.sun, b.share.sun], ['평일 20시 이후', b.stats.night, b.share.night],
             ];
             return (
-              <div key="hours" className="flex flex-col gap-1.5 rounded-2xl bg-[var(--color-soft)] p-4 sm:col-span-2">
-                <p className="text-xs font-bold text-[var(--color-text)]">주간 진료시간</p>
-                <p className="text-xl font-extrabold tabular-nums text-[var(--color-blue-dark)]">{`주 ${fmtH(b.stats.hours)}시간`}</p>
-                <p className="text-sm tabular-nums text-[var(--color-text)]">
+              <div key="hours" className={`${TILE} sm:col-span-2`}>
+                <p className={TILE_LABEL}>주간 진료시간</p>
+                <p className={TILE_VALUE}>{`주 ${fmtH(b.stats.hours)}시간`}</p>
+                <p className={TILE_TEXT}>
                   {`${label} ${b.dist.n}곳 중앙값 ${fmtH(b.dist.median)}시간 · ${cmpWord(b.stats.hours, b.dist.median, '중앙값보다 김', '중앙값보다 짧음')}`}
                 </p>
                 <div className="mt-1 flex flex-col gap-2">
                   {rows.map(([name, v, me]) => (
                     <div key={name} className="grid grid-cols-[7em_1fr_4.5em] items-center gap-2.5 text-sm">
-                      <span className={me ? 'font-bold text-[var(--color-blue-dark)]' : 'text-[var(--color-text)]'}>{name}</span>
-                      <span className="h-2.5 overflow-hidden rounded-md bg-[var(--color-line)]">
-                        <span className={`block h-full rounded-md ${me ? 'bg-[var(--color-blue)]' : 'bg-[var(--color-muted)]'}`} style={{ width: `${b.dist.max > 0 ? Math.min(100, (v / b.dist.max) * 100) : 0}%` }} />
+                      <span className={me ? 'font-bold text-ink' : 'text-ink-sub'}>{name}</span>
+                      <span className={`h-2.5 ${BAR_TRACK}`}>
+                        <span className={`block h-full rounded ${me ? 'bg-brand' : 'bg-muted'}`} style={{ width: `${b.dist.max > 0 ? Math.min(100, (v / b.dist.max) * 100) : 0}%` }} />
                       </span>
-                      <span className="text-right font-bold tabular-nums">{`${fmtH(v)}시간`}</span>
+                      <span className="text-right font-bold tabular-nums text-ink">{`${fmtH(v)}시간`}</span>
                     </div>
                   ))}
                 </div>
                 <ul className="mt-1 flex flex-wrap gap-2">
                   {chips.map(([name, on, share]) => (
-                    <li key={name} className={`rounded-tag border border-[var(--color-line)] bg-[var(--color-card)] px-3 py-1 text-sm ${on ? 'font-semibold text-[var(--color-blue-dark)]' : 'text-[var(--color-muted-on-soft)]'}`}>
+                    <li key={name} className={`rounded-tag bg-fill px-2.5 py-1 text-sm ${on ? 'font-semibold text-ink' : 'text-ink-sub'}`}>
                       {`${name} ${on ? '진료' : '없음'}`}
-                      <span className="ml-1.5 font-normal tabular-nums text-[var(--color-muted-on-soft)]">{`시간 공개 ${b.dist.n}곳 중 ${pct(share)}`}</span>
+                      <span className="ml-1.5 font-normal tabular-nums text-ink-sub">{`시간 공개 ${b.dist.n}곳 중 ${pct(share)}`}</span>
                     </li>
                   ))}
                 </ul>
@@ -62,48 +61,48 @@ export function HospitalCareEnv({ hospital, snap, nowYear }: { hospital: Hospita
           }
           if (b.kind === 'tenure') {
             return (
-              <div key="tenure" className="flex flex-col gap-1.5 rounded-2xl bg-[var(--color-soft)] p-4">
-                <p className="text-xs font-bold text-[var(--color-text)]">개설 연차</p>
-                <p className="text-xl font-extrabold tabular-nums text-[var(--color-blue-dark)]">
+              <div key="tenure" className={TILE}>
+                <p className={TILE_LABEL}>개설 연차</p>
+                <p className={TILE_VALUE}>
                   {`${b.years}년차`}
-                  <span className="ml-1.5 text-sm font-semibold text-[var(--color-muted-on-soft)]">{`${b.openedYear}년 개설`}</span>
+                  <span className="ml-1.5 text-sm font-semibold text-ink-sub">{`${b.openedYear}년 개설`}</span>
                 </p>
-                <p className="text-sm tabular-nums text-[var(--color-text)]">
+                <p className={TILE_TEXT}>
                   {`${label} ${b.dist.n}곳 중앙값 ${fmtH(b.dist.median)}년차 · ${cmpWord(b.years, b.dist.median, '중앙값보다 오래됨', '중앙값보다 최근')}`}
                 </p>
                 <div data-range aria-hidden="true" className="relative mt-1 h-[22px]">
-                  <span className="absolute inset-x-0 top-[9px] h-1 rounded bg-[var(--color-line)]" />
-                  <span className="absolute top-1 h-3.5 w-0.5 -translate-x-px bg-ink" style={{ left: `${pos(b.dist.median, b.dist.min, b.dist.max)}%` }} />
-                  <span className="absolute top-1 h-3.5 w-3.5 -translate-x-[7px] rounded-full border-2 border-[var(--color-card)] bg-[var(--color-blue)]" style={{ left: `${pos(b.years, b.dist.min, b.dist.max)}%` }} />
+                  <span className={RANGE_TRACK} />
+                  <span className={RANGE_MEDIAN} style={{ left: `${pos(b.dist.median, b.dist.min, b.dist.max)}%` }} />
+                  <span className={RANGE_DOT} style={{ left: `${pos(b.years, b.dist.min, b.dist.max)}%` }} />
                 </div>
-                <div className="flex justify-between text-xs tabular-nums text-[var(--color-muted-on-soft)]">
+                <div className="flex justify-between text-[13px] tabular-nums text-muted">
                   <span>{`${fmtH(b.dist.min)}년차`}</span><span>{`${fmtH(b.dist.max)}년차`}</span>
                 </div>
               </div>
             );
           }
           return (
-            <div key="equip" className="flex flex-col gap-1.5 rounded-2xl bg-[var(--color-soft)] p-4">
-              <p className="text-xs font-bold text-[var(--color-text)]">같은 그룹에서 드문 장비</p>
+            <div key="equip" className={TILE}>
+              <p className={TILE_LABEL}>같은 그룹에서 드문 장비</p>
               <ul className="flex flex-wrap gap-2">
                 {b.rare.map((x) => (
-                  <li key={x.name} className="rounded-tag border border-[var(--color-line)] bg-[var(--color-card)] px-3 py-1 text-sm font-semibold text-[var(--color-blue-dark)]">
+                  <li key={x.name} className={TAG}>
                     {x.name}
-                    <span className="ml-1.5 font-normal tabular-nums text-[var(--color-muted-on-soft)]">{`${b.n}곳 중 ${x.count}곳 보유`}</span>
+                    <span className="ml-1.5 font-normal tabular-nums text-ink-sub">{`${b.n}곳 중 ${x.count}곳 보유`}</span>
                   </li>
                 ))}
               </ul>
-              <p className="text-sm text-[var(--color-muted-on-soft)]">심평원에 신고된 의료장비 기준</p>
+              <p className="text-sm text-ink-sub">심평원에 신고된 의료장비 기준</p>
             </div>
           );
         })}
       </div>
-      <ul className="mt-3 flex flex-col gap-1 rounded-xl bg-[var(--color-soft)] px-4 py-3 text-sm text-[var(--color-muted-on-soft)]">
+      <ul className={NOTE_LIST}>
         {notes.map((x) => <li key={x}>{x}</li>)}
       </ul>
-      <p className="mt-3 text-xs text-[var(--color-muted)]">
+      <p className={FOOT_NOTE}>
         출처: 건강보험심사평가원 병원정보서비스 · 국립중앙의료원 병·의원 진료시간 · 비교: 같은 시군구, 같은 종별(의원은 이름에 든 진료과까지)
       </p>
-    </Card>
+    </DetailSection>
   );
 }

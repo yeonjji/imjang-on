@@ -1,4 +1,6 @@
 import type { HospitalWithRelations } from '@/lib/hospital';
+import { Badge } from '@/components/ui/badge';
+import { TAG } from '@/app/(public)/_components/facility-detail-ui';
 import { hospitalDoctorRows, type DoctorCounts } from '@/lib/hospital/display';
 
 interface Props {
@@ -15,24 +17,24 @@ export function HospitalTabDiagnosis({ depts, staff, specialties, specialTreatme
   const hasMidwife = (doctors.midwife ?? 0) > 0;
 
   if (!depts.length && !staff.length && !specialties.length && !specialTreatments.length && !nursingGrades.length && doctorRows.length === 0 && !hasMidwife) {
-    return <p className="py-8 text-center text-sm text-[var(--color-muted)]">진료 정보가 등록되어 있지 않습니다.</p>;
+    return <p className="py-8 text-center text-sm text-muted">진료 정보가 등록되어 있지 않습니다.</p>;
   }
   return (
     <div className="flex flex-col gap-6">
       {(doctorRows.length > 0 || hasMidwife) && (
         <section>
-          <h3 className="mb-3 text-sm font-bold text-[var(--color-blue-dark)]">의사 인력 (자격별)</h3>
-          <div className="flex flex-col gap-2">
+          <h3 className="mb-2 text-[15px] font-bold text-ink">의사 인력 (자격별)</h3>
+          <div className="flex flex-col">
             {doctorRows.map(r => (
               <div key={r.label} className="flex items-center justify-between gap-3 text-sm">
-                <span className="text-[var(--color-muted)]">{r.label}</span>
-                <span className="text-right font-semibold">{r.parts}</span>
+                <span className="text-ink-sub">{r.label}</span>
+                <span className="min-w-0 break-words text-right font-semibold text-ink">{r.parts}</span>
               </div>
             ))}
             {hasMidwife && (
-              <div className="flex items-center justify-between gap-3 text-sm">
-                <span className="text-[var(--color-muted)]">조산사</span>
-                <span className="font-semibold">{doctors.midwife}명</span>
+              <div className="flex items-center justify-between gap-3 border-t border-fill py-2.5 text-sm first:border-t-0">
+                <span className="text-ink-sub">조산사</span>
+                <span className="font-semibold text-ink">{doctors.midwife}명</span>
               </div>
             )}
           </div>
@@ -40,13 +42,13 @@ export function HospitalTabDiagnosis({ depts, staff, specialties, specialTreatme
       )}
       {depts.length > 0 && (
         <section>
-          <h3 className="mb-3 text-sm font-bold text-[var(--color-blue-dark)]">진료과목 ({depts.length}개)</h3>
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <h3 className="mb-2 text-[15px] font-bold text-ink">진료과목 ({depts.length}개)</h3>
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
             {depts.map(d => (
-              <div key={String(d.id)} className="flex items-center justify-between rounded-lg bg-[var(--color-soft)] px-3 py-2 text-sm">
+              <div key={String(d.id)} className="flex min-w-0 items-center justify-between gap-2 rounded-card border border-fill px-3.5 py-2.5 text-sm">
                 <span>{d.deptName}</span>
                 {d.specialistCount != null && (
-                  <span className="rounded-tag bg-[var(--color-sky-soft)] px-2 py-0.5 text-xs font-bold text-[var(--color-blue)]">
+                  <span className="text-[13px] text-muted tabular-nums">
                     전문의 {d.specialistCount}명
                   </span>
                 )}
@@ -57,10 +59,10 @@ export function HospitalTabDiagnosis({ depts, staff, specialties, specialTreatme
       )}
       {staff.length > 0 && (
         <section>
-          <h3 className="mb-3 text-sm font-bold text-[var(--color-blue-dark)]">의료진 구성</h3>
+          <h3 className="mb-2 text-[15px] font-bold text-ink">의료진 구성</h3>
           <div className="flex flex-wrap gap-2">
             {staff.map(s => (
-              <span key={String(s.id)} className="rounded-lg bg-[var(--color-soft)] px-3 py-1.5 text-sm">
+              <span key={String(s.id)} className={TAG}>
                 {s.staffName}{s.staffCount != null ? ` ${s.staffCount}명` : ''}
               </span>
             ))}
@@ -69,32 +71,32 @@ export function HospitalTabDiagnosis({ depts, staff, specialties, specialTreatme
       )}
       {specialties.length > 0 && (
         <section>
-          <h3 className="mb-3 text-sm font-bold text-[var(--color-blue-dark)]">특수클리닉</h3>
+          <h3 className="mb-2 text-[15px] font-bold text-ink">특수클리닉</h3>
           <div className="flex flex-wrap gap-2">
             {specialties.map(s => (
-              <span key={String(s.id)} className="rounded-tag border border-[var(--color-line)] px-3 py-1 text-xs">{s.searchName}</span>
+              <Badge key={String(s.id)} tone="neutral">{s.searchName}</Badge>
             ))}
           </div>
         </section>
       )}
       {specialTreatments.length > 0 && (
         <section>
-          <h3 className="mb-3 text-sm font-bold text-[var(--color-blue-dark)]">특수치료</h3>
+          <h3 className="mb-2 text-[15px] font-bold text-ink">특수치료</h3>
           <div className="flex flex-wrap gap-2">
             {specialTreatments.map(s => (
-              <span key={String(s.id)} className="rounded-tag border border-[var(--color-line)] px-3 py-1 text-xs">{s.searchName}</span>
+              <Badge key={String(s.id)} tone="neutral">{s.searchName}</Badge>
             ))}
           </div>
         </section>
       )}
       {nursingGrades.length > 0 && (
         <section>
-          <h3 className="mb-3 text-sm font-bold text-[var(--color-blue-dark)]">간호등급</h3>
-          <div className="flex flex-col gap-2">
+          <h3 className="mb-2 text-[15px] font-bold text-ink">간호등급</h3>
+          <div className="flex flex-col">
             {nursingGrades.map(n => (
-              <div key={String(n.id)} className="flex items-center justify-between text-sm">
-                <span className="text-[var(--color-muted)]">{n.typeName}</span>
-                {n.nursingGrade && <span className="font-semibold">{n.nursingGrade}등급</span>}
+              <div key={String(n.id)} className="flex items-center justify-between gap-3 border-t border-fill py-2.5 text-sm first:border-t-0">
+                <span className="text-ink-sub">{n.typeName}</span>
+                {n.nursingGrade && <span className="font-semibold text-ink">{n.nursingGrade}등급</span>}
               </div>
             ))}
           </div>

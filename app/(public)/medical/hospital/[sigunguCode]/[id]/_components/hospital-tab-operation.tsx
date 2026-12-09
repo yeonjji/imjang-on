@@ -15,7 +15,7 @@ const ymd = (d: Date) => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seou
 
 export function HospitalTabOperation({ detail, transits, hours, tel }: Props) {
   if (!detail && !transits.length && !hours) {
-    return <p className="py-8 text-center text-sm text-[var(--color-muted)]">운영·교통 정보가 등록되어 있지 않습니다.</p>;
+    return <p className="py-8 text-center text-sm text-muted">운영·교통 정보가 등록되어 있지 않습니다.</p>;
   }
   // 국립중앙의료원 출처가 아니면 심평원 문구를 그대로 둔다(시간이 아예 없어도 점심·휴진 문구는 기존처럼).
   const hira = hours?.source !== 'nemc';
@@ -26,33 +26,33 @@ export function HospitalTabOperation({ detail, transits, hours, tel }: Props) {
     <div className="flex flex-col gap-6">
       {hasHourInfo && (
         <section>
-          <h3 className="mb-3 text-sm font-bold text-[var(--color-blue-dark)]">진료시간</h3>
+          <h3 className="mb-2 text-[15px] font-bold text-ink">진료시간</h3>
           {days.length > 0 && (
-            <div className="divide-y divide-[var(--color-line)] rounded-xl border border-[var(--color-line)]">
+            <div>
               {days.map(d => (
-                <div key={d.label} className="flex items-center justify-between px-4 py-2.5 text-sm">
-                  <span className="font-semibold text-[var(--color-blue-dark)]">{d.label}</span>
-                  <span className="text-[var(--color-muted)]">{d.hours}</span>
+                <div key={d.label} className="flex items-center justify-between gap-3 border-t border-fill py-2.5 text-sm first:border-t-0">
+                  <span className="font-semibold text-ink">{d.label}</span>
+                  <span className="text-ink-sub tabular-nums">{d.hours}</span>
                 </div>
               ))}
             </div>
           )}
           {hira && detail?.lunchWeekday && (
-            <p className="mt-2 text-xs text-[var(--color-muted)]">점심(평일): {detail.lunchWeekday}</p>
+            <p className="mt-2 text-[13px] text-muted">점심(평일): {detail.lunchWeekday}</p>
           )}
           {hira && detail?.lunchSaturday && (
-            <p className="mt-1 text-xs text-[var(--color-muted)]">점심(토요일): {detail.lunchSaturday}</p>
+            <p className="mt-1 text-[13px] text-muted">점심(토요일): {detail.lunchSaturday}</p>
           )}
           {hira && detail?.closedSunday && (
-            <p className="mt-1 text-xs text-[var(--color-muted)]">일요일: {detail.closedSunday}</p>
+            <p className="mt-1 text-[13px] text-muted">일요일: {detail.closedSunday}</p>
           )}
           {hira && detail?.closedHoliday && (
-            <p className="mt-1 text-xs text-[var(--color-muted)]">공휴일: {detail.closedHoliday}</p>
+            <p className="mt-1 text-[13px] text-muted">공휴일: {detail.closedHoliday}</p>
           )}
           {hours?.source === 'nemc' && (
             <>
               {hours.note && <p className="mt-2 text-sm">안내: {hours.note}</p>}
-              <p className="mt-2 break-keep text-xs leading-relaxed text-[var(--color-muted)]">
+              <p className="mt-2 break-keep text-[13px] leading-relaxed text-muted">
                 출처: 국립중앙의료원 전국 병·의원 찾기{hours.fetchedAt ? ` · ${ymd(hours.fetchedAt)} 조회` : ''}
                 <br />
                 진료시간은 바뀔 수 있으니 방문 전 {tel ? `전화(${tel})로` : '전화로'} 확인하세요.
@@ -66,24 +66,24 @@ export function HospitalTabOperation({ detail, transits, hours, tel }: Props) {
         <>
           {(detail.erDayOpen != null || detail.erNightOpen != null) && (
             <section>
-              <h3 className="mb-3 text-sm font-bold text-[var(--color-blue-dark)]">응급실</h3>
+              <h3 className="mb-2 text-[15px] font-bold text-ink">응급실</h3>
               <div className="flex flex-col gap-2 text-sm">
                 {detail.erDayOpen != null && (
                   <div className="flex items-center gap-3">
-                    <span className="w-8 text-[var(--color-muted)]">주간</span>
-                    <span className={detail.erDayOpen === 'Y' ? 'font-semibold text-green-600' : 'text-red-500'}>
+                    <span className="w-8 text-ink-sub">주간</span>
+                    <span className={detail.erDayOpen === 'Y' ? 'font-semibold text-deal-jeonse' : 'text-danger'}>
                       {detail.erDayOpen === 'Y' ? '운영' : '미운영'}
                     </span>
-                    {detail.erDayTel1 && <span className="text-[var(--color-muted)]">{detail.erDayTel1}</span>}
+                    {detail.erDayTel1 && <span className="text-muted">{detail.erDayTel1}</span>}
                   </div>
                 )}
                 {detail.erNightOpen != null && (
                   <div className="flex items-center gap-3">
-                    <span className="w-8 text-[var(--color-muted)]">야간</span>
-                    <span className={detail.erNightOpen === 'Y' ? 'font-semibold text-green-600' : 'text-red-500'}>
+                    <span className="w-8 text-ink-sub">야간</span>
+                    <span className={detail.erNightOpen === 'Y' ? 'font-semibold text-deal-jeonse' : 'text-danger'}>
                       {detail.erNightOpen === 'Y' ? '운영' : '미운영'}
                     </span>
-                    {detail.erNightTel1 && <span className="text-[var(--color-muted)]">{detail.erNightTel1}</span>}
+                    {detail.erNightTel1 && <span className="text-muted">{detail.erNightTel1}</span>}
                   </div>
                 )}
               </div>
@@ -92,13 +92,13 @@ export function HospitalTabOperation({ detail, transits, hours, tel }: Props) {
 
           {detail.parkingCapacity != null && (
             <section>
-              <h3 className="mb-3 text-sm font-bold text-[var(--color-blue-dark)]">주차</h3>
+              <h3 className="mb-2 text-[15px] font-bold text-ink">주차</h3>
               <p className="text-sm">
                 {detail.parkingCapacity.toLocaleString()}대
                 {detail.parkingFee != null && ` · ${detail.parkingFee === 'Y' ? '유료' : '무료'}`}
               </p>
               {detail.parkingNote && (
-                <p className="mt-1 text-xs text-[var(--color-muted)]">{detail.parkingNote}</p>
+                <p className="mt-1 text-[13px] text-muted">{detail.parkingNote}</p>
               )}
             </section>
           )}
@@ -107,14 +107,14 @@ export function HospitalTabOperation({ detail, transits, hours, tel }: Props) {
 
       {transits.length > 0 && (
         <section>
-          <h3 className="mb-3 text-sm font-bold text-[var(--color-blue-dark)]">교통편</h3>
-          <ul className="divide-y divide-[var(--color-line)]">
+          <h3 className="mb-2 text-[15px] font-bold text-ink">교통편</h3>
+          <ul>
             {transits.map(t => (
-              <li key={String(t.id)} className="py-2.5 text-sm">
-                <p className="font-semibold">
+              <li key={String(t.id)} className="border-t border-fill py-2.5 text-sm first:border-t-0">
+                <p className="font-semibold text-ink">
                   {t.transitName}{t.routeNumber ? ` (${t.routeNumber})` : ''}
                 </p>
-                <p className="text-[var(--color-muted)]">
+                <p className="text-ink-sub">
                   {[t.stopPoint, t.direction, t.distance].filter(Boolean).join(' · ')}
                 </p>
               </li>
