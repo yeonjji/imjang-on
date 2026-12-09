@@ -88,6 +88,12 @@ describe('ScheduleTimeline', () => {
     expect(h).not.toContain('xl:flex'); expect(h).toContain('rounded-card bg-fill');
     expect(h).not.toMatch(/xl:text-left xl:text-\[13px\]/);
   });
+  it('날짜 범위는 xl에서 `시작 ~` / `끝` 두 덩어리로 줄바꿈(텍스트는 그대로)', () => {
+    const n = { ...notice('REMNANT', {}), contractBegin: new Date('2026-12-28'), contractEnd: new Date('2026-12-30') } as SubscriptionDetail;
+    const h = r(createElement(ScheduleTimeline, { notice: n }));
+    expect(h).toContain('<span class="xl:whitespace-nowrap">2026-12-28 ~</span> <span class="xl:whitespace-nowrap">2026-12-30</span>');
+    expect(h.replace(/<[^>]+>/g, '')).toContain('2026-12-28 ~ 2026-12-30');
+  });
   it('비APT: 가로 단계(xl) + 연결선, 점은 장식', () => {
     const h = r(createElement(ScheduleTimeline, { notice: notice('REMNANT', {}) }));
     for (const t of ['모집공고', '접수 시작', '접수 마감', '2026-11-12']) expect(h).toContain(t);

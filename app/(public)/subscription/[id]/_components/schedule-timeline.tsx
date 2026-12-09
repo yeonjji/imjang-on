@@ -60,7 +60,14 @@ export function ScheduleTimeline({ notice }: { notice: SubscriptionDetail }) {
               <span className="text-sm font-semibold text-ink-sub xl:text-[13px] xl:font-medium xl:text-muted">{s.label}</span>
               {s.value && (
                 <span className={cn('break-keep text-right text-sm font-bold text-ink tabular-nums xl:text-left', horizontal && 'xl:text-[13px]')}>
-                  {s.value}
+                  {s.value.includes(' ~ ') ? (
+                    <>
+                      <span className="xl:whitespace-nowrap">{s.value.split(' ~ ')[0]} ~</span>{' '}
+                      <span className="xl:whitespace-nowrap">{s.value.split(' ~ ')[1]}</span>
+                    </>
+                  ) : (
+                    s.value
+                  )}
                 </span>
               )}
               {/* 세부 지역 날짜가 서로 다를 때만 펼친다 — 같으면 위 한 줄로 충분하다. */}
