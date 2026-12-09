@@ -30,10 +30,10 @@ const ITEM: PropertyListItem = { id: '1', propertyType: 'APARTMENT', name: '금�
   wolseCount12m: 2, wolseLastDeposit: 1000, wolseLastRent: 75, region: { fullName: '대구광역시 북구' } } as PropertyListItem;
 
 describe('목록 행 B안', () => {
-  it('행: 표 그리드·lg:contents·sr-only 라벨·중립 유형 태그', () => {
+  it('행: 표 그리드·xl:contents·sr-only 라벨·중립 유형 태그', () => {
     const h = r(createElement(PropertyListCard, { property: ITEM }));
-    expect(h).toContain('<article'); expect(h).toContain(LIST_ROW_GRID); expect(h).toContain('lg:contents');
-    expect(h.match(/lg:sr-only/g)!.length).toBeGreaterThanOrEqual(4);
+    expect(h).toContain('<article'); expect(h).toContain(LIST_ROW_GRID); expect(h).toContain('xl:contents');
+    expect(h.match(/xl:sr-only/g)!.length).toBeGreaterThanOrEqual(4);
     expect(h).toMatch(/bg-fill text-ink-sub[^"]*"[^>]*>아파트/);
     for (const bad of ['bg-[#eff6ff]', 'rounded-[14px]', 'min-w-[8rem]', 'var(--color-', 'rounded-card']) expect(h).not.toContain(bad);
     const t = text(h);
@@ -41,7 +41,7 @@ describe('목록 행 B안', () => {
   });
   it('건수 줄은 줄바꿈 가능(390 넘침 방지)', () => {
     const h = r(createElement(PropertyListCard, { property: ITEM }));
-    expect(h).toMatch(/flex flex-wrap gap-x-2 lg:justify-end/);
+    expect(h).toMatch(/flex flex-wrap gap-x-2 xl:justify-end/);
     expect(h).toContain('grid grid-cols-3'); expect(h).toContain('min-w-0');
     expect(h).not.toMatch(/whitespace-nowrap">(12개월|매매|전세|월세)/);
   });
@@ -56,7 +56,7 @@ describe('목록 행 B안', () => {
     expect(h).toMatch(/aria-hidden="true" class="hidden[^"]*bg-fill-subtle/);
     expect(h.split(LIST_ROW_GRID).length - 1).toBe(10);
     for (const c of ['md:rounded-section', 'border-y', 'md:overflow-hidden']) expect(h).toContain(c);
-    expect(LIST_ROW_GRID).not.toMatch(/(^|\s)md:/);
+    expect(LIST_ROW_GRID).not.toMatch(/(^|\s)(md|lg):/);
     expect(h).not.toContain('광고'); expect(h).not.toContain('flex flex-col gap-3');
     expect(h).toContain('모든 결과를 불러왔습니다');
   });

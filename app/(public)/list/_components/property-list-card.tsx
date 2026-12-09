@@ -12,9 +12,9 @@ const TYPE_LABEL: Record<string, string> = {
   MULTIPLEX: '다세대',
 };
 
-// 데스크톱(lg 이상) 표 열(머리 행과 공유). 마지막 열은 "12개월 거래 173건"과 건수 줄 폭에 맞춘 140
+// 데스크톱(xl 이상) 표 열(머리 행과 공유). 마지막 열은 "12개월 거래 173건"과 건수 줄 폭에 맞춘 140
 export const LIST_ROW_GRID =
-  'lg:grid lg:grid-cols-[minmax(0,1fr)_96px_96px_132px_140px] lg:items-center lg:gap-3.5';
+  'xl:grid xl:grid-cols-[minmax(0,1fr)_96px_96px_132px_140px] xl:items-center xl:gap-3.5';
 
 interface Props {
   property: PropertyListItem;
@@ -34,9 +34,9 @@ function PriceCell({
 }) {
   return (
     <div className={cn('flex min-w-0 flex-col', dim && 'opacity-40')}>
-      <span className="text-[13px] font-bold text-muted lg:sr-only">{label}</span>
+      <span className="text-[13px] font-bold text-muted xl:sr-only">{label}</span>
       {count > 0 ? (
-        <strong className="break-keep text-sm font-bold leading-tight text-ink tabular-nums lg:text-[15px]">
+        <strong className="break-keep text-sm font-bold leading-tight text-ink tabular-nums xl:text-[15px]">
           {children}
         </strong>
       ) : (
@@ -62,8 +62,8 @@ export function PropertyListCard({ property: p, deal }: Props) {
       <article className={cn('flex flex-col gap-0.5 px-4 py-4 md:px-[22px]', LIST_ROW_GRID)}>
         {/* 단지 */}
         <div className="min-w-0">
-          <div className="flex items-start justify-between gap-2 lg:items-center lg:justify-start lg:gap-1.5">
-            <Badge tone="neutral" className="order-last shrink-0 lg:order-first">
+          <div className="flex items-start justify-between gap-2 xl:items-center xl:justify-start xl:gap-1.5">
+            <Badge tone="neutral" className="order-last shrink-0 xl:order-first">
               {TYPE_LABEL[p.propertyType]}
             </Badge>
             <h3 className="min-w-0 text-base font-bold text-ink">{p.name}</h3>
@@ -76,8 +76,8 @@ export function PropertyListCard({ property: p, deal }: Props) {
           </p>
         </div>
 
-        {/* lg 미만 3열(min-w-0)·lg 이상 표 열(lg:contents). 월세는 <wbr>에서만 줄바꿈 */}
-        <div className="mt-2 grid grid-cols-3 gap-1 lg:mt-0 lg:contents">
+        {/* xl 미만 3열(min-w-0)·xl 이상 표 열(xl:contents). 월세는 <wbr>에서만 줄바꿈 */}
+        <div className="mt-2 grid grid-cols-3 gap-1 xl:mt-0 xl:contents">
           <PriceCell label="매매" count={p.saleCount12m} dim={!isHighlighted('sale')}>
             {formatBillion(p.saleLastPrice ?? p.saleAvgPrice12m)}
           </PriceCell>
@@ -96,12 +96,12 @@ export function PropertyListCard({ property: p, deal }: Props) {
         </div>
 
         {/* 거래 건수 */}
-        <div className="mt-1.5 text-[13px] text-muted tabular-nums lg:mt-0 lg:text-right">
-          <p className="font-semibold text-ink-sub lg:text-[15px] lg:font-bold lg:text-ink">
-            <span className="lg:sr-only">12개월 거래 </span>
+        <div className="mt-1.5 text-[13px] text-muted tabular-nums xl:mt-0 xl:text-right">
+          <p className="font-semibold text-ink-sub xl:text-[15px] xl:font-bold xl:text-ink">
+            <span className="xl:sr-only">12개월 거래 </span>
             {p.txCount12m}건
           </p>
-          <p className="flex flex-wrap gap-x-2 lg:justify-end">
+          <p className="flex flex-wrap gap-x-2 xl:justify-end">
             {p.saleCount12m > 0 && <span>매매 {p.saleCount12m}건</span>}
             {p.jeonseCount12m > 0 && <span>전세 {p.jeonseCount12m}건</span>}
             {p.wolseCount12m > 0 && <span>월세 {p.wolseCount12m}건</span>}
