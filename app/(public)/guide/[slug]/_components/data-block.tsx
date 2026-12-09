@@ -26,7 +26,7 @@ import { getInfraInventory } from '@/lib/guide/blocks/infra-inventory';
  * 기준일은 두 형태를 받는다. 레지스트리 블록은 레코드의 `updatedAt`(Date)이고, 실거래 블록은
  * 집계에 쓰인 최신 **계약일** 문자열(YYYY-MM-DD)이다 — 신고 지연 때문에 적재 시각과 다르다.
  */
-function BlockShell({
+export function BlockShell({
   title, note, sources, headers, rows, asOf, asOfText,
 }: {
   title: string;
@@ -39,23 +39,23 @@ function BlockShell({
 }) {
   const asOfLabel = asOf ? formatAsOf(asOf) : (asOfText?.replace(/-/g, '.') ?? null);
   return (
-    <section className="my-8 rounded-card border border-[var(--color-line)] bg-white p-5">
-      <h3 className="text-base font-bold text-[var(--color-blue-dark)]">{title}</h3>
-      <p className="mt-1 text-sm text-[var(--color-muted)]">{note}</p>
+    <section className="my-8 rounded-card border border-line bg-fill-subtle p-4 md:p-5">
+      <h3 className="text-base font-bold text-ink">{title}</h3>
+      <p className="mt-1 text-sm text-ink-sub">{note}</p>
       <div className="mt-3 overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b border-[var(--color-line)]">
+            <tr className="border-b border-line">
               {headers.map((h, i) => (
-                <th key={h} scope="col" className={`py-2 text-xs font-bold text-[var(--color-muted)] ${i === 0 ? 'text-left' : 'text-right'}`}>{h}</th>
+                <th key={h} scope="col" className={`py-2 text-[13px] font-semibold text-muted ${i === 0 ? 'text-left' : 'text-right'}`}>{h}</th>
               ))}
             </tr>
           </thead>
           <tbody>
             {rows.map((r) => (
-              <tr key={String(r[0])} className="border-b border-[var(--color-line)] last:border-b-0">
+              <tr key={String(r[0])} className="border-b border-fill last:border-b-0">
                 {r.map((c, i) => (
-                  <td key={i} className={`py-2 text-[var(--color-text)] ${i === 0 ? 'text-left' : 'text-right'}`}>
+                  <td key={i} className={`py-2 text-ink tabular-nums ${i === 0 ? 'text-left' : 'text-right'}`}>
                     {typeof c === 'number' ? c.toLocaleString('ko-KR') : c}
                   </td>
                 ))}
@@ -64,7 +64,7 @@ function BlockShell({
           </tbody>
         </table>
       </div>
-      {asOfLabel && <p className="mt-3 text-xs text-[var(--color-muted)]">데이터 기준일 {asOfLabel}</p>}
+      {asOfLabel && <p className="mt-3 text-[13px] text-muted">데이터 기준일 {asOfLabel}</p>}
       <SourceCaption ids={sources} />
     </section>
   );
