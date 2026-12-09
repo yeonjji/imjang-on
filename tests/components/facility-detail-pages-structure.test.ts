@@ -15,7 +15,7 @@ const ORDER: Record<keyof typeof PAGE, string[]> = {
 };
 // 사이드바는 FacilityDetailLayout의 sidebar prop이라 소스에서 본문보다 앞에 온다 → 순서 대신 존재만 본다
 const SIDEBAR = { hospital: '<HospitalSidebar', pharmacy: '<PharmacySidebar', childcare: '<ChildcareDetailSidebar', school: '<SchoolDetailSidebar', urban: '<UrbanDetailSidebar', charger: '<UrbanDetailSidebar', amenity: '<AmenityDetailSidebar' } as const;
-const DONE: (keyof typeof PAGE)[] = ['hospital', 'pharmacy', 'childcare', 'school', 'urban', 'charger']; // 각 태스크가 자기 키를 더한다
+const DONE: (keyof typeof PAGE)[] = ['hospital', 'pharmacy', 'childcare', 'school', 'urban', 'charger', 'amenity']; // 각 태스크가 자기 키를 더한다
 
 describe('시설 상세 페이지 구조', () => {
   it.each(DONE)('%s: 섹션 순서 불변 + B 셸 + 공용 variant', (k) => {
