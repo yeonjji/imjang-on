@@ -5,6 +5,8 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { FinanceTabs } from '@/app/(public)/_components/finance-tabs';
 import { FinanceListShell } from '@/app/(public)/finance/_components/finance-list-shell';
 import { LoanExplorer } from '@/app/(public)/finance/_components/loan-explorer';
+import { LoanFilterBar } from '@/app/(public)/finance/_components/loan-filter-bar';
+import { LoanMobileFilter, loanActiveCount } from '@/app/(public)/finance/_components/loan-mobile-filter';
 import type { LoanSummary, LoanFacets } from '@/lib/loan/list';
 
 (globalThis as unknown as { React: typeof React }).React = React;
@@ -55,13 +57,33 @@ describe('LoanExplorer 구조', () => {
     expect(order).toEqual([...order].sort((a, b) => a - b));
     expect(order[0]).toBeGreaterThan(-1);
     expect((html.match(/href="\/finance\/\d+"/g) ?? []).length).toBe(20);
-    // 필터 패널·카드는 Task 3에서 재스타일하므로 여기서는 이 태스크가 만든 본문 머리(툴바)까지만 검사한다.
-    const toolbar = html.slice(html.indexOf('<main'), html.indexOf('href="/finance/1"'));
-    for (const bad of ['var(--color-', 'rounded-xl', 'grid-cols-2']) expect(toolbar).not.toContain(bad);
+    for (const bad of ['var(--color-', 'rounded-xl', 'grid-cols-2']) expect(html).not.toContain(bad);
   });
   it('0건: 빈 블록 문구만, 페이지 없음', () => {
     const h = r(createElement(LoanExplorer, { rows: [], facets }));
     expect(h).toMatch(/py-12 text-center text-sm text-muted">조건에 맞는 상품이 없습니다\.</);
     expect(h).not.toContain('페이지네이션');
+  });
+});
+
+const FACETS: LoanFacets = { usage: [{ slug: 'house', label: '주거·전월세', count: 45 }], inst: [], target: [], region: [{ value: '서울', count: 19 }] };
+const C = { usage: 'house', inst: null, target: null, region: null, query: '', sort: null } as const;
+describe('LoanFilterBar 사이드바 그룹', () => {
+  const h = r(createElement(LoanFilterBar, { facets: FACETS, criteria: C, onChange: () => {} }));
+  it('fill 구분선 그룹·h3 제목·42px 필드, 카드 틀 없음', () => {
+    for (const t of ['자금용도', '기관', '대상', '지역']) expect(h).toMatch(new RegExp(`<h3 class="text-sm font-bold text-ink">${t}</h3>`));
+    for (const c of ['border-t border-fill', 'first:border-t-0', 'md:h-[42px]', 'placeholder="상품명 검색"', 'aria-label="지역"', '<option value="서울">서울 (19)</option>']) expect(h).toContain(c);
+    for (const bad of ['rounded-card', 'var(--color-', 'rounded-xl', 'opacity-70', 'sm:w-20']) expect(h).not.toContain(bad);
+  });
+  it('활성 칩은 brand-soft + aria-pressed, 비활성 개수는 muted', () => {
+    expect(h).toMatch(/aria-pressed="true" class="[^"]*bg-brand-soft[^"]*">주거·전월세<span class="ml-1 font-medium tabular-nums">45<\/span>/);
+    expect(h).toContain('초기화');
+  });
+});
+describe('LoanMobileFilter', () => {
+  it('흰 필터 줄 + 필터 버튼, 개수에 sort 제외', () => {
+    const h = r(createElement(LoanMobileFilter, { facets: FACETS, criteria: { ...C, sort: 'limitDesc', query: '햇살' }, onChange: () => {} }));
+    expect(h).toContain('md:hidden'); expect(h).toMatch(/필터<span[^>]*>2<\/span>/);
+    expect(loanActiveCount({ usage: null, inst: null, target: null, region: null, query: '', sort: 'limitAsc' })).toBe(0);
   });
 });

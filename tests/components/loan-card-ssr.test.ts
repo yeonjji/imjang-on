@@ -23,16 +23,21 @@ const base: LoanSummary = {
 };
 
 describe('LoanCard SSR', () => {
-  it('그리드 행 높이를 채우도록 링크와 article 모두 h-full을 갖는다', () => {
+  it('행: a > article 2열 그리드(오른쪽 한도 칸), 구분선 fill', () => {
     const html = renderToStaticMarkup(createElement(LoanCard, { item: base }));
-    expect(html).toMatch(/<a [^>]*class="block h-full"/);
-    expect(html).toMatch(/<article class="[^"]*\bh-full\b[^"]*\bflex-col\b/);
+    expect(html).toMatch(/^<a class="block border-t border-fill first:border-t-0 hover:bg-fill-subtle" href="\/finance\/1"><article class="grid grid-cols-\[minmax\(0,1fr\)_auto\]/);
+    expect(html).toMatch(/<div class="min-w-0"><h3 class="[^"]*break-words[^"]*">햇살론유스<\/h3>/);
+    expect(html).toMatch(/>한도<\/span><b [^>]*tabular-nums[^>]*>1,200만원<\/b>/);
+    // text-xs(12px)는 Badge에만 허용 → 태그를 뺀 렌더에서 검사
+    const noTags = renderToStaticMarkup(createElement(LoanCard, { item: { ...base, usageTags: [] } }));
+    for (const bad of ['truncate', 'var(--color-', 'rounded-card']) expect(html).not.toContain(bad);
+    expect(noTags).not.toContain('text-xs');
   });
 
-  it('용도 배지 블록이 mt-auto로 카드 바닥에 정렬된다', () => {
-    const html = renderToStaticMarkup(createElement(LoanCard, { item: base }));
-    expect(html).toMatch(/<div class="mt-auto [^"]*"/);
-    expect(html).toContain('생계');
+  it('자금용도 태그는 usageTagTone 색, 한도 없으면 오른쪽 칸 없음', () => {
+    const html = renderToStaticMarkup(createElement(LoanCard, { item: { ...base, usageTags: ['생계', '학자금', '의료비'], lnlmt: null } }));
+    expect(html).toContain('bg-sub-start-bg text-sub-start">생계'); expect(html).toContain('bg-loan-edu-bg text-loan-edu">학자금');
+    expect(html).toContain('bg-fill text-ink-sub">의료비'); expect(html).not.toContain('>한도<');
   });
 
   it('용도 배지가 없는 상품은 mt-auto 블록 없이 렌더된다', () => {

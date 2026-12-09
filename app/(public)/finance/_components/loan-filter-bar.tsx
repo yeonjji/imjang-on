@@ -1,6 +1,8 @@
 'use client';
 
 import { Chip } from '@/components/ui/chip';
+import { cn } from '@/lib/cn';
+import { FILTER_FIELD_CLASS, FILTER_GROUP_CLASS, FILTER_TITLE_CLASS } from '@/app/(public)/_components/facility-filter';
 import { Button } from '@/components/ui/button';
 import type { LoanFacets, LoanFilterCriteria } from '@/lib/loan/list';
 
@@ -28,65 +30,66 @@ export function LoanFilterBar({ facets, criteria, onChange }: Props) {
     !!criteria.usage || !!criteria.inst || !!criteria.target || !!criteria.region || criteria.query !== '';
 
   return (
-    <div className="rounded-card border border-[var(--color-line)] bg-white p-5 sm:p-6">
-      <div className="mb-4 flex items-center gap-3">
+    <div>
+      <div className={FILTER_GROUP_CLASS}>
         <input
           type="search"
           placeholder="상품명 검색"
           value={criteria.query}
           onChange={(e) => set({ query: e.target.value })}
-          className="w-full max-w-xs rounded-xl border border-[var(--color-line)] px-4 py-2.5 text-sm focus:border-[var(--color-blue)] focus:outline-none focus:ring-2 focus:ring-[var(--color-sky-soft)]"
+          className={cn(FILTER_FIELD_CLASS, 'placeholder:text-muted')}
         />
         {hasActive && (
-          <Button variant="ghost" size="sm" onClick={reset} className="ml-auto shrink-0">
+          <Button variant="ghost" size="sm" onClick={reset} className="mt-2">
             초기화
           </Button>
         )}
       </div>
 
-      <div className="flex flex-col gap-3">
-        {DIMENSIONS.map((dim) => {
-          const selected = criteria[dim.key];
-          return (
-            <div key={dim.key} className="flex flex-col gap-2 sm:flex-row sm:items-start">
-              <span className="shrink-0 pt-1.5 text-sm font-bold text-[var(--color-blue-dark)] sm:w-20">
-                {dim.label}
-              </span>
-              <div className="flex flex-wrap gap-2">
-                <Chip active={!selected} onClick={() => set({ [dim.key]: null })}>
-                  전체
-                </Chip>
-                {facets[dim.key].map((c) => (
+      {DIMENSIONS.map((dim) => {
+        const selected = criteria[dim.key];
+        return (
+          <div key={dim.key} className={FILTER_GROUP_CLASS}>
+            <h3 className={FILTER_TITLE_CLASS}>{dim.label}</h3>
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              <Chip active={!selected} onClick={() => set({ [dim.key]: null })}>
+                전체
+              </Chip>
+              {facets[dim.key].map((c) => {
+                const active = selected === c.slug;
+                return (
                   <Chip
                     key={c.slug}
-                    active={selected === c.slug}
-                    onClick={() => set({ [dim.key]: selected === c.slug ? null : c.slug })}
+                    active={active}
+                    onClick={() => set({ [dim.key]: active ? null : c.slug })}
                   >
                     {c.label}
-                    <span className="ml-1 tabular-nums opacity-70">{c.count}</span>
+                    <span className={cn('ml-1 font-medium tabular-nums', !active && 'text-muted')}>
+                      {c.count}
+                    </span>
                   </Chip>
-                ))}
-              </div>
+                );
+              })}
             </div>
-          );
-        })}
+          </div>
+        );
+      })}
 
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-          <span className="shrink-0 text-sm font-bold text-[var(--color-blue-dark)] sm:w-20">지역</span>
-          <select
-            aria-label="지역"
-            value={criteria.region ?? ''}
-            onChange={(e) => set({ region: e.target.value || null })}
-            className="w-full max-w-[220px] rounded-xl border border-[var(--color-line)] px-3 py-2 text-sm text-[var(--color-blue-dark)] focus:border-[var(--color-blue)] focus:outline-none focus:ring-2 focus:ring-[var(--color-sky-soft)]"
-          >
-            <option value="">전체</option>
-            {facets.region.map((r) => (
-              <option key={r.value} value={r.value}>
-                {r.value} ({r.count})
-              </option>
-            ))}
-          </select>
-        </div>
+      <div className={FILTER_GROUP_CLASS}>
+        <h3 className={FILTER_TITLE_CLASS}>지역</h3>
+        <select
+          aria-label="지역"
+          value={criteria.region ?? ''}
+          onChange={(e) => set({ region: e.target.value || null })}
+          className={cn(FILTER_FIELD_CLASS, 'mt-2 font-semibold')}
+        >
+          <option value="">전체</option>
+          {facets.region.map((r) => (
+            <option key={r.value} value={r.value}>
+              {r.value} ({r.count})
+            </option>
+          ))}
+        </select>
       </div>
     </div>
   );

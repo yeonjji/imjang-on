@@ -12,6 +12,7 @@ import { Pagination } from '@/components/ui/pagination';
 import { LoanCard } from './loan-card';
 import { Block } from '@/components/ui/block';
 import { LoanFilterBar } from './loan-filter-bar';
+import { LoanMobileFilter } from './loan-mobile-filter';
 import { FinanceListShell } from './finance-list-shell';
 
 const EMPTY: LoanFilterCriteria = { usage: null, inst: null, target: null, region: null, query: '', sort: null };
@@ -93,7 +94,7 @@ export function LoanExplorer({
 
   return (
     <FinanceListShell
-      mobileFilter={null}
+      mobileFilter={<LoanMobileFilter facets={facets} criteria={criteria} onChange={updateCriteria} />}
       filterPanel={<LoanFilterBar facets={facets} criteria={criteria} onChange={updateCriteria} />}
     >
       <div ref={listTopRef} tabIndex={-1} className="scroll-mt-4 outline-none">
