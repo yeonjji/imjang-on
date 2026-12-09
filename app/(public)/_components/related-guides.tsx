@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { cn } from '@/lib/cn';
 import { Card } from '@/components/ui/card';
 import { DetailSection } from '@/components/ui/detail-section';
 import { guideCategoryForPage } from '@/lib/guide/page-category';
@@ -15,9 +16,42 @@ export function RelatedGuidesView({
 }: {
   items: RelatedGuideItem[];
   className?: string;
-  variant?: 'card' | 'section';
+  variant?: 'card' | 'section' | 'inline';
 }) {
   if (items.length === 0) return null;
+
+  if (variant === 'inline') {
+    return (
+      <section
+        aria-labelledby="guides-h"
+        className={cn(
+          'mt-2.5 border-y border-line bg-surface px-4 py-5 md:mt-8 md:border-x-0 md:border-b-0 md:bg-transparent md:px-0 md:pb-0 md:pt-5',
+          className,
+        )}
+      >
+        <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+          <h2 id="guides-h" className="text-[17px] font-bold text-ink md:text-lg">
+            관련 가이드
+          </h2>
+          <p className="text-[13px] text-muted">실제 절차·개념을 정리한 안내 글</p>
+          <Link href="/guide" className="ml-auto text-sm font-bold text-brand hover:underline">
+            전체 보기 →
+          </Link>
+        </div>
+        <div className="mt-2">
+          {items.map((g) => (
+            <Link
+              key={g.slug}
+              href={`/guide/${g.slug}`}
+              className="flex items-center border-t border-fill py-3 first:border-t-0 hover:text-brand"
+            >
+              <h3 className="line-clamp-2 min-w-0 break-words text-[15px] font-semibold leading-snug text-ink">{g.title}</h3>
+            </Link>
+          ))}
+        </div>
+      </section>
+    );
+  }
 
   if (variant === 'section') {
     return (
@@ -87,7 +121,7 @@ export async function RelatedGuides({
   pageKey: string;
   className?: string;
   limit?: number;
-  variant?: 'card' | 'section';
+  variant?: 'card' | 'section' | 'inline';
 }) {
   const category = guideCategoryForPage(pageKey);
   if (!category) return null;

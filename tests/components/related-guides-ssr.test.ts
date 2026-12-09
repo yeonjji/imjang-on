@@ -48,4 +48,15 @@ describe('RelatedGuidesView SSR', () => {
     expect(html).not.toContain('bg-[var(--color-soft)]');
     expect(renderToStaticMarkup(createElement(RelatedGuidesView, { items: [], variant: 'section' }))).toBe('');
   });
+
+  it('inline: 본문 블록 안 목록(모바일 띠), 문구·링크 그대로', () => {
+    const h = renderToStaticMarkup(createElement(RelatedGuidesView, { items: [{ id: 1n, slug: 'a', title: '가이드 A' }], variant: 'inline' }));
+    expect(h).toMatch(/^<section aria-labelledby="guides-h" class="mt-2.5 border-y border-line bg-surface px-4 py-5 md:mt-8 md:border-x-0 md:border-b-0 md:bg-transparent md:px-0 md:pb-0 md:pt-5">/);
+    for (const t of ['>관련 가이드<', '실제 절차·개념을 정리한 안내 글', '전체 보기 →', 'href="/guide/a"', 'border-t border-fill']) expect(h).toContain(t);
+    for (const bad of ['rounded-card', 'var(--color-', 'md:rounded-section']) expect(h).not.toContain(bad);
+  });
+
+  it('inline: 비면 렌더 안 함', () => {
+    expect(renderToStaticMarkup(createElement(RelatedGuidesView, { items: [], variant: 'inline' }))).toBe('');
+  });
 });
