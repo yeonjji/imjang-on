@@ -1,17 +1,18 @@
 import { cn } from '@/lib/cn';
 import type { HTMLAttributes } from 'react';
 
-type Tone =
+export type BadgeTone =
   | 'blue' | 'green' | 'orange' | 'red' | 'gray'
   | 'deal-sale' | 'deal-jeonse' | 'deal-monthly'
   | 'neutral' | 'brand'
-  | 'sub-today' | 'sub-d1' | 'sub-open' | 'sub-start' | 'sub-upcoming' | 'sub-closed';
+  | 'sub-today' | 'sub-d1' | 'sub-open' | 'sub-start' | 'sub-upcoming' | 'sub-closed'
+  | 'loan-edu' | 'loan-refi';
 
 export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
-  tone?: Tone;
+  tone?: BadgeTone;
 }
 
-const toneClasses: Record<Tone, string> = {
+const toneClasses: Record<BadgeTone, string> = {
   blue: 'bg-brand-soft text-brand-strong',
   green: 'bg-deal-jeonse-bg text-deal-jeonse',
   orange: 'bg-deal-monthly-bg text-deal-monthly',
@@ -28,6 +29,8 @@ const toneClasses: Record<Tone, string> = {
   'sub-start': 'bg-sub-start-bg text-sub-start',
   'sub-upcoming': 'bg-sub-upcoming-bg text-sub-upcoming',
   'sub-closed': 'bg-sub-closed-bg text-sub-closed',
+  'loan-edu': 'bg-loan-edu-bg text-loan-edu',
+  'loan-refi': 'bg-loan-refi-bg text-loan-refi',
 };
 
 export function Badge({ className, tone = 'gray', ...props }: BadgeProps) {
@@ -43,7 +46,7 @@ export function Badge({ className, tone = 'gray', ...props }: BadgeProps) {
   );
 }
 
-export function dealTypeTone(dealType: 'SALE' | 'JEONSE' | 'WOLSE'): Tone {
+export function dealTypeTone(dealType: 'SALE' | 'JEONSE' | 'WOLSE'): BadgeTone {
   return dealType === 'SALE' ? 'deal-sale' : dealType === 'JEONSE' ? 'deal-jeonse' : 'deal-monthly';
 }
 

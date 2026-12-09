@@ -33,6 +33,10 @@ colors:
   sub-upcoming-bg: "#f1edfd"
   sub-closed: "#646f7c"
   sub-closed-bg: "#f2f4f6"
+  loan-edu: "#a8174e"
+  loan-edu-bg: "#fdeef4"
+  loan-refi: "#3f5266"
+  loan-refi-bg: "#eef2f6"
 typography:
   display:
     fontFamily: "Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif"
@@ -179,8 +183,10 @@ imjang-on은 흩어진 정부 부동산 데이터(실거래가, 청약, 학군·
 - 예정 `sub-upcoming` #5b3fc4 / #f1edfd
 - 마감 `sub-closed` #646f7c / #f2f4f6
 
-### 금융 자금용도 태그 (PR8(T7)에서 적용, 아직 토큰 아님)
+### 금융 자금용도 태그
 글자 / 바탕: 주거 #1d44ae / #ebf1ff · 생계 #18794e / #e6f6ec · 운영·시설·운전 #5b3fc4 / #f1edfd · 창업 #8a5300 / #fff4d4 · 학자금 #a8174e / #fdeef4 · 저금리전환 #3f5266 / #eef2f6. 그 밖의 용도(의료비 등)는 중립 회색.
+
+구현: `usageTagTone()`(`lib/loan/usage-tone.ts`). 주거·생계·운영·창업은 `sub-open`·`sub-start`·`sub-upcoming`·`sub-d1` 톤을 재사용, 학자금·저금리전환은 `loan-edu`·`loan-refi`.
 
 ### 옛 이름 별칭
 점진 치환용으로 `--color-card`·`soft`·`text`·`blue-dark`·`muted-on-soft`·`blue`·`sky`·`sky-soft`·`green`·`red`가 새 토큰을 가리킨다. 새 코드는 새 이름을 쓰고, 별칭은 마지막 PR에서 정리한다.
