@@ -25,7 +25,7 @@ export function FaqTocChips({ items }: { items: FaqTocItem[] }) {
 /** 데스크톱(lg 이상): 왼쪽 220px 목차. 앵커 링크만. */
 export function FaqTocAside({ items }: { items: FaqTocItem[] }) {
   return (
-    <aside className="sticky top-[96px] hidden w-[220px] shrink-0 pt-8 lg:block">
+    <aside className="sticky top-[96px] hidden w-[220px] shrink-0 mt-8 lg:block">
       <nav
         aria-label="주제"
         className="max-h-[calc(100vh-112px)] overflow-y-auto rounded-section border border-line bg-surface p-2.5"

@@ -62,7 +62,7 @@ describe('contact', () => {
     for (const b of NO) expect(h).not.toContain(b);
   });
   it('표 머리선 line, 행 구분선 fill', () => {
-    expect(h).toContain('border-b border-line');
+    expect(h).toContain('<thead><tr class="border-b border-line">');
     expect(h).toContain('border-b border-fill last:border-b-0');
   });
 });
@@ -126,6 +126,8 @@ describe('faq', () => {
     expect(links[0][2]).toBe('아파트 실거래가');
     for (const c of ['sticky top-[72px] z-10', 'lg:hidden', 'overflow-x-auto', 'sticky top-[96px] hidden w-[220px]', 'lg:block', 'max-h-[calc(100vh-112px)]']) expect(h).toContain(c);
     expect(h).toMatch(/<a href="#faq-[^"]+" class="[^"]*">/);
+    const aside = h.match(/<aside class="([^"]*)"/)![1];
+    expect(aside).toContain('mt-8'); expect(aside).not.toContain('pt-8');
     const toc = h.match(/<nav aria-label="주제"[\s\S]*?<\/nav>/g)!.join('');
     for (const bad of ['bg-brand-soft', 'aria-current', 'aria-pressed', '<button', 'shadow-']) expect(toc).not.toContain(bad);
   });
