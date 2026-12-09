@@ -270,12 +270,12 @@ export default async function VillaDetailPage({ params }: Params) {
           <FloorPremiumView id="floor-premium" data={floorPremium} />
           <TransactionFlagsView id="data-notes" data={flags} />
           <NearbyPriceComparison id="nearby" items={nearby} slug="villa" />
-          <NearbySubway data={subway} />
-          <NearbyInfra categories={infra} />
+          <NearbySubway data={subway} variant="section" />
+          <NearbyInfra categories={infra} variant="section" />
           <BoardBriefingSection />
-          <RelatedGuides pageKey="villa" />
-          {villaFaq && <Faq items={villaFaq} />}
-          <MainSourceBlock id="molit-rtms" />
+          <RelatedGuides pageKey="villa" variant="section" />
+          {villaFaq && <Faq items={villaFaq} variant="block" />}
+          <MainSourceBlock id="molit-rtms" variant="section" />
         </main>
         <aside className="mt-2.5 md:mt-9 lg:mt-0">
           <DetailSidebar property={property} showComplex={showComplex} showDong={dongTx.length > 0} showBuilding={building !== null} />

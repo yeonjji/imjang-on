@@ -266,12 +266,12 @@ export default async function OffiDetailPage({ params }: Params) {
           <FloorPremiumView id="floor-premium" data={floorPremium} />
           <TransactionFlagsView id="data-notes" data={flags} />
           <NearbyPriceComparison id="nearby" items={nearby} slug="officetel" />
-          <NearbySubway data={subway} />
-          <NearbyInfra categories={infra} />
+          <NearbySubway data={subway} variant="section" />
+          <NearbyInfra categories={infra} variant="section" />
           <BoardBriefingSection />
-          <RelatedGuides pageKey="officetel" />
-          {offiFaq && <Faq items={offiFaq} />}
-          <MainSourceBlock id="molit-rtms" />
+          <RelatedGuides pageKey="officetel" variant="section" />
+          {offiFaq && <Faq items={offiFaq} variant="block" />}
+          <MainSourceBlock id="molit-rtms" variant="section" />
         </main>
         <aside className="mt-2.5 md:mt-9 lg:mt-0">
           <DetailSidebar property={property} showComplex={showComplex} showDong={dongTx.length > 0} showBuilding={building !== null} />

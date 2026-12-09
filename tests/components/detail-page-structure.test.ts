@@ -17,4 +17,10 @@ describe('상세 페이지 구조', () => {
     expect(s.indexOf('<PropertyDetailHero')).toBeLessThan(s.indexOf('max-w-[1180px]'));
     expect(s).not.toContain('px-6 py-12'); expect(s).not.toContain('items-start');
   });
+
+  it.each(['apt', 'officetel', 'villa'])('%s: 공용 섹션은 section variant, FAQ는 block', (k) => {
+    const s = src(k);
+    for (const m of ['<NearbySubway data={subway} variant="section" />', '<NearbyInfra categories={infra} variant="section" />', 'variant="block"', '<MainSourceBlock id="molit-rtms" variant="section" />']) expect(s).toContain(m);
+    expect(s).toMatch(/<RelatedGuides pageKey="\w+" variant="section" \/>/);
+  });
 });

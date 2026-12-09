@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Badge } from '@/components/ui/badge';
 import {
   DATA_SOURCES,
   sourceHost,
@@ -10,6 +11,7 @@ interface MainSourceBlockProps {
   /** 이 페이지의 메인(핵심) 데이터 출처 */
   id: DataSourceId;
   className?: string;
+  variant?: 'card' | 'section';
 }
 
 /**
@@ -17,8 +19,35 @@ interface MainSourceBlockProps {
  * 핵심 데이터셋의 제공기관·데이터셋명·원본 링크를 레지스트리(SSOT)에서 끌어와 한 블록으로 표시한다.
  * 보조 섹션 출처는 기존 SourceCaption을 그대로 쓴다.
  */
-export function MainSourceBlock({ id, className }: MainSourceBlockProps) {
+export function MainSourceBlock({ id, className, variant = 'card' }: MainSourceBlockProps) {
   const s = DATA_SOURCES[id];
+  if (variant === 'section') {
+    return (
+      <section className="mt-2.5 flex items-start gap-3 border-y border-line bg-fill-subtle px-4 py-5 md:mt-9 md:rounded-section md:border md:p-5">
+        <span aria-hidden className="flex h-9 w-9 flex-none items-center justify-center rounded-[10px] bg-surface text-lg">
+          {sourceCategoryIcon(s.category)}
+        </span>
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-[13px] font-bold text-muted">메인 데이터 출처</span>
+            <Badge tone="brand">공공데이터</Badge>
+          </div>
+          <p className="mt-1 break-keep text-[15px] font-bold text-ink">{s.provider}</p>
+          <p className="mt-0.5 break-keep text-sm text-ink-sub">{s.dataset}</p>
+          <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+            {s.url && (
+              <a href={s.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand hover:underline">
+                원본 {sourceHost(s.url)} ↗
+              </a>
+            )}
+            <Link href="/data-source" className="font-semibold text-brand hover:underline">
+              전체 출처 →
+            </Link>
+          </div>
+        </div>
+      </section>
+    );
+  }
   return (
     <section
       className={`flex items-start gap-3 rounded-xl border border-[var(--color-line)] bg-[var(--color-soft)] p-4 ${className ?? ''}`}

@@ -315,13 +315,13 @@ export default async function AptDetailPage({ params }: Params) {
           {shortSido && nearbySubs && nearbySubs.items.length > 0 && <SectionGuideLink items={guides.subscriptions} />}
           <SchoolZoneSection id="school-zone" view={schoolZone} />
           {schoolZone && <SectionGuideLink items={guides.school} />}
-          <NearbySubway data={subway} />
+          <NearbySubway data={subway} variant="section" />
           {subway.stations.length > 0 && <SectionGuideLink items={guides.subway} />}
-          <NearbyInfra categories={infra} />
+          <NearbyInfra categories={infra} variant="section" />
           <BoardBriefingSection />
-          <RelatedGuides pageKey="apt" />
-          {aptFaq && <Faq items={aptFaq} />}
-          <MainSourceBlock id="molit-rtms" />
+          <RelatedGuides pageKey="apt" variant="section" />
+          {aptFaq && <Faq items={aptFaq} variant="block" />}
+          <MainSourceBlock id="molit-rtms" variant="section" />
         </main>
         <aside className="mt-2.5 md:mt-9 lg:mt-0">
           <DetailSidebar property={property} showComplex={showComplex} showDong={dongTx.length > 0} showMaintenance={maintenance !== null} showSchoolZone={schoolZone !== null} showBuilding={building !== null} />
