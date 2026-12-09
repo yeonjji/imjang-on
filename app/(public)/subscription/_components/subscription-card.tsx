@@ -6,7 +6,7 @@ import {
   deriveStatus,
   ddayLabel,
   STATUS_LABEL,
-  STATUS_TONE,
+  subscriptionStatusTone,
   formatPriceRange,
   formatAreaRange,
   type SubscriptionListItem,
@@ -26,7 +26,7 @@ export function SubscriptionCard({ item }: { item: SubscriptionListItem }) {
       <article className="rounded-card border border-[var(--color-line)] bg-white px-6 py-5 transition hover:border-[var(--color-sky)]">
         <div className="mb-3 flex flex-wrap items-center gap-2">
           <Badge tone="blue">{categoryLabel(item.category)}</Badge>
-          <Badge tone={STATUS_TONE[st.status]} className="whitespace-nowrap">
+          <Badge tone={subscriptionStatusTone(st)} className="whitespace-nowrap">
             {STATUS_LABEL[st.status]}
             {dday ? ` · ${dday}` : ''}
           </Badge>

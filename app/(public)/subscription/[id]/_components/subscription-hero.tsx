@@ -4,7 +4,7 @@ import {
   deriveStatus,
   ddayLabel,
   STATUS_LABEL,
-  STATUS_TONE,
+  subscriptionStatusTone,
   type SubscriptionDetail,
 } from '@/lib/subscription';
 import { aptNoticeBadges } from '@/lib/subscription/apt-detail';
@@ -22,7 +22,7 @@ export function SubscriptionHero({ notice }: { notice: SubscriptionDetail }) {
           <Badge tone="blue" className="whitespace-nowrap">
             {categoryLabel(notice.category)}
           </Badge>
-          <Badge tone={STATUS_TONE[st.status]} className="whitespace-nowrap">
+          <Badge tone={subscriptionStatusTone(st)} className="whitespace-nowrap">
             {STATUS_LABEL[st.status]}
             {dday ? ` · ${dday}` : ''}
           </Badge>
