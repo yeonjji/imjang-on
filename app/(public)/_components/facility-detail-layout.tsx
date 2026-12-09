@@ -68,6 +68,18 @@ export function FacilitySidebar({ anchors, list }: FacilitySidebarProps) {
   if (!showAnchors && !showList) return null;
   return (
     <div className="sticky top-24 flex flex-col gap-2.5 lg:max-h-[calc(100vh-7rem)] lg:gap-3 lg:overflow-y-auto">
+      {showAnchors && anchors ? (
+        <div className={`${SIDE_BLOCK} p-2.5`}>
+          <h3 className="px-3 py-1.5 text-[15px] font-bold text-ink">바로가기</h3>
+          <ul className="flex flex-col">
+            {anchors.map((a) => (
+              <li key={a.href}>
+                <a href={a.href} className="block rounded-chip px-3 py-[7px] text-sm text-ink-sub transition-colors hover:bg-fill hover:text-ink">{a.label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
       {showList && list ? (
         <div className={`${SIDE_BLOCK} px-4 py-4 md:p-[18px]`}>
           <h3 className="text-[15px] font-bold text-ink">{list.title}</h3>
@@ -85,18 +97,6 @@ export function FacilitySidebar({ anchors, list }: FacilitySidebarProps) {
             ))}
           </ul>
           <Link href={list.more.href} className="mt-2 block text-sm font-bold text-brand hover:underline">{list.more.label}</Link>
-        </div>
-      ) : null}
-      {showAnchors && anchors ? (
-        <div className={`${SIDE_BLOCK} p-2.5`}>
-          <h3 className="px-3 py-1.5 text-[15px] font-bold text-ink">바로가기</h3>
-          <ul className="flex flex-col">
-            {anchors.map((a) => (
-              <li key={a.href}>
-                <a href={a.href} className="block rounded-chip px-3 py-[7px] text-sm text-ink-sub transition-colors hover:bg-fill hover:text-ink">{a.label}</a>
-              </li>
-            ))}
-          </ul>
         </div>
       ) : null}
       {/* 광고 영역 (AdSense 미연동 — 연동 후 활성화)

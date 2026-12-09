@@ -53,6 +53,11 @@ describe('FacilitySidebar', () => {
     for (const c of ['sticky top-24', 'md:rounded-section md:border', '>바로가기</h3>', 'href="#info"', 'rounded-chip', 'border-t border-fill first:border-t-0', 'bg-fill text-ink-sub', '>종합병원<', 'text-[13px] text-muted', '>이 지역 병원 더보기 →</a>', 'break-words']) expect(h).toContain(c);
     expect(h).not.toContain('· 서울특별시서울의료원'); expect(h).not.toContain('var(--color-'); expect(h).not.toContain('shadow');
   });
+  it('바로가기 블록이 같은 지역 목록보다 먼저', () => {
+    const h = r(createElement(FacilitySidebar, { anchors: [{ href: '#info', label: '기본 정보' }], list: { title: '같은 지역 병원', items: [{ key: '1', href: '/x/1', label: 'A' }], more: { href: '/', label: 'M' } } }));
+    expect(h.indexOf('>바로가기</h3>')).toBeGreaterThan(-1);
+    expect(h.indexOf('>바로가기</h3>')).toBeLessThan(h.indexOf('같은 지역 병원'));
+  });
   it('목록이 비고 앵커도 없으면 렌더하지 않음', () => {
     expect(r(createElement(FacilitySidebar, { list: { title: 'T', items: [], more: { href: '/', label: 'M' } } }))).toBe('');
   });
