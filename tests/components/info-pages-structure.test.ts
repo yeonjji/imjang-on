@@ -11,6 +11,10 @@ vi.hoisted(() => {
 import AboutPage from '@/app/(public)/about/page';
 import ContactPage from '@/app/(public)/contact/page';
 import DataSourcePage from '@/app/(public)/data-source/page';
+import PrivacyPage from '@/app/(public)/privacy/page';
+import TermsPage from '@/app/(public)/terms/page';
+import SitemapPage from '@/app/(public)/sitemap/page';
+import { LIFE_GROUPS } from '@/app/(public)/_components/life-menu';
 import { updateCycles } from '@/lib/data-update-cycles';
 import { isAmenityPublic } from '@/lib/amenity/visibility';
 import { dataSourcesByCategory } from '@/lib/data-sources';
@@ -61,5 +65,35 @@ describe('data-source', () => {
     expect(h).toContain('min-w-0 break-keep border-t border-fill py-3');
     expect(h).toMatch(/class="[^"]*bg-fill-subtle[^"]*"[^>]*><p>본 서비스는 공공누리/);
     for (const b of [...NO, 'uppercase']) expect(h).not.toContain(b);
+  });
+});
+
+describe('privacy', () => {
+  it('메타 줄, 조문 15개가 한 블록 안 fill 구분선', () => {
+    const h = r(createElement(PrivacyPage));
+    expect(h).toContain('<span class="block text-[13px] font-medium text-muted">시행일: 2026년 8월 7일 (제정: 2026년 6월 7일)</span>');
+    expect(h.match(/<section class="border-t border-fill py-5 first:border-t-0"><h2 class="text-\[17px\] font-bold text-ink">/g)).toHaveLength(15);
+    expect(h).toContain('min-w-[34rem]');
+    expect(h).toContain('overflow-x-auto');
+    for (const b of NO) expect(h).not.toContain(b);
+  });
+});
+
+describe('terms', () => {
+  it('조문 블록 → 개정 이력 섹션 → 문의 줄 순서', () => {
+    const h = r(createElement(TermsPage));
+    expect(h.indexOf('border-t border-fill py-5')).toBeLessThan(h.indexOf('id="terms-history"'));
+    expect(h.indexOf('id="terms-history"')).toBeLessThan(h.indexOf('문의: '));
+    for (const b of NO) expect(h).not.toContain(b);
+  });
+});
+
+describe('sitemap', () => {
+  it('그룹 섹션 + 행 링크 + 생활편의 live만', () => {
+    const h = r(createElement(SitemapPage));
+    expect(h).toMatch(/<a class="flex items-center justify-between gap-2 py-3[^"]*" href="\/list">통합 실거래가<svg/);
+    expect(h).toContain('id="sitemap-life"');
+    for (const g of LIFE_GROUPS) for (const it of g.items.filter((x) => !x.live)) expect(h).not.toContain(`href="${it.href}"`);
+    for (const b of NO) expect(h).not.toContain(b);
   });
 });

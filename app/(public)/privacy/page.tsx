@@ -1,5 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { cn } from '@/lib/cn';
+import { Block } from '@/components/ui/block';
+import { InfoPage, infoText } from '../_components/info-page';
 
 export const metadata: Metadata = {
   title: '개인정보 처리방침',
@@ -36,9 +39,9 @@ function TransferTable() {
     <div className="mt-3 overflow-x-auto">
       <table className="w-full min-w-[34rem] text-sm">
         <thead>
-          <tr className="border-b border-[var(--color-line)]">
+          <tr className="border-b border-line">
             {['이전받는 자', '국가', '이전 항목', '목적', '시점 및 방법'].map((h) => (
-              <th key={h} className="py-2.5 pr-4 text-left font-normal text-[var(--color-muted)]">
+              <th key={h} className="py-2.5 pr-4 text-left font-normal text-muted">
                 {h}
               </th>
             ))}
@@ -46,12 +49,12 @@ function TransferTable() {
         </thead>
         <tbody>
           {TRANSFER_ROWS.map((r) => (
-            <tr key={r.to} className="border-b border-[var(--color-line)] last:border-b-0">
-              <td className="py-2.5 pr-4 font-semibold text-[var(--color-blue-dark)]">{r.to}</td>
-              <td className="py-2.5 pr-4 text-[var(--color-text)]">{r.country}</td>
-              <td className="py-2.5 pr-4 text-[var(--color-text)]">{r.items}</td>
-              <td className="py-2.5 pr-4 text-[var(--color-text)]">{r.purpose}</td>
-              <td className="py-2.5 text-[var(--color-text)]">{r.when}</td>
+            <tr key={r.to} className="border-b border-fill last:border-b-0">
+              <td className="py-2.5 pr-4 font-semibold text-ink">{r.to}</td>
+              <td className="py-2.5 pr-4 text-ink">{r.country}</td>
+              <td className="py-2.5 pr-4 text-ink">{r.items}</td>
+              <td className="py-2.5 pr-4 text-ink">{r.purpose}</td>
+              <td className="py-2.5 text-ink">{r.when}</td>
             </tr>
           ))}
         </tbody>
@@ -74,11 +77,11 @@ function HistoryTable() {
       <table className="w-full text-sm">
         <tbody>
           {HISTORY_ROWS.map((r) => (
-            <tr key={r.date} className="border-b border-[var(--color-line)] last:border-b-0">
-              <th className="w-32 py-2.5 pr-4 text-left align-top font-normal text-[var(--color-muted)]">
+            <tr key={r.date} className="border-b border-fill last:border-b-0">
+              <th className="w-32 py-2.5 pr-4 text-left align-top font-normal text-muted">
                 {r.date}
               </th>
-              <td className="py-2.5 text-[var(--color-text)]">{r.note}</td>
+              <td className="py-2.5 text-ink">{r.note}</td>
             </tr>
           ))}
         </tbody>
@@ -236,23 +239,18 @@ const SECTIONS: { heading: string; body: React.ReactNode[]; block?: React.ReactN
 
 export default function PrivacyPage() {
   return (
-    <article className="mx-auto max-w-2xl px-6 py-16">
-      <h1 className="text-3xl font-black text-[var(--color-blue-dark)]">개인정보 처리방침</h1>
-      <p className="mt-3 text-sm text-[var(--color-muted)]">
-        시행일: 2026년 8월 7일 (제정: 2026년 6월 7일)
-      </p>
-
-      <div className="mt-8 space-y-8">
+    <InfoPage title="개인정보 처리방침" meta="시행일: 2026년 8월 7일 (제정: 2026년 6월 7일)">
+      <Block standalone className="py-0 md:mt-8 md:px-6 md:py-0">
         {SECTIONS.map((s) => (
-          <section key={s.heading}>
-            <h2 className="text-lg font-bold text-[var(--color-text)]">{s.heading}</h2>
+          <section key={s.heading} className="border-t border-fill py-5 first:border-t-0">
+            <h2 className="text-[17px] font-bold text-ink">{s.heading}</h2>
             {s.body.map((p, i) => (
-              <p key={i} className="mt-2 text-[var(--color-text)]">{p}</p>
+              <p key={i} className={cn('mt-2', infoText)}>{p}</p>
             ))}
             {s.block}
           </section>
         ))}
-      </div>
-    </article>
+      </Block>
+    </InfoPage>
   );
 }
