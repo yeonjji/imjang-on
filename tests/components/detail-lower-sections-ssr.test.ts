@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi, afterEach } from 'vitest';
 import * as React from 'react';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -23,6 +23,8 @@ const BASELINE = { ageLabel: '5~10년', label: '수원시', rows: [{ pyeong: 34,
 const SUBS = [{ id: '3', name: '수원 래미안', category: 'APT', regionName: '수원시', receiptBegin: new Date('2099-01-01'), receiptEnd: new Date('2099-01-05'), totalSupply: 10, unitCount: 10, minPrice: 50000, maxPrice: 60000, minArea: 59, maxArea: 84, isRental: false }];
 
 describe('detail lower sections', () => {
+  afterEach(() => { vi.useRealTimers(); });
+
   it.each([
     ['SameFloorObservation', SameFloorObservation, { id: 'same-floor', pair: PAIR }, 'same-floor-h'],
     ['FloorPremiumView', FloorPremiumView, { id: 'floor-premium', data: FP }, 'floor-premium-h'],
@@ -47,6 +49,8 @@ describe('detail lower sections', () => {
   });
 
   it('NearbySubscriptions: 상태 배지는 sub-* 톤(마감일 sub-today, 접수중 sub-open, 예정 sub-upcoming, 마감 sub-closed)', () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2026-12-09T03:00:00Z'));
     const day = 86400000;
     const mk = (b: number, e: number) => [{ ...SUBS[0], receiptBegin: new Date(Date.now() + b * day), receiptEnd: new Date(Date.now() + e * day) }];
     const h = (items: unknown) => r(createElement(NearbySubscriptions, { items, scopeLabel: 'x', sido: '경기' } as never));

@@ -15,7 +15,7 @@ const ANCHORS = [
   { href: '#poi', label: '주변 생활 인프라' },
 ];
 
-const SIDEBAR_BLOCK = 'border-y border-line bg-surface mt-2.5 first:mt-0 md:rounded-section md:border lg:mt-0';
+const SIDEBAR_BLOCK = 'border-y border-line bg-surface md:rounded-section md:border';
 
 export function DetailSidebar({
   property,
@@ -33,7 +33,7 @@ export function DetailSidebar({
   showBuilding?: boolean;
 }) {
   return (
-    <div className="sticky top-24 flex flex-col gap-2.5 lg:gap-3">
+    <div className="sticky top-24 flex flex-col gap-2.5 lg:max-h-[calc(100vh-7rem)] lg:gap-3 lg:overflow-y-auto">
       <div className={`${SIDEBAR_BLOCK} px-4 py-4 md:p-[18px]`}>
         <h3 className="text-[15px] font-bold text-ink">실거래 요약</h3>
         <ul className="mt-1">

@@ -19,6 +19,9 @@ describe('DetailSidebar', () => {
     for (const s of ['매매 최근 21.8억', '전세 최근 10.5억', '12개월 거래 12건']) expect(text(h)).toContain(s);
     for (const c of ['border-fill', 'rounded-chip', 'hover:bg-fill', 'text-ink-sub', 'tabular-nums']) expect(h).toContain(c);
     for (const bad of ['var(--color-', 'rounded-xl', 'bg-brand-soft', 'aria-current']) expect(h).not.toContain(bad);
+    expect(h).not.toMatch(/first:mt-0|(?<![:\w-])mt-2\.5/);
+    expect(h).toContain('gap-2.5');
+    expect(h).toContain('lg:max-h-[calc(100vh-7rem)]');
     expect(h).toContain('href="#complex"'); expect(h).not.toContain('href="#maintenance-cost"');
   });
 });
