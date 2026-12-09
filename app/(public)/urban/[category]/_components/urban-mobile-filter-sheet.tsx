@@ -5,6 +5,7 @@ import { BottomSheet } from '@/components/ui/bottom-sheet';
 import { Button } from '@/components/ui/button';
 import { UrbanFilterPanel } from './urban-filter-panel';
 import type { UrbanCategoryView } from '@/lib/urban/category';
+import { MOBILE_FILTER_BAR_CLASS, MobileFilterButton } from '@/app/(public)/_components/facility-filter';
 
 interface SidoItem { code: string; sido: string; fullName: string; }
 
@@ -24,13 +25,11 @@ export function UrbanMobileFilterSheet({ def, basePath, sidoList }: { def: Urban
   }).length;
 
   return (
-    <div className="mb-4 flex items-center gap-2 md:hidden">
-      <button
+    <div className={MOBILE_FILTER_BAR_CLASS}>
+      <MobileFilterButton
+        activeCount={activeCount}
         onClick={() => { setPending(new URLSearchParams(sp.toString())); setOpen(true); }}
-        className="flex items-center gap-1.5 rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-white"
-      >
-        필터{activeCount > 0 && <span className="rounded-full bg-white px-1.5 py-0.5 text-xs font-bold leading-none text-[var(--color-blue-dark)]">{activeCount}</span>}
-      </button>
+      />
       <BottomSheet
         open={open}
         onOpenChange={setOpen}

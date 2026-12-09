@@ -3,6 +3,8 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { Chip } from '@/components/ui/chip';
 import { FilterSelect } from '@/app/(public)/_components/filter-select';
+import { FILTER_FIELD_CLASS, FILTER_GROUP_CLASS, FILTER_TITLE_CLASS } from '@/app/(public)/_components/facility-filter';
+import { cn } from '@/lib/cn';
 
 interface SidoItem { code: string; sido: string; fullName: string; }
 interface SigunguItem { code: string; sigungu: string; fullName: string; sigunguCode: string; }
@@ -50,21 +52,21 @@ export function ChildcareFilterPanel({ basePath, sidoList, params: ext, onParams
   }
 
   return (
-    <div className="flex flex-col gap-6">
-      <section>
-        <h3 className="text-sm font-bold text-[var(--color-blue-dark)]">어린이집명</h3>
+    <div className="flex flex-col">
+      <section className={FILTER_GROUP_CLASS}>
+        <h3 className={FILTER_TITLE_CLASS}>어린이집명</h3>
         <input
           defaultValue={p.get('q') ?? ''}
           onBlur={(e) => update({ q: e.target.value || null })}
           onKeyDown={(e) => { if (e.key === 'Enter') update({ q: (e.target as HTMLInputElement).value || null }); }}
           placeholder="예) 천사어린이집"
-          className="mt-2 w-full rounded-xl border border-[var(--color-line)] bg-[var(--color-soft)] px-3 py-2 text-sm"
+          className={cn('mt-2', FILTER_FIELD_CLASS, 'placeholder:text-muted')}
         />
       </section>
 
       {sidoList && (
-        <section>
-          <h3 className="text-sm font-bold text-[var(--color-blue-dark)]">지역</h3>
+        <section className={FILTER_GROUP_CLASS}>
+          <h3 className={FILTER_TITLE_CLASS}>지역</h3>
           <div className="mt-2 flex flex-col gap-2">
             <FilterSelect value={sido ?? ''} onChange={(e) => update({ sido: e.target.value || null, region: null })}>
               <option value="">시도 전체</option>
@@ -80,9 +82,9 @@ export function ChildcareFilterPanel({ basePath, sidoList, params: ext, onParams
         </section>
       )}
 
-      <section>
-        <h3 className="text-sm font-bold text-[var(--color-blue-dark)]">운영유형</h3>
-        <div className="mt-2 flex flex-wrap gap-2">
+      <section className={FILTER_GROUP_CLASS}>
+        <h3 className={FILTER_TITLE_CLASS}>운영유형</h3>
+        <div className="mt-2 flex flex-wrap gap-1.5">
           {TYPES.map(([val, label]) => (
             <Chip key={val} active={get('type') === val} onClick={() => update({ type: val === 'all' ? null : val })}>
               {label}
@@ -91,13 +93,13 @@ export function ChildcareFilterPanel({ basePath, sidoList, params: ext, onParams
         </div>
       </section>
 
-      <section>
-        <label className="flex cursor-pointer items-center gap-2 text-sm text-[var(--color-muted)]">
+      <section className={FILTER_GROUP_CLASS}>
+        <label className="flex cursor-pointer items-center gap-2 text-sm text-ink-sub">
           <input
             type="checkbox"
             checked={includeInactive}
             onChange={(e) => update({ inactive: e.target.checked ? 'true' : null })}
-            className="h-4 w-4 rounded border-[var(--color-line)]"
+            className="h-4 w-4 accent-brand"
           />
           운영중지(휴지) 포함
         </label>

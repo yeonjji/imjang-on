@@ -4,6 +4,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { BottomSheet } from '@/components/ui/bottom-sheet';
 import { Button } from '@/components/ui/button';
 import { PharmacyFilterPanel } from './pharmacy-filter-panel';
+import { MOBILE_FILTER_BAR_CLASS, MobileFilterButton } from '@/app/(public)/_components/facility-filter';
 
 interface Region { sido: string; sigungu: string; sigunguCode: string; }
 
@@ -25,18 +26,11 @@ export function PharmacyMobileFilterSheet({ regions }: Props) {
   }).length;
 
   return (
-    <div className="mb-4 flex items-center gap-2 md:hidden">
-      <button
+    <div className={MOBILE_FILTER_BAR_CLASS}>
+      <MobileFilterButton
+        activeCount={activeCount}
         onClick={() => { setPending(new URLSearchParams(sp.toString())); setSeq(s => s + 1); setOpen(true); }}
-        className="flex items-center gap-1.5 rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-white"
-      >
-        필터
-        {activeCount > 0 && (
-          <span className="rounded-full bg-white px-1.5 py-0.5 text-xs font-bold leading-none text-[var(--color-blue-dark)]">
-            {activeCount}
-          </span>
-        )}
-      </button>
+      />
       <BottomSheet
         open={open}
         onOpenChange={setOpen}

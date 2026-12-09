@@ -4,6 +4,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { BottomSheet } from '@/components/ui/bottom-sheet';
 import { Button } from '@/components/ui/button';
 import { SchoolFilterPanel } from './school-filter-panel';
+import { MOBILE_FILTER_BAR_CLASS, MobileFilterButton } from '@/app/(public)/_components/facility-filter';
 
 interface SidoItem { code: string; sido: string; fullName: string; }
 
@@ -16,13 +17,11 @@ export function SchoolMobileFilterSheet({ basePath, sidoList }: { basePath: stri
   const activeCount = ['sido', 'kind', 'found', 'coedu', 'q'].filter((k) => sp.get(k) && sp.get(k) !== 'all').length;
 
   return (
-    <div className="mb-4 flex items-center gap-2 md:hidden">
-      <button
+    <div className={MOBILE_FILTER_BAR_CLASS}>
+      <MobileFilterButton
+        activeCount={activeCount}
         onClick={() => { setPending(new URLSearchParams(sp.toString())); setOpen(true); }}
-        className="flex items-center gap-1.5 rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-white"
-      >
-        필터{activeCount > 0 && <span className="rounded-full bg-white px-1.5 py-0.5 text-xs font-bold leading-none text-[var(--color-blue-dark)]">{activeCount}</span>}
-      </button>
+      />
       <BottomSheet
         open={open}
         onOpenChange={setOpen}
