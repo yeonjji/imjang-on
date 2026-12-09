@@ -1,4 +1,5 @@
-import { Card } from '@/components/ui/card';
+import { DetailSection } from '@/components/ui/detail-section';
+import { TILE, TILE_LABEL, TILE_VALUE, TILE_TEXT, TAG, NOTE_LIST, FOOT_NOTE, RANGE_TRACK, RANGE_MEDIAN, RANGE_DOT } from '@/app/(public)/_components/facility-detail-ui';
 import {
   parkCatchmentBlocks, logPos, areaWord, fmtArea, withGwa, CATCH_BASIS,
   type ParkCatchSnapshot, type ParkLike,
@@ -16,60 +17,63 @@ export function ParkCatchment({ park, snap }: { park: ParkLike; snap: ParkCatchS
   ].filter((n): n is string => n !== null);
 
   return (
-    <Card id="catchment">
-      <h2 className="mb-1 text-lg font-bold text-[var(--color-blue-dark)]">{`생활권과 시설, ${withGwa(scope)} 비교`}</h2>
-      {groupN && <p className="mb-4 text-sm text-[var(--color-muted)]">{`${park.name} · 같은 유형 ${groupN}곳`}</p>}
-      <div className={`grid grid-cols-1 gap-3 sm:grid-cols-2 ${groupN ? '' : 'mt-3'}`}>
+    <DetailSection
+      id="catchment"
+      titleId="catchment-h"
+      title={`생활권과 시설, ${withGwa(scope)} 비교`}
+      caption={groupN ? `${park.name} · 같은 유형 ${groupN}곳` : undefined}
+    >
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {blocks.map((b) => {
           if (b.kind === 'catchment') {
             return (
-              <div key="catchment" className="flex flex-col gap-1.5 rounded-2xl bg-[var(--color-soft)] p-4">
-                <p className="text-xs font-bold text-[var(--color-text)]">법정 유치거리 안 아파트</p>
-                <p className="text-xl font-extrabold tabular-nums text-[var(--color-blue-dark)]">
+              <div key="catchment" className={TILE}>
+                <p className={TILE_LABEL}>법정 유치거리 안 아파트</p>
+                <p className={TILE_VALUE}>
                   {`${b.count}개 단지`}
-                  <span className="ml-1.5 text-sm font-semibold text-[var(--color-muted-on-soft)]">{`반경 ${b.distance}m`}</span>
+                  <span className="ml-1.5 text-sm font-semibold text-ink-sub">{`반경 ${b.distance}m`}</span>
                 </p>
-                {b.dist && <p className="text-sm tabular-nums text-[var(--color-text)]">{`${scope} ${b.dist.n}곳 중앙값 ${fmtArea(b.dist.median)}개 단지`}</p>}
-                <p className="text-sm text-[var(--color-muted-on-soft)]">{`${CATCH_BASIS[park.parkType ?? ''] ?? park.parkType} 기준 유치거리 ${b.distance}m 이하(도시공원법 시행규칙)`}</p>
+                {b.dist && <p className={TILE_TEXT}>{`${scope} ${b.dist.n}곳 중앙값 ${fmtArea(b.dist.median)}개 단지`}</p>}
+                <p className="text-sm text-ink-sub">{`${CATCH_BASIS[park.parkType ?? ''] ?? park.parkType} 기준 유치거리 ${b.distance}m 이하(도시공원법 시행규칙)`}</p>
               </div>
             );
           }
           if (b.kind === 'area') {
             return (
-              <div key="area" className="flex flex-col gap-1.5 rounded-2xl bg-[var(--color-soft)] p-4">
-                <p className="text-xs font-bold text-[var(--color-text)]">면적</p>
-                <p className="text-xl font-extrabold tabular-nums text-[var(--color-blue-dark)]">{`${fmtArea(b.area)}㎡`}</p>
-                <p className="text-sm tabular-nums text-[var(--color-text)]">
+              <div key="area" className={TILE}>
+                <p className={TILE_LABEL}>면적</p>
+                <p className={TILE_VALUE}>{`${fmtArea(b.area)}㎡`}</p>
+                <p className={TILE_TEXT}>
                   {`${scope} ${b.dist.n}곳 중앙값 ${fmtArea(b.dist.median)}㎡ · ${areaWord(b.area, b.dist.median)}`}
                 </p>
                 <div data-range aria-hidden="true" className="relative mt-1 h-[22px]">
-                  <span className="absolute inset-x-0 top-[9px] h-1 rounded bg-[var(--color-line)]" />
-                  <span className="absolute top-1 h-3.5 w-0.5 -translate-x-px bg-ink" style={{ left: `${logPos(b.dist.median, b.dist)}%` }} />
-                  <span className="absolute top-1 h-3.5 w-3.5 -translate-x-[7px] rounded-full border-2 border-[var(--color-card)] bg-[var(--color-blue)]" style={{ left: `${logPos(b.area, b.dist)}%` }} />
+                  <span className={RANGE_TRACK} />
+                  <span className={RANGE_MEDIAN} style={{ left: `${logPos(b.dist.median, b.dist)}%` }} />
+                  <span className={RANGE_DOT} style={{ left: `${logPos(b.area, b.dist)}%` }} />
                 </div>
-                <div className="flex justify-between text-xs tabular-nums text-[var(--color-muted-on-soft)]">
+                <div className="flex justify-between text-[13px] tabular-nums text-muted">
                   <span>{`${fmtArea(b.dist.min)}㎡`}</span><span>{`${fmtArea(b.dist.max)}㎡`}</span>
                 </div>
               </div>
             );
           }
           return (
-            <div key="facility" className="flex flex-col gap-1.5 rounded-2xl bg-[var(--color-soft)] p-4 sm:col-span-2">
-              <p className="text-xs font-bold text-[var(--color-text)]">시설 구성</p>
-              <p className="text-xl font-extrabold tabular-nums text-[var(--color-blue-dark)]">
+            <div key="facility" className={`${TILE} sm:col-span-2`}>
+              <p className={TILE_LABEL}>시설 구성</p>
+              <p className={TILE_VALUE}>
                 {`${b.kinds}종`}
-                <span className="ml-1.5 text-sm font-semibold text-[var(--color-muted-on-soft)]">
+                <span className="ml-1.5 text-sm font-semibold text-ink-sub">
                   {`시설이 기재된 ${scope} ${b.withFac}곳 중앙값 ${fmtArea(b.medianKinds)}종`}
                 </span>
               </p>
               {b.rare.length > 0 && (
                 <>
-                  <p className="text-sm text-[var(--color-text)]">같은 유형에서 드문 시설</p>
+                  <p className="text-sm text-ink">같은 유형에서 드문 시설</p>
                   <ul className="flex flex-wrap gap-2">
                     {b.rare.map((x) => (
-                      <li key={x.name} className="rounded-tag border border-[var(--color-line)] bg-[var(--color-card)] px-3 py-1 text-sm font-semibold text-[var(--color-blue-dark)]">
+                      <li key={x.name} className={TAG}>
                         {x.name}
-                        <span className="ml-1.5 font-normal tabular-nums text-[var(--color-muted-on-soft)]">{`${b.withFac}곳 중 ${x.count}곳`}</span>
+                        <span className="ml-1.5 font-normal tabular-nums text-muted">{`${b.withFac}곳 중 ${x.count}곳`}</span>
                       </li>
                     ))}
                   </ul>
@@ -80,13 +84,13 @@ export function ParkCatchment({ park, snap }: { park: ParkLike; snap: ParkCatchS
         })}
       </div>
       {notes.length > 0 && (
-        <ul className="mt-3 flex flex-col gap-1 rounded-xl bg-[var(--color-soft)] px-4 py-3 text-sm text-[var(--color-muted-on-soft)]">
+        <ul className={NOTE_LIST}>
           {notes.map((n) => <li key={n}>{n}</li>)}
         </ul>
       )}
-      <p className="mt-3 text-xs text-[var(--color-muted)]">
+      <p className={FOOT_NOTE}>
         출처: 전국도시공원정보표준데이터 · 아파트 위치: 국토교통부 실거래가 공개 단지 · 비교: 같은 시군구, 같은 공원 유형
       </p>
-    </Card>
+    </DetailSection>
   );
 }

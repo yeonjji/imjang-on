@@ -1,5 +1,4 @@
 import { notFound } from 'next/navigation';
-import Link from 'next/link';
 import type { Metadata } from 'next';
 import { getUrbanById, getUrbanLatLng } from '@/lib/urban/detail';
 import { getUrbanList } from '@/lib/urban/list';
@@ -21,7 +20,9 @@ import { UrbanInfo } from '@/app/(public)/urban/[category]/_components/urban-inf
 import { UrbanDetailSidebar } from '@/app/(public)/urban/[category]/_components/urban-detail-sidebar';
 import { NearbyApartments } from '@/components/ui/nearby-apartments';
 import { LocationViewer } from '@/components/ui/location-viewer';
-import { Card } from '@/components/ui/card';
+import { DetailSection } from '@/components/ui/detail-section';
+import { Block } from '@/components/ui/block';
+import { FacilityDetailLayout } from '@/app/(public)/_components/facility-detail-layout';
 import { NearbyInfra } from '@/components/ui/nearby-infra';
 import { NearbySubway } from '@/components/ui/nearby-subway';
 import { SourceCaption } from '@/components/ui/source-caption';
@@ -101,67 +102,51 @@ export default async function ChargerDetailPage({ params }: Params) {
   const others = otherList.rows.filter((s) => s.id !== item.id).slice(0, 4);
   const chargerFaq = composeDetailFaq(buildChargerFaq({ ...r, name: item.name }));
 
+  const breadcrumb = [
+    { label: '홈', href: '/' },
+    { label: '도시인프라', href: '/urban/parking' },
+    { label: '전기차충전소', href: '/urban/charger' },
+    ...(region ? [{ label: region.fullName, href: `/urban/charger?region=${sigunguCode}` }] : []),
+    { label: item.name },
+  ];
+
   return (
-    <div className="mx-auto max-w-[1180px] px-6 py-10">
-      <nav className="mb-5 flex flex-wrap items-center gap-2 text-sm text-[var(--color-muted)]">
-        <Link href="/">홈</Link><span>›</span>
-        <Link href="/urban/parking">도시인프라</Link><span>›</span>
-        <Link href="/urban/charger">전기차충전소</Link><span>›</span>
-        {region && (
-          <><Link href={`/urban/charger?region=${sigunguCode}`}>{region.fullName}</Link><span>›</span></>
-        )}
-        <span className="truncate font-semibold text-[var(--color-blue-dark)]">{item.name}</span>
-      </nav>
-
-      <ChargerHero item={item} />
-      <div className="mt-4">
-        <ChargerAccessNotice accessLimited={r.accessLimited} limitDetail={r.limitDetail} />
-      </div>
-
-      <div className="mt-7 grid grid-cols-1 gap-7 lg:grid-cols-[minmax(0,1fr)_320px]">
-        <main className="flex flex-col gap-6">
-          <ChargerStatusTable
-            statId={r.sourceId}
-            units={r.units.map((u) => ({ chgerId: u.chgerId, chgerType: u.chgerType, isFast: u.isFast, outputKw: u.outputKw }))}
+    <FacilityDetailLayout
+      hero={<ChargerHero item={item} breadcrumb={breadcrumb} />}
+      sidebar={<UrbanDetailSidebar others={others} def={chargerDef} sigunguCode={sigunguCode} anchors={CHARGER_ANCHORS} />}
+    >
+      <ChargerAccessNotice accessLimited={r.accessLimited} limitDetail={r.limitDetail} />
+      <ChargerStatusTable
+        statId={r.sourceId}
+        units={r.units.map((u) => ({ chgerId: u.chgerId, chgerType: u.chgerType, isFast: u.isFast, outputKw: u.outputKw }))}
+      />
+      <ChargerGuide raw={r} units={r.units} />
+      <UrbanInfo item={item} def={chargerDef} regionFullName={region?.fullName ?? ''} />
+      <SourceCaption className="px-4 md:px-1" ids={['kepco-ev']} />
+      {coord ? (
+        <DetailSection id="map" titleId="map-h" title="위치">
+          <LocationViewer
+            lat={coord.lat}
+            lng={coord.lng}
+            mapKind="charger"
+            mapId={item.id}
+            name={item.name}
           />
-          <ChargerGuide raw={r} units={r.units} />
-          <UrbanInfo item={item} def={chargerDef} regionFullName={region?.fullName ?? ''} />
-          <SourceCaption ids={['kepco-ev']} />
-          {coord ? (
-            <Card id="map">
-              <h2 className="mb-4 text-lg font-bold text-[var(--color-blue-dark)]">위치</h2>
-              <LocationViewer
-                lat={coord.lat}
-                lng={coord.lng}
-                mapKind="charger"
-                mapId={item.id}
-                name={item.name}
-              />
-            </Card>
-          ) : (
-            <Card>
-              <p className="py-6 text-center text-sm text-[var(--color-muted)]">
-                위치 정보가 등록되어 있지 않아 지도와 주변 정보를 표시할 수 없습니다.
-              </p>
-            </Card>
-          )}
-          {coord && <NearbyApartments items={apts} />}
-          {coord && <NearbySubway data={subway} />}
-          {coord && <NearbyInfra categories={infra} />}
-          <BoardBriefingSection />
-          <RelatedGuides pageKey="urban" />
-          {chargerFaq && <Faq items={chargerFaq} />}
-          <MainSourceBlock id="kepco-ev" />
-        </main>
-        <aside>
-          <UrbanDetailSidebar
-            others={others}
-            def={chargerDef}
-            sigunguCode={sigunguCode}
-            anchors={CHARGER_ANCHORS}
-          />
-        </aside>
-      </div>
-    </div>
+        </DetailSection>
+      ) : (
+        <Block standalone className="md:mt-9 md:p-6">
+          <p className="py-6 text-center text-sm text-muted">
+            위치 정보가 등록되어 있지 않아 지도와 주변 정보를 표시할 수 없습니다.
+          </p>
+        </Block>
+      )}
+      {coord && <NearbyApartments items={apts} variant="section" />}
+      {coord && <NearbySubway data={subway} variant="section" />}
+      {coord && <NearbyInfra categories={infra} variant="section" />}
+      <BoardBriefingSection />
+      <RelatedGuides pageKey="urban" variant="section" />
+      {chargerFaq && <Faq items={chargerFaq} variant="block" />}
+      <MainSourceBlock id="kepco-ev" variant="section" />
+    </FacilityDetailLayout>
   );
 }
