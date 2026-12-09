@@ -2,11 +2,13 @@ import { describe, it, expect, vi } from 'vitest';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 
-vi.hoisted(() => {
+const { statsMock } = vi.hoisted(() => {
   // 페이지 모듈이 import 시점에 JSX를 평가하므로 shim을 import보다 먼저 건다.
   // eslint-disable-next-line @typescript-eslint/no-require-imports
   (globalThis as unknown as { React: unknown }).React = require('react');
+  return { statsMock: vi.fn() };
 });
+vi.mock('@/lib/faq/stats', () => ({ getFaqStats: () => statsMock() }));
 
 import AboutPage from '@/app/(public)/about/page';
 import ContactPage from '@/app/(public)/contact/page';
@@ -14,12 +16,20 @@ import DataSourcePage from '@/app/(public)/data-source/page';
 import PrivacyPage from '@/app/(public)/privacy/page';
 import TermsPage from '@/app/(public)/terms/page';
 import SitemapPage from '@/app/(public)/sitemap/page';
+import FaqPage from '@/app/(public)/faq/page';
+import { FAQ_PAGE_ORDER } from '@/lib/faq/data';
 import { LIFE_GROUPS } from '@/app/(public)/_components/life-menu';
 import { updateCycles } from '@/lib/data-update-cycles';
 import { isAmenityPublic } from '@/lib/amenity/visibility';
 import { dataSourcesByCategory } from '@/lib/data-sources';
 
 const r = renderToStaticMarkup;
+const STATS = {
+  apt: 12345, officetel: 2345, villa: 3456, maintenanceComplexes: 1111, subscriptionNotices: 222,
+  subscriptionResults: 111, remnantNotices: 33, arbitraryNotices: 22, loanProducts: 85, jeonseProducts: 12,
+  hospitals: 78901, pharmacies: 24567, schools: 12000, childcare: 28000, childcarePublic: 6000, parks: 23000,
+  publicParkings: 17000, evStations: 60000, asOf: '2026-12-08',
+};
 const NO = ['var(--color-', 'font-black', 'bg-white', 'max-w-2xl'];
 
 describe('about', () => {
@@ -95,5 +105,43 @@ describe('sitemap', () => {
     expect(h).toContain('id="sitemap-life"');
     for (const g of LIFE_GROUPS) for (const it of g.items.filter((x) => !x.live)) expect(h).not.toContain(`href="${it.href}"`);
     for (const b of NO) expect(h).not.toContain(b);
+  });
+});
+
+describe('faq', () => {
+  it('섹션 14개 고유 앵커, 순서 = FAQ_PAGE_ORDER, 중복 faq-h 없음', async () => {
+    statsMock.mockResolvedValue(STATS);
+    const h = r(await FaqPage());
+    const ids = [...h.matchAll(/<section id="(faq-[a-z-]+)" aria-labelledby="(faq-[a-z-]+)-h"/g)];
+    expect(ids.map((m) => m[1])).toEqual(FAQ_PAGE_ORDER.map((c) => `faq-${c}`));
+    for (const m of ids) expect(m[2]).toBe(m[1]);
+    expect(h).not.toContain('id="faq-h"');
+  });
+  it('목차 둘(칩 줄·aside), 앵커만, 활성 표시 없음', async () => {
+    statsMock.mockResolvedValue(STATS);
+    const h = r(await FaqPage());
+    expect(h.match(/<nav aria-label="주제"/g)).toHaveLength(2);
+    const links = [...h.matchAll(/<a href="#(faq-[a-z-]+)"[^>]*>([^<]+)<\/a>/g)];
+    expect(links.map((m) => m[1])).toEqual([...FAQ_PAGE_ORDER, ...FAQ_PAGE_ORDER].map((c) => `faq-${c}`));
+    expect(links[0][2]).toBe('아파트 실거래가');
+    for (const c of ['sticky top-[72px] z-10', 'lg:hidden', 'overflow-x-auto', 'sticky top-[96px] hidden w-[220px]', 'lg:block', 'max-h-[calc(100vh-112px)]']) expect(h).toContain(c);
+    expect(h).toMatch(/<a href="#faq-[^"]+" class="[^"]*">/);
+    const toc = h.match(/<nav aria-label="주제"[\s\S]*?<\/nav>/g)!.join('');
+    for (const bad of ['bg-brand-soft', 'aria-current', 'aria-pressed', '<button', 'shadow-']) expect(toc).not.toContain(bad);
+  });
+  it('기준일 메타 13px, 본문 열 760, 섹션 scroll-mt', async () => {
+    statsMock.mockResolvedValue(STATS);
+    const h = r(await FaqPage());
+    expect(h).toContain('<span class="mt-1.5 block text-[13px] font-medium text-muted">답 속 숫자는 매일 새로 계산합니다 · 2026-12-08 기준</span>');
+    expect(h).toContain('min-w-0 flex-1 md:max-w-[760px]'); expect(h).toContain('scroll-mt-[140px]');
+    expect(h).toContain('"@type":"FAQPage"');
+    for (const b of NO) expect(h).not.toContain(b);
+  });
+  it('stats null: 기준일 줄만 사라지고 섹션·목차는 그대로', async () => {
+    statsMock.mockResolvedValue(null);
+    const h = r(await FaqPage());
+    expect(h).not.toContain('답 속 숫자는'); expect(h).not.toContain('text-[13px] font-medium text-muted');
+    expect(h.match(/<section id="faq-/g)).toHaveLength(14);
+    expect(h.match(/<a href="#faq-/g)).toHaveLength(28);
   });
 });
