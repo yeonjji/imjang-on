@@ -16,4 +16,11 @@ describe('가이드 페이지 구조', () => {
     for (const keep of ['export const revalidate = 86_400;', 'export function generateStaticParams() { return []; }', "{ name: '가이드', url: `${SITE_URL}/guide` }", 'hideDate', 'notFound()']) expect(s).toContain(keep);
     for (const bad of ['var(--color-', 'max-w-[760px]', 'className="mt-12"']) expect(s).not.toContain(bad);
   });
+
+  it('목록: 머리 띠 + 칩 + 960 열 + Section 행 블록, 문구 그대로', () => {
+    const l = readFileSync(join(process.cwd(), 'app/(public)/guide/page.tsx'), 'utf8');
+    for (const m of ['<PageHeader', 'eyebrow="가이드"', 'title="생활·부동산 가이드"', 'description="공공데이터를 토대로 개념·절차를 쉽게 풀어 설명합니다."', '>전체</Link>', 'GUIDE_CATEGORIES.map', '<Section', 'title={`${section.label} 가이드`}', '<GuideRow', '<GuidePageLinks', 'max-w-[960px]', 'export const revalidate = 3_600;', "alternates: { canonical: qs ? `/guide?${qs}` : '/guide' }"]) expect(l).toContain(m);
+    expect(l.match(/아직 게시된 가이드가 없습니다\./g)).toHaveLength(2);
+    for (const bad of ['var(--color-', 'sm:grid-cols-2', 'rounded-lg', 'function chipClass', 'function pageNums', 'max-w-[1180px] px-6 py-10']) expect(l).not.toContain(bad);
+  });
 });
