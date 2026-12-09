@@ -1,12 +1,13 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { getJeonseProduct, getProductRegions } from '@/lib/jeonse/detail';
-import { reqTargetLabel, prodKindLabel, formatWon, bankNames, formatAsOf } from '@/lib/jeonse/labels';
+import { formatWon, bankNames } from '@/lib/jeonse/labels';
 import { getTransactionTeaser } from '@/lib/board/detail-teasers';
 import { getWeeklySubscriptions, flattenWeeklyBoard } from '@/lib/subscription';
 import { getLoanSummaries, type LoanSummary } from '@/lib/loan/list';
 import { relatedLoansForJeonse } from '@/lib/jeonse/related-loans';
+import { JeonseHero } from './_components/jeonse-hero';
+import { JeonseSidebar } from './_components/jeonse-sidebar';
 import { JeonseDiscoverySection } from './_components/jeonse-discovery-section';
 import { BoardBriefingSection } from '@/app/(public)/_components/board-briefing-section';
 import { RelatedGuides } from '@/app/(public)/_components/related-guides';
@@ -14,7 +15,9 @@ import { Faq } from '@/app/(public)/_components/faq';
 import { composeDetailFaq } from '@/lib/faq/compose';
 import { buildJeonseFaq } from '@/lib/faq/builders/jeonse';
 import { shortSidoFromRegionCode } from '@/lib/region';
-import { Card } from '@/components/ui/card';
+import { DetailSection } from '@/components/ui/detail-section';
+import { KeyValueList } from '@/app/(public)/finance/_components/detail-parts';
+import { MobileStickyCta } from '@/app/(public)/finance/_components/mobile-sticky-cta';
 import { InterestCalculator } from '@/components/ui/interest-calculator';
 import { SourceCaption } from '@/components/ui/source-caption';
 import { JsonLd, breadcrumbSchema, financialProductSchema } from '@/lib/seo/json-ld';
@@ -69,8 +72,6 @@ export default async function JeonseGuaranteeDetailPage({ params }: { params: Pr
   const weeklySubscriptions = weeklyBoard ? flattenWeeklyBoard(weeklyBoard, 4) : [];
   const relatedLoans = relatedLoansForJeonse(product, allLoans, 3);
 
-  const kind = prodKindLabel(product.rcmdGrntProdDvcd);
-  const target = reqTargetLabel(product.grntReqTrgtDvcd);
   const targets = product.reqTrgtCont
     ? product.reqTrgtCont.split('|').map((s) => s.trim()).filter(Boolean)
     : [];
@@ -80,7 +81,7 @@ export default async function JeonseGuaranteeDetailPage({ params }: { params: Pr
   const qscTlno = typeof raw.qscTlno === 'string' && raw.qscTlno.trim() ? raw.qscTlno.trim() : null;
 
   return (
-    <div className="mx-auto max-w-[1180px] px-6 py-12">
+    <div>
       <JsonLd
         data={[
           financialProductSchema({
@@ -98,170 +99,82 @@ export default async function JeonseGuaranteeDetailPage({ params }: { params: Pr
           ]),
         ]}
       />
+      <JeonseHero product={product} />
 
-      <nav className="mb-6 flex flex-wrap items-center gap-2 text-sm text-[var(--color-muted)]">
-        <Link href="/">홈</Link>
-        <span>›</span>
-        <Link href="/jeonse-guarantee">맞춤 전세보증 찾기</Link>
-        <span>›</span>
-        <span className="font-semibold text-[var(--color-blue-dark)]">{product.rcmdProdNm}</span>
-      </nav>
-
-      <div className="mb-8">
-        <div className="mb-2 flex flex-wrap items-center gap-2">
-          {kind && <Badge>{kind}</Badge>}
-          {target && target !== '전체' && <Badge>{target}</Badge>}
-        </div>
-        <h1 className="text-3xl font-black tracking-tight text-[var(--color-blue-dark)]">{product.rcmdProdNm}</h1>
-      </div>
-
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
-        <main className="flex min-w-0 flex-col gap-6">
-          <Card>
-            <h2 className="mb-4 text-lg font-bold text-[var(--color-blue-dark)]">한눈에</h2>
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-              <Metric
-                label="상품 최대한도"
-                value={product.maxLoanLmtAmt != null ? formatWon(product.maxLoanLmtAmt) : '—'}
-              />
-              <Metric
-                label="임차보증금 대비 한도비율"
-                value={product.rentGrntMaxLoanLmtRate != null ? `${product.rentGrntMaxLoanLmtRate}%` : '—'}
-              />
-              <Metric label="예상 보증료율" value={product.exptGrfeRateCont ?? '—'} />
-            </div>
-          </Card>
-
-          {targets.length > 0 && (
-            <Card>
-              <h2 className="mb-3 text-lg font-bold text-[var(--color-blue-dark)]">신청 대상</h2>
-              <ul className="flex flex-col gap-2">
-                {targets.map((t, i) => (
-                  <li key={i} className="flex gap-2 text-sm text-[var(--color-text)]">
-                    <span aria-hidden className="text-[var(--color-blue)]">•</span>
-                    <span className="break-keep">{t}</span>
-                  </li>
-                ))}
-              </ul>
-            </Card>
-          )}
-
-          {(product.grntPrmeCont || product.intSprtCont) && (
-            <Card>
-              <h2 className="mb-3 text-lg font-bold text-[var(--color-blue-dark)]">우대 · 이자지원</h2>
-              <dl className="grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-[120px_1fr]">
-                {product.grntPrmeCont && (
-                  <div className="contents">
-                    <dt className="text-sm font-semibold text-[var(--color-muted)]">우대 내용</dt>
-                    <dd className="mb-2 text-sm text-[var(--color-text)] sm:mb-0">{product.grntPrmeCont}</dd>
-                  </div>
-                )}
-                {product.intSprtCont && (
-                  <div className="contents">
-                    <dt className="text-sm font-semibold text-[var(--color-muted)]">이자 지원</dt>
-                    <dd className="text-sm text-[var(--color-text)]">{product.intSprtCont}</dd>
-                  </div>
-                )}
-              </dl>
-            </Card>
-          )}
-
-          {/* 보증상품이라 대출금리·상환방식 데이터가 없다 → 금리·금액 모두 직접 입력, 보증한도는 넘기지 않는다. */}
-          <InterestCalculator variant="jeonse" rate={{ kind: 'manual' }} />
-
-          {regions.length > 0 && (
-            <Card>
-              <h2 className="mb-3 text-lg font-bold text-[var(--color-blue-dark)]">지역별 최대 임차보증금</h2>
-              <ul className="grid grid-cols-1 gap-x-10 lg:grid-cols-2">
-                {regions.map((r) => (
-                  <li
-                    key={r.trgtLwdgCd}
-                    className="flex items-center justify-between border-t border-[var(--color-line)] py-2 text-sm"
-                  >
-                    <span className="text-[var(--color-text)]">
-                      {shortSidoFromRegionCode(r.trgtLwdgCd) ?? r.trgtLwdgCd}
-                    </span>
-                    <span className="font-semibold text-[var(--color-blue-dark)]">{formatWon(r.maxRentGrntAmt)}</span>
-                  </li>
-                ))}
-              </ul>
-            </Card>
-          )}
-
-          <SourceCaption ids={['hf-jeonse-guarantee']} />
-        </main>
-
-        <aside className="min-w-0">
-          <Card>
-            <h2 className="mb-3 text-lg font-bold text-[var(--color-blue-dark)]">취급 · 문의</h2>
-            {banks.length > 0 && (
-              <div className="mb-4">
-                <p className="mb-1.5 text-sm font-semibold text-[var(--color-muted)]">취급 은행</p>
-                <div className="flex flex-wrap gap-1.5">
-                  {banks.map((b) => (
-                    <span
-                      key={b}
-                      className="rounded-tag bg-[var(--color-soft)] px-2.5 py-1 text-xs text-[var(--color-text)]"
-                    >
-                      {b}
-                    </span>
+      <div className="mx-auto max-w-[1180px] pb-16 md:px-6 md:pt-7">
+        <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-5">
+          <main className="flex min-w-0 flex-col">
+            {targets.length > 0 && (
+              <DetailSection titleId="jg-targets-h" title="신청 대상" bodyClassName="md:px-6 md:py-1">
+                <ul>
+                  {targets.map((t, i) => (
+                    <li key={i} className="flex gap-2 border-t border-fill py-3 text-[15px] text-ink first:border-t-0">
+                      <span aria-hidden className="text-brand">•</span>
+                      <span className="min-w-0 break-keep break-words">{t}</span>
+                    </li>
                   ))}
-                </div>
-              </div>
+                </ul>
+              </DetailSection>
             )}
-            {(qscNm || qscTlno) && (
-              <p className="mb-4 text-sm text-[var(--color-text)]">
-                <span className="font-semibold text-[var(--color-muted)]">문의처 </span>
-                {[qscNm, qscTlno].filter(Boolean).join(' · ')}
-              </p>
+
+            {(product.grntPrmeCont || product.intSprtCont) && (
+              <DetailSection titleId="jg-pref-h" title="우대 · 이자지원" bodyClassName="md:px-6 md:py-1">
+                <KeyValueList
+                  items={[
+                    ...(product.grntPrmeCont ? [{ label: '우대 내용', value: product.grntPrmeCont }] : []),
+                    ...(product.intSprtCont ? [{ label: '이자 지원', value: product.intSprtCont }] : []),
+                  ]}
+                />
+              </DetailSection>
             )}
-            {product.guidUrl && (
-              <a
-                href={product.guidUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block rounded-field bg-[var(--color-blue)] px-4 py-3 text-center text-sm font-bold text-white transition hover:bg-brand-strong"
-              >
-                HF에서 신청·자세히 보기 ↗
-              </a>
+
+            {/* 보증상품이라 대출금리·상환방식 데이터가 없다 → 금리·금액 모두 직접 입력, 보증한도는 넘기지 않는다. */}
+            <InterestCalculator variant="jeonse" rate={{ kind: 'manual' }} />
+
+            {regions.length > 0 && (
+              <DetailSection titleId="jg-regions-h" title="지역별 최대 임차보증금" bodyClassName="md:px-6 md:py-1">
+                <ul className="grid grid-cols-1 gap-x-10 lg:grid-cols-2">
+                  {regions.map((r) => (
+                    <li
+                      key={r.trgtLwdgCd}
+                      className="flex items-center justify-between border-t border-fill py-3 text-sm first:border-t-0 lg:[&:nth-child(2)]:border-t-0"
+                    >
+                      <span className="text-ink">{shortSidoFromRegionCode(r.trgtLwdgCd) ?? r.trgtLwdgCd}</span>
+                      <span className="font-bold text-ink tabular-nums">{formatWon(r.maxRentGrntAmt)}</span>
+                    </li>
+                  ))}
+                </ul>
+              </DetailSection>
             )}
-            <p className="mt-3 text-[12px] leading-relaxed text-[var(--color-muted)]">
-              데이터 기준일 {formatAsOf(product.updatedAt)} · 상품 운영 여부와 세부 조건은 변경될 수 있어{' '}
-              <strong className="font-semibold">실제와 다를 수 있습니다</strong>. 실제 보증·대출 한도와 금리는 소득·부채 등
-              개인 상황에 따라 달라지니, 정확한 내용은 한국주택금융공사(HF)에서 확인하세요.
-            </p>
-          </Card>
-        </aside>
+
+            <div className="mt-2.5 px-4 md:mt-4 md:px-0">
+              <SourceCaption ids={['hf-jeonse-guarantee']} />
+            </div>
+          </main>
+
+          <aside className="min-w-0">
+            <JeonseSidebar
+              banks={banks}
+              contact={[qscNm, qscTlno].filter(Boolean).join(' · ') || null}
+              guidUrl={product.guidUrl}
+              updatedAt={product.updatedAt}
+            />
+          </aside>
+        </div>
+
+        <div className="lg:w-[calc(100%_-_300px)]">
+          <JeonseDiscoverySection
+            briefing={briefing}
+            weeklySubscriptions={weeklySubscriptions}
+            relatedLoans={relatedLoans}
+          />
+
+          <BoardBriefingSection heading="임장ON 브리핑" className="mt-10" />
+          <RelatedGuides pageKey="jeonse-guarantee" variant="section" />
+          {jeonseFaq && <Faq items={jeonseFaq} variant="block" />}
+        </div>
       </div>
-
-      <div className="lg:w-[calc(100%_-_352px)]">
-        <JeonseDiscoverySection
-          briefing={briefing}
-          weeklySubscriptions={weeklySubscriptions}
-          relatedLoans={relatedLoans}
-        />
-
-        <BoardBriefingSection heading="임장ON 브리핑" className="mt-10" />
-        <RelatedGuides pageKey="jeonse-guarantee" className="mt-10" />
-        {jeonseFaq && <Faq items={jeonseFaq} />}
-      </div>
-    </div>
-  );
-}
-
-function Badge({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="rounded-tag bg-[var(--color-sky-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--color-blue)]">
-      {children}
-    </span>
-  );
-}
-
-function Metric({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="rounded-[14px] bg-[var(--color-soft)] px-4 py-3">
-      <span className="mb-1 block text-xs text-[var(--color-muted)]">{label}</span>
-      <strong className="block break-keep text-sm font-bold text-[var(--color-blue-dark)]">{value}</strong>
+      {product.guidUrl && <MobileStickyCta href={product.guidUrl}>HF에서 신청·자세히 보기 ↗</MobileStickyCta>}
     </div>
   );
 }
