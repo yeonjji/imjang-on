@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
   filterLoans,
   type LoanSummary,
@@ -10,7 +10,9 @@ import {
 import { paginate, parsePageParam } from '@/lib/pagination';
 import { Pagination } from '@/components/ui/pagination';
 import { LoanCard } from './loan-card';
+import { Block } from '@/components/ui/block';
 import { LoanFilterBar } from './loan-filter-bar';
+import { FinanceListShell } from './finance-list-shell';
 
 const EMPTY: LoanFilterCriteria = { usage: null, inst: null, target: null, region: null, query: '', sort: null };
 const PER_PAGE = 20;
@@ -43,7 +45,15 @@ function writeToUrl(c: LoanFilterCriteria, page: number): void {
   window.history.replaceState(null, '', qs ? `?${qs}` : window.location.pathname);
 }
 
-export function LoanExplorer({ rows, facets }: { rows: LoanSummary[]; facets: LoanFacets }) {
+export function LoanExplorer({
+  rows,
+  facets,
+  children,
+}: {
+  rows: LoanSummary[];
+  facets: LoanFacets;
+  children?: ReactNode;
+}) {
   const [criteria, setCriteria] = useState<LoanFilterCriteria>(EMPTY);
   const [page, setPage] = useState(1);
   const listTopRef = useRef<HTMLDivElement>(null);
@@ -82,19 +92,22 @@ export function LoanExplorer({ rows, facets }: { rows: LoanSummary[]; facets: Lo
   }
 
   return (
-    <div className="flex flex-col gap-6">
-      <LoanFilterBar facets={facets} criteria={criteria} onChange={updateCriteria} />
-
+    <FinanceListShell
+      mobileFilter={null}
+      filterPanel={<LoanFilterBar facets={facets} criteria={criteria} onChange={updateCriteria} />}
+    >
       <div ref={listTopRef} tabIndex={-1} className="scroll-mt-4 outline-none">
-        <div className="mb-4 flex items-center justify-between gap-3">
-          <p className="text-sm text-[var(--color-muted)]">{total}개 상품</p>
+        <div className="flex items-center justify-between gap-3 px-4 pb-2 pt-3 md:px-0 md:pb-3 md:pt-0">
+          <p className="text-sm font-bold text-ink md:text-base">
+            <span className="tabular-nums">{total}</span>개 상품
+          </p>
           <select
             aria-label="정렬"
             value={criteria.sort ?? ''}
             onChange={(e) =>
               updateCriteria({ ...criteria, sort: (e.target.value || null) as LoanFilterCriteria['sort'] })
             }
-            className="rounded-xl border border-[var(--color-line)] px-3 py-2 text-sm text-[var(--color-blue-dark)] focus:border-[var(--color-blue)] focus:outline-none focus:ring-2 focus:ring-[var(--color-sky-soft)]"
+            className="h-10 rounded-field border border-line bg-surface px-3 text-sm font-semibold text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand-soft"
           >
             <option value="">정렬</option>
             <option value="limitDesc">한도 높은순</option>
@@ -102,26 +115,29 @@ export function LoanExplorer({ rows, facets }: { rows: LoanSummary[]; facets: Lo
           </select>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {pageItems.map((item) => (
-            <LoanCard key={item.seq} item={item} />
-          ))}
-        </div>
-
-        {total === 0 && (
-          <p className="py-12 text-center text-sm text-[var(--color-muted)]">
+        {total === 0 ? (
+          <Block className="border-y border-line bg-surface px-4 py-12 text-center text-sm text-muted">
             조건에 맞는 상품이 없습니다.
-          </p>
+          </Block>
+        ) : (
+          <Block className="border-y border-line bg-surface md:overflow-hidden">
+            {pageItems.map((item) => (
+              <LoanCard key={item.seq} item={item} />
+            ))}
+          </Block>
         )}
 
-        <Pagination
-          current={safePage}
-          totalPages={totalPages}
-          totalItems={total}
-          perPage={PER_PAGE}
-          onChange={handlePageChange}
-        />
+        <div className="mt-4 px-4 md:mt-6 md:px-0">
+          <Pagination
+            current={safePage}
+            totalPages={totalPages}
+            totalItems={total}
+            perPage={PER_PAGE}
+            onChange={handlePageChange}
+          />
+        </div>
       </div>
-    </div>
+      {children}
+    </FinanceListShell>
   );
 }
