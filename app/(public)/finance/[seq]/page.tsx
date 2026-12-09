@@ -1,14 +1,16 @@
 import { Fragment } from 'react';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { getLoanProduct, LOAN_SECTIONS, isDisplayable, isPlausibleValue, formatLoanValue, decodeEntities } from '@/lib/loan/detail';
-import { Card } from '@/components/ui/card';
+import { getLoanProduct, LOAN_SECTIONS, isDisplayable, visibleSectionFields, splitGlance, decodeEntities } from '@/lib/loan/detail';
+import { DetailSection } from '@/components/ui/detail-section';
+import { KeyValueList } from '../_components/detail-parts';
+import { MobileStickyCta } from '../_components/mobile-sticky-cta';
 import { SourceCaption } from '@/components/ui/source-caption';
 import { formatAsOf } from '@/lib/format';
 import { JsonLd, breadcrumbSchema, financialProductSchema } from '@/lib/seo/json-ld';
 import { SITE_URL } from '@/lib/site';
 import { LoanHero } from './_components/loan-hero';
-import { LoanSidebar } from './_components/loan-sidebar';
+import { LoanSidebar, loanCtaHref } from './_components/loan-sidebar';
 import { getLoanSummaries } from '@/lib/loan/list';
 import { recommendLoans, MAX_RELATED } from '@/lib/loan/related';
 import { RelatedLoans } from './_components/related-loans';
@@ -75,8 +77,12 @@ export default async function LoanDetailPage({ params }: { params: Promise<{ seq
     }),
   );
 
+  const glance = visibleSectionFields(raw, LOAN_SECTIONS[0]);
+  const { headline, rest } = splitGlance(glance);
+  const ctaHref = loanCtaHref(rltsite);
+
   return (
-    <div className="mx-auto max-w-[1180px] px-6 py-12">
+    <div>
       <JsonLd
         data={[
           financialProductSchema({
@@ -93,56 +99,38 @@ export default async function LoanDetailPage({ params }: { params: Promise<{ seq
           ]),
         ]}
       />
-      <LoanHero product={product} />
+      <LoanHero product={product} headline={headline} />
 
-      <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
-        <main className="flex min-w-0 flex-col gap-6">
-          {LOAN_SECTIONS.map((section) => {
-            const visible = section.fields.filter(
-              (f) => isDisplayable(raw[f.key]) && isPlausibleValue(raw[f.key], f.unit),
-            );
+      <div className="mx-auto max-w-[1180px] pb-16 md:px-6 md:pt-7 lg:grid lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-5">
+        <main className="flex min-w-0 flex-col">
+          {LOAN_SECTIONS.map((section, i) => {
+            const visible = visibleSectionFields(raw, section);
             if (visible.length === 0) return null;
 
-            // '한눈에'는 핵심 수치라 색 틴트 메트릭 박스 그리드로(텍스트 단조로움 완화).
+            // '한눈에' 핵심 수치는 머리 띠로 갔다. 나머지가 없어도 계산기는 같은 자리에 남는다.
             if (section.title === '한눈에') {
               return (
                 <Fragment key={section.title}>
-                  <Card>
-                    <h2 className="mb-4 text-lg font-bold text-[var(--color-blue-dark)]">{section.title}</h2>
-                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-                      {visible.map((f) => (
-                        <div key={f.key} className="rounded-[14px] bg-[var(--color-soft)] px-4 py-3">
-                          <span className="mb-1 block text-xs text-[var(--color-muted)]">{f.label}</span>
-                          <strong className="block break-keep text-sm font-bold text-[var(--color-blue-dark)]">
-                            {formatLoanValue(raw[f.key], f.unit)}
-                          </strong>
-                        </div>
-                      ))}
-                    </div>
-                  </Card>
+                  {rest.length > 0 && (
+                    <DetailSection titleId="loan-sec-0-h" title="한눈에" bodyClassName="md:px-6 md:py-1">
+                      <KeyValueList items={rest} />
+                    </DetailSection>
+                  )}
                   {calculator && <InterestCalculator variant="loan" {...calculator} />}
                 </Fragment>
               );
             }
 
             return (
-              <Card key={section.title}>
-                <h2 className="mb-3 text-lg font-bold text-[var(--color-blue-dark)]">{section.title}</h2>
-                <dl className="grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-[160px_1fr]">
-                  {visible.map((f) => (
-                    <div key={f.key} className="contents">
-                      <dt className="text-sm font-semibold text-[var(--color-muted)]">{f.label}</dt>
-                      <dd className="mb-2 text-sm text-[var(--color-text)] sm:mb-0">{formatLoanValue(raw[f.key], f.unit)}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </Card>
+              <DetailSection key={section.title} titleId={`loan-sec-${i}-h`} title={section.title} bodyClassName="md:px-6 md:py-1">
+                <KeyValueList items={visible} />
+              </DetailSection>
             );
           })}
 
-          <div>
+          <div className="mt-2.5 px-4 md:mt-4 md:px-0">
             <SourceCaption ids={['kinfa-loan']} />
-            <p className="mt-1.5 text-[12px] leading-relaxed text-[var(--color-muted)]">
+            <p className="mt-2 rounded-field bg-fill-subtle px-3.5 py-3 text-[13px] leading-relaxed text-muted">
               데이터 기준일 {formatAsOf(product.updatedAt)} · 대출한도·금리·상환조건은 상품 안내 기준이며 변경될 수 있어{' '}
               <strong className="font-semibold">실제와 다를 수 있습니다</strong>. 실제 한도·금리는 소득·부채 등 개인
               상황에 따라 달라지니, 정확한 내용은 취급기관·서민금융진흥원에서 확인하세요.
@@ -152,14 +140,15 @@ export default async function LoanDetailPage({ params }: { params: Promise<{ seq
           <RelatedLoans items={related} />
           <LoanDiscoverySection discovery={discovery} />
           <BoardBriefingSection />
-          <RelatedGuides pageKey="finance" />
-          {loanFaq && <Faq items={loanFaq} />}
+          <RelatedGuides pageKey="finance" variant="section" />
+          {loanFaq && <Faq items={loanFaq} variant="block" />}
         </main>
 
-        <aside className="min-w-0">
+        <aside className="min-w-0 lg:pt-0">
           <LoanSidebar product={product} rltsite={rltsite} />
         </aside>
       </div>
+      {ctaHref && <MobileStickyCta href={ctaHref}>관련 사이트에서 보기 →</MobileStickyCta>}
     </div>
   );
 }
