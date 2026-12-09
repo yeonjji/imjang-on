@@ -10,6 +10,7 @@ import { SpecialSupplyBreakdown } from '@/app/(public)/subscription/[id]/_compon
 import { specialSupplyBreakdown } from '@/lib/subscription/apt-detail';
 import { SubscriptionHero } from '@/app/(public)/subscription/[id]/_components/subscription-hero';
 import { SubscriptionResultsSection } from '@/app/(public)/subscription/[id]/_components/subscription-results-section';
+import { SubscriptionSidebar } from '@/app/(public)/subscription/[id]/_components/subscription-sidebar';
 import { PriceComparisonView } from '@/app/(public)/subscription/[id]/_components/price-comparison';
 import { buildResultsView } from '@/lib/insights/subscription-results';
 import type { SubscriptionUnit } from '@prisma/client';
@@ -151,5 +152,28 @@ describe('상세 페이지 셸(소스)', () => {
   it('페이지: 공용 섹션은 section variant, FAQ block, 좌표 없음 Block standalone', () => {
     for (const m of ['<NearbyApartments items={nearbyApts} variant="section" />', '<NearbySubway data={subway} variant="section" />', '<NearbyInfra categories={infra} variant="section" />', '<RelatedGuides pageKey="subscription" variant="section" />', '<Faq items={subscriptionFaq} variant="block" />', '<MainSourceBlock id={subscriptionSource(notice.category)} variant="section" />', 'id="map" titleId="map-h" title="위치"', '<Block standalone', '위치 정보가 없어 주변 실거래가·편의시설 정보를 제공하지 않습니다.']) expect(s).toContain(m);
     expect(s).not.toContain('var(--color-');
+  });
+});
+
+describe('SubscriptionSidebar', () => {
+  const n = {
+    ...notice('APT', {}), source: 'APPLYHOME', totalSupply: 592, tel: '15513300', moveInYm: '203001',
+    noticeUrl: 'https://www.applyhome.co.kr/x', homepage: 'example.com',
+  } as unknown as SubscriptionDetail;
+  it('흰 블록 2개, 행 문구·값 그대로, 1차/2차 버튼', () => {
+    const h = r(createElement(SubscriptionSidebar, { notice: n }));
+    expect(h).toContain('sticky top-24');
+    expect(h.match(/md:rounded-section md:border/g)).toHaveLength(2);
+    for (const t of ['>청약 정보</h3>', '>청약홈<', '>총 공급<', '>592세대<', '>접수기간<', '>2026-11-23 ~ 2026-11-25<', '>당첨발표<', '>입주예정<', '>2030.01<', '>문의<', '>15513300<', '>공고 바로가기</h3>']) {
+      expect(h).toContain(t);
+    }
+    expect(h).toMatch(/class="[^"]*bg-brand[^"]*text-white[^"]*hover:bg-brand-strong[^"]*"[^>]*>공고문 원문 보기</);
+    expect(h).toMatch(/href="https:\/\/example\.com"[^>]*class="[^"]*border border-line bg-surface[^"]*"[^>]*>분양 홈페이지</);
+    for (const bad of ['var(--color-', 'rounded-xl', 'rounded-card']) expect(h).not.toContain(bad);
+  });
+  it('링크가 없으면 바로가기 블록 없음', () => {
+    const h = r(createElement(SubscriptionSidebar, { notice: { ...n, noticeUrl: null, homepage: null } as SubscriptionDetail }));
+    expect(h).not.toContain('공고 바로가기');
+    expect(h.match(/md:rounded-section md:border/g)).toHaveLength(1);
   });
 });
