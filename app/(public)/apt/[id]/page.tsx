@@ -42,7 +42,7 @@ import { NearbyInfra } from '@/components/ui/nearby-infra';
 import { NearbySubway } from '@/components/ui/nearby-subway';
 import { LocationViewer } from '@/components/ui/location-viewer';
 import { AddressLine } from '@/components/ui/address-line';
-import { Card } from '@/components/ui/card';
+import { DetailSection } from '@/components/ui/detail-section';
 import { MainSourceBlock } from '@/components/ui/main-source-block';
 import { getNearbySubscriptions } from '@/lib/subscription';
 import { shortSidoFromRegionCode, detailTitleLocality } from '@/lib/region';
@@ -268,10 +268,7 @@ export default async function AptDetailPage({ params }: Params) {
           {narrative && <InsightDashboard narrative={narrative} />}
           <DealSummarySection id="summary" property={property} volume={volume} rent={rent} rentGuide={guides.rent} />
           {coord && (
-            <Card id="map">
-              <h2 className="mb-4 text-lg font-bold text-[var(--color-blue-dark)]">
-                위치 · 로드뷰
-              </h2>
+            <DetailSection id="map" titleId="map-h" title="위치 · 로드뷰">
               {/* 지도/로드뷰 바로 위. 좌표 없는 단지(414개, 0.2%)는 이 카드 자체가 없어 주소·출처가 노출되지 않는다 */}
               {addr.street && <AddressLine display={addr.display} confirmed={jibunConfirmed} />}
               <LocationViewer
@@ -281,7 +278,7 @@ export default async function AptDetailPage({ params }: Params) {
                 mapId={property.id}
                 name={property.name}
               />
-            </Card>
+            </DetailSection>
           )}
           <UnifiedTransactionTable
             id="transactions"
@@ -290,12 +287,7 @@ export default async function AptDetailPage({ params }: Params) {
             counts={counts}
             cancelledCounts={cancelledCounts}
           />
-          <section id="chart">
-            <h2 className="mb-4 text-xl font-bold text-[var(--color-blue-dark)]">
-              가격 흐름 그래프
-            </h2>
-            <PriceCharts data={chart} latest={latestTx} areaSummary={areaSummary} />
-          </section>
+          <PriceCharts id="chart" data={chart} latest={latestTx} areaSummary={areaSummary} />
           <DongTransactionSection
             id="dong"
             items={dongTx}

@@ -16,7 +16,7 @@ export function SourceCaption({ ids, className }: SourceCaptionProps) {
   return (
     <p className={`mt-3 text-[13px] text-muted ${className ?? ''}`}>
       출처: {labels.join(' · ')} ·{' '}
-      <Link href="/data-source" className="underline hover:text-[var(--color-text)]">
+      <Link href="/data-source" className="underline hover:text-ink">
         자세히 보기
       </Link>
     </p>
