@@ -38,6 +38,8 @@ describe('finance detail', () => {
     const a = r(createElement(LoanSidebar, { product: p, rltsite: 'https://hf.go.kr' }));
     expect(a).toMatch(/<div class="hidden lg:block">[\s\S]*관련 사이트에서 보기 →/);
     expect(a).toContain('bg-brand');
+    expect(a).toContain('lg:mt-0 md:p-5');
+    expect(a).not.toContain('md:mt-0');
     const b = r(createElement(LoanSidebar, { product: p, rltsite: '취급은행 홈페이지' }));
     expect(b).toContain('관련 사이트');
     expect(b).toContain('취급은행 홈페이지');

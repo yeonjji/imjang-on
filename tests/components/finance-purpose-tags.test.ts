@@ -48,7 +48,7 @@ describe('금융 자금용도 태그 팔레트', () => {
   });
 
   it.each([
-    ['주거', 'sub-open'], ['전월세보증금', 'sub-open'], ['생계', 'sub-start'],
+    ['주거', 'sub-open'], ['전월세보증금', 'sub-open'], ['생계', 'sub-start'], ['생활안정', 'sub-start'], ['생활안정자금', 'sub-start'], ['재해복구비', 'neutral'], ['배우자장제비', 'neutral'], ['기타', 'neutral'],
     ['운영·시설', 'sub-upcoming'], ['운영ㆍ시설', 'sub-upcoming'], ['운전', 'sub-upcoming'],
     ['창업', 'sub-d1'], ['창업·운영', 'sub-d1'], ['학자금', 'loan-edu'],
     ['저금리전환', 'loan-refi'], ['대환', 'loan-refi'], ['의료비', 'neutral'], ['', 'neutral'],

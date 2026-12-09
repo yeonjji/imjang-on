@@ -14,7 +14,7 @@ export function JeonseSidebar({
   updatedAt: Date;
 }) {
   return (
-    <Block standalone className="md:mt-0 md:p-5">
+    <Block standalone className="lg:mt-0 md:p-5">
       <h2 className="text-[15px] font-bold text-ink">취급 · 문의</h2>
       {banks.length > 0 && (
         <div className="mt-3">

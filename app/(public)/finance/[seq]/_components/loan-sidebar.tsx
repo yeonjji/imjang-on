@@ -28,7 +28,7 @@ export function LoanSidebar({
   return (
     <div className="sticky top-24 flex flex-col gap-3">
       {facts.length > 0 && (
-        <Block standalone className="md:mt-0 md:p-5">
+        <Block standalone className="lg:mt-0 md:p-5">
           <h3 className="text-[15px] font-bold text-ink">핵심 정보</h3>
           <ul className="mt-2">
             {facts.map((f) => (
@@ -43,7 +43,7 @@ export function LoanSidebar({
 
       {href && (
         <div className="hidden lg:block">
-          <Block standalone className="md:mt-0 md:p-5">
+          <Block standalone className="lg:mt-0 md:p-5">
             <h3 className="text-[15px] font-bold text-ink">바로가기</h3>
             <a
               href={href}
@@ -58,7 +58,7 @@ export function LoanSidebar({
       )}
 
       {rltsite && !href && (
-        <Block standalone className="md:mt-0 md:p-5">
+        <Block standalone className="lg:mt-0 md:p-5">
           <h3 className="text-[15px] font-bold text-ink">관련 사이트</h3>
           <p className="mt-2 break-words text-sm text-muted">{decodeEntities(rltsite)}</p>
         </Block>

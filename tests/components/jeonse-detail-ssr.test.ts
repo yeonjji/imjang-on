@@ -46,6 +46,8 @@ describe('JeonseSidebar', () => {
     expect(h).toContain('bg-fill text-ink-sub">우리은행');
     expect(h).toMatch(/class="hidden lg:block[^"]*bg-brand[^"]*"[^>]*>HF에서 신청·자세히 보기 ↗/);
     expect(h).toContain('rounded-field bg-fill-subtle');
+    expect(h).toContain('lg:mt-0 md:p-5');
+    expect(h).not.toContain('md:mt-0');
     expect(h).toContain('실제와 다를 수 있습니다');
     expect(h).toContain('2026.12.02');
     expect(h).toContain('HF 1688-8114');

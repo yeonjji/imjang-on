@@ -144,7 +144,7 @@ export default async function LoanDetailPage({ params }: { params: Promise<{ seq
           {loanFaq && <Faq items={loanFaq} variant="block" />}
         </main>
 
-        <aside className="min-w-0 lg:pt-0">
+        <aside className="min-w-0">
           <LoanSidebar product={product} rltsite={rltsite} />
         </aside>
       </div>

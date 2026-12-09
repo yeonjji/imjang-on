@@ -40,12 +40,16 @@ describe('LoanCard SSR', () => {
     expect(html).toContain('bg-fill text-ink-sub">의료비'); expect(html).not.toContain('>한도<');
   });
 
-  it('용도 배지가 없는 상품은 mt-auto 블록 없이 렌더된다', () => {
+  it('용도 배지가 없는 상품은 태그 줄 없이, 있는 상품은 태그 줄과 함께 렌더된다', () => {
     const html = renderToStaticMarkup(
       createElement(LoanCard, { item: { ...base, usageTags: [] } }),
     );
     expect(html).toContain('햇살론유스');
-    expect(html).not.toContain('mt-auto');
+    expect(html).not.toContain('mt-1.5 flex flex-wrap gap-1');
+    const withTags = renderToStaticMarkup(
+      createElement(LoanCard, { item: { ...base, usageTags: ['생계'] } }),
+    );
+    expect(withTags).toContain('mt-1.5 flex flex-wrap gap-1');
   });
 
   it('기본 정보(기관·금리·한도·운영기간)를 그대로 렌더한다', () => {
