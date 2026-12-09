@@ -5,24 +5,18 @@ import { formatLoanRate } from '@/lib/loan/rate';
 
 export function RelatedLoanCard({ item }: { item: RelatedLoan }) {
   return (
-    <Link href={`/finance/${item.seq}`} className="block">
-      <article className="h-full rounded-card border border-[var(--color-line)] bg-white px-6 py-5 transition hover:border-[var(--color-sky)]">
-        <div className="mb-2 flex items-start justify-between gap-3">
-          <h3 className="break-keep text-lg font-bold text-[var(--color-blue-dark)]">
-            {item.finprdnm}
-          </h3>
-          {item.lnlmt != null && (
-            <span className="shrink-0 whitespace-nowrap text-sm font-bold tabular-nums text-[var(--color-blue)]">
-              한도 {item.lnlmt.toLocaleString()}만원
-            </span>
-          )}
-        </div>
-        <p className="text-sm text-[var(--color-muted)]">{item.summaryLine}</p>
-        {item.irt && <p className="mt-1 text-sm text-[var(--color-muted)]">금리 {formatLoanRate(item.irt)}</p>}
+    <Link href={`/finance/${item.seq}`} className="block h-full">
+      <article className="flex h-full flex-col gap-1 rounded-card border border-line bg-surface p-4 transition hover:border-brand">
+        <h3 className="min-w-0 break-words text-[15px] font-bold text-ink md:text-base">{item.finprdnm}</h3>
+        {item.lnlmt != null && (
+          <span className="text-sm font-semibold tabular-nums text-ink">한도 {item.lnlmt.toLocaleString()}만원</span>
+        )}
+        <p className="text-[13px] text-muted">{item.summaryLine}</p>
+        {item.irt && <p className="text-sm text-ink-sub">금리 {formatLoanRate(item.irt)}</p>}
         {item.reasons.length > 0 && (
-          <div className="mt-3 flex flex-wrap gap-1.5">
+          <div className="mt-1.5 flex flex-wrap gap-1">
             {item.reasons.map((r) => (
-              <Badge key={r.label} tone="blue">
+              <Badge key={r.label} tone="neutral">
                 {r.label}
               </Badge>
             ))}

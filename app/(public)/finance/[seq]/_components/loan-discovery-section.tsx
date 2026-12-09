@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { DetailSection } from '@/components/ui/detail-section';
 import { SourceCaption } from '@/components/ui/source-caption';
 import { SubscriptionBoardItem } from '@/app/(public)/_components/subscription-board-item';
 import { DiscoveryPropertyCard } from './discovery-property-card';
@@ -13,18 +14,16 @@ export function LoanDiscoverySection({ discovery }: { discovery: LoanDiscovery }
   const moreHref = regionScope.sido ? `/list?sido=${encodeURIComponent(regionScope.sido)}` : '/list';
 
   return (
-    <section className="mt-10 rounded-card bg-[var(--color-soft)] p-6">
-      <h2 className="mb-4 text-lg font-bold text-[var(--color-blue-dark)]">임장ON에서 더 살펴보기</h2>
-
+    <DetailSection titleId="loan-discovery-h" title="임장ON에서 더 살펴보기">
       {hasProperties && (
         <div>
-          <div className="mb-3 flex items-center justify-between gap-3">
-            <h3 className="text-sm font-bold text-[var(--color-text)]">{regionScope.label} 실거래가</h3>
-            <Link href={moreHref} className="shrink-0 text-xs font-bold text-[var(--color-blue)]">
+          <div className="mb-2 flex items-center justify-between gap-3">
+            <h3 className="text-[15px] font-bold text-ink">{regionScope.label} 실거래가</h3>
+            <Link href={moreHref} className="shrink-0 text-sm font-bold text-brand">
               실거래가 더 보기 →
             </Link>
           </div>
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <div>
             {properties.map((p) => (
               <DiscoveryPropertyCard key={String(p.id)} property={p} />
             ))}
@@ -32,12 +31,12 @@ export function LoanDiscoverySection({ discovery }: { discovery: LoanDiscovery }
         </div>
       )}
 
-      {hasProperties && <div className="my-5 border-t border-[var(--color-line)]" />}
+      {hasProperties && <div className="my-5 border-t border-fill" />}
 
       <div>
-        <div className="mb-3 flex items-center justify-between gap-3">
-          <h3 className="text-sm font-bold text-[var(--color-text)]">이번 주 청약</h3>
-          <Link href="/subscription" className="shrink-0 text-xs font-bold text-[var(--color-blue)]">
+        <div className="mb-2 flex items-center justify-between gap-3">
+          <h3 className="text-[15px] font-bold text-ink">이번 주 청약</h3>
+          <Link href="/subscription" className="shrink-0 text-sm font-bold text-brand">
             전체 청약 →
           </Link>
         </div>
@@ -48,15 +47,15 @@ export function LoanDiscoverySection({ discovery }: { discovery: LoanDiscovery }
             ))}
           </div>
         ) : (
-          <p className="text-sm font-medium text-[var(--color-muted)]">이번 주 예정된 청약이 없습니다.</p>
+          <p className="text-sm text-muted">이번 주 예정된 청약이 없습니다.</p>
         )}
       </div>
 
-      <div className="my-5 border-t border-[var(--color-line)]" />
+      <div className="my-5 border-t border-fill" />
 
       <div>
-        <div className="mb-3 flex items-center justify-between gap-3">
-          <h3 className="text-sm font-bold text-[var(--color-text)]">생활편의 둘러보기</h3>
+        <div className="mb-2 flex items-center justify-between gap-3">
+          <h3 className="text-[15px] font-bold text-ink">생활편의 둘러보기</h3>
         </div>
         <LifeGroupCards />
       </div>
@@ -64,6 +63,6 @@ export function LoanDiscoverySection({ discovery }: { discovery: LoanDiscovery }
       <div className="mt-5">
         <SourceCaption ids={['molit-rtms', 'applyhome', 'lh-presub']} />
       </div>
-    </section>
+    </DetailSection>
   );
 }
