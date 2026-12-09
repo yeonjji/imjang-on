@@ -25,8 +25,8 @@ export function HospitalTabFacility({ facility, equipment, mealSurcharges }: Pro
           <div>
             {hospitalVisibleBeds(facility).map(r => (
               <div key={r.key} className="flex items-center justify-between gap-3 border-t border-fill py-2.5 text-sm first:border-t-0">
-                <span className="text-ink-sub">{r.label}</span>
-                <span className="font-semibold text-ink">{(facility[r.key] as number).toLocaleString()}개</span>
+                <span className="min-w-0 break-words text-ink-sub">{r.label}</span>
+                <span className="shrink-0 text-right font-semibold text-ink">{(facility[r.key] as number).toLocaleString()}개</span>
               </div>
             ))}
           </div>
@@ -38,7 +38,7 @@ export function HospitalTabFacility({ facility, equipment, mealSurcharges }: Pro
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
             {equipment.map(e => (
               <div key={String(e.id)} className="flex min-w-0 items-center justify-between gap-2 rounded-card border border-fill px-3.5 py-2.5 text-sm">
-                <span>{e.equipName}</span>
+                <span className="min-w-0 break-words">{e.equipName}</span>
                 {e.equipCount != null && <span className="text-[13px] text-muted tabular-nums">{e.equipCount}대</span>}
               </div>
             ))}
@@ -51,8 +51,8 @@ export function HospitalTabFacility({ facility, equipment, mealSurcharges }: Pro
           <div className="flex flex-col">
             {mealSurcharges.map(m => (
               <div key={String(m.id)} className="flex items-center justify-between gap-3 border-t border-fill py-2.5 text-sm first:border-t-0">
-                <span className="text-ink-sub">{m.typeName}</span>
-                {m.treatmentGrade && <span className="font-semibold text-ink">{m.treatmentGrade}</span>}
+                <span className="min-w-0 break-words text-ink-sub">{m.typeName}</span>
+                {m.treatmentGrade && <span className="min-w-0 break-words text-right font-semibold text-ink">{m.treatmentGrade}</span>}
               </div>
             ))}
           </div>

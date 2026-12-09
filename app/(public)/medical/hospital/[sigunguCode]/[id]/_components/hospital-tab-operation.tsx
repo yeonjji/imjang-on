@@ -31,8 +31,8 @@ export function HospitalTabOperation({ detail, transits, hours, tel }: Props) {
             <div>
               {days.map(d => (
                 <div key={d.label} className="flex items-center justify-between gap-3 border-t border-fill py-2.5 text-sm first:border-t-0">
-                  <span className="font-semibold text-ink">{d.label}</span>
-                  <span className="text-ink-sub tabular-nums">{d.hours}</span>
+                  <span className="min-w-0 break-words font-semibold text-ink">{d.label}</span>
+                  <span className="min-w-0 break-words text-right text-ink-sub tabular-nums">{d.hours}</span>
                 </div>
               ))}
             </div>

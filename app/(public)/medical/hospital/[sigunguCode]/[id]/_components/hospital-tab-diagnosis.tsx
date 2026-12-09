@@ -26,15 +26,15 @@ export function HospitalTabDiagnosis({ depts, staff, specialties, specialTreatme
           <h3 className="mb-2 text-[15px] font-bold text-ink">의사 인력 (자격별)</h3>
           <div className="flex flex-col">
             {doctorRows.map(r => (
-              <div key={r.label} className="flex items-center justify-between gap-3 text-sm">
-                <span className="text-ink-sub">{r.label}</span>
+              <div key={r.label} className="flex items-center justify-between gap-3 border-t border-fill py-2.5 text-sm first:border-t-0">
+                <span className="min-w-0 break-words text-ink-sub">{r.label}</span>
                 <span className="min-w-0 break-words text-right font-semibold text-ink">{r.parts}</span>
               </div>
             ))}
             {hasMidwife && (
               <div className="flex items-center justify-between gap-3 border-t border-fill py-2.5 text-sm first:border-t-0">
-                <span className="text-ink-sub">조산사</span>
-                <span className="font-semibold text-ink">{doctors.midwife}명</span>
+                <span className="min-w-0 break-words text-ink-sub">조산사</span>
+                <span className="min-w-0 break-words text-right font-semibold text-ink">{doctors.midwife}명</span>
               </div>
             )}
           </div>
@@ -46,7 +46,7 @@ export function HospitalTabDiagnosis({ depts, staff, specialties, specialTreatme
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
             {depts.map(d => (
               <div key={String(d.id)} className="flex min-w-0 items-center justify-between gap-2 rounded-card border border-fill px-3.5 py-2.5 text-sm">
-                <span>{d.deptName}</span>
+                <span className="min-w-0 break-words">{d.deptName}</span>
                 {d.specialistCount != null && (
                   <span className="text-[13px] text-muted tabular-nums">
                     전문의 {d.specialistCount}명
@@ -95,8 +95,8 @@ export function HospitalTabDiagnosis({ depts, staff, specialties, specialTreatme
           <div className="flex flex-col">
             {nursingGrades.map(n => (
               <div key={String(n.id)} className="flex items-center justify-between gap-3 border-t border-fill py-2.5 text-sm first:border-t-0">
-                <span className="text-ink-sub">{n.typeName}</span>
-                {n.nursingGrade && <span className="font-semibold text-ink">{n.nursingGrade}등급</span>}
+                <span className="min-w-0 break-words text-ink-sub">{n.typeName}</span>
+                {n.nursingGrade && <span className="min-w-0 break-words text-right font-semibold text-ink">{n.nursingGrade}등급</span>}
               </div>
             ))}
           </div>

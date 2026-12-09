@@ -83,6 +83,19 @@ describe('HospitalTabs', () => {
     const own = h.replaceAll('shadow-[0_1px_0_var(--color-line)]', '');
     for (const bad of ['var(--color-', 'rounded-xl', 'border-b-2']) expect(own).not.toContain(bad);
   });
+  it('의사 인력 행은 행 클래스, 타일·행 글자는 min-w-0 break-words', () => {
+    const hosp = {
+      ...mockHospital,
+      drMedGeneral: 2, drMedSpecialist: 3,
+      depts: [{ id: 1n, deptName: '내과', specialistCount: 2 }],
+      equipment: [{ id: 1n, equipName: 'CT', equipCount: 1 }],
+      mealSurcharges: [{ id: 1n, typeName: '일반식', treatmentGrade: '1등급' }],
+      transits: [],
+    } as unknown as HospitalWithRelations;
+    const h = r(createElement(HospitalTabs, { hospital: hosp, hours: null }));
+    expect(h).toMatch(/<h3[^>]*>의사 인력 \(자격별\)<\/h3><div[^>]*><div class="[^"]*border-t border-fill[^"]*"><span class="[^"]*">의사</);
+    for (const t of ['<span class="min-w-0 break-words">내과</span>', '<span class="min-w-0 break-words">CT</span>', '<span class="min-w-0 break-words text-ink-sub">일반병상(일반)</span>', '<span class="min-w-0 break-words text-ink-sub">일반식</span>']) expect(h).toContain(t);
+  });
   it('응급실 표시는 토큰 색', () => {
     const hosp = { ...mockHospital, detail: { erDayOpen: 'Y', erNightOpen: 'N' } } as unknown as HospitalWithRelations;
     const h = r(createElement(HospitalTabs, { hospital: hosp, hours: null }));
