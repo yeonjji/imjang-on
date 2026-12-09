@@ -45,7 +45,7 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
           <Button onClick={reset}>다시 시도</Button>
           <Link
             href="/"
-            className="inline-flex items-center justify-center gap-1.5 rounded-field border border-[var(--color-line)] bg-white px-5 py-2.5 text-sm font-bold text-[var(--color-blue-dark)] transition hover:bg-[var(--color-soft)]"
+            className="inline-flex items-center justify-center gap-1.5 rounded-field border border-line bg-surface px-5 py-2.5 text-sm font-bold text-ink transition hover:bg-fill"
           >
             홈으로
           </Link>
