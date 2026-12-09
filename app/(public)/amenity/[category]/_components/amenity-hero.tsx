@@ -20,12 +20,10 @@ export function AmenityHero({
     <FacilityDetailHero
       breadcrumb={breadcrumb ?? []}
       title={displayAmenityName(item, def)}
-      badges={
-        <>
-          <Badge tone="blue">{def.label}</Badge>
-          {summary && summary !== def.label && <Badge tone="gray">{summary}</Badge>}
-        </>
-      }
+      badges={[
+        <Badge key="0" tone="blue">{def.label}</Badge>,
+        summary && summary !== def.label && <Badge key="1" tone="gray">{summary}</Badge>,
+      ]}
       meta={[`📍 ${item.address}`]}
       stats={summaryLine ? <p className="text-[15px] font-bold text-ink">{summaryLine}</p> : undefined}
     />

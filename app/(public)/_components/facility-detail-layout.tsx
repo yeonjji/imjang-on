@@ -10,12 +10,13 @@ export interface FacilityDetailHeroProps {
   eyebrow?: React.ReactNode;
   title: React.ReactNode;
   meta: React.ReactNode[];
-  badges?: React.ReactNode;
+  badges?: React.ReactNode[];
   stats?: React.ReactNode;
 }
 
 export function FacilityDetailHero({ breadcrumb, eyebrow, title, meta, badges, stats }: FacilityDetailHeroProps) {
   const items = meta.filter(Boolean);
+  const tags = badges?.filter(Boolean);
   return (
     <PageHeader
       breadcrumb={breadcrumb.length ? <ListBreadcrumb items={breadcrumb} /> : undefined}
@@ -30,7 +31,7 @@ export function FacilityDetailHero({ breadcrumb, eyebrow, title, meta, badges, s
           </span>
         ) : undefined
       }
-      actions={badges}
+      actions={tags?.length ? tags : undefined}
       stats={stats}
     />
   );
@@ -42,7 +43,7 @@ export function FacilityDetailLayout({ hero, sidebar, children }: { hero: React.
       {hero}
       <div className="mx-auto max-w-[1180px] pb-16 md:px-6 md:pt-7 lg:grid lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-5">
         <main className="flex min-w-0 flex-col">{children}</main>
-        <aside className="mt-2.5 md:mt-9 lg:mt-0">{sidebar}</aside>
+        <aside className="mt-2.5 md:mt-9 lg:mt-0 empty:hidden">{sidebar}</aside>
       </div>
     </>
   );

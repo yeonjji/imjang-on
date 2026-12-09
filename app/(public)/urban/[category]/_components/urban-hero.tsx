@@ -29,16 +29,14 @@ export function UrbanHero({
     <FacilityDetailHero
       breadcrumb={breadcrumb ?? []}
       title={item.name}
-      badges={
-        <>
-          {r.prkplceSe && <Badge tone="blue">{r.prkplceSe}</Badge>}
-          {r.chargeInfo && <Badge tone={r.chargeInfo === '무료' ? 'green' : 'gray'}>{r.chargeInfo}</Badge>}
-          {r.prkplceType && <Badge tone="gray">{r.prkplceType}</Badge>}
-          {r.pwdbsPpkZoneYn && <Badge tone="orange">♿장애인전용</Badge>}
-          {def.slug === 'parking' && allDay24 && <Badge tone="blue">⏰ 24시간</Badge>}
-          {def.slug === 'parking' && noHours && <Badge tone="gray">운영시간 미상</Badge>}
-        </>
-      }
+      badges={[
+        r.prkplceSe && <Badge key="0" tone="blue">{r.prkplceSe}</Badge>,
+        r.chargeInfo && <Badge key="1" tone={r.chargeInfo === '무료' ? 'green' : 'gray'}>{r.chargeInfo}</Badge>,
+        r.prkplceType && <Badge key="2" tone="gray">{r.prkplceType}</Badge>,
+        r.pwdbsPpkZoneYn && <Badge key="3" tone="orange">♿장애인전용</Badge>,
+        def.slug === 'parking' && allDay24 && <Badge key="4" tone="blue">⏰ 24시간</Badge>,
+        def.slug === 'parking' && noHours && <Badge key="5" tone="gray">운영시간 미상</Badge>,
+      ]}
       meta={[
         `📍 ${item.address}`,
         r.prkcmprt != null && `구획 ${r.prkcmprt}면`,

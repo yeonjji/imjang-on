@@ -13,13 +13,11 @@ export function ChildcareHero({ item, breadcrumb }: { item: Childcare; breadcrum
     <FacilityDetailHero
       breadcrumb={breadcrumb}
       title={item.name}
-      badges={
-        <>
-          {item.crType && <Badge tone="blue">{item.crType}</Badge>}
-          {item.status === '휴지' && <Badge tone="gray">휴지</Badge>}
-          {item.status === '재개' && <Badge tone="green">재개</Badge>}
-        </>
-      }
+      badges={[
+        item.crType && <Badge key="0" tone="blue">{item.crType}</Badge>,
+        item.status === '휴지' && <Badge key="1" tone="gray">휴지</Badge>,
+        item.status === '재개' && <Badge key="2" tone="green">재개</Badge>,
+      ]}
       meta={[
         `📍 ${item.address}`,
         item.tel && `📞 ${item.tel}`,

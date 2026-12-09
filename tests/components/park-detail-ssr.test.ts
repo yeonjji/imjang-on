@@ -69,3 +69,10 @@ describe('UrbanHero summaryLine', () => {
     expect(html).toContain('면적 58,462 ㎡ · 축구장 약 8개 크기 · 2016년 지정');
   });
 });
+
+describe('UrbanHero 공원', () => {
+  it('배지가 없으면 빈 태그 줄을 그리지 않는다', () => {
+    const html = renderToStaticMarkup(createElement(UrbanHero, { def: parkDef, item: filled }));
+    expect(html).not.toContain('mt-3 flex flex-wrap gap-2');
+  });
+});

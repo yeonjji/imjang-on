@@ -10,13 +10,11 @@ export function ChargerHero({ item, breadcrumb }: { item: UrbanItem<ChargerRaw>;
     <FacilityDetailHero
       breadcrumb={breadcrumb ?? []}
       title={item.name}
-      badges={
-        <>
-          <Badge tone={r.chargeSpeed === '급속' ? 'blue' : 'gray'}>{r.chargeSpeed}</Badge>
-          <Badge tone="gray">{r.chargerCount}기</Badge>
-          {r.accessLimited === true && <Badge tone="orange">이용 제한</Badge>}
-        </>
-      }
+      badges={[
+        <Badge key="0" tone={r.chargeSpeed === '급속' ? 'blue' : 'gray'}>{r.chargeSpeed}</Badge>,
+        <Badge key="1" tone="gray">{r.chargerCount}기</Badge>,
+        r.accessLimited === true && <Badge key="2" tone="orange">이용 제한</Badge>,
+      ]}
       meta={[`📍 ${item.address}`, r.operatorName]}
     />
   );

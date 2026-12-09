@@ -11,14 +11,12 @@ export function SchoolHero({ school, breadcrumb = [], nowYear = new Date().getUT
     <FacilityDetailHero
       breadcrumb={breadcrumb}
       title={school.name}
-      badges={
-        <>
-          {school.schoolKind && <Badge tone="blue">{school.schoolKind}</Badge>}
-          {school.foundType && <Badge tone="green">{school.foundType}</Badge>}
-          {school.coeduType && <Badge tone="gray">{school.coeduType}</Badge>}
-          {isHighSchool(school.schoolKind) && school.hsType && <Badge tone="blue">{school.hsType}</Badge>}
-        </>
-      }
+      badges={[
+        school.schoolKind && <Badge key="0" tone="blue">{school.schoolKind}</Badge>,
+        school.foundType && <Badge key="1" tone="green">{school.foundType}</Badge>,
+        school.coeduType && <Badge key="2" tone="gray">{school.coeduType}</Badge>,
+        isHighSchool(school.schoolKind) && school.hsType && <Badge key="3" tone="blue">{school.hsType}</Badge>,
+      ]}
       meta={[
         `📍 ${school.address}`,
         openYears !== null && (

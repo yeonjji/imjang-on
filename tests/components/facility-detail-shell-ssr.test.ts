@@ -25,7 +25,7 @@ describe('NearbyApartments base', () => {
 describe('FacilityDetailLayout', () => {
   it('PR4 셸 값, items-start 없음, 히어로 → 본문 → 사이드바', () => {
     const h = r(createElement(FacilityDetailLayout, { hero: createElement('header', null, 'H'), sidebar: createElement('div', null, 'S'), children: createElement('section', null, 'M') }));
-    for (const c of ['max-w-[1180px] pb-16 md:px-6 md:pt-7', 'lg:grid-cols-[minmax(0,1fr)_280px]', 'lg:gap-5', '<main class="flex min-w-0 flex-col">', '<aside class="mt-2.5 md:mt-9 lg:mt-0">']) expect(h).toContain(c);
+    for (const c of ['max-w-[1180px] pb-16 md:px-6 md:pt-7', 'lg:grid-cols-[minmax(0,1fr)_280px]', 'lg:gap-5', '<main class="flex min-w-0 flex-col">', '<aside class="mt-2.5 md:mt-9 lg:mt-0 empty:hidden">']) expect(h).toContain(c);
     expect(h).not.toContain('items-start'); expect(h).not.toContain('_320px');
     expect(h.indexOf('H')).toBeLessThan(h.indexOf('<main')); expect(h.indexOf('M')).toBeLessThan(h.indexOf('<aside'));
   });
@@ -41,6 +41,10 @@ describe('FacilityDetailHero', () => {
     expect(h.match(/class="min-w-0 break-words"/g)).toHaveLength(2);
     for (const bad of ['var(--color-', 'rounded-card', '🏥', 'h-16 w-16']) expect(h).not.toContain(bad);
   });
+  it('badges가 모두 falsy이면 태그 줄 없음, 값이 있으면 그린다', () => {
+    expect(r(createElement(FacilityDetailHero, { ...base, badges: [false, null] }))).not.toContain('mt-3 flex flex-wrap gap-2');
+    expect(r(createElement(FacilityDetailHero, { ...base, badges: [false, createElement('span', { key: 'a' }, '태그')] }))).toContain('mt-3 flex flex-wrap gap-2');
+  });
   it('stats·badges가 없으면 수치 띠·태그 줄 없음, 빈 breadcrumb면 nav 없음', () => {
     const h = r(createElement(FacilityDetailHero, base));
     expect(h).not.toContain('border-t border-fill'); expect(h).not.toContain('mt-3 flex flex-wrap gap-2');
@@ -52,6 +56,12 @@ describe('FacilitySidebar', () => {
     const h = r(createElement(FacilitySidebar, { anchors: [{ href: '#info', label: '기본 정보' }], list: { title: '같은 지역 병원', items: [{ key: '1', href: '/medical/hospital/11260/1', label: '서울특별시서울의료원', tag: '종합병원', prefetch: false }, { key: '2', href: '/x/2', label: '팔팔약국', sub: '서울특별시 중랑구 …' }], more: { href: '/medical/hospital?region=11260', label: '이 지역 병원 더보기 →' } } }));
     for (const c of ['sticky top-24', 'md:rounded-section md:border', '>바로가기</h3>', 'href="#info"', 'rounded-chip', 'border-t border-fill first:border-t-0', 'bg-fill text-ink-sub', '>종합병원<', 'text-[13px] text-muted', '>이 지역 병원 더보기 →</a>', 'break-words']) expect(h).toContain(c);
     expect(h).not.toContain('· 서울특별시서울의료원'); expect(h).not.toContain('var(--color-'); expect(h).not.toContain('shadow');
+  });
+  it('anchors만 → 바로가기만, list만 → 목록만', () => {
+    const a = r(createElement(FacilitySidebar, { anchors: [{ href: '#info', label: '기본 정보' }] }));
+    expect(a).toContain('>바로가기</h3>'); expect(a).not.toContain('더보기');
+    const l = r(createElement(FacilitySidebar, { list: { title: '같은 지역 병원', items: [{ key: '1', href: '/x/1', label: 'A' }], more: { href: '/', label: '더보기 →' } } }));
+    expect(l).not.toContain('바로가기'); expect(l).toContain('같은 지역 병원'); expect(l).toContain('>더보기 →</a>');
   });
   it('바로가기 블록이 같은 지역 목록보다 먼저', () => {
     const h = r(createElement(FacilitySidebar, { anchors: [{ href: '#info', label: '기본 정보' }], list: { title: '같은 지역 병원', items: [{ key: '1', href: '/x/1', label: 'A' }], more: { href: '/', label: 'M' } } }));

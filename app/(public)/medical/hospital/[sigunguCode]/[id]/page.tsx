@@ -125,33 +125,33 @@ export default async function HospitalDetailPage({ params }: Params) {
 
   return (
     <>
-    <JsonLd
-      data={[
-        placeSchema({
-          type: 'Hospital',
-          name: hospital.name,
-          address: hospital.address,
-          lat: coord?.lat,
-          lng: coord?.lng,
-          url: `${SITE_URL}/medical/hospital/${hospital.sigunguCode}/${id}`,
-          image: coord ? mapImageUrl('hospital', hospital.id) : undefined,
-          telephone: hospital.tel,
-          id: `${SITE_URL}/medical/hospital/${hospital.sigunguCode}/${id}#hospital`,
-          mainEntityOfPageId: `${SITE_URL}/medical/hospital/${hospital.sigunguCode}/${id}#webpage`,
-        }),
-        breadcrumbSchema([
-          { name: '홈', url: `${SITE_URL}/` },
-          { name: '병원·의원', url: `${SITE_URL}/medical/hospital` },
-          { name: hospital.name, url: `${SITE_URL}/medical/hospital/${hospital.sigunguCode}/${id}` },
-        ]),
-        ...provenanceNodes({
-          url: `${SITE_URL}/medical/hospital/${hospital.sigunguCode}/${id}`,
-          name: hospital.name,
-          sourceId: 'hira',
-          entityId: `${SITE_URL}/medical/hospital/${hospital.sigunguCode}/${id}#hospital`,
-        }),
-      ]}
-    />
+      <JsonLd
+        data={[
+          placeSchema({
+            type: 'Hospital',
+            name: hospital.name,
+            address: hospital.address,
+            lat: coord?.lat,
+            lng: coord?.lng,
+            url: `${SITE_URL}/medical/hospital/${hospital.sigunguCode}/${id}`,
+            image: coord ? mapImageUrl('hospital', hospital.id) : undefined,
+            telephone: hospital.tel,
+            id: `${SITE_URL}/medical/hospital/${hospital.sigunguCode}/${id}#hospital`,
+            mainEntityOfPageId: `${SITE_URL}/medical/hospital/${hospital.sigunguCode}/${id}#webpage`,
+          }),
+          breadcrumbSchema([
+            { name: '홈', url: `${SITE_URL}/` },
+            { name: '병원·의원', url: `${SITE_URL}/medical/hospital` },
+            { name: hospital.name, url: `${SITE_URL}/medical/hospital/${hospital.sigunguCode}/${id}` },
+          ]),
+          ...provenanceNodes({
+            url: `${SITE_URL}/medical/hospital/${hospital.sigunguCode}/${id}`,
+            name: hospital.name,
+            sourceId: 'hira',
+            entityId: `${SITE_URL}/medical/hospital/${hospital.sigunguCode}/${id}#hospital`,
+          }),
+        ]}
+      />
       <FacilityDetailLayout
         hero={
           <HospitalHero
