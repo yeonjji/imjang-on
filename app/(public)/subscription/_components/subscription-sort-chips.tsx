@@ -8,7 +8,7 @@ export function SubscriptionSortChips({ sort }: { sort: 'recent' | 'notice' }) {
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  function select(value: string) {
+  function select(value: 'recent' | 'notice') {
     const next = new URLSearchParams(searchParams.toString());
     next.set('sort', value);
     next.delete('page');

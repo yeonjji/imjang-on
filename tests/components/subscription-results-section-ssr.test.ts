@@ -47,6 +47,8 @@ describe('SubscriptionResultsSection', () => {
     expect(h).toContain('최고 59.98㎡');
     expect(h).toContain('1,692.33 : 1');
     expect(h).toContain('— : 앞 순위 마감(경쟁률 미산정)');
+    expect(h).toMatch(/text-muted">—<\/td>/);
+    expect(h).not.toContain('text-orange-800');
     expect(h).not.toContain('접수하지 않음');
     expect(h).toContain('당첨 가점');
     expect(h).toContain('해당지역 · 가점제 당첨자');
@@ -61,6 +63,7 @@ describe('SubscriptionResultsSection', () => {
   it('APT 미달 공고: 미달 표기·최종 미달·2순위 열', () => {
     const h = html(shortfall);
     expect(h).toContain('미달 236세대');
+    expect(h).toMatch(/text-orange-800">미달 236세대</);
     expect(h).toContain('2순위');
     expect(h).toContain('2순위까지 최종 미달');
     expect(h).toContain('164세대');

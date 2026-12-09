@@ -41,7 +41,7 @@ describe('SubscriptionSortChips', () => {
   it('md부터, 활성 aria-pressed + brand-soft, 비활성 흰 면', () => {
     const h = r(createElement(SubscriptionSortChips, { sort: 'recent' }));
     expect(h).toMatch(/^<div class="hidden flex-wrap justify-end gap-1 md:flex">/);
-    expect(h).toMatch(/aria-pressed="true"[^>]*>마감임박순</);
+    expect(h).toMatch(/aria-pressed="true" class="[^"]*bg-brand-soft[^"]*">마감임박순</);
     expect(h).toMatch(/aria-pressed="false" class="[^"]*bg-surface ring-1 ring-inset ring-line[^"]*">공고일순</);
     expect(h).not.toMatch(/bg-ink|bg-black/);
   });
@@ -65,7 +65,9 @@ describe('SubscriptionCard 행', () => {
     expect(h).toMatch(/^<a [^>]*href="\/subscription\/42"[^>]*><article/);
     expect(h).toMatch(/bg-sub-d1-bg text-sub-d1[^>]*>접수중 · D-1<\/span><span class="[^"]*bg-fill text-ink-sub[^"]*">아파트</);
     for (const t of ['>세종 · 주택형 4개<', '>접수기간<', '>2026-11-23 ~ 2026-11-25<', '>분양가<', '>6.54억~6.8억<', '>총 공급<', '>818세대<']) expect(h).toContain(t);
-    for (const c of ['min-w-0 break-words', 'grid grid-cols-3 gap-2', 'xl:grid-cols-[190px_130px_90px]', 'xl:grid-cols-[minmax(0,1fr)_auto]', 'border-b border-fill', 'hover:bg-fill-subtle']) expect(h).toContain(c);
+    for (const c of ['min-w-0 break-words', 'grid grid-cols-3 gap-2', 'xl:grid-cols-[212px_130px_90px]', 'xl:grid-cols-[minmax(0,1fr)_auto]', 'border-b border-fill', 'hover:bg-fill-subtle']) expect(h).toContain(c);
+    expect(h).toMatch(/<dd class="[^"]*xl:whitespace-nowrap">2026-11-23 ~ 2026-11-25<\/dd>/);
+    expect(h.match(/xl:whitespace-nowrap/g)).toHaveLength(1);
     for (const bad of ['whitespace-nowrap text-sm', 'rounded-card', 'rounded-[14px]', 'var(--color-', 'bg-deal-jeonse-bg']) expect(h).not.toContain(bad);
     // Badge 자체는 12px(text-xs) 허용, 본문 요소에는 쓰지 않는다.
     expect(h).not.toMatch(/<(?:dt|dd|p|h3)[^>]*text-xs/);

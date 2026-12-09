@@ -86,11 +86,13 @@ describe('ScheduleTimeline', () => {
     expect(h).toContain('id="schedule"'); expect(h).toContain('aria-labelledby="schedule-h"');
     for (const t of ['특별공급 접수', '일반공급 1순위', '해당지역', '기타지역', '당첨자 발표', '입주 예정']) expect(h).toContain(t);
     expect(h).not.toContain('xl:flex'); expect(h).toContain('rounded-card bg-fill');
+    expect(h).not.toMatch(/xl:text-left xl:text-\[13px\]/);
   });
   it('비APT: 가로 단계(xl) + 연결선, 점은 장식', () => {
     const h = r(createElement(ScheduleTimeline, { notice: notice('REMNANT', {}) }));
     for (const t of ['모집공고', '접수 시작', '접수 마감', '2026-11-12']) expect(h).toContain(t);
-    expect(h).toContain('xl:flex'); expect(h).toMatch(/<span aria-hidden="true" class="absolute left-4 right-4 top-\[5px\] hidden h-0\.5 bg-line xl:block"><\/span>/);
+    expect(h).toContain('xl:flex'); expect(h).toMatch(/<span aria-hidden="true" class="absolute left-4 top-\[5px\] hidden h-0\.5 bg-line xl:block" style="right:calc\(16\.6\d*% - 16px\)"><\/span>/);
+    expect(h).toContain('xl:text-left xl:text-[13px]');
     for (const bad of ['var(--color-', 'rounded-xl', 'rounded-card border border-line', '오늘']) expect(h).not.toContain(bad);
   });
 });
@@ -105,6 +107,7 @@ describe('UnitSupplyTable / SpecialSupplyBreakdown', () => {
     const h = r(createElement(SpecialSupplyBreakdown, { data: specialSupplyBreakdown([unit]) }));
     expect(h).toMatch(/^<div class="hidden sm:block md:mt-9"><section id="special-supply"/);
     expect(h).toContain('특별공급 합계 205세대'); expect(h).toContain('bg-fill-subtle font-bold text-ink');
+    expect(h).toContain('<th class="py-2.5 pl-2 pr-2.5 text-left font-semibold">'); expect(h).toContain('py-2.5 pl-2 pr-2.5 font-semibold text-ink">'); expect(h).toContain('<td class="py-2.5 pl-2 pr-2.5">합계</td>');
     expect(r(createElement(SpecialSupplyBreakdown, { data: null }))).toBe('');
   });
 });
@@ -136,6 +139,12 @@ describe('결과·시세 섹션', () => {
     expect(h).toContain('>같은 연수구 실거래 시세</h2>');
     expect(h).toMatch(/mt-5 border-t border-fill pt-5"><h3[^>]*>같은 가격대 공고 경쟁률</);
     for (const bad of ['rounded-2xl', 'my-8', 'var(--color-', 'text-xs']) expect(h).not.toContain(bad);
+  });
+  it('PriceComparisonView: 피어만 있을 때 안내 p는 first:mt-0, 중위가 p 끝 공백 없음', () => {
+    const h = r(createElement(PriceComparisonView, { local: null, peers: PEERS, guide: null }));
+    expect(h).toContain('mt-3 text-[13px] text-muted first:mt-0');
+    const l = r(createElement(PriceComparisonView, { local: { median: 61100, count: 5338, label: '연수구' }, peers: null, guide: null }));
+    expect(l).toContain('class="text-sm text-ink"');
   });
   it('빈 결과는 렌더하지 않음', () => expect(r(createElement(SubscriptionResultsSection, { data: null, category: 'APT' }))).toBe(''));
 });

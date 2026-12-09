@@ -41,7 +41,11 @@ export function ScheduleTimeline({ notice }: { notice: SubscriptionDetail }) {
     <DetailSection id="schedule" titleId="schedule-h" title="청약 일정">
       <div className="relative">
         {horizontal && (
-          <span aria-hidden className="absolute left-4 right-4 top-[5px] hidden h-0.5 bg-line xl:block" />
+          <span
+            aria-hidden
+            className="absolute left-4 top-[5px] hidden h-0.5 bg-line xl:block"
+            style={{ right: `calc(${100 / steps.length}% - 16px)` }}
+          />
         )}
         <ol className={cn('relative', horizontal && 'xl:flex')}>
           {steps.map((s) => (
@@ -55,7 +59,9 @@ export function ScheduleTimeline({ notice }: { notice: SubscriptionDetail }) {
               <span aria-hidden className="h-3 w-3 rounded-full border-2 border-line bg-surface" />
               <span className="text-sm font-semibold text-ink-sub xl:text-[13px] xl:font-medium xl:text-muted">{s.label}</span>
               {s.value && (
-                <span className="break-keep text-right text-sm font-bold text-ink tabular-nums xl:text-left">{s.value}</span>
+                <span className={cn('break-keep text-right text-sm font-bold text-ink tabular-nums xl:text-left', horizontal && 'xl:text-[13px]')}>
+                  {s.value}
+                </span>
               )}
               {/* 세부 지역 날짜가 서로 다를 때만 펼친다 — 같으면 위 한 줄로 충분하다. */}
               {s.rank && s.rank.value === null && (

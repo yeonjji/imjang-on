@@ -18,13 +18,14 @@ export function SubscriptionHero({ notice }: { notice: SubscriptionDetail }) {
   const dday = ddayLabel(st);
   const facts = aptNoticeBadges(notice.category, notice.rawJson);
   const amounts = notice.units.map((u) => u.topAmount).filter((a): a is number => a != null);
+  const hasAmounts = amounts.length > 0;
   const boxes = [
     { label: '총 공급', value: notice.totalSupply ? `${notice.totalSupply.toLocaleString('ko-KR')}세대` : '-' },
     {
       label: supplyAmountLabel(isRentalNotice(notice.category, notice.rawJson)),
       value: formatPriceRange(
-        amounts.length ? Math.min(...amounts) : null,
-        amounts.length ? Math.max(...amounts) : null,
+        hasAmounts ? Math.min(...amounts) : null,
+        hasAmounts ? Math.max(...amounts) : null,
       ),
     },
     { label: '접수기간', value: formatReceiptPeriodShort(notice.receiptBegin, notice.receiptEnd) },

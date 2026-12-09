@@ -22,7 +22,7 @@ export function SpecialSupplyBreakdown({ data }: { data: SpecialBreakdown | null
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-line text-[13px] text-muted">
-                <th className="py-2.5 pr-2.5 text-left font-semibold">주택형</th>
+                <th className="py-2.5 pl-2 pr-2.5 text-left font-semibold">주택형</th>
                 {data.columns.map((c) => (
                   <th key={c} className={`${cell} font-semibold`}>
                     {c}
@@ -33,7 +33,7 @@ export function SpecialSupplyBreakdown({ data }: { data: SpecialBreakdown | null
             <tbody>
               {data.rows.map((r) => (
                 <tr key={r.houseType} className="border-b border-fill">
-                  <td className="whitespace-nowrap py-2.5 pr-2.5 font-semibold text-ink">{r.houseType}</td>
+                  <td className="whitespace-nowrap py-2.5 pl-2 pr-2.5 font-semibold text-ink">{r.houseType}</td>
                   {r.counts.map((n, i) => (
                     <td key={data.columns[i]} className={cell}>
                       {n.toLocaleString('ko-KR')}

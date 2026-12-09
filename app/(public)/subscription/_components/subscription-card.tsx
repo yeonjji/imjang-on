@@ -44,10 +44,10 @@ export function SubscriptionCard({ item }: { item: SubscriptionListItem }) {
           </p>
         </div>
 
-        <dl className="mt-1.5 grid grid-cols-3 gap-2 xl:mt-0 xl:grid-cols-[190px_130px_90px] xl:gap-4">
+        <dl className="mt-1.5 grid grid-cols-3 gap-2 xl:mt-0 xl:grid-cols-[212px_130px_90px] xl:gap-4">
           <div className="min-w-0">
             <dt className="text-[13px] text-muted">접수기간</dt>
-            <dd className="min-w-0 break-words text-sm font-bold text-ink tabular-nums">{period}</dd>
+            <dd className="min-w-0 break-words text-sm font-bold text-ink tabular-nums xl:whitespace-nowrap">{period}</dd>
           </div>
           <div className="min-w-0 xl:text-right">
             <dt className="text-[13px] text-muted">{supplyAmountLabel(item.isRental)}</dt>

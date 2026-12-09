@@ -104,13 +104,13 @@ export function PriceComparisonView({
         </div>
       )}
       {local && (
-        <p className={`text-sm text-ink ${newbuild ? 'mt-4 border-t border-fill pt-3' : ''}`}>
+        <p className={newbuild ? 'text-sm text-ink mt-4 border-t border-fill pt-3' : 'text-sm text-ink'}>
           {newbuild ? `${groupLabel} ` : ''}최근 12개월 아파트 매매 중위가 <strong>{formatBillion(local.median)}</strong>
           <span className="text-muted"> · 거래 {local.count.toLocaleString('ko-KR')}건</span>
         </p>
       )}
       {!newbuild && (
-        <p className="mt-3 text-[13px] text-muted">
+        <p className="mt-3 text-[13px] text-muted first:mt-0">
           {rental
             ? '이 공고는 임대주택이라, 공고의 공급금액을 매매 실거래가와 그대로 비교할 수 없습니다.'
             : '분양가는 공고에 적힌 최고 공급금액입니다. 실거래는 전용면적 기준이라, 면적당 단가는 비교하지 않았습니다.'}
