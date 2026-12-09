@@ -61,8 +61,8 @@ export default async function ListPage({
         {/* 사이드바 260px */}
         <aside className="hidden md:block w-[260px] shrink-0 sticky top-[88px]">
           <div className="max-h-[calc(100vh-104px)] overflow-y-auto rounded-section border border-line bg-surface px-5 pb-3.5 pt-1.5">
-            <Suspense fallback={<div className="h-96 animate-pulse rounded-xl bg-fill" />}>
-              <ListFilterPanel sidoList={sidoList} />
+            <Suspense fallback={<div className="h-96 animate-pulse rounded-card bg-fill" />}>
+              <ListFilterPanel sidoList={sidoList} showSort={false} />
             </Suspense>
           </div>
           {/* 광고 영역 (AdSense 미연동 — 연동 후 활성화)

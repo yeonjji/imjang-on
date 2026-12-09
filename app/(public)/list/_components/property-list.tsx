@@ -1,6 +1,7 @@
 import type { PropertyType } from '@prisma/client';
 import { getPropertyList, serializeProperty } from '@/lib/property';
 import type { DealFilter, AreaRange, SortOption } from '@/lib/property';
+import { ListSortChips } from './list-sort-chips';
 import { InfinitePropertyList } from './infinite-property-list';
 
 interface Props {
@@ -49,10 +50,11 @@ export async function PropertyList({
 
   return (
     <>
-      <div className="mb-4 rounded-card border border-[var(--color-line)] bg-white px-5 py-3">
-        <p className="text-base font-bold text-[var(--color-blue-dark)]">
-          검색 결과 <span className="text-[var(--color-blue)]">{totalCapped ? '1,000+' : total.toLocaleString('ko-KR')}</span>건
+      <div className="flex items-center justify-between gap-3 px-4 pb-2 pt-3 md:px-0 md:pb-3 md:pt-0">
+        <p className="text-sm font-bold text-ink md:text-base">
+          검색 결과 <span className="tabular-nums">{totalCapped ? '1,000+' : total.toLocaleString('ko-KR')}</span>건
         </p>
+        <ListSortChips sort={sort} />
       </div>
 
       {items.length === 0 ? (

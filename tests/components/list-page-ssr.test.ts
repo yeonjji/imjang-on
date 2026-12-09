@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, it, expect, vi } from 'vitest';
 import * as React from 'react';
 import { createElement } from 'react';
@@ -74,5 +75,10 @@ describe('ListPage 뼈대', () => {
   it('검색어가 있으면 설명이 검색 결과 문구', async () => {
     const out = r(await ListPage({ searchParams: Promise.resolve({ q: '래미안' }) }));
     expect(out).toContain('“래미안” 검색 결과');
+  });
+  it('데스크톱 사이드바 패널은 정렬을 숨기고, 모바일 시트 패널은 유지', async () => {
+    const out = r(await ListPage({ searchParams: Promise.resolve({}) }));
+    expect(out.match(/data-show-sort="(\w+)"/)?.[1]).toBe('false');
+    expect(readFileSync('app/(public)/list/_components/mobile-filter-sheet.tsx', 'utf8')).not.toContain('showSort');
   });
 });

@@ -22,14 +22,13 @@ function formatManwon(v: number): string {
 const THUMB_STYLE =
   'pointer-events-none absolute inset-0 h-full w-full appearance-none bg-transparent ' +
   '[&::-webkit-slider-thumb]:pointer-events-auto ' +
-  '[&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:w-4 ' +
+  '[&::-webkit-slider-thumb]:h-[18px] [&::-webkit-slider-thumb]:w-[18px] ' +
   '[&::-webkit-slider-thumb]:cursor-pointer ' +
   '[&::-webkit-slider-thumb]:appearance-none ' +
   '[&::-webkit-slider-thumb]:rounded-full ' +
-  '[&::-webkit-slider-thumb]:bg-white ' +
-  '[&::-webkit-slider-thumb]:shadow-md ' +
+  '[&::-webkit-slider-thumb]:bg-surface ' +
   '[&::-webkit-slider-thumb]:ring-2 ' +
-  '[&::-webkit-slider-thumb]:ring-[var(--color-blue)]';
+  '[&::-webkit-slider-thumb]:ring-brand';
 
 export function PriceRangeSlider({ min, max, step, valueMin, valueMax, onChange }: Props) {
   const [localMin, setLocalMin] = useState(valueMin);
@@ -52,18 +51,18 @@ export function PriceRangeSlider({ min, max, step, valueMin, valueMax, onChange 
 
   return (
     <div className="hidden md:block space-y-3">
-      <div className="flex justify-between text-xs text-[var(--color-muted)]">
+      <div className="flex justify-between text-[13px] text-muted tabular-nums">
         <span>{formatManwon(min)}</span>
-        <span className="font-semibold text-[var(--color-blue-dark)]">{rangeLabel}</span>
+        <span className="font-semibold text-ink">{rangeLabel}</span>
         <span>{formatManwon(max)}</span>
       </div>
 
       <div className="relative h-5">
         {/* 배경 트랙 */}
-        <div className="absolute top-1/2 h-1.5 w-full -translate-y-1/2 rounded-full bg-[var(--color-soft)]" />
+        <div className="absolute top-1/2 h-1.5 w-full -translate-y-1/2 rounded-full bg-fill" />
         {/* 선택 구간 강조 */}
         <div
-          className="absolute top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-[var(--color-blue)]"
+          className="absolute top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-brand"
           style={{ left: `${leftPct}%`, width: `${widthPct}%` }}
         />
         {/* 최솟값 핸들 */}
