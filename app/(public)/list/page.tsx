@@ -4,6 +4,7 @@ import { ListFilterPanel } from './_components/list-filter-panel';
 import { MobileFilterSheet } from './_components/mobile-filter-sheet';
 import { PropertyList } from './_components/property-list';
 import { ListSkeleton } from './_components/list-skeleton';
+import { PageHeader } from '@/components/ui/page-header';
 import { SourceCaption } from '@/components/ui/source-caption';
 import { getSidoList } from '@/lib/region';
 import { parseListParams } from '@/lib/list-params';
@@ -32,24 +33,23 @@ export default async function ListPage({
   ).toString();
 
   return (
-    <div className="mx-auto max-w-[1180px] px-6 py-8">
-      {/* breadcrumb */}
-      <nav className="mb-6 flex items-center gap-2 text-sm text-[var(--color-muted)]">
-        <Link href="/">홈</Link>
-        <span>›</span>
-        <span className="font-semibold text-[var(--color-blue-dark)]">실거래가 목록</span>
-      </nav>
-
-      {/* 상단 헤더 카드 */}
-      <div className="mb-6 rounded-card border border-[var(--color-line)] bg-white p-7">
-        <p className="mb-1 text-xs font-bold text-[var(--color-blue)]">부동산 통합 검색</p>
-        <h1 className="text-3xl font-black tracking-tight text-[var(--color-blue-dark)]">실거래가 목록</h1>
-        <p className="mt-2 text-sm text-[var(--color-muted)]">
-          {q
+    <>
+      <PageHeader
+        breadcrumb={
+          <nav className="flex items-center gap-1.5 text-[13px] text-muted">
+            <Link href="/">홈</Link>
+            <span>›</span>
+            <span>실거래가 목록</span>
+          </nav>
+        }
+        eyebrow="부동산 통합 검색"
+        title="실거래가 목록"
+        description={
+          q
             ? `“${q}” 검색 결과`
-            : '아파트, 오피스텔, 다세대의 매매·전세·월세 실거래가를 한 번에 확인하세요.'}
-        </p>
-      </div>
+            : '아파트, 오피스텔, 다세대의 매매·전세·월세 실거래가를 한 번에 확인하세요.'
+        }
+      />
 
       {/* 모바일 필터 버튼 */}
       <Suspense>
@@ -57,11 +57,11 @@ export default async function ListPage({
       </Suspense>
 
       {/* 2컬럼 */}
-      <div className="flex gap-6 items-start">
-        {/* 사이드바 280px */}
-        <aside className="hidden md:block w-[280px] shrink-0 sticky top-[88px]">
-          <div className="max-h-[calc(100vh-104px)] overflow-y-auto rounded-card border border-[var(--color-line)] bg-white p-5">
-            <Suspense fallback={<div className="h-96 animate-pulse rounded-xl bg-[var(--color-soft)]" />}>
+      <div className="mx-auto max-w-[1180px] pb-16 md:flex md:items-start md:gap-5 md:px-6 md:pt-6">
+        {/* 사이드바 260px */}
+        <aside className="hidden md:block w-[260px] shrink-0 sticky top-[88px]">
+          <div className="max-h-[calc(100vh-104px)] overflow-y-auto rounded-section border border-line bg-surface px-5 pb-3.5 pt-1.5">
+            <Suspense fallback={<div className="h-96 animate-pulse rounded-xl bg-fill" />}>
               <ListFilterPanel sidoList={sidoList} />
             </Suspense>
           </div>
@@ -89,9 +89,9 @@ export default async function ListPage({
               query={query}
             />
           </Suspense>
-          <SourceCaption ids={['molit-rtms']} />
+          <SourceCaption ids={['molit-rtms']} className="px-4 md:px-0" />
         </main>
       </div>
-    </div>
+    </>
   );
 }
