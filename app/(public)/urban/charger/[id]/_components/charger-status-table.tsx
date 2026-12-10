@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { cn } from '@/lib/cn';
 import { DetailSection } from '@/components/ui/detail-section';
 import {
   mergeUnitStatuses,
@@ -8,16 +9,13 @@ import {
   type ChargerUnitStatus,
 } from '@/lib/urban/ev-status-shared';
 
-const STAT_ICON: Record<string, string> = {
-  '0': '⚪',
-  '1': '🔴',
-  '2': '🟢',
-  '3': '🔵',
-  '4': '🟡',
-  '5': '🔧',
-  '6': '🟣',
-  '9': '⚪',
-};
+/** 충전 상태 점 색: 충전대기 2, 충전중 3, 통신이상·운영중지·점검중 1·4·5, 그 밖 회색. */
+export function statDotClass(stat: string): string {
+  if (stat === '2') return 'bg-deal-jeonse';
+  if (stat === '3') return 'bg-brand';
+  if (stat === '1' || stat === '4' || stat === '5') return 'bg-danger';
+  return 'bg-muted';
+}
 
 const CHGER_TYPE_LABELS: Record<string, string> = {
   '01': 'DC차데모',
@@ -68,7 +66,7 @@ export function ChargerStatusTable({ units, statId }: Props) {
     <DetailSection
       id="status"
       titleId="status-h"
-      title="⚡ 충전기 현황"
+      title="충전기 현황"
       caption={loaded && lastUpdated ? `업데이트: ${lastUpdated}` : undefined}
     >
       <p className="mb-3 text-sm text-ink">
@@ -83,7 +81,12 @@ export function ChargerStatusTable({ units, statId }: Props) {
               <span className="ml-1 text-[13px] text-muted">({CHGER_TYPE_LABELS[r.chgerType] ?? r.chgerType})</span>
               {r.outputKw ? <span className="ml-1 text-[13px] text-muted">{r.outputKw}kW</span> : null}
             </span>
-            {loaded && <span>{STAT_ICON[r.stat] ?? STAT_ICON['0']} {r.statLabel}</span>}
+            {loaded && (
+              <span className="inline-flex items-center gap-1.5">
+                <span aria-hidden className={cn('size-2 shrink-0 rounded-full', statDotClass(r.stat))} />
+                {r.statLabel}
+              </span>
+            )}
           </li>
         ))}
       </ul>

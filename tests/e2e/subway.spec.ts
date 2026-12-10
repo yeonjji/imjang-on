@@ -20,7 +20,7 @@ test('apt detail: 근처 지하철역 섹션이 렌더된다', async ({ page }) 
   await page.goto(`/apt/${propertyId}`);
   const subway = page.locator('#subway');
   await expect(subway).toBeVisible();
-  await expect(subway.getByRole('heading', { name: '🚇 근처 지하철역' })).toBeVisible();
+  await expect(subway.getByRole('heading', { name: '근처 지하철역', exact: true })).toBeVisible();
 });
 
 test('list 역세권 필터: 역 선택 시 station 파라미터 + 결과 반영', async ({ page }) => {

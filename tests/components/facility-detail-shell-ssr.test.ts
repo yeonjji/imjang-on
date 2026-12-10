@@ -83,7 +83,7 @@ describe('FacilitySidebar', () => {
 describe('NearbyApartments section', () => {
   it('section: DetailSection id="apt", 캡션 반경 1km, 행 border-fill, 출처', () => {
     const h = r(createElement(NearbyApartments, { items: APTS, variant: 'section' }));
-    expect(h).toMatch(/<section[^>]*id="apt"/); expect(h).toContain('<h2 id="apt-h"'); expect(h).toContain('🏠 주변 아파트 실거래가');
+    expect(h).toMatch(/<section[^>]*id="apt"/); expect(h).toContain('<h2 id="apt-h"'); expect(h).toContain('>주변 아파트 실거래가'); expect(h).not.toContain('🏠');
     expect(h).toMatch(/text-muted">반경 1km</); expect(h).toContain('전세 ');
     for (const c of ['md:rounded-section', 'border-t border-fill first:border-t-0', 'tabular-nums', 'break-words', '출처:']) expect(h).toContain(c);
     expect(h).not.toContain('var(--color-');

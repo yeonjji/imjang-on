@@ -1,11 +1,33 @@
 import Link from 'next/link';
 import { Badge } from '@/components/ui/badge';
 import {
+  ClipboardList,
+  FolderOpen,
+  Hospital,
+  Landmark,
+  School,
+  Store,
+  TrainFront,
+  Wallet,
+  type LucideIcon,
+} from 'lucide-react';
+import {
   DATA_SOURCES,
   sourceHost,
-  sourceCategoryIcon,
+  type DataSourceCategory,
   type DataSourceId,
 } from '@/lib/data-sources';
+
+const CATEGORY_ICON: Record<DataSourceCategory, LucideIcon> = {
+  '부동산 거래': Landmark,
+  청약: ClipboardList,
+  의료: Hospital,
+  '교육·보육': School,
+  생활편의: Store,
+  교통: TrainFront,
+  주거금융: Wallet,
+  공통: FolderOpen,
+};
 
 interface MainSourceBlockProps {
   /** 이 페이지의 메인(핵심) 데이터 출처 */
@@ -21,11 +43,12 @@ interface MainSourceBlockProps {
  */
 export function MainSourceBlock({ id, className, variant = 'card' }: MainSourceBlockProps) {
   const s = DATA_SOURCES[id];
+  const Icon = CATEGORY_ICON[s.category];
   if (variant === 'section') {
     return (
       <section className="mt-2.5 flex items-start gap-3 border-y border-line bg-fill-subtle px-4 py-5 md:mt-9 md:rounded-section md:border md:p-5">
-        <span aria-hidden className="flex h-9 w-9 flex-none items-center justify-center rounded-[10px] bg-surface text-lg">
-          {sourceCategoryIcon(s.category)}
+        <span aria-hidden className="flex h-9 w-9 flex-none items-center justify-center rounded-[10px] bg-surface">
+          <Icon aria-hidden size={18} className="text-muted" />
         </span>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
@@ -54,9 +77,9 @@ export function MainSourceBlock({ id, className, variant = 'card' }: MainSourceB
     >
       <span
         aria-hidden
-        className="flex h-9 w-9 flex-none items-center justify-center rounded-[10px] bg-[var(--color-sky-soft)] text-lg"
+        className="flex h-9 w-9 flex-none items-center justify-center rounded-[10px] bg-[var(--color-sky-soft)]"
       >
-        {sourceCategoryIcon(s.category)}
+        <Icon aria-hidden size={18} className="text-muted" />
       </span>
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">

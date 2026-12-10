@@ -23,7 +23,6 @@ export type InfraCategoryKey =
 export interface InfraCategory {
   key: InfraCategoryKey;
   label: string;
-  icon: string;
   radiusLabel: string;
   items: InfraItem[];
   capped: boolean;
@@ -74,25 +73,25 @@ export function buildInfraCategories(raw: RawInfra): InfraCategory[] {
   const etc = raw.stores.filter((s) => classifyStore(s.industryCode) === 'etc');
 
   const cats: Omit<InfraCategory, 'capped'>[] = [
-    { key: 'store', label: '편의·마트', icon: '🛒', radiusLabel: '반경 500m 내',
+    { key: 'store', label: '편의·마트', radiusLabel: '반경 500m 내',
       items: mart.map((s) => ({ id: String(s.id), name: displayStoreName(s), sub: s.industryName ?? null, distanceMeters: s.distanceMeters, href: storeHref(s.industryCode, String(s.id)) })) },
-    { key: 'cafe', label: '카페', icon: '☕', radiusLabel: '반경 500m 내',
+    { key: 'cafe', label: '카페', radiusLabel: '반경 500m 내',
       items: cafe.map((s) => ({ id: String(s.id), name: displayStoreName(s), sub: s.industryName ?? null, distanceMeters: s.distanceMeters, href: storeHref(s.industryCode, String(s.id)) })) },
-    { key: 'hospital', label: '병원', icon: '🏥', radiusLabel: '반경 500m 내',
+    { key: 'hospital', label: '병원', radiusLabel: '반경 500m 내',
       items: raw.hospitals.map((h) => ({ id: String(h.id), name: h.name, sub: h.typeName ?? null, distanceMeters: h.distanceMeters, href: infraHref('hospital', String(h.id), h.sigunguCode) })) },
-    { key: 'pharmacy', label: '약국', icon: '💊', radiusLabel: '반경 500m 내',
+    { key: 'pharmacy', label: '약국', radiusLabel: '반경 500m 내',
       items: raw.pharmacies.map((p) => ({ id: String(p.id), name: p.name, sub: p.address ?? null, distanceMeters: p.distanceMeters, href: infraHref('pharmacy', String(p.id), p.sigunguCode) })) },
-    { key: 'park', label: '공원', icon: '🌳', radiusLabel: '반경 1km 내',
+    { key: 'park', label: '공원', radiusLabel: '반경 1km 내',
       items: raw.parks.map((p) => ({ id: String(p.id), name: p.name, sub: parkSub(p), distanceMeters: p.distanceMeters, href: infraHref('park', String(p.id)) })) },
-    { key: 'market', label: '전통시장', icon: '🏬', radiusLabel: '반경 1km 내',
+    { key: 'market', label: '전통시장', radiusLabel: '반경 1km 내',
       items: raw.markets.map((m) => ({ id: String(m.id), name: m.name, sub: m.marketType ?? null, distanceMeters: m.distanceMeters, href: infraHref('market', String(m.id)) })) },
-    { key: 'charger', label: '전기차 충전소', icon: '⚡', radiusLabel: '반경 500m 내',
+    { key: 'charger', label: '전기차 충전소', radiusLabel: '반경 500m 내',
       items: raw.chargers.map((c) => ({ id: String(c.id), name: c.name, sub: `${c.chargeSpeed} · ${c.chargerCount}기`, distanceMeters: c.distanceMeters, href: infraHref('charger', String(c.id)) })) },
-    { key: 'parking', label: '주차장', icon: '🅿️', radiusLabel: '반경 500m 내',
+    { key: 'parking', label: '주차장', radiusLabel: '반경 500m 내',
       items: raw.parking.map((p) => ({ id: String(p.id), name: p.name, sub: parkingSub(p), distanceMeters: p.distanceMeters, href: infraHref('parking', String(p.id)) })) },
-    { key: 'childcare', label: '어린이집', icon: '👶', radiusLabel: '반경 1km 내',
+    { key: 'childcare', label: '어린이집', radiusLabel: '반경 1km 내',
       items: (raw.childcare ?? []).map((c) => ({ id: String(c.id), name: c.name, sub: c.crType ?? null, distanceMeters: c.distanceMeters, href: infraHref('childcare', String(c.id), c.sigunguCode) })) },
-    { key: 'etc', label: '기타 생활편의', icon: '🏪', radiusLabel: '반경 500m 내',
+    { key: 'etc', label: '기타 생활편의', radiusLabel: '반경 500m 내',
       items: etc.map((s) => ({ id: String(s.id), name: displayStoreName(s), sub: s.industryName ?? null, distanceMeters: s.distanceMeters, href: storeHref(s.industryCode, String(s.id)) })) },
   ];
 

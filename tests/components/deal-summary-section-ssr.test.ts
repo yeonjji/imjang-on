@@ -36,6 +36,11 @@ describe('DealSummarySection B안', () => {
     for (const bad of ['var(--color-', 'rounded-2xl', 'text-xs']) expect(h).not.toContain(bad);
     for (const s of ['실거래가 핵심 요약', '최근 12개월 238건 거래 발생', '전월세 계약, 수원시와 비교', '최근 12개월 전월세 185건', '관련 분석 · 전세 갱신하면 →', '출처: 국토교통부 실거래가 공개시스템 · 계약구분·갱신요구권은 신고 항목 기준']) expect(h).toContain(s);
   });
+  it('핵심 요약 타일에 이모지 없음', () => {
+    const h = r(createElement(DealSummarySection, { property: P }));
+    for (const s of ['최근 매매가', '거래 분위기', '전세 흐름', '월세 현황']) expect(h).toContain(s);
+    for (const e of ['📌', '🔁', '🏠', '💬']) expect(h).not.toContain(e);
+  });
   it('officetel·villa처럼 volume·rent 없으면 표 없음', () => {
     expect(r(createElement(DealSummarySection, { property: P }))).not.toContain('<table');
   });

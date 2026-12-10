@@ -124,7 +124,7 @@ describe('시설 상세 도시인프라·충전소 (B안)', () => {
     expect(h).toContain('01번');
     expect(h).toContain('bg-brand');
     expect(h).toContain('border-fill');
-    expect(h).toContain('⚡ 충전기 현황');
+    expect(h).toContain('>충전기 현황<'); expect(h).not.toContain('⚡');
     expect(h).not.toContain('var(--color-');
   });
 
