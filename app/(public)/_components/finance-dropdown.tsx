@@ -48,7 +48,7 @@ export function FinanceDropdown() {
               key={it.href}
               href={it.href}
               onClick={() => setOpen(false)}
-              className="rounded-lg px-3 py-2 text-[14px] text-[var(--color-text)] hover:bg-[var(--color-soft)]"
+              className="rounded-lg px-3 py-2 text-[14px] text-ink hover:bg-fill"
             >
               {it.label}
             </Link>

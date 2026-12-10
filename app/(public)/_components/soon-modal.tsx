@@ -54,7 +54,7 @@ export function SoonModal({ open, topic, onClose }: { open: boolean; topic: stri
             <Button type="button" variant="ghost" onClick={onClose}>닫기</Button>
             <Button type="submit" disabled={status === 'submitting'}>신청</Button>
           </div>
-          {status === 'error' && <p className="text-xs text-[var(--color-red)]">신청 실패. 잠시 후 다시 시도해주세요.</p>}
+          {status === 'error' && <p className="text-xs text-danger">신청 실패. 잠시 후 다시 시도해주세요.</p>}
         </form>
       )}
     </Modal>

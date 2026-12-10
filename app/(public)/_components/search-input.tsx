@@ -65,7 +65,7 @@ export function SearchInput() {
                 <Link
                   key={p.id}
                   href={`/list?q=${encodeURIComponent(p.name)}`}
-                  className="block rounded-lg px-3 py-2 hover:bg-[var(--color-soft)]"
+                  className="block rounded-lg px-3 py-2 hover:bg-fill"
                   onClick={() => setOpen(false)}
                 >
                   <p className="text-sm font-semibold">{p.name}</p>
@@ -81,7 +81,7 @@ export function SearchInput() {
                 <Link
                   key={r.code}
                   href={`/list?region=${r.code.slice(0, 5)}`}
-                  className="block rounded-lg px-3 py-2 hover:bg-[var(--color-soft)]"
+                  className="block rounded-lg px-3 py-2 hover:bg-fill"
                   onClick={() => setOpen(false)}
                 >
                   <p className="text-sm">{r.fullName}</p>

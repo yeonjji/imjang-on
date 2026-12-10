@@ -19,7 +19,7 @@ export function AddressLine({ display, confirmed }: AddressLineProps) {
   return (
     <div className="mb-4">
       <div className="flex flex-wrap items-center gap-2">
-        <p className="text-sm font-semibold text-[var(--color-text)]">{display}</p>
+        <p className="text-sm font-semibold text-ink">{display}</p>
         {!confirmed && <Badge tone="gray">대표 지번</Badge>}
         <CopyButton value={display} label="주소 복사" />
       </div>

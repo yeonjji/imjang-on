@@ -25,7 +25,7 @@ function TransactionCard({ briefing, stack }: { briefing: MarketBriefing; stack:
   const { summary } = briefing;
   return (
     <div className={stack ? stackCardClass : cardClass}>
-      <p className="text-[15px] font-black tracking-tight text-[var(--color-blue-dark)]">오늘의 실거래가</p>
+      <p className="text-[15px] font-black tracking-tight text-ink">오늘의 실거래가</p>
       <p className={stack ? 'mt-1 text-[13px] text-muted' : 'mt-1 text-xs text-[var(--color-muted)]'}>{refDateLabel(briefing)}</p>
       <dl className="mt-3 space-y-1.5 text-sm">
         <div className="flex justify-between gap-2">
@@ -49,7 +49,7 @@ function TransactionCard({ briefing, stack }: { briefing: MarketBriefing; stack:
           </div>
         )}
       </dl>
-      <Link href="/list" className="mt-3 text-[13px] font-bold text-[var(--color-blue)] hover:underline">
+      <Link href="/list" className="mt-3 text-[13px] font-bold text-brand hover:underline">
         실거래가 보기 →
       </Link>
       <SourceCaption ids={['molit-rtms']} />
@@ -62,7 +62,7 @@ function SubscriptionCard({ teaser, stack }: { teaser: SubscriptionTeaser; stack
   const dday = ddayLabel(deriveStatus(item.receiptBegin, item.receiptEnd));
   return (
     <div className={stack ? stackCardClass : cardClass}>
-      <p className="text-[15px] font-black tracking-tight text-[var(--color-blue-dark)]">가장 가까운 청약</p>
+      <p className="text-[15px] font-black tracking-tight text-ink">가장 가까운 청약</p>
       <div className="mt-2 flex flex-wrap items-center gap-1.5">
         <Badge tone={STATUS_TONE[status]}>{STATUS_LABEL[status]}</Badge>
         {dday && (
@@ -71,9 +71,9 @@ function SubscriptionCard({ teaser, stack }: { teaser: SubscriptionTeaser; stack
           </span>
         )}
       </div>
-      <p className="mt-2 line-clamp-2 text-sm font-bold text-[var(--color-text)]">{item.name}</p>
+      <p className="mt-2 line-clamp-2 text-sm font-bold text-ink">{item.name}</p>
       {item.regionName && <p className="mt-0.5 text-sm text-[var(--color-muted)]">{item.regionName}</p>}
-      <Link href="/subscription" className="mt-3 text-[13px] font-bold text-[var(--color-blue)] hover:underline">
+      <Link href="/subscription" className="mt-3 text-[13px] font-bold text-brand hover:underline">
         청약 일정 보기 →
       </Link>
       <SourceCaption ids={['applyhome']} />
@@ -94,8 +94,8 @@ export async function BoardDetailCta({ variant = 'grid' }: { variant?: 'grid' | 
           href="/finance"
           className="flex items-center justify-between gap-2 border-y border-line bg-surface px-4 py-4 transition hover:border-brand md:rounded-section md:border md:px-[18px]"
         >
-          <span className="text-sm font-bold text-[var(--color-blue-dark)]">금융정보도 둘러보세요</span>
-          <span className="text-[13px] font-bold text-[var(--color-blue)]">바로가기 →</span>
+          <span className="text-sm font-bold text-ink">금융정보도 둘러보세요</span>
+          <span className="text-[13px] font-bold text-brand">바로가기 →</span>
         </Link>
       </section>
     );
@@ -109,10 +109,10 @@ export async function BoardDetailCta({ variant = 'grid' }: { variant?: 'grid' | 
       </div>
       <Link
         href="/finance"
-        className="mt-4 flex items-center justify-between rounded-card border border-[var(--color-line)] bg-[var(--color-soft)] px-5 py-4 transition hover:border-[var(--color-blue)]"
+        className="mt-4 flex items-center justify-between rounded-card border border-[var(--color-line)] bg-fill px-5 py-4 transition hover:border-brand"
       >
-        <span className="text-sm font-bold text-[var(--color-blue-dark)]">금융정보도 둘러보세요</span>
-        <span className="text-[13px] font-bold text-[var(--color-blue)]">바로가기 →</span>
+        <span className="text-sm font-bold text-ink">금융정보도 둘러보세요</span>
+        <span className="text-[13px] font-bold text-brand">바로가기 →</span>
       </Link>
     </section>
   );

@@ -47,7 +47,7 @@ describe('BoardBriefingView SSR', () => {
 
   it('타일은 연한 배경, 카테고리 배지는 흰 배경으로 대비를 유지한다', () => {
     const html = renderToStaticMarkup(createElement(BoardBriefingView, { posts }));
-    expect(html).toContain('bg-[var(--color-soft)]');
+    expect(html).toContain('bg-fill');
     expect(html).toContain('rounded-tag bg-white');
   });
 
@@ -58,7 +58,7 @@ describe('BoardBriefingView SSR', () => {
 
   it('타일 메타 라인은 연한 배경에서 AA를 만족하는 색을 쓴다', () => {
     const html = renderToStaticMarkup(createElement(BoardBriefingView, { posts }));
-    expect(html).toContain('text-[var(--color-muted-on-soft)]');
+    expect(html).toContain('text-ink-sub');
     expect(html).not.toContain('pt-3 text-xs text-[var(--color-muted)]');
   });
 });

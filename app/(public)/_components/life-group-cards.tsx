@@ -9,12 +9,12 @@ export function LifeGroupCards() {
         <Link
           key={group.slug}
           href={group.items[0].href}
-          className="flex items-center justify-between gap-2 rounded-xl border border-[var(--color-line)] bg-white px-4 py-3.5 transition hover:border-[var(--color-blue)]"
+          className="flex items-center justify-between gap-2 rounded-xl border border-[var(--color-line)] bg-white px-4 py-3.5 transition hover:border-brand"
         >
-          <span className="break-keep text-sm font-bold text-[var(--color-blue-dark)]">
+          <span className="break-keep text-sm font-bold text-ink">
             {group.label}
           </span>
-          <span aria-hidden className="shrink-0 text-[var(--color-blue)]">
+          <span aria-hidden className="shrink-0 text-brand">
             →
           </span>
         </Link>

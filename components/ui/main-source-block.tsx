@@ -73,11 +73,11 @@ export function MainSourceBlock({ id, className, variant = 'card' }: MainSourceB
   }
   return (
     <section
-      className={`flex items-start gap-3 rounded-xl border border-[var(--color-line)] bg-[var(--color-soft)] p-4 ${className ?? ''}`}
+      className={`flex items-start gap-3 rounded-xl border border-[var(--color-line)] bg-fill p-4 ${className ?? ''}`}
     >
       <span
         aria-hidden
-        className="flex h-9 w-9 flex-none items-center justify-center rounded-[10px] bg-[var(--color-sky-soft)]"
+        className="flex h-9 w-9 flex-none items-center justify-center rounded-[10px] bg-brand-soft"
       >
         <Icon aria-hidden size={18} className="text-muted" />
       </span>
@@ -86,24 +86,24 @@ export function MainSourceBlock({ id, className, variant = 'card' }: MainSourceB
           <span className="text-xs font-bold tracking-wide text-[var(--color-muted)]">
             메인 데이터 출처
           </span>
-          <span className="rounded-tag bg-[var(--color-sky-soft)] px-2 py-0.5 text-[11px] font-bold text-[var(--color-blue-dark)]">
+          <span className="rounded-tag bg-brand-soft px-2 py-0.5 text-[11px] font-bold text-ink">
             공공데이터
           </span>
         </div>
-        <p className="mt-1 text-[15px] font-bold text-[var(--color-blue-dark)]">{s.provider}</p>
-        <p className="mt-0.5 text-sm text-[var(--color-text)]">{s.dataset}</p>
+        <p className="mt-1 text-[15px] font-bold text-ink">{s.provider}</p>
+        <p className="mt-0.5 text-sm text-ink">{s.dataset}</p>
         <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
           {s.url && (
             <a
               href={s.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-[var(--color-blue)] hover:underline"
+              className="font-semibold text-brand hover:underline"
             >
               원본 {sourceHost(s.url)} ↗
             </a>
           )}
-          <Link href="/data-source" className="font-semibold text-[var(--color-blue)] hover:underline">
+          <Link href="/data-source" className="font-semibold text-brand hover:underline">
             전체 출처 →
           </Link>
         </div>

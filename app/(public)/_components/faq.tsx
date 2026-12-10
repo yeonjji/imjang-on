@@ -51,14 +51,14 @@ export function FaqList({
   }
   return (
     <section className="mt-12">
-      <h2 className="mb-5 text-xl font-bold text-[var(--color-blue-dark)]">{title}</h2>
+      <h2 className="mb-5 text-xl font-bold text-ink">{title}</h2>
       <div className="space-y-3">
         {items.map((it) => (
           <details
             key={it.q}
             className="rounded-card border border-[var(--color-line)] bg-white p-5"
           >
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-base font-bold text-[var(--color-blue-dark)]">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-base font-bold text-ink">
               <span className="break-keep">{it.q}</span>
               <span
                 aria-hidden
@@ -67,7 +67,7 @@ export function FaqList({
                 ▾
               </span>
             </summary>
-            <div className="mt-3 text-sm leading-relaxed text-[var(--color-text)]">
+            <div className="mt-3 text-sm leading-relaxed text-ink">
               <p className="break-keep">{it.a}</p>
               {it.source ? (
                 <p className="mt-2 text-xs text-[var(--color-muted)]">출처: {it.source}</p>
@@ -99,7 +99,7 @@ export function Faq({
       {showAllLink && (
         <Link href="/faq" prefetch={false} className="mt-3 inline-block text-sm font-semibold hover:underline">
           {/* 전역 a { color: inherit }가 레이어 밖이라 링크 자체의 색 유틸리티를 이긴다 → 안쪽 span에 색 */}
-          <span className="text-[var(--color-blue)]">자주 묻는 질문 전체 보기 →</span>
+          <span className="text-brand">자주 묻는 질문 전체 보기 →</span>
         </Link>
       )}
       <JsonLd data={faqSchema(items)} />

@@ -104,7 +104,7 @@ export function LocationViewer({ lat, lng, mapKind, mapId, name, height = 280 }:
   if (!clientId) {
     return (
       <div
-        className="grid place-items-center rounded-2xl border border-[var(--color-line)] bg-[var(--color-soft)] text-sm text-[var(--color-muted)]"
+        className="grid place-items-center rounded-2xl border border-[var(--color-line)] bg-fill text-sm text-[var(--color-muted)]"
         style={{ height }}
       >
         지도 준비 중 ({lat.toFixed(5)}, {lng.toFixed(5)})
@@ -140,7 +140,7 @@ export function LocationViewer({ lat, lng, mapKind, mapId, name, height = 280 }:
         >
           <div ref={panoRef} className="h-full w-full" />
           {roadview === false && (
-            <div className="absolute inset-0 grid place-items-center bg-[var(--color-soft)] text-sm text-[var(--color-muted)]">
+            <div className="absolute inset-0 grid place-items-center bg-fill text-sm text-[var(--color-muted)]">
               이 위치는 로드뷰를 제공하지 않습니다
             </div>
           )}
