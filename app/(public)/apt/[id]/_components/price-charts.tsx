@@ -19,9 +19,9 @@ import { deriveRangeStats, toChartRows } from '@/lib/price-chart';
 import type { AreaSummaryItem, ChartData, LatestTransaction } from '@/lib/transaction';
 
 const DEALS: { key: DealType; label: string; color: string }[] = [
-  { key: 'SALE', label: '매매', color: '#2B5BD7' }, // brand
-  { key: 'JEONSE', label: '전세', color: '#0B6F68' }, // deal-jeonse
-  { key: 'WOLSE', label: '월세 보증금', color: '#B23C0A' }, // deal-monthly
+  { key: 'SALE', label: '매매', color: 'var(--color-brand)' }, // brand
+  { key: 'JEONSE', label: '전세', color: 'var(--color-deal-jeonse)' }, // deal-jeonse
+  { key: 'WOLSE', label: '월세 보증금', color: 'var(--color-deal-monthly)' }, // deal-monthly
 ];
 
 const DEAL_TONE = { SALE: 'deal-sale', JEONSE: 'deal-jeonse', WOLSE: 'deal-monthly' } as const;
@@ -123,20 +123,20 @@ export function PriceCharts({ data, latest, areaSummary, id }: Props) {
                     <stop offset="100%" stopColor={color} stopOpacity={0} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid vertical={false} stroke="#F2F4F6" />
+                <CartesianGrid vertical={false} stroke="var(--color-fill)" />
                 <XAxis
                   dataKey="month"
                   tickFormatter={fmtMonth}
                   interval="preserveStartEnd"
                   minTickGap={48}
-                  tick={{ fontSize: 12, fill: '#646F7C' }}
+                  tick={{ fontSize: 12, fill: 'var(--color-muted)' }}
                   tickLine={false}
                   axisLine={false}
                 />
                 <YAxis
                   tickFormatter={(v) => formatBillion(Number(v))}
                   width={60}
-                  tick={{ fontSize: 12, fill: '#646F7C' }}
+                  tick={{ fontSize: 12, fill: 'var(--color-muted)' }}
                   tickLine={false}
                   axisLine={false}
                   domain={['dataMin', 'dataMax']}
@@ -221,5 +221,5 @@ function Stat({ k, v }: { k: string; v: string }) {
 function EndDot(props: { cx?: number; cy?: number; index?: number; color: string; lastIdx: number }) {
   const { cx, cy, index, color, lastIdx } = props;
   if (index !== lastIdx || cx == null || cy == null) return null;
-  return <circle cx={cx} cy={cy} r={4.5} fill={color} stroke="#fff" strokeWidth={2} />;
+  return <circle cx={cx} cy={cy} r={4.5} fill={color} stroke="var(--color-surface)" strokeWidth={2} />;
 }
