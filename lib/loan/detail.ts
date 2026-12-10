@@ -91,3 +91,24 @@ export function formatLoanValue(value: unknown, unit?: string): string {
 export async function getLoanProduct(seq: number) {
   return prisma.loanProduct.findUnique({ where: { seq } });
 }
+
+// '한눈에' 앞 4키는 상세 머리 띠의 핵심 수치로 옮긴다.
+export const GLANCE_HEADLINE_KEYS = ['lnlmt', 'irt', 'irtCtg', 'maxtotlntrm'] as const;
+
+export interface VisibleField {
+  key: string;
+  label: string;
+  value: string;
+}
+
+export function visibleSectionFields(raw: Record<string, unknown>, section: LoanSection): VisibleField[] {
+  return section.fields
+    .filter((f) => isDisplayable(raw[f.key]) && isPlausibleValue(raw[f.key], f.unit))
+    .map((f) => ({ key: f.key, label: f.label, value: formatLoanValue(raw[f.key], f.unit) }));
+}
+
+export function splitGlance(fields: VisibleField[]): { headline: VisibleField[]; rest: VisibleField[] } {
+  const headline = GLANCE_HEADLINE_KEYS.flatMap((k) => fields.filter((f) => f.key === k));
+  const rest = fields.filter((f) => !(GLANCE_HEADLINE_KEYS as readonly string[]).includes(f.key));
+  return { headline, rest };
+}

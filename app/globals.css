@@ -37,6 +37,11 @@
   --color-sub-upcoming-bg: #f1edfd;
   --color-sub-closed: #646f7c;
   --color-sub-closed-bg: #f2f4f6;
+  /* 금융 자금용도 (글자 / 바탕) — 나머지 4색은 sub-* 재사용 */
+  --color-loan-edu: #a8174e;
+  --color-loan-edu-bg: #fdeef4;
+  --color-loan-refi: #3f5266;
+  --color-loan-refi-bg: #eef2f6;
 
   /* 옛 이름 별칭 — 점진 치환용 */
   --color-card: var(--color-surface);

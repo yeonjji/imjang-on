@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { getJeonseProducts, getRegionLimits, getJeonseDataAsOf } from '@/lib/jeonse/list';
 import { formatAsOf } from '@/lib/jeonse/labels';
 import { getSidoList, getSigunguList } from '@/lib/region';
+import { PageHeader } from '@/components/ui/page-header';
+import { ListBreadcrumb } from '@/app/(public)/_components/facility-list-layout';
 import { SourceCaption } from '@/components/ui/source-caption';
 import { JeonseFinder } from './_components/jeonse-finder';
 import { FinanceTabs } from '../_components/finance-tabs';
@@ -27,35 +28,29 @@ export default async function JeonseGuaranteePage() {
   ]);
 
   return (
-    <div className="mx-auto max-w-[1180px] px-6 py-8">
-      <nav className="mb-6 flex items-center gap-2 text-sm text-[var(--color-muted)]">
-        <Link href="/">홈</Link>
-        <span>›</span>
-        <span className="font-semibold text-[var(--color-blue-dark)]">맞춤 전세보증 찾기</span>
-      </nav>
-
-      <div className="mb-6 rounded-card border border-[var(--color-line)] bg-white p-7">
-        <p className="mb-1 text-xs font-bold text-[var(--color-blue)]">주거금융</p>
-        <h1 className="text-3xl font-black tracking-tight text-[var(--color-blue-dark)]">맞춤 전세보증 찾기</h1>
-        <p className="mt-2 break-keep text-sm text-[var(--color-muted)]">
-          지역과 전세보증금 등 내 조건을 입력하면, 한국주택금융공사(HF) 전세자금보증 상품 중 신청 가능한 상품을 찾아드립니다.
-          한도는 상품 기준 상한이며, 정확한 금액은 소득·부채 등에 따라 달라집니다.
-        </p>
-        <p className="mt-3 break-keep text-[12px] leading-relaxed text-[var(--color-muted)]">
-          {dataAsOf && <>데이터 기준일 {formatAsOf(dataAsOf)} · </>}상품 운영 여부와 세부 조건은 변경될 수 있어{' '}
-          <strong className="font-semibold">실제와 다를 수 있습니다</strong>. 신청 전 한국주택금융공사(HF)에서 확인하세요.
-        </p>
-      </div>
-
-      <FinanceTabs currentHref="/jeonse-guarantee" />
-
-      <JeonseFinder products={products} regions={regions} sidoList={sidoList} sigungus={sigungus} />
-
-      <div className="mt-6">
-        <SourceCaption ids={['hf-jeonse-guarantee']} />
-      </div>
-
-      <CategoryFaq category="jeonse-guarantee" />
-    </div>
+    <>
+      <PageHeader
+        breadcrumb={<ListBreadcrumb items={[{ label: '홈', href: '/' }, { label: '맞춤 전세보증 찾기' }]} />}
+        eyebrow="주거금융"
+        title="맞춤 전세보증 찾기"
+        description={
+          <>
+            지역과 전세보증금 등 내 조건을 입력하면, 한국주택금융공사(HF) 전세자금보증 상품 중 신청 가능한 상품을 찾아드립니다.
+            한도는 상품 기준 상한이며, 정확한 금액은 소득·부채 등에 따라 달라집니다.
+            <span className="mt-1.5 block text-sm font-medium text-muted">
+              {dataAsOf && <>데이터 기준일 {formatAsOf(dataAsOf)} · </>}상품 운영 여부와 세부 조건은 변경될 수 있어{' '}
+              <strong className="font-semibold">실제와 다를 수 있습니다</strong>. 신청 전 한국주택금융공사(HF)에서 확인하세요.
+            </span>
+          </>
+        }
+        tabs={<FinanceTabs currentHref="/jeonse-guarantee" />}
+      />
+      <JeonseFinder products={products} regions={regions} sidoList={sidoList} sigungus={sigungus}>
+        <div className="mt-4 px-4 md:mt-6 md:px-0">
+          <SourceCaption ids={['hf-jeonse-guarantee']} />
+        </div>
+        <CategoryFaq category="jeonse-guarantee" variant="block" />
+      </JeonseFinder>
+    </>
   );
 }

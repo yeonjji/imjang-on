@@ -1,7 +1,7 @@
 'use client';
 
 import { useId, useState } from 'react';
-import { Card } from '@/components/ui/card';
+import { DetailSection } from '@/components/ui/detail-section';
 import type { LoanRateSpec } from '@/lib/loan/rate';
 import {
   DEFAULT_TERM_YEARS,
@@ -41,12 +41,12 @@ function initialRate(rate: LoanRateSpec): string {
 }
 
 const chipBase =
-  'min-h-[36px] rounded-chip border px-3 py-1.5 text-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-sky)] disabled:cursor-not-allowed disabled:opacity-40';
-const chipOn = 'border-[var(--color-blue)] bg-[var(--color-blue)] font-semibold text-white';
-const chipOff = 'border-[var(--color-line)] bg-white text-[var(--color-muted)] hover:border-[var(--color-sky)]';
+  'min-h-[36px] rounded-chip px-3 py-1.5 text-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand disabled:cursor-not-allowed disabled:opacity-40';
+const chipOn = 'bg-brand-soft font-semibold text-brand-strong shadow-[inset_0_0_0_1px_#C3D3F7]';
+const chipOff = 'bg-fill text-ink-sub hover:text-ink';
 const fieldBox =
-  'flex min-h-[46px] items-center rounded-xl border border-[var(--color-line)] bg-white px-4 focus-within:border-[var(--color-blue)] focus-within:ring-2 focus-within:ring-[var(--color-sky-soft)]';
-const inputCls = 'min-w-0 flex-1 bg-transparent text-base text-[var(--color-text)] outline-none placeholder:text-[var(--color-muted)]';
+  'flex min-h-[46px] items-center rounded-field border border-line bg-surface px-4 focus-within:border-brand focus-within:ring-2 focus-within:ring-brand-soft';
+const inputCls = 'min-w-0 flex-1 bg-transparent text-base text-ink outline-none placeholder:text-muted';
 
 /**
  * 만기일시상환 대출 이자 계산기(공통). 계산은 브라우저에서만 한다 — 서버 요청 없음.
@@ -86,14 +86,13 @@ export function InterestCalculator({
   const result = amount > 0 && rateOk ? bulletInterest(amount, rateNum, years) : null;
 
   return (
-    <Card id="interest-calculator" className="border border-[var(--color-line)]">
-      <h2 className="text-lg font-bold text-[var(--color-blue-dark)]">{title}</h2>
-      <p className="mt-1 break-keep text-sm text-[var(--color-muted)]">
+    <DetailSection id="interest-calculator" titleId={`${id}-title`} title={title}>
+      <p className="break-keep text-sm text-ink-sub">
         만기일시상환 기준 · 매달 이자만 내고 원금은 만기에 한 번에 갚는 방식
         {mixedRepayment && (
           <>
             {' '}· 이 상품은 다른 상환방식도 있어{' '}
-            <strong className="font-semibold text-[var(--color-text)]">만기일시상환을 고른 경우</strong>로
+            <strong className="font-semibold text-ink">만기일시상환을 고른 경우</strong>로
             계산합니다
           </>
         )}
@@ -101,7 +100,7 @@ export function InterestCalculator({
 
       {/* 대출금액 */}
       <div className="mt-5">
-        <label htmlFor={`${id}-amount`} className="mb-1.5 block text-sm font-semibold text-[var(--color-blue-dark)]">
+        <label htmlFor={`${id}-amount`} className="mb-1.5 block text-sm font-semibold text-ink">
           대출금액
         </label>
         <div className={fieldBox}>
@@ -115,9 +114,9 @@ export function InterestCalculator({
             className={inputCls}
             aria-describedby={`${id}-amount-hint`}
           />
-          <span className="text-sm text-[var(--color-muted)]">만원</span>
+          <span className="text-sm text-muted">만원</span>
         </div>
-        <p id={`${id}-amount-hint`} className="mt-1 min-h-[20px] text-sm text-[var(--color-muted)]">
+        <p id={`${id}-amount-hint`} className="mt-1 min-h-[20px] text-sm text-muted">
           {amount > 0 ? manwonLabel(amount) : '최대 100억원(1,000,000만원)까지 입력할 수 있습니다.'}
         </p>
         <div className="mt-2 flex flex-wrap gap-1.5" role="group" aria-label="대출금액 빠른 선택">
@@ -145,15 +144,15 @@ export function InterestCalculator({
           )}
         </div>
         {limitManwon != null && (
-          <p className="mt-2 text-sm text-[var(--color-muted)]">
-            이 상품 대출한도 <strong className="font-semibold text-[var(--color-text)]">{manwonLabel(limitManwon)}</strong>{' '}
+          <p className="mt-2 text-sm text-muted">
+            이 상품 대출한도 <strong className="font-semibold text-ink">{manwonLabel(limitManwon)}</strong>{' '}
             (상품 안내 기준)
           </p>
         )}
         {overLimit && (
           <p
             role="status"
-            className="mt-2 break-keep border-l-2 border-[var(--color-red)] pl-2 text-sm font-semibold text-[var(--color-text)]"
+            className="mt-2 break-keep border-l-2 border-danger pl-2 text-sm font-semibold text-ink"
           >
             입력한 금액이 이 상품의 대출한도({manwonLabel(limitManwon!)})를 넘습니다. 계산은 보여 드리지만 실제 대출은
             한도 안에서만 가능합니다.
@@ -164,7 +163,7 @@ export function InterestCalculator({
       <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
         {/* 연 금리 */}
         <div>
-          <label htmlFor={`${id}-rate`} className="mb-1.5 block text-sm font-semibold text-[var(--color-blue-dark)]">
+          <label htmlFor={`${id}-rate`} className="mb-1.5 block text-sm font-semibold text-ink">
             연 금리
           </label>
           <div className={fieldBox}>
@@ -178,7 +177,7 @@ export function InterestCalculator({
               className={inputCls}
               aria-describedby={`${id}-rate-hint`}
             />
-            <span className="text-sm text-[var(--color-muted)]">%</span>
+            <span className="text-sm text-muted">%</span>
           </div>
           {rate.kind === 'range' && !jeonse && (
             <div className="mt-2 flex flex-wrap gap-1.5" role="group" aria-label="상품 금리 선택">
@@ -200,21 +199,21 @@ export function InterestCalculator({
               ))}
             </div>
           )}
-          <p id={`${id}-rate-hint`} className="mt-2 break-keep text-sm text-[var(--color-muted)]">
+          <p id={`${id}-rate-hint`} className="mt-2 break-keep text-sm text-muted">
             {rateHint}
           </p>
         </div>
 
         {/* 대출기간 */}
         <div>
-          <label htmlFor={`${id}-term`} className="mb-1.5 block text-sm font-semibold text-[var(--color-blue-dark)]">
-            대출기간 <span className="font-normal text-[var(--color-muted)]">(계산을 위한 가정)</span>
+          <label htmlFor={`${id}-term`} className="mb-1.5 block text-sm font-semibold text-ink">
+            대출기간 <span className="font-normal text-muted">(계산을 위한 가정)</span>
           </label>
           <select
             id={`${id}-term`}
             value={years}
             onChange={(e) => setYears(Number(e.target.value))}
-            className="min-h-[46px] w-full rounded-xl border border-[var(--color-line)] bg-white px-3 text-base text-[var(--color-text)] focus:border-[var(--color-blue)] focus:outline-none focus:ring-2 focus:ring-[var(--color-sky-soft)]"
+            className="min-h-[46px] w-full rounded-field border border-line bg-surface px-3 text-base text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand-soft"
           >
             {TERM_OPTIONS.map((y) => (
               <option key={y} value={y}>
@@ -222,54 +221,54 @@ export function InterestCalculator({
               </option>
             ))}
           </select>
-          <p className="mt-2 break-keep text-sm text-[var(--color-muted)]">
+          <p className="mt-2 break-keep text-sm text-muted">
             상품의 실제 대출기간과 관계없이, 같은 금리가 유지된다고 가정해 계산합니다.
           </p>
         </div>
       </div>
 
       {/* 결과 */}
-      <div className="mt-5 rounded-2xl bg-[var(--color-soft)] px-4 py-4 sm:px-5" aria-live="polite">
+      <div className="mt-5 rounded-card bg-fill px-4 py-4 sm:px-5" aria-live="polite">
         {result ? (
           <>
-            <p className="text-sm text-[var(--color-muted-on-soft)]">예상 월 이자</p>
-            <p className="text-[28px] font-extrabold tracking-tight text-[var(--color-blue-dark)] tabular-nums">
+            <p className="text-sm text-ink-sub">예상 월 이자</p>
+            <p className="text-[28px] font-extrabold tracking-tight text-ink tabular-nums">
               {formatWonAmount(result.monthly)}
             </p>
-            <div className="mt-3 grid grid-cols-2 gap-3 border-t border-[var(--color-line)] pt-3">
+            <div className="mt-3 grid grid-cols-2 gap-3 border-t border-line pt-3">
               <div>
-                <p className="text-sm text-[var(--color-muted-on-soft)]">연간 예상 이자</p>
-                <p className="text-base font-bold text-[var(--color-blue-dark)] tabular-nums">
+                <p className="text-sm text-ink-sub">연간 예상 이자</p>
+                <p className="text-base font-bold text-ink tabular-nums">
                   {formatWonAmount(result.annual)}
                 </p>
               </div>
               <div>
-                <p className="text-sm text-[var(--color-muted-on-soft)]">{years}년간 예상 총이자</p>
-                <p className="text-base font-bold text-[var(--color-blue-dark)] tabular-nums">
+                <p className="text-sm text-ink-sub">{years}년간 예상 총이자</p>
+                <p className="text-base font-bold text-ink tabular-nums">
                   {formatWonAmount(result.total)}
                 </p>
               </div>
             </div>
-            <details className="mt-3 border-t border-[var(--color-line)] pt-3">
-              <summary className="flex min-h-[32px] cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold text-[var(--color-blue-dark)]">
+            <details className="mt-3 border-t border-line pt-3">
+              <summary className="flex min-h-[32px] cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold text-ink">
                 금리가 오르면 얼마나 늘어날까요?
-                <span aria-hidden className="text-[var(--color-muted)] [details[open]_&]:rotate-180">
+                <span aria-hidden className="text-muted [details[open]_&]:rotate-180">
                   ▾
                 </span>
               </summary>
               <div className="overflow-x-auto">
                 <table className="mt-2 w-full text-sm">
                   <thead>
-                    <tr className="border-b border-[var(--color-line)] text-xs text-[var(--color-muted-on-soft)]">
+                    <tr className="border-b border-line text-[13px] text-ink-sub">
                       <th scope="col" className="py-2 pr-2 text-left font-semibold">금리</th>
                       <th scope="col" className="px-1 py-2 text-right font-semibold sm:px-2">월 이자</th>
                       <th scope="col" className="py-2 pl-1 text-right font-semibold sm:pl-2">{years}년 총이자</th>
                     </tr>
                   </thead>
                   <tbody className="tabular-nums">
-                    <tr className="border-b border-[var(--color-line)]">
+                    <tr className="border-b border-line">
                       <th scope="row" className="py-2 pr-2 text-left font-semibold">
-                        입력 금리 <span className="block text-xs font-normal text-[var(--color-muted-on-soft)]">{rateNum}%</span>
+                        입력 금리 <span className="block text-[13px] font-normal text-ink-sub">{rateNum}%</span>
                       </th>
                       <td className="whitespace-nowrap px-1 py-2 text-right sm:px-2">{formatWonAmount(result.monthly)}</td>
                       <td className="whitespace-nowrap py-2 pl-1 text-right sm:pl-2">{formatWonAmount(result.total)}</td>
@@ -278,20 +277,20 @@ export function InterestCalculator({
                       const r = addRate(rateNum, d);
                       const s = bulletInterest(amount, r, years);
                       return (
-                        <tr key={d} className="border-b border-[var(--color-line)] last:border-0">
+                        <tr key={d} className="border-b border-line last:border-0">
                           <th scope="row" className="py-2 pr-2 text-left font-semibold">
                             +{d.toFixed(1)}%p{' '}
-                            <span className="block text-xs font-normal text-[var(--color-muted-on-soft)]">{r}%</span>
+                            <span className="block text-[13px] font-normal text-ink-sub">{r}%</span>
                           </th>
                           <td className="whitespace-nowrap px-1 py-2 text-right sm:px-2">
                             {formatWonAmount(s.monthly)}
-                            <span className="block text-xs text-[var(--color-muted-on-soft)]">
+                            <span className="block text-[13px] text-ink-sub">
                               월 +{formatWonAmount(s.monthly - result.monthly)}
                             </span>
                           </td>
                           <td className="whitespace-nowrap py-2 pl-1 text-right sm:pl-2">
                             {formatWonAmount(s.total)}
-                            <span className="block text-xs text-[var(--color-muted-on-soft)]">
+                            <span className="block text-[13px] text-ink-sub">
                               +{formatWonAmount(s.total - result.total)}
                             </span>
                           </td>
@@ -304,7 +303,7 @@ export function InterestCalculator({
             </details>
           </>
         ) : (
-          <p className="py-1 text-sm text-[var(--color-muted-on-soft)]">
+          <p className="py-1 text-sm text-ink-sub">
             {rateInput !== '' && !rateOk
               ? `연 금리는 ${MIN_RATE}~${MAX_RATE}% 사이로 입력하세요.`
               : '대출금액과 연 금리를 입력하면 예상 이자를 보여 드립니다.'}
@@ -312,9 +311,9 @@ export function InterestCalculator({
         )}
       </div>
 
-      <ul className="mt-4 list-disc space-y-1 border-t border-dashed border-[var(--color-line)] pl-5 pt-3 text-sm text-[var(--color-muted)]">
+      <ul className="mt-4 list-disc space-y-1 border-t border-dashed border-line pl-5 pt-3 text-sm text-muted">
         <li className="break-keep">
-          모든 금액은 <strong className="font-semibold text-[var(--color-text)]">예상 금액</strong>입니다. 실제 이자는
+          모든 금액은 <strong className="font-semibold text-ink">예상 금액</strong>입니다. 실제 이자는
           은행의 일할 계산 방식(대출 일수 기준)과 납입일에 따라 이 금액과 다를 수 있습니다.
         </li>
         {(variableRate || jeonse) && (
@@ -329,7 +328,7 @@ export function InterestCalculator({
           </li>
         )}
       </ul>
-      {sourceLine && <p className="mt-2 text-xs text-[var(--color-muted)]">{sourceLine}</p>}
-    </Card>
+      {sourceLine && <p className="mt-2 text-[13px] text-muted">{sourceLine}</p>}
+    </DetailSection>
   );
 }

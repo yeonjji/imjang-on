@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { DetailSection } from '@/components/ui/detail-section';
 import { SourceCaption } from '@/components/ui/source-caption';
 import { SubscriptionBoardItem } from '@/app/(public)/_components/subscription-board-item';
 import { RelatedLoanCard } from '@/app/(public)/finance/[seq]/_components/related-loan-card';
@@ -21,9 +22,7 @@ export function JeonseDiscoverySection({ briefing, weeklySubscriptions, relatedL
   const hasLoans = relatedLoans.length > 0;
 
   return (
-    <section className="mt-10 rounded-card bg-[var(--color-soft)] p-5 sm:p-6">
-      <h2 className="mb-4 text-lg font-bold text-[var(--color-blue-dark)]">임장ON에서 더 살펴보기</h2>
-
+    <DetailSection titleId="jeonse-discovery-h" title="임장ON에서 더 살펴보기">
       {hasTx && (
         <DiscoveryBlock title="실거래가" moreHref="/list?deal=jeonse" moreLabel="전세 실거래가 더 보기 →">
           <TransactionTeaserCard briefing={briefing} />
@@ -47,7 +46,7 @@ export function JeonseDiscoverySection({ briefing, weeklySubscriptions, relatedL
         <>
           {(hasTx || hasSubs) && <Divider />}
           <DiscoveryBlock title="다른 서민금융 대출상품" moreHref="/finance" moreLabel="서민금융 더 보기 →">
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
               {relatedLoans.map((item) => (
                 <RelatedLoanCard key={item.seq} item={item} />
               ))}
@@ -64,12 +63,12 @@ export function JeonseDiscoverySection({ briefing, weeklySubscriptions, relatedL
       <div className="mt-5">
         <SourceCaption ids={['molit-rtms', 'applyhome', 'lh-presub', 'kinfa-loan']} />
       </div>
-    </section>
+    </DetailSection>
   );
 }
 
 function Divider() {
-  return <div className="my-5 border-t border-[var(--color-line)]" />;
+  return <div className="my-5 border-t border-fill" />;
 }
 
 function DiscoveryBlock({
@@ -85,10 +84,10 @@ function DiscoveryBlock({
 }) {
   return (
     <div>
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-        <h3 className="text-sm font-bold text-[var(--color-text)]">{title}</h3>
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+        <h3 className="text-[15px] font-bold text-ink">{title}</h3>
         {moreHref && (
-          <Link href={moreHref} className="shrink-0 py-1 text-xs font-bold text-[var(--color-blue)]">
+          <Link href={moreHref} className="shrink-0 py-1 text-sm font-bold text-brand">
             {moreLabel}
           </Link>
         )}
@@ -126,16 +125,16 @@ function TransactionTeaserCard({ briefing }: { briefing: MarketBriefing }) {
 
 function TxTile({ label, value, sub, href }: { label: string; value: string; sub: string; href?: string }) {
   const body = (
-    <div className="h-full rounded-xl border border-[var(--color-line)] bg-white px-3.5 py-3">
-      <div className="text-xs text-[var(--color-muted)]">{label}</div>
+    <div className="h-full rounded-card border border-fill bg-surface px-3.5 py-3">
+      <div className="text-[13px] text-muted">{label}</div>
       <div
-        className={`mt-1 break-keep text-base font-black leading-tight tracking-tight ${
-          href ? 'text-[var(--color-blue)]' : 'text-[var(--color-blue-dark)]'
+        className={`mt-1 break-keep text-base font-extrabold leading-tight tracking-tight ${
+          href ? 'text-brand' : 'text-ink'
         }`}
       >
         {value}
       </div>
-      <div className="mt-0.5 truncate text-xs text-[var(--color-muted)]">{sub}</div>
+      <div className="mt-0.5 break-words text-[13px] text-muted">{sub}</div>
     </div>
   );
   return href ? (
