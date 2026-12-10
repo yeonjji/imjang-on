@@ -1,10 +1,10 @@
 import { notFound, permanentRedirect } from 'next/navigation';
-import Link from 'next/link';
 import { getHospitalList } from '@/lib/hospital';
 import type { NearbyApartment } from '@/lib/amenity/nearby';
 import { loadHospitalInsight, cachedHospitalById, cachedHospitalLatLng, cachedNearbyApartmentsHosp, cachedNearbyInfraHosp, cachedNearbySubwayHosp } from '@/lib/insights/hospital-loader';
 import { HospitalHero } from './_components/hospital-hero';
 import { HospitalSummaryCards } from './_components/hospital-summary-cards';
+import { hospitalSummaryCards } from './_components/hospital-summary';
 import { HospitalTabs } from './_components/hospital-tabs';
 import { HospitalSidebar } from './_components/hospital-sidebar';
 import { HospitalSameDept } from './_components/hospital-same-dept';
@@ -15,7 +15,8 @@ import { NearbyApartments } from '@/components/ui/nearby-apartments';
 import { NearbyInfra } from '@/components/ui/nearby-infra';
 import { NearbySubway } from '@/components/ui/nearby-subway';
 import { LocationViewer } from '@/components/ui/location-viewer';
-import { Card } from '@/components/ui/card';
+import { DetailSection } from '@/components/ui/detail-section';
+import { FacilityDetailLayout } from '@/app/(public)/_components/facility-detail-layout';
 import { SourceCaption } from '@/components/ui/source-caption';
 import { MainSourceBlock } from '@/components/ui/main-source-block';
 import { BoardBriefingSection } from '@/app/(public)/_components/board-briefing-section';
@@ -111,8 +112,19 @@ export default async function HospitalDetailPage({ params }: Params) {
     }),
   );
 
+  const hasStats = hospitalSummaryCards(hospital, null).length > 0 || (weekHours?.some(Boolean) ?? false);
+  const breadcrumb = [
+    { label: '홈', href: '/' },
+    { label: '의료시설', href: '/medical/hospital' },
+    { label: '병원·의원', href: '/medical/hospital' },
+    ...(hospital.sigunguCode
+      ? [{ label: hospital.sigungu ?? hospital.sido, href: `/medical/hospital?region=${hospital.sigunguCode}` }]
+      : []),
+    { label: hospital.name },
+  ];
+
   return (
-    <div className="mx-auto max-w-[1180px] px-6 py-10">
+    <>
       <JsonLd
         data={[
           placeSchema({
@@ -140,62 +152,48 @@ export default async function HospitalDetailPage({ params }: Params) {
           }),
         ]}
       />
-      <nav className="mb-5 flex flex-wrap items-center gap-2 text-sm text-[var(--color-muted)]">
-        <Link href="/">홈</Link><span>›</span>
-        <Link href="/medical/hospital">의료시설</Link><span>›</span>
-        <Link href="/medical/hospital">병원·의원</Link><span>›</span>
-        {hospital.sigunguCode && (
-          <>
-            <Link href={`/medical/hospital?region=${hospital.sigunguCode}`}>
-              {hospital.sigungu ?? hospital.sido}
-            </Link>
-            <span>›</span>
-          </>
+      <FacilityDetailLayout
+        hero={
+          <HospitalHero
+            hospital={hospital}
+            breadcrumb={breadcrumb}
+            stats={
+              hasStats ? (
+                <HospitalSummaryCards
+                  totalDoctors={hospital.totalDoctors}
+                  facility={hospital.facility}
+                  detail={hospital.detail}
+                  weekHours={weekHours}
+                />
+              ) : undefined
+            }
+          />
+        }
+        sidebar={<HospitalSidebar hospitals={others} sigunguCode={sigunguCode} />}
+      >
+        <HospitalTabs hospital={hospital} hours={hoursView} />
+        <SourceCaption ids={hours?.source === 'nemc' ? ['hira', 'nemc'] : ['hira']} className="px-4 md:px-1" />
+        <HospitalCareEnv hospital={hospital} snap={envSnap} nowYear={new Date().getUTCFullYear()} />
+        {sameDept && <HospitalSameDept data={sameDept} />}
+        {coord && (
+          <DetailSection id="map" titleId="map-h" title="위치">
+            <LocationViewer
+              lat={coord.lat}
+              lng={coord.lng}
+              mapKind="hospital"
+              mapId={hospital.id}
+              name={hospital.name}
+            />
+          </DetailSection>
         )}
-        <span className="truncate font-semibold text-[var(--color-blue-dark)]">{hospital.name}</span>
-      </nav>
-
-      <HospitalHero hospital={hospital} />
-
-      <div className="mt-5">
-        <HospitalSummaryCards
-          totalDoctors={hospital.totalDoctors}
-          facility={hospital.facility}
-          detail={hospital.detail}
-          weekHours={weekHours}
-        />
-      </div>
-
-      <div className="mt-7 grid grid-cols-1 gap-7 lg:grid-cols-[minmax(0,1fr)_320px]">
-        <div className="flex flex-col gap-6">
-          <HospitalTabs hospital={hospital} hours={hoursView} />
-          <SourceCaption ids={hours?.source === 'nemc' ? ['hira', 'nemc'] : ['hira']} />
-          <HospitalCareEnv hospital={hospital} snap={envSnap} nowYear={new Date().getUTCFullYear()} />
-          {sameDept && <HospitalSameDept data={sameDept} />}
-          {coord && (
-            <Card id="map">
-              <h2 className="mb-4 text-lg font-bold text-[var(--color-blue-dark)]">위치</h2>
-              <LocationViewer
-                lat={coord.lat}
-                lng={coord.lng}
-                mapKind="hospital"
-                mapId={hospital.id}
-                name={hospital.name}
-              />
-            </Card>
-          )}
-          <NearbyApartments items={apts} />
-          {coord && <NearbySubway data={subway} />}
-          {coord && <NearbyInfra categories={infra} />}
-          <BoardBriefingSection />
-          <RelatedGuides pageKey="medical/hospital" />
-          {hospitalFaq && <Faq items={hospitalFaq} />}
-          <MainSourceBlock id="hira" />
-        </div>
-        <aside>
-          <HospitalSidebar hospitals={others} sigunguCode={sigunguCode} />
-        </aside>
-      </div>
-    </div>
+        <NearbyApartments items={apts} variant="section" />
+        {coord && <NearbySubway data={subway} variant="section" />}
+        {coord && <NearbyInfra categories={infra} variant="section" />}
+        <BoardBriefingSection />
+        <RelatedGuides pageKey="medical/hospital" variant="section" />
+        {hospitalFaq && <Faq items={hospitalFaq} variant="block" />}
+        <MainSourceBlock id="hira" variant="section" />
+      </FacilityDetailLayout>
+    </>
   );
 }

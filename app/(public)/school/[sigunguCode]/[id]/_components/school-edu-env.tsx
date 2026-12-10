@@ -1,4 +1,5 @@
-import { Card } from '@/components/ui/card';
+import { DetailSection } from '@/components/ui/detail-section';
+import { TILE, TILE_LABEL, TILE_VALUE, TILE_TEXT, NOTE_LIST, FOOT_NOTE, RANGE_TRACK, RANGE_MEDIAN, RANGE_DOT, BAR_TRACK } from '@/app/(public)/_components/facility-detail-ui';
 import { withGwa } from '@/lib/park-catchment/blocks';
 import { schoolEduBlocks, cmpWord, fmt1, signed, type Dist, type SchoolEduSnapshot, type StatLike } from '@/lib/school-edu/blocks';
 
@@ -8,21 +9,21 @@ function Range({ v, d, unit }: { v: number; d: Dist; unit: string }) {
   return (
     <>
       <div data-range aria-hidden="true" className="relative mt-1 h-[22px]">
-        <span className="absolute inset-x-0 top-[9px] h-1 rounded bg-[var(--color-line)]" />
-        <span className="absolute top-1 h-3.5 w-0.5 -translate-x-px bg-ink" style={{ left: `${pos(d.median, d)}%` }} />
-        <span className="absolute top-1 h-3.5 w-3.5 -translate-x-[7px] rounded-full border-2 border-[var(--color-card)] bg-[var(--color-blue)]" style={{ left: `${pos(v, d)}%` }} />
+        <span className={RANGE_TRACK} />
+        <span className={RANGE_MEDIAN} style={{ left: `${pos(d.median, d)}%` }} />
+        <span className={RANGE_DOT} style={{ left: `${pos(v, d)}%` }} />
       </div>
-      <div className="flex justify-between text-xs tabular-nums text-[var(--color-muted-on-soft)]">
+      <div className="flex justify-between text-[13px] tabular-nums text-muted">
         <span>{`${fmt1(d.min)}${unit}`}</span><span>{`${fmt1(d.max)}${unit}`}</span>
       </div>
     </>
   );
 }
 
-const box = 'flex min-w-0 flex-col gap-1.5 rounded-2xl bg-[var(--color-soft)] p-4';
-const lab = 'text-xs font-bold text-[var(--color-text)]';
-const val = 'text-xl font-extrabold tabular-nums text-[var(--color-blue-dark)]';
-const cmp = 'text-sm tabular-nums text-[var(--color-text)]';
+const box = TILE;
+const lab = TILE_LABEL;
+const val = TILE_VALUE;
+const cmp = TILE_TEXT;
 
 export function SchoolEduEnv({ school, stats, snap }: { school: { id: bigint; name: string; schoolKind: string | null }; stats: StatLike[]; snap: SchoolEduSnapshot | null }) {
   const r = schoolEduBlocks(school, stats, snap);
@@ -40,11 +41,12 @@ export function SchoolEduEnv({ school, stats, snap }: { school: { id: bigint; na
     .filter(Boolean).join(' · ');
 
   return (
-    <Card id="edu-env">
-      <h2 className="mb-1 text-lg font-bold text-[var(--color-blue-dark)]">{scope ? `교육환경, ${withGwa(scope)} 비교` : '교육환경'}</h2>
-      <p className="mb-4 text-sm text-[var(--color-muted)]">
-        {[school.name, scope && n ? `같은 학교급 ${n}곳` : null, statShown && year ? `${year}년 공시(4월 1일 기준)` : null].filter(Boolean).join(' · ')}
-      </p>
+    <DetailSection
+      id="edu-env"
+      titleId="edu-env-h"
+      title={scope ? `교육환경, ${withGwa(scope)} 비교` : '교육환경'}
+      caption={[school.name, scope && n ? `같은 학교급 ${n}곳` : null, statShown && year ? `${year}년 공시(4월 1일 기준)` : null].filter(Boolean).join(' · ')}
+    >
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {blocks.map((b) => {
           if (b.kind === 'perClass' || b.kind === 'perTeacher') {
@@ -69,15 +71,15 @@ export function SchoolEduEnv({ school, stats, snap }: { school: { id: bigint; na
                 <p className={lab}>{`학생 수 변화(${first.year}→${last.year})`}</p>
                 <p className={val}>
                   {`${signed(b.change)}%`}
-                  <span className="ml-1.5 text-sm font-semibold text-[var(--color-muted-on-soft)]">{`${first.year} ${first.students.toLocaleString('ko-KR')}명 → ${last.year} ${last.students.toLocaleString('ko-KR')}명`}</span>
+                  <span className="ml-1.5 text-sm font-semibold text-muted">{`${first.year} ${first.students.toLocaleString('ko-KR')}명 → ${last.year} ${last.students.toLocaleString('ko-KR')}명`}</span>
                 </p>
                 {b.dist && scope && <p className={cmp}>{`${scope} 학생 수 변화 중앙값 ${signed(b.dist.median)}%`}</p>}
                 <div aria-hidden="true" className="mt-2 grid h-28 items-end gap-2.5" style={{ gridTemplateColumns: `repeat(${b.years.length}, minmax(0, 1fr))` }}>
                   {b.years.map((y, i) => (
                     <div key={y.year} className="flex h-full flex-col items-center justify-end gap-1">
                       <span className="text-sm font-bold tabular-nums">{y.students.toLocaleString('ko-KR')}</span>
-                      <span className={`block w-3/5 max-w-14 rounded-t-lg ${i === b.years.length - 1 ? 'bg-[var(--color-blue)]' : 'bg-[var(--color-muted)]'}`} style={{ height: `${Math.round((y.students / max) * 72)}px` }} />
-                      <span className="text-xs text-[var(--color-muted-on-soft)]">{y.year}</span>
+                      <span className={`block w-3/5 max-w-14 rounded-t-md ${i === b.years.length - 1 ? 'bg-brand' : 'bg-muted'}`} style={{ height: `${Math.round((y.students / max) * 72)}px` }} />
+                      <span className="text-[13px] text-muted">{y.year}</span>
                     </div>
                   ))}
                 </div>
@@ -93,7 +95,7 @@ export function SchoolEduEnv({ school, stats, snap }: { school: { id: bigint; na
                   {b.grades.map((g) => (
                     <div key={g.label} className="grid grid-cols-[3.5em_1fr_3.5em] items-center gap-2 text-sm">
                       <span>{g.label}</span>
-                      <span className="h-2 overflow-hidden rounded bg-[var(--color-line)]"><span className="block h-full rounded bg-[var(--color-muted)]" style={{ width: `${Math.round((g.count / max) * 100)}%` }} /></span>
+                      <span className={`h-2 ${BAR_TRACK}`}><span className="block h-full rounded bg-muted" style={{ width: `${Math.round((g.count / max) * 100)}%` }} /></span>
                       <span className="text-right font-semibold tabular-nums">{`${g.count}명`}</span>
                     </div>
                   ))}
@@ -107,17 +109,17 @@ export function SchoolEduEnv({ school, stats, snap }: { school: { id: bigint; na
               <p className={lab}>배정 구역(학구도) 안 아파트</p>
               <p className={val}>
                 {`${b.count}개 단지`}
-                <span className="ml-1.5 text-sm font-semibold text-[var(--color-muted-on-soft)]">최근 12개월 실거래가 있는 단지</span>
+                <span className="ml-1.5 text-sm font-semibold text-muted">최근 12개월 실거래가 있는 단지</span>
               </p>
               {b.dist && scope && <p className={cmp}>{`학구도가 있는 ${scope} ${b.dist.n}곳 중앙값 ${fmt1(b.dist.median)}개 단지`}</p>}
             </div>
           );
         })}
       </div>
-      <ul className="mt-3 flex flex-col gap-1 rounded-xl bg-[var(--color-soft)] px-4 py-3 text-sm text-[var(--color-muted-on-soft)]">
+      <ul className={NOTE_LIST}>
         {notes.map((x) => <li key={x}>{x}</li>)}
       </ul>
-      {sources && <p className="mt-3 text-xs text-[var(--color-muted)]">{`출처: ${sources}`}</p>}
-    </Card>
+      {sources && <p className={FOOT_NOTE}>{`출처: ${sources}`}</p>}
+    </DetailSection>
   );
 }

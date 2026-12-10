@@ -1,5 +1,4 @@
 import { notFound, permanentRedirect } from 'next/navigation';
-import Link from 'next/link';
 import { getCategoryDef, AMENITY_SOURCE } from '@/lib/amenity/category';
 import { getAmenityById, getAmenityLatLng, resolveStoreSlugRedirect } from '@/lib/amenity/detail';
 import { getAmenityList } from '@/lib/amenity/list';
@@ -19,7 +18,9 @@ import { NearbyApartments } from '@/components/ui/nearby-apartments';
 import { NearbyInfra } from '@/components/ui/nearby-infra';
 import { NearbySubway } from '@/components/ui/nearby-subway';
 import { LocationViewer } from '@/components/ui/location-viewer';
-import { Card } from '@/components/ui/card';
+import { DetailSection } from '@/components/ui/detail-section';
+import { Block } from '@/components/ui/block';
+import { FacilityDetailLayout } from '@/app/(public)/_components/facility-detail-layout';
 import { SourceCaption } from '@/components/ui/source-caption';
 import { MainSourceBlock } from '@/components/ui/main-source-block';
 import { BoardBriefingSection } from '@/app/(public)/_components/board-briefing-section';
@@ -110,8 +111,16 @@ export default async function AmenityDetailPage({ params }: Params) {
     ? `/amenity/${def.slug}?region=${item.sigunguCode}`
     : `/amenity/${def.slug}`;
 
+  const breadcrumb = [
+    { label: '홈', href: '/' },
+    { label: '상권·편의', href: '/amenity/convenience' },
+    { label: def.breadcrumbLabel, href: `/amenity/${def.slug}` },
+    ...(region ? [{ label: region.fullName, href: regionListPath }] : []),
+    { label: displayName },
+  ];
+
   return (
-    <div className="mx-auto max-w-[1180px] px-6 py-10">
+    <>
       <JsonLd
         data={[
           placeSchema({
@@ -129,52 +138,36 @@ export default async function AmenityDetailPage({ params }: Params) {
           ]),
         ]}
       />
-      <nav className="mb-5 flex flex-wrap items-center gap-2 text-sm text-[var(--color-muted)]">
-        <Link href="/">홈</Link><span>›</span>
-        <Link href="/amenity/convenience">상권·편의</Link><span>›</span>
-        <Link href={`/amenity/${def.slug}`}>{def.breadcrumbLabel}</Link><span>›</span>
-        {region && (
-          <>
-            <Link href={regionListPath}>{region.fullName}</Link><span>›</span>
-          </>
+      <FacilityDetailLayout
+        hero={<AmenityHero item={item} def={def} summaryLine={isMarket ? buildMarketHeroLine(item) : null} breadcrumb={breadcrumb} />}
+        sidebar={<AmenityDetailSidebar others={others} def={def} sigunguCode={item.sigunguCode} />}
+      >
+        {isMarket && <MarketOverview item={item} nowYear={new Date().getFullYear()} />}
+        <AmenityInfo item={item} def={def} regionFullName={region?.fullName ?? ''} />
+        <SourceCaption className="px-4 md:px-1" ids={[AMENITY_SOURCE[def.slug]]} />
+        {isMarket && <MarketProducts item={item} />}
+        {coord ? (
+          <DetailSection id="map" titleId="map-h" title="위치">
+            <LocationViewer
+              lat={coord.lat}
+              lng={coord.lng}
+              mapKind={def.slug === 'market' ? 'market' : 'store'}
+              mapId={item.id}
+              name={displayName}
+            />
+          </DetailSection>
+        ) : (
+          <Block standalone className="md:mt-9 md:p-6">
+            <p className="py-6 text-center text-sm text-muted">위치 정보가 등록되어 있지 않아 지도와 주변 정보를 표시할 수 없습니다.</p>
+          </Block>
         )}
-        <span className="truncate font-semibold text-[var(--color-blue-dark)]">{displayName}</span>
-      </nav>
-
-      <AmenityHero item={item} def={def} summaryLine={isMarket ? buildMarketHeroLine(item) : null} />
-
-      <div className="mt-7 grid grid-cols-1 gap-7 lg:grid-cols-[minmax(0,1fr)_320px]">
-        <main className="flex flex-col gap-6">
-          {isMarket && <MarketOverview item={item} nowYear={new Date().getFullYear()} />}
-          <AmenityInfo item={item} def={def} regionFullName={region?.fullName ?? ''} />
-          <SourceCaption ids={[AMENITY_SOURCE[def.slug]]} />
-          {isMarket && <MarketProducts item={item} />}
-          {coord && (
-            <Card id="map">
-              <h2 className="mb-4 text-lg font-bold text-[var(--color-blue-dark)]">위치</h2>
-              <LocationViewer
-                lat={coord.lat}
-                lng={coord.lng}
-                mapKind={def.slug === 'market' ? 'market' : 'store'}
-                mapId={item.id}
-                name={displayName}
-              />
-            </Card>
-          )}
-          {!coord && (
-            <Card>
-              <p className="py-6 text-center text-sm text-[var(--color-muted)]">위치 정보가 등록되어 있지 않아 지도와 주변 정보를 표시할 수 없습니다.</p>
-            </Card>
-          )}
-          <NearbyApartments items={apts} />
-          {coord && <NearbySubway data={subway} />}
-          {coord && <NearbyInfra categories={infra} />}
-          <BoardBriefingSection />
-          <RelatedGuides pageKey="amenity" />
-          <MainSourceBlock id={AMENITY_SOURCE[def.slug]} />
-        </main>
-        <aside><AmenityDetailSidebar others={others} def={def} sigunguCode={item.sigunguCode} /></aside>
-      </div>
-    </div>
+        <NearbyApartments items={apts} variant="section" />
+        {coord && <NearbySubway data={subway} variant="section" />}
+        {coord && <NearbyInfra categories={infra} variant="section" />}
+        <BoardBriefingSection />
+        <RelatedGuides pageKey="amenity" variant="section" />
+        <MainSourceBlock id={AMENITY_SOURCE[def.slug]} variant="section" />
+      </FacilityDetailLayout>
+    </>
   );
 }

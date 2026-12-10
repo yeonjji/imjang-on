@@ -12,12 +12,12 @@ export function ChildcareStaff({ item }: { item: Childcare }) {
       <div className="flex flex-col gap-5">
         {roleRows.length > 0 && (
           <section>
-            <h3 className="mb-2 text-sm font-semibold text-[var(--color-blue-dark)]">직역별</h3>
+            <h3 className="mb-2 text-[15px] font-bold text-ink">직역별</h3>
             <ul className="grid grid-cols-2 gap-2 text-sm sm:grid-cols-3">
               {roleRows.map((r) => (
-                <li key={r.label} className="flex items-center justify-between rounded-xl border border-[var(--color-line)] bg-[var(--color-soft)] px-3 py-2">
-                  <span className="text-[var(--color-muted)]">{r.label}</span>
-                  <span className="font-mono font-bold text-[var(--color-blue-dark)]">{r.v}명</span>
+                <li key={r.label} className="flex min-w-0 items-center justify-between gap-2 rounded-card border border-fill px-3 py-2">
+                  <span className="text-ink-sub">{r.label}</span>
+                  <span className="font-bold text-ink tabular-nums">{r.v}명</span>
                 </li>
               ))}
             </ul>
@@ -25,12 +25,12 @@ export function ChildcareStaff({ item }: { item: Childcare }) {
         )}
         {tenRows.length > 0 && (
           <section>
-            <h3 className="mb-2 text-sm font-semibold text-[var(--color-blue-dark)]">근속년수별 비율</h3>
+            <h3 className="mb-2 text-[15px] font-bold text-ink">근속년수별 비율</h3>
             <ul className="grid grid-cols-2 gap-2 text-sm sm:grid-cols-3">
               {tenRows.map((r) => (
-                <li key={r.label} className="flex items-center justify-between rounded-xl border border-[var(--color-line)] bg-[var(--color-soft)] px-3 py-2">
-                  <span className="text-[var(--color-muted)]">{r.label}</span>
-                  <span className="font-mono font-bold text-[var(--color-blue-dark)]">{r.v}%</span>
+                <li key={r.label} className="flex min-w-0 items-center justify-between gap-2 rounded-card border border-fill px-3 py-2">
+                  <span className="text-ink-sub">{r.label}</span>
+                  <span className="font-bold text-ink tabular-nums">{r.v}%</span>
                 </li>
               ))}
             </ul>

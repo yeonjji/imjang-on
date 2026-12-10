@@ -1,4 +1,5 @@
-import { Card } from '@/components/ui/card';
+import { DetailSection } from '@/components/ui/detail-section';
+import { INFO_ROW, INFO_LABEL, INFO_VALUE, TILE, TILE_LABEL } from '@/app/(public)/_components/facility-detail-ui';
 import { chargerGuideItems, type ChargerGuideRaw } from '@/lib/urban/charger-display';
 
 
@@ -13,28 +14,27 @@ export function ChargerGuide({
   if (tiles.length === 0 && shownRows.length === 0) return null;
 
   return (
-    <Card id="guide">
-      <h2 className="mb-4 text-lg font-bold text-[var(--color-blue-dark)]">이용 안내</h2>
+    <DetailSection id="guide" titleId="guide-h" title="이용 안내">
       {tiles.length > 0 && (
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {tiles.map((t) => (
-            <div key={t.label} className="rounded-2xl bg-[var(--color-soft)] p-4">
-              <p className="text-xs font-bold text-[var(--color-text)]">{t.label}</p>
-              <p className="mt-1.5 text-base font-extrabold text-[var(--color-blue-dark)]">{t.value}</p>
+            <div key={t.label} className={TILE}>
+              <p className={TILE_LABEL}>{t.label}</p>
+              <p className="text-base font-extrabold text-ink">{t.value}</p>
             </div>
           ))}
         </div>
       )}
       {shownRows.length > 0 && (
-        <dl className="mt-4 grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2">
+        <dl className="mt-4 grid grid-cols-1 sm:grid-cols-2 sm:gap-x-8">
           {shownRows.map(([k, v]) => (
-            <div key={k} className="flex justify-between gap-4 border-b border-[var(--color-line)] pb-2.5">
-              <dt className="shrink-0 text-sm text-[var(--color-muted)]">{k}</dt>
-              <dd className="text-right text-sm font-semibold text-[var(--color-text)]">{v}</dd>
+            <div key={k} className={INFO_ROW}>
+              <dt className={INFO_LABEL}>{k}</dt>
+              <dd className={INFO_VALUE}>{v}</dd>
             </div>
           ))}
         </dl>
       )}
-    </Card>
+    </DetailSection>
   );
 }

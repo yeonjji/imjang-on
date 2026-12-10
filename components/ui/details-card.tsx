@@ -34,14 +34,14 @@ export function DetailsCard({ id, title, summary, defaultOpenMobile = false, chi
       ref={ref}
       id={id}
       open={defaultOpenMobile}
-      className="rounded-card border border-[var(--color-line)] bg-white p-5 md:p-7"
+      className="scroll-mt-24 mt-2.5 border-y border-line bg-surface px-4 py-5 md:mt-9 md:border-0 md:bg-transparent md:p-0"
     >
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 md:cursor-default md:pointer-events-none">
-        <h2 className="text-base font-bold text-[var(--color-blue-dark)] md:text-lg">{title}</h2>
-        {summary && <span className="truncate text-xs text-[var(--color-muted)] md:hidden">{summary}</span>}
-        <span aria-hidden className="text-[var(--color-muted)] transition-transform [details[open]_&]:rotate-180 md:hidden">▾</span>
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 md:mb-3.5 md:cursor-default md:pointer-events-none">
+        <h2 className="text-[19px] font-bold tracking-[-0.01em] text-ink md:text-xl">{title}</h2>
+        {summary && <span className="min-w-0 truncate text-[13px] text-muted md:hidden">{summary}</span>}
+        <span aria-hidden className="text-muted transition-transform [details[open]_&]:rotate-180 md:hidden">▾</span>
       </summary>
-      <div className="mt-4">{children}</div>
+      <div className="mt-3 md:mt-0 md:rounded-section md:border md:border-line md:bg-surface md:p-6">{children}</div>
     </details>
   );
 }

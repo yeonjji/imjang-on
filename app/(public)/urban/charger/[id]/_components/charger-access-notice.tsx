@@ -9,9 +9,9 @@ export function ChargerAccessNotice({
 }) {
   if (accessLimited !== true) return null;
   return (
-    <div role="note" className="rounded-2xl border-2 border-[var(--color-red)] bg-[var(--color-card)] px-5 py-4">
-      <p className="text-base font-bold text-[var(--color-text)]">이용 제한이 있는 충전소입니다</p>
-      <p className="mt-1 text-sm text-[var(--color-text)]">
+    <div role="note" className="mt-2.5 border-y-2 border-danger bg-surface px-4 py-4 md:mt-0 md:rounded-card md:border-2 md:px-5">
+      <p className="text-base font-bold text-ink">이용 제한이 있는 충전소입니다</p>
+      <p className="mt-1 text-sm text-ink">
         {limitDetail ?? '운영기관에 이용 가능 여부를 확인하세요.'}
       </p>
     </div>

@@ -1,24 +1,26 @@
 import type { PharmacyRecord } from '@/lib/pharmacy';
+import { FacilityDetailHero } from '@/app/(public)/_components/facility-detail-layout';
+import type { BreadcrumbItem } from '@/app/(public)/_components/facility-list-layout';
 
-interface Props { pharmacy: PharmacyRecord; }
+interface Props { pharmacy: PharmacyRecord; breadcrumb: BreadcrumbItem[]; }
 
-export function PharmacyHero({ pharmacy }: Props) {
+export function PharmacyHero({ pharmacy, breadcrumb }: Props) {
   return (
-    <div className="flex items-center gap-5 rounded-card border border-[var(--color-line)] bg-white p-6 md:p-7">
-      <div aria-hidden="true" className="grid h-12 w-12 shrink-0 place-items-center rounded-[14px] border border-[var(--color-line)] bg-[var(--color-sky-soft)] text-2xl md:h-16 md:w-16 md:text-3xl">💊</div>
-      <div className="min-w-0">
-        <p className="mb-1 text-sm font-semibold text-[var(--color-muted)]">
+    <FacilityDetailHero
+      breadcrumb={breadcrumb}
+      eyebrow={
+        <>
           약국
           {pharmacy.openedAt && ` · ${new Date(pharmacy.openedAt).getUTCFullYear()}년 개설`}
-        </p>
-        <h1 className="mb-2 break-keep text-2xl font-black tracking-tight text-[var(--color-blue-dark)] md:text-3xl">{pharmacy.name}</h1>
-        <div className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-[var(--color-muted)]">
-          <span>📍 {pharmacy.address}</span>
-          {pharmacy.tel && (
-            <a href={`tel:${pharmacy.tel}`} className="font-semibold text-[var(--color-blue)] hover:underline">📞 {pharmacy.tel}</a>
-          )}
-        </div>
-      </div>
-    </div>
+        </>
+      }
+      title={pharmacy.name}
+      meta={[
+        `📍 ${pharmacy.address}`,
+        pharmacy.tel && (
+          <a key="tel" href={`tel:${pharmacy.tel}`} className="font-semibold text-brand hover:underline">📞 {pharmacy.tel}</a>
+        ),
+      ]}
+    />
   );
 }

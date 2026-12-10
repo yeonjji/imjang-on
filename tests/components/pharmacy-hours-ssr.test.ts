@@ -50,7 +50,7 @@ describe('리뷰: 대비', () => {
   it('표 안 흐린 글자는 강조 줄 배경에서도 AA인 muted-on-soft를 쓴다', () => {
     const h = html(H([[900, 1900], [900, 1900], [900, 1900], [900, 2900], null, null, null, null]), '온누리큰사랑약국');
     const table = h.slice(h.indexOf('<table'), h.indexOf('</table>'));
-    expect(table).not.toContain('text-[var(--color-muted)]');
-    expect(table).toContain('text-[var(--color-muted-on-soft)]');
+    expect(table).not.toContain('text-muted');
+    expect(table).toContain('text-ink-sub');
   });
 });

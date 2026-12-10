@@ -1,4 +1,5 @@
-import { Card } from '@/components/ui/card';
+import { DetailSection } from '@/components/ui/detail-section';
+import { TILE, TILE_LABEL, TILE_VALUE, TILE_TEXT, FOOT_NOTE } from '@/app/(public)/_components/facility-detail-ui';
 import type { ParkingFeeComparison } from '@/lib/urban/parking-context';
 
 const won = (n: number) => `${n.toLocaleString('ko-KR')}원`;
@@ -13,20 +14,19 @@ export function ParkingFeeCompare({ cmp, scope }: { cmp: ParkingFeeComparison; s
   }
   if (tiles.length === 0) return null;
   return (
-    <Card id="fee-compare">
-      <h2 className="mb-4 text-lg font-bold text-[var(--color-blue-dark)]">요금, 주변과 비교하면</h2>
+    <DetailSection id="fee-compare" titleId="fee-compare-h" title="요금, 주변과 비교하면">
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {tiles.map((t) => (
-          <div key={t.label} className="rounded-2xl bg-[var(--color-soft)] p-4">
-            <p className="text-xs font-bold text-[var(--color-text)]">{t.label}</p>
-            <p className="mt-1.5 text-xl font-extrabold text-[var(--color-blue-dark)]">{t.value}</p>
-            <p className="mt-1 text-sm text-[var(--color-text)]">{t.sub}</p>
+          <div key={t.label} className={TILE}>
+            <p className={TILE_LABEL}>{t.label}</p>
+            <p className={TILE_VALUE}>{t.value}</p>
+            <p className={TILE_TEXT}>{t.sub}</p>
           </div>
         ))}
       </div>
-      <p className="mt-3 text-xs text-[var(--color-muted)]">
+      <p className={FOOT_NOTE}>
         기본시간 5~120분인 유료 공영주차장의 기본요금을 30분 기준으로 환산해 비교했습니다. 무료 주차장 제외, 1일 요금 제외.
       </p>
-    </Card>
+    </DetailSection>
   );
 }

@@ -1,5 +1,4 @@
 import { notFound } from 'next/navigation';
-import Link from 'next/link';
 import type { Metadata } from 'next';
 import { getUrbanCategoryDef, URBAN_SOURCE } from '@/lib/urban/category';
 import type { UrbanItem } from '@/lib/urban/category';
@@ -19,7 +18,9 @@ import { ParkingExtras } from '../_components/parking-extras';
 import { UrbanDetailSidebar } from '../_components/urban-detail-sidebar';
 import { NearbyApartments } from '@/components/ui/nearby-apartments';
 import { LocationViewer } from '@/components/ui/location-viewer';
-import { Card } from '@/components/ui/card';
+import { DetailSection } from '@/components/ui/detail-section';
+import { Block } from '@/components/ui/block';
+import { FacilityDetailLayout } from '@/app/(public)/_components/facility-detail-layout';
 import { NearbyInfra } from '@/components/ui/nearby-infra';
 import { NearbySubway } from '@/components/ui/nearby-subway';
 import { SourceCaption } from '@/components/ui/source-caption';
@@ -165,8 +166,16 @@ export default async function UrbanDetailPage({ params }: Params) {
     { href: '#poi',  label: '주변 생활 인프라' },
   ];
 
+  const breadcrumb = [
+    { label: '홈', href: '/' },
+    { label: '도시인프라', href: '/urban/parking' },
+    { label: def.breadcrumbLabel, href: `/urban/${def.slug}` },
+    ...(region ? [{ label: region.fullName, href: `/urban/${def.slug}?region=${sigunguCode}` }] : []),
+    { label: item.name },
+  ];
+
   return (
-    <div className="mx-auto max-w-[1180px] px-6 py-10">
+    <>
       {isPark && (
         <JsonLd
           data={[
@@ -197,64 +206,56 @@ export default async function UrbanDetailPage({ params }: Params) {
           ]}
         />
       )}
-      <nav className="mb-5 flex flex-wrap items-center gap-2 text-sm text-[var(--color-muted)]">
-        <Link href="/">홈</Link><span>›</span>
-        <Link href="/urban/parking">도시인프라</Link><span>›</span>
-        <Link href={`/urban/${def.slug}`}>{def.breadcrumbLabel}</Link><span>›</span>
-        {region && (<><Link href={`/urban/${def.slug}?region=${sigunguCode}`}>{region.fullName}</Link><span>›</span></>)}
-        <span className="truncate font-semibold text-[var(--color-blue-dark)]">{item.name}</span>
-      </nav>
-
-      <UrbanHero
-        item={item}
-        def={def}
-        summaryLine={isPark ? buildParkHeroLine((item as UrbanItem<ParkRaw>).raw) : null}
-      />
-
-      <div className="mt-7 grid grid-cols-1 gap-7 lg:grid-cols-[minmax(0,1fr)_320px]">
-        <main className="flex flex-col gap-6">
-          {def.slug === 'park' ? (
-            <>
-              <ParkInfo item={item as UrbanItem<ParkRaw>} areaRank={areaRankProp} />
-              {parkRaw && <ParkCatchment park={parkRaw} snap={parkCatch} />}
-              <ParkFacilities item={item as UrbanItem<ParkRaw>} />
-            </>
-          ) : (
-            <>
-              <UrbanInfo item={item} def={def} regionFullName={region?.fullName ?? ''} />
-              <ParkingHoursTable row={r} />
-              <ParkingFeeGrid row={r} />
-              {feeCmp && scopeName && <ParkingFeeCompare cmp={feeCmp} scope={scopeName} />}
-              <ParkingExtras row={r} />
-            </>
-          )}
-          <SourceCaption ids={[URBAN_SOURCE[def.slug]]} />
-          {coord ? (
-            <Card id="map">
-              <h2 className="mb-4 text-lg font-bold text-[var(--color-blue-dark)]">위치</h2>
-              <LocationViewer
-                lat={coord.lat}
-                lng={coord.lng}
-                mapKind={def.slug === 'park' ? 'park' : def.slug === 'charger' ? 'charger' : 'parking'}
-                mapId={item.id}
-                name={item.name}
-              />
-            </Card>
-          ) : (
-            <Card>
-              <p className="py-6 text-center text-sm text-[var(--color-muted)]">위치 정보가 등록되어 있지 않아 지도와 주변 정보를 표시할 수 없습니다.</p>
-            </Card>
-          )}
-          {coord && <NearbyApartments items={apts} />}
-          {coord && <NearbySubway data={subway} />}
-          {coord && <NearbyInfra categories={infra} />}
-          <BoardBriefingSection />
-          <RelatedGuides pageKey="urban" />
-          {urbanFaq && <Faq items={urbanFaq} />}
-          <MainSourceBlock id={URBAN_SOURCE[def.slug]} />
-        </main>
-        <aside><UrbanDetailSidebar others={others} def={def} sigunguCode={sigunguCode} anchors={def.slug === 'park' ? PARK_ANCHORS : undefined} /></aside>
-      </div>
-    </div>
+      <FacilityDetailLayout
+        hero={
+          <UrbanHero
+            item={item}
+            def={def}
+            summaryLine={isPark ? buildParkHeroLine((item as UrbanItem<ParkRaw>).raw) : null}
+            breadcrumb={breadcrumb}
+          />
+        }
+        sidebar={<UrbanDetailSidebar others={others} def={def} sigunguCode={sigunguCode} anchors={def.slug === 'park' ? PARK_ANCHORS : undefined} />}
+      >
+        {def.slug === 'park' ? (
+          <>
+            <ParkInfo item={item as UrbanItem<ParkRaw>} areaRank={areaRankProp} />
+            {parkRaw && <ParkCatchment park={parkRaw} snap={parkCatch} />}
+            <ParkFacilities item={item as UrbanItem<ParkRaw>} />
+          </>
+        ) : (
+          <>
+            <UrbanInfo item={item} def={def} regionFullName={region?.fullName ?? ''} />
+            <ParkingHoursTable row={r} />
+            <ParkingFeeGrid row={r} />
+            {feeCmp && scopeName && <ParkingFeeCompare cmp={feeCmp} scope={scopeName} />}
+            <ParkingExtras row={r} />
+          </>
+        )}
+        <SourceCaption className="px-4 md:px-1" ids={[URBAN_SOURCE[def.slug]]} />
+        {coord ? (
+          <DetailSection id="map" titleId="map-h" title="위치">
+            <LocationViewer
+              lat={coord.lat}
+              lng={coord.lng}
+              mapKind={def.slug === 'park' ? 'park' : def.slug === 'charger' ? 'charger' : 'parking'}
+              mapId={item.id}
+              name={item.name}
+            />
+          </DetailSection>
+        ) : (
+          <Block standalone className="md:mt-9 md:p-6">
+            <p className="py-6 text-center text-sm text-muted">위치 정보가 등록되어 있지 않아 지도와 주변 정보를 표시할 수 없습니다.</p>
+          </Block>
+        )}
+        {coord && <NearbyApartments items={apts} variant="section" />}
+        {coord && <NearbySubway data={subway} variant="section" />}
+        {coord && <NearbyInfra categories={infra} variant="section" />}
+        <BoardBriefingSection />
+        <RelatedGuides pageKey="urban" variant="section" />
+        {urbanFaq && <Faq items={urbanFaq} variant="block" />}
+        <MainSourceBlock id={URBAN_SOURCE[def.slug]} variant="section" />
+      </FacilityDetailLayout>
+    </>
   );
 }

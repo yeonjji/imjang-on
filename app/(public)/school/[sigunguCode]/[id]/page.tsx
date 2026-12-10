@@ -1,6 +1,5 @@
 import { notFound, permanentRedirect } from 'next/navigation';
 import { getRedirectPath } from '@/lib/redirect';
-import Link from 'next/link';
 import { getSchoolList } from '@/lib/school';
 import { getSigunguByCode } from '@/lib/region';
 import { getNearbyChildcare } from '@/lib/amenity/nearby';
@@ -15,7 +14,8 @@ import { NearbyInfra } from '@/components/ui/nearby-infra';
 import { NearbySubway } from '@/components/ui/nearby-subway';
 import { SchoolDetailSidebar } from './_components/school-detail-sidebar';
 import { LocationViewer } from '@/components/ui/location-viewer';
-import { Card } from '@/components/ui/card';
+import { DetailSection } from '@/components/ui/detail-section';
+import { FacilityDetailLayout } from '@/app/(public)/_components/facility-detail-layout';
 import { SourceCaption } from '@/components/ui/source-caption';
 import { MainSourceBlock } from '@/components/ui/main-source-block';
 import { BoardBriefingSection } from '@/app/(public)/_components/board-briefing-section';
@@ -122,8 +122,15 @@ export default async function SchoolDetailPage({ params }: Params) {
     }),
   );
 
+  const breadcrumb = [
+    { label: '홈', href: '/' },
+    { label: '학교찾기', href: '/school' },
+    { label: regionDisplay.fullName, href: basePath },
+    { label: school.name },
+  ];
+
   return (
-    <div className="mx-auto max-w-[1180px] px-6 py-10">
+    <>
       <JsonLd
         data={[
           placeSchema({
@@ -153,43 +160,33 @@ export default async function SchoolDetailPage({ params }: Params) {
           }),
         ]}
       />
-      <nav className="mb-5 flex flex-wrap items-center gap-2 text-sm text-[var(--color-muted)]">
-        <Link href="/">홈</Link><span>›</span>
-        <Link href="/school">학교찾기</Link><span>›</span>
-        <Link href={basePath}>{regionDisplay.fullName}</Link><span>›</span>
-        <span className="font-semibold text-[var(--color-blue-dark)]">{school.name}</span>
-      </nav>
-
-      <SchoolHero school={school} />
-
-      <div className="mt-7 grid grid-cols-1 gap-7 lg:grid-cols-[minmax(0,1fr)_320px]">
-        <main className="flex flex-col gap-6">
-          <SchoolInfo school={school} regionFullName={regionDisplay.fullName} />
-          <SchoolEduEnv school={school} stats={eduStats} snap={eduSnap} />
-          <SourceCaption ids={['neis']} />
-          {coord && (
-            <Card id="map">
-              <h2 className="mb-4 text-lg font-bold text-[var(--color-blue-dark)]">위치</h2>
-              <LocationViewer
-                lat={coord.lat}
-                lng={coord.lng}
-                mapKind="school"
-                mapId={school.id}
-                name={school.name}
-              />
-            </Card>
-          )}
-          <NearbyApartments items={apts} />
-          {coord && <NearbyChildcare items={nearbyChildren} />}
-          {coord && <NearbySubway data={subway} />}
-          {coord && <NearbyInfra categories={infra} />}
-          <BoardBriefingSection />
-          <RelatedGuides pageKey="school" />
-          {schoolFaq && <Faq items={schoolFaq} />}
-          <MainSourceBlock id="neis" />
-        </main>
-        <aside><SchoolDetailSidebar basePath={basePath} others={others} /></aside>
-      </div>
-    </div>
+      <FacilityDetailLayout
+        hero={<SchoolHero school={school} breadcrumb={breadcrumb} />}
+        sidebar={<SchoolDetailSidebar basePath={basePath} others={others} />}
+      >
+        <SchoolInfo school={school} regionFullName={regionDisplay.fullName} />
+        <SchoolEduEnv school={school} stats={eduStats} snap={eduSnap} />
+        <SourceCaption className="px-4 md:px-1" ids={['neis']} />
+        {coord && (
+          <DetailSection id="map" titleId="map-h" title="위치">
+            <LocationViewer
+              lat={coord.lat}
+              lng={coord.lng}
+              mapKind="school"
+              mapId={school.id}
+              name={school.name}
+            />
+          </DetailSection>
+        )}
+        <NearbyApartments items={apts} variant="section" />
+        {coord && <NearbyChildcare items={nearbyChildren} />}
+        {coord && <NearbySubway data={subway} variant="section" />}
+        {coord && <NearbyInfra categories={infra} variant="section" />}
+        <BoardBriefingSection />
+        <RelatedGuides pageKey="school" variant="section" />
+        {schoolFaq && <Faq items={schoolFaq} variant="block" />}
+        <MainSourceBlock id="neis" variant="section" />
+      </FacilityDetailLayout>
+    </>
   );
 }

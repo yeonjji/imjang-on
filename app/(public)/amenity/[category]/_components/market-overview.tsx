@@ -1,4 +1,5 @@
-import { Card } from '@/components/ui/card';
+import { DetailSection } from '@/components/ui/detail-section';
+import { TILE, TILE_LABEL, TILE_VALUE, TILE_TEXT, FOOT_NOTE } from '@/app/(public)/_components/facility-detail-ui';
 import type { AmenityItem } from '@/lib/amenity/category';
 import { parseMarketDays, marketDaysShort, marketDaysLong, marketAgeYears } from '@/lib/amenity/market-display';
 
@@ -41,22 +42,21 @@ export function MarketOverview({ item, nowYear }: { item: AmenityItem; nowYear: 
   if (tiles.length === 0) return null;
 
   return (
-    <Card id="market-overview">
-      <h2 className="mb-4 text-lg font-bold text-[var(--color-blue-dark)]">시장 한눈에</h2>
+    <DetailSection id="market-overview" titleId="market-overview-h" title="시장 한눈에">
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {tiles.map((t) => (
-          <div key={t.label} className="rounded-2xl bg-[var(--color-soft)] p-4">
-            <p className="text-xs font-bold text-[var(--color-text)]">{t.label}</p>
-            <p className="mt-1.5 text-xl font-extrabold tracking-tight text-[var(--color-blue-dark)]">{t.value}</p>
-            {t.sub && <p className="mt-1 text-sm text-[var(--color-text)]">{t.sub}</p>}
+          <div key={t.label} className={TILE}>
+            <p className={TILE_LABEL}>{t.label}</p>
+            <p className={TILE_VALUE}>{t.value}</p>
+            {t.sub && <p className={TILE_TEXT}>{t.sub}</p>}
           </div>
         ))}
       </div>
       {item.referenceDate && (
-        <p className="mt-3 text-xs text-[var(--color-muted)]">
+        <p className={FOOT_NOTE}>
           공공데이터 기준일 {item.referenceDate.toISOString().slice(0, 10)}
         </p>
       )}
-    </Card>
+    </DetailSection>
   );
 }

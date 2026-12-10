@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Card } from '@/components/ui/card';
+import { DetailSection } from '@/components/ui/detail-section';
 import {
   mergeUnitStatuses,
   type ChargerUnitPlain,
@@ -65,25 +65,23 @@ export function ChargerStatusTable({ units, statId }: Props) {
   const fast = units.filter((u) => u.isFast).length;
 
   return (
-    <Card id="status">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-lg font-bold text-[var(--color-blue-dark)]">⚡ 충전기 현황</h2>
-        {loaded && lastUpdated && (
-          <span className="text-xs text-[var(--color-muted)]">업데이트: {lastUpdated}</span>
-        )}
-      </div>
-
-      <p className="mb-3 text-sm text-[var(--color-text)]">
+    <DetailSection
+      id="status"
+      titleId="status-h"
+      title="⚡ 충전기 현황"
+      caption={loaded && lastUpdated ? `업데이트: ${lastUpdated}` : undefined}
+    >
+      <p className="mb-3 text-sm text-ink">
         충전기 {units.length}기 ({fast}급속 / {units.length - fast}완속)
       </p>
 
-      <ul className="flex flex-col divide-y divide-[var(--color-line)]">
+      <ul className="flex flex-col">
         {rows.map((r) => (
-          <li key={r.chgerId} className="flex items-center justify-between gap-3 py-2.5 text-sm">
+          <li key={r.chgerId} className="flex items-center justify-between gap-3 border-t border-fill py-2.5 text-sm first:border-t-0">
             <span className="font-medium">
               {r.chgerId}번 · {r.isFast ? '급속' : '완속'}
-              <span className="ml-1 text-xs text-[var(--color-muted)]">({CHGER_TYPE_LABELS[r.chgerType] ?? r.chgerType})</span>
-              {r.outputKw ? <span className="ml-1 text-xs text-[var(--color-muted)]">{r.outputKw}kW</span> : null}
+              <span className="ml-1 text-[13px] text-muted">({CHGER_TYPE_LABELS[r.chgerType] ?? r.chgerType})</span>
+              {r.outputKw ? <span className="ml-1 text-[13px] text-muted">{r.outputKw}kW</span> : null}
             </span>
             {loaded && <span>{STAT_ICON[r.stat] ?? STAT_ICON['0']} {r.statLabel}</span>}
           </li>
@@ -96,20 +94,20 @@ export function ChargerStatusTable({ units, statId }: Props) {
             type="button"
             onClick={load}
             disabled={state.kind === 'loading'}
-            className="rounded-field bg-[var(--color-blue)] px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-strong disabled:opacity-60"
+            className="rounded-field bg-brand px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-strong disabled:opacity-60"
           >
             {state.kind === 'loading' ? '불러오는 중…' : '현재 충전 상태 보기'}
           </button>
         )}
         {state.kind === 'error' && (
-          <p className="mt-2 text-sm text-[var(--color-text)]">환경부 충전소 서버에서 상태를 받아오지 못했습니다. 잠시 후 다시 시도해 주세요.</p>
+          <p className="mt-2 text-sm text-ink">환경부 충전소 서버에서 상태를 받아오지 못했습니다. 잠시 후 다시 시도해 주세요.</p>
         )}
         {state.kind === 'loaded' && state.statuses.length === 0 && (
-          <p className="rounded-xl bg-[var(--color-soft)] px-4 py-3 text-sm text-[var(--color-text)]">
+          <p className="rounded-card bg-fill-subtle px-4 py-3 text-sm text-ink">
             환경부 충전소 정보에서 이 충전소의 현재 상태가 조회되지 않습니다. 운영이 중단되었거나 정보가 바뀌었을 수 있습니다.
           </p>
         )}
       </div>
-    </Card>
+    </DetailSection>
   );
 }

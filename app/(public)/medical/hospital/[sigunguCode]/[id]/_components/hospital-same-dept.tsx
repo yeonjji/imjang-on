@@ -1,4 +1,5 @@
-import { Card } from '@/components/ui/card';
+import { DetailSection } from '@/components/ui/detail-section';
+import { TILE, TILE_LABEL, TILE_VALUE, TILE_TEXT, FOOT_NOTE } from '@/app/(public)/_components/facility-detail-ui';
 import type { SameDeptNearby } from '@/lib/hospital/context';
 
 export function HospitalSameDept({ data }: { data: SameDeptNearby }) {
@@ -13,20 +14,19 @@ export function HospitalSameDept({ data }: { data: SameDeptNearby }) {
     tiles.push({ label: '평일 20시 넘어 진료', value: `${data.night}곳`, sub: `진료시간 공개 ${data.withHours}곳 중` });
   }
   return (
-    <Card id="same-dept">
-      <h2 className="mb-4 text-lg font-bold text-[var(--color-blue-dark)]">같은 진료과, 이 동네에서</h2>
+    <DetailSection id="same-dept" titleId="same-dept-h" title="같은 진료과, 이 동네에서">
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         {tiles.map((t) => (
-          <div key={t.label} className="rounded-2xl bg-[var(--color-soft)] p-4">
-            <p className="text-xs font-bold text-[var(--color-text)]">{t.label}</p>
-            <p className="mt-1.5 text-xl font-extrabold text-[var(--color-blue-dark)]">{t.value}</p>
-            {t.sub && <p className="mt-1 text-sm text-[var(--color-text)]">{t.sub}</p>}
+          <div key={t.label} className={TILE}>
+            <p className={TILE_LABEL}>{t.label}</p>
+            <p className={TILE_VALUE}>{t.value}</p>
+            {t.sub && <p className={TILE_TEXT}>{t.sub}</p>}
           </div>
         ))}
       </div>
       {tiles.length > 1 && (
-        <p className="mt-3 text-xs text-[var(--color-muted)]">진료시간은 일부 의료기관만 공개해, 공개한 곳만 셌습니다.</p>
+        <p className={FOOT_NOTE}>진료시간은 일부 의료기관만 공개해, 공개한 곳만 셌습니다.</p>
       )}
-    </Card>
+    </DetailSection>
   );
 }

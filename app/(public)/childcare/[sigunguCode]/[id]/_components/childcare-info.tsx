@@ -1,20 +1,20 @@
-import { Card } from '@/components/ui/card';
+import { DetailSection } from '@/components/ui/detail-section';
+import { INFO_GRID, INFO_ROW, INFO_LABEL, INFO_VALUE } from '@/app/(public)/_components/facility-detail-ui';
 import type { Childcare } from '@prisma/client';
 import { childcareInfoRows } from '@/lib/childcare';
 
 export function ChildcareInfo({ item, regionFullName }: { item: Childcare; regionFullName: string }) {
   const rows = childcareInfoRows(item, regionFullName);
   return (
-    <Card id="info">
-      <h2 className="mb-4 text-lg font-bold text-[var(--color-blue-dark)]">기본 정보</h2>
-      <div className="grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2">
+    <DetailSection id="info" titleId="info-h" title="기본 정보">
+      <dl className={INFO_GRID}>
         {rows.map(([k, v]) => (
-          <div key={k} className="flex justify-between border-b border-[var(--color-line)] pb-2.5">
-            <span className="text-sm text-[var(--color-muted)]">{k}</span>
-            <span className="ml-2 truncate text-sm font-semibold text-[var(--color-text)]" title={v ?? '-'}>{v ?? '-'}</span>
+          <div key={k} className={INFO_ROW}>
+            <dt className={INFO_LABEL}>{k}</dt>
+            <dd className={INFO_VALUE}>{v ?? '-'}</dd>
           </div>
         ))}
-      </div>
-    </Card>
+      </dl>
+    </DetailSection>
   );
 }

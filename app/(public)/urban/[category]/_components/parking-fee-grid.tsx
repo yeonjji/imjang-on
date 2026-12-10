@@ -1,4 +1,5 @@
-import { Card } from '@/components/ui/card';
+import { DetailSection } from '@/components/ui/detail-section';
+import { TILE, TILE_LABEL, FOOT_NOTE } from '@/app/(public)/_components/facility-detail-ui';
 import { normalizeFees } from '@/lib/urban/parking-fees';
 import type { ParkingRaw } from '@/lib/urban/adapters/parking';
 
@@ -7,40 +8,37 @@ export function ParkingFeeGrid({ row }: { row: ParkingRaw }) {
 
   if (fee.free) {
     return (
-      <Card id="fee">
-        <h2 className="mb-3 text-lg font-bold text-[var(--color-blue-dark)]">요금</h2>
-        <div className="rounded-2xl bg-[var(--color-sky-soft)] p-6 text-center">
-          <p className="text-3xl font-black text-[var(--color-blue)]">무료</p>
-          <p className="mt-1 text-xs text-[var(--color-muted)]">무료 주차 — 별도 요금이 부과되지 않습니다</p>
+      <DetailSection id="fee" titleId="fee-h" title="요금">
+        <div className="rounded-card bg-brand-soft p-6 text-center">
+          <p className="text-3xl font-black text-brand-strong">무료</p>
+          <p className="mt-1 text-sm text-ink-sub">무료 주차 — 별도 요금이 부과되지 않습니다</p>
         </div>
-        {row.metpay && <p className="mt-3 text-xs text-[var(--color-muted)]">결제수단: {row.metpay}</p>}
-      </Card>
+        {row.metpay && <p className={FOOT_NOTE}>결제수단: {row.metpay}</p>}
+      </DetailSection>
     );
   }
 
   if (fee.items.length === 0) {
     return (
-      <Card id="fee">
-        <h2 className="mb-3 text-lg font-bold text-[var(--color-blue-dark)]">요금</h2>
-        <p className="rounded-2xl border border-dashed border-[var(--color-line)] p-6 text-center text-sm text-[var(--color-muted)]">
+      <DetailSection id="fee" titleId="fee-h" title="요금">
+        <p className="rounded-card border border-dashed border-line p-6 text-center text-sm text-muted">
           요금 정보가 등록되어 있지 않습니다.
         </p>
-      </Card>
+      </DetailSection>
     );
   }
 
   return (
-    <Card id="fee">
-      <h2 className="mb-3 text-lg font-bold text-[var(--color-blue-dark)]">요금</h2>
+    <DetailSection id="fee" titleId="fee-h" title="요금">
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {fee.items.map((f) => (
-          <div key={f.label} className="rounded-2xl border border-[var(--color-line)] bg-[var(--color-soft)] p-4">
-            <p className="text-xs text-[var(--color-muted)]">{f.label}</p>
-            <p className="mt-1 text-lg font-bold text-[var(--color-blue-dark)]">{f.value}</p>
+          <div key={f.label} className={TILE}>
+            <p className={TILE_LABEL}>{f.label}</p>
+            <p className="text-lg font-bold text-ink">{f.value}</p>
           </div>
         ))}
       </div>
-      {row.metpay && <p className="mt-3 text-xs text-[var(--color-muted)]">결제수단: {row.metpay}</p>}
-    </Card>
+      {row.metpay && <p className={FOOT_NOTE}>결제수단: {row.metpay}</p>}
+    </DetailSection>
   );
 }

@@ -1,30 +1,26 @@
 import Link from 'next/link';
-import { Card } from '@/components/ui/card';
+import { DetailSection } from '@/components/ui/detail-section';
 import { SourceCaption } from '@/components/ui/source-caption';
 import type { NearbyChildcare as Item } from '@/lib/amenity/nearby';
 
 export function NearbyChildcare({ items }: { items: Item[] }) {
   if (items.length === 0) return null;
   return (
-    <Card id="nearby-childcare">
-      <h2 className="mb-4 text-lg font-bold text-[var(--color-blue-dark)]">근처 어린이집 (1km)</h2>
-      <ul className="divide-y divide-[var(--color-line)]">
+    <DetailSection id="nearby-childcare" titleId="nearby-childcare-h" title="근처 어린이집 (1km)">
+      <ul>
         {items.map((it) => (
-          <li key={String(it.id)} className="flex items-center gap-3 py-2.5">
-            <span className="grid h-9 w-9 place-items-center rounded-lg bg-[var(--color-sky-soft)] text-base">👶</span>
-            <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-semibold">
-                <Link prefetch={false} href={`/childcare/${it.sigunguCode}/${it.id}`} className="hover:text-[var(--color-blue)]">{it.name}</Link>
-                <span className="ml-2 rounded-md bg-[var(--color-sky-soft)] px-1.5 py-0.5 text-xs font-bold text-[var(--color-blue)]">{it.distanceMeters}m</span>
-              </p>
-              <p className="truncate text-xs text-[var(--color-muted)]">
-                {it.crType ?? ''}{it.capacity != null ? ` · 정원 ${it.capacity}` : ''}
-              </p>
-            </div>
+          <li key={String(it.id)} className="min-w-0 border-t border-fill py-2.5 first:border-t-0">
+            <p className="text-sm">
+              <Link prefetch={false} href={`/childcare/${it.sigunguCode}/${it.id}`} className="break-words font-semibold text-ink hover:text-brand">{it.name}</Link>
+              <span className="ml-2 text-[13px] tabular-nums text-muted">{it.distanceMeters}m</span>
+            </p>
+            <p className="text-[13px] text-muted">
+              {it.crType ?? ''}{it.capacity != null ? ` · 정원 ${it.capacity}` : ''}
+            </p>
           </li>
         ))}
       </ul>
       <SourceCaption ids={['childcare']} />
-    </Card>
+    </DetailSection>
   );
 }
