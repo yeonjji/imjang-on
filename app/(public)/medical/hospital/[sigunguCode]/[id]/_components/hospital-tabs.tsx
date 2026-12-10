@@ -11,9 +11,9 @@ import type { HoursView } from '@/lib/hospital/hours';
 type TabKey = 'diagnosis' | 'facility' | 'operation';
 
 const TABS: { key: TabKey; label: string }[] = [
-  { key: 'diagnosis', label: '🩺 진료정보' },
-  { key: 'facility', label: '🏥 시설·장비' },
-  { key: 'operation', label: '🕐 운영·교통' },
+  { key: 'diagnosis', label: '진료정보' },
+  { key: 'facility', label: '시설·장비' },
+  { key: 'operation', label: '운영·교통' },
 ];
 
 interface Props { hospital: HospitalWithRelations; hours: HoursView | null; }

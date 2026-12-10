@@ -78,11 +78,12 @@ describe('시설 상세 도시인프라·충전소 (B안)', () => {
     expect(none).not.toContain('border-t border-fill');
     expect(none).not.toContain('<nav');
     const p = r(createElement(UrbanHero, { item: parkingItem, def: parkingDef, breadcrumb: crumbs }));
-    expect(p).toContain('⏰ 24시간');
-    expect(p).toContain('♿장애인전용');
+    expect(p).toContain('>24시간<');
+    expect(p).toContain('>장애인전용<');
+    for (const bad of ['⏰', '♿', '📍']) expect(p).not.toContain(bad);
     expect(p).toContain('구획 120면');
     expect(p).toContain('단속 단속');
-    expect(p).toContain('📍 서울 강남구 1');
+    expect(p).toContain('lucide-map-pin'); expect(p).toContain('>서울 강남구 1<');
   });
 
   it.each([
@@ -132,7 +133,7 @@ describe('시설 상세 도시인프라·충전소 (B안)', () => {
     expect(h).toContain('급속');
     expect(h).toContain('2기');
     expect(h).toContain('이용 제한');
-    expect(h).toContain('📍 서울 강남구 2');
+    expect(h).toContain('lucide-map-pin'); expect(h).toContain('>서울 강남구 2<'); expect(h).not.toContain('📍');
     expect(h).toContain('환경부');
     expect(h).not.toContain('⚡');
     expect(h).not.toContain('var(--color-');

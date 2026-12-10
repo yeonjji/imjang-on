@@ -1,6 +1,7 @@
+import { Globe, MapPin, Phone } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { externalHref } from '@/lib/external-href';
-import { FacilityDetailHero } from '@/app/(public)/_components/facility-detail-layout';
+import { FacilityDetailHero, MetaItem } from '@/app/(public)/_components/facility-detail-layout';
 import type { BreadcrumbItem } from '@/app/(public)/_components/facility-list-layout';
 import type { School } from '@prisma/client';
 import { isHighSchool, schoolOpenYears } from '@/lib/school-display';
@@ -18,13 +19,13 @@ export function SchoolHero({ school, breadcrumb = [], nowYear = new Date().getUT
         isHighSchool(school.schoolKind) && school.hsType && <Badge key="3" tone="blue">{school.hsType}</Badge>,
       ]}
       meta={[
-        `📍 ${school.address}`,
+        <MetaItem key="addr" icon={MapPin}>{school.address}</MetaItem>,
         openYears !== null && (
           <span key="open" className="font-semibold text-ink">{openYears === 0 ? '올해 개교' : `개교 ${openYears}년`}</span>
         ),
-        school.tel && `📞 ${school.tel}`,
+        school.tel && <MetaItem key="tel" icon={Phone}>{school.tel}</MetaItem>,
         school.homepage && (
-          <a key="home" href={externalHref(school.homepage)} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand hover:underline">🔗 홈페이지</a>
+          <a key="home" href={externalHref(school.homepage)} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand hover:underline"><MetaItem icon={Globe}>홈페이지</MetaItem></a>
         ),
       ]}
     />

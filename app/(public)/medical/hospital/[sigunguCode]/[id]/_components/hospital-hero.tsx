@@ -1,8 +1,9 @@
 // app/(public)/medical/hospital/[sigunguCode]/[id]/_components/hospital-hero.tsx
 import type * as React from 'react';
+import { Globe, MapPin, Phone } from 'lucide-react';
 import { externalHref } from '@/lib/external-href';
 import type { HospitalWithRelations } from '@/lib/hospital';
-import { FacilityDetailHero } from '@/app/(public)/_components/facility-detail-layout';
+import { FacilityDetailHero, MetaItem } from '@/app/(public)/_components/facility-detail-layout';
 import type { BreadcrumbItem } from '@/app/(public)/_components/facility-list-layout';
 
 interface Props { hospital: HospitalWithRelations; breadcrumb: BreadcrumbItem[]; stats?: React.ReactNode; }
@@ -19,13 +20,13 @@ export function HospitalHero({ hospital, breadcrumb, stats }: Props) {
       }
       title={hospital.name}
       meta={[
-        `📍 ${hospital.address}`,
+        <MetaItem key="addr" icon={MapPin}>{hospital.address}</MetaItem>,
         hospital.tel && (
-          <a key="tel" href={`tel:${hospital.tel}`} className="font-semibold text-brand hover:underline">📞 {hospital.tel}</a>
+          <a key="tel" href={`tel:${hospital.tel}`} className="font-semibold text-brand hover:underline"><MetaItem icon={Phone}>{hospital.tel}</MetaItem></a>
         ),
         hospital.homepage && (
           <a key="hp" href={externalHref(hospital.homepage)} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand hover:underline">
-            🌐 홈페이지
+            <MetaItem icon={Globe}>홈페이지</MetaItem>
           </a>
         ),
       ]}

@@ -25,4 +25,8 @@ describe('AmenityHero 이름 표기', () => {
     const html = renderToStaticMarkup(createElement(AmenityHero, { item, def: convenienceDef }));
     expect(html).toContain('미니스톱 서울역점');
   });
+  it('주소 메타는 lucide 핀 아이콘, 이모지 없음', () => {
+    const html = renderToStaticMarkup(createElement(AmenityHero, { item, def: convenienceDef }));
+    expect(html).toContain('lucide-map-pin'); expect(html).toContain('>서울특별시 중구 소월로 10<'); expect(html).not.toContain('📍');
+  });
 });

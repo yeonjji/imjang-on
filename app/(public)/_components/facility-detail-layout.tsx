@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type * as React from 'react';
+import type { LucideIcon } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { PageHeader } from '@/components/ui/page-header';
 import { ListBreadcrumb, type BreadcrumbItem } from '@/app/(public)/_components/facility-list-layout';
@@ -12,6 +13,15 @@ export interface FacilityDetailHeroProps {
   meta: React.ReactNode[];
   badges?: React.ReactNode[];
   stats?: React.ReactNode;
+}
+
+export function MetaItem({ icon: Icon, children }: { icon: LucideIcon; children: React.ReactNode }) {
+  return (
+    <span className="inline-flex min-w-0 items-start gap-[5px]">
+      <Icon aria-hidden size={15} className="mt-[3px] shrink-0 text-muted" />
+      <span className="min-w-0 break-words">{children}</span>
+    </span>
+  );
 }
 
 export function FacilityDetailHero({ breadcrumb, eyebrow, title, meta, badges, stats }: FacilityDetailHeroProps) {

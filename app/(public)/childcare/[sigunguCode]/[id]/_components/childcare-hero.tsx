@@ -1,6 +1,7 @@
+import { Globe, MapPin, Phone } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { externalHref } from '@/lib/external-href';
-import { FacilityDetailHero } from '@/app/(public)/_components/facility-detail-layout';
+import { FacilityDetailHero, MetaItem } from '@/app/(public)/_components/facility-detail-layout';
 import type { BreadcrumbItem } from '@/app/(public)/_components/facility-list-layout';
 import type { Childcare } from '@prisma/client';
 
@@ -19,10 +20,10 @@ export function ChildcareHero({ item, breadcrumb }: { item: Childcare; breadcrum
         item.status === '재개' && <Badge key="2" tone="green">재개</Badge>,
       ]}
       meta={[
-        `📍 ${item.address}`,
-        item.tel && `📞 ${item.tel}`,
+        <MetaItem key="addr" icon={MapPin}>{item.address}</MetaItem>,
+        item.tel && <MetaItem key="tel" icon={Phone}>{item.tel}</MetaItem>,
         item.homepage && (
-          <a key="home" href={externalHref(item.homepage)} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand hover:underline">🔗 홈페이지</a>
+          <a key="home" href={externalHref(item.homepage)} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand hover:underline"><MetaItem icon={Globe}>홈페이지</MetaItem></a>
         ),
       ]}
       stats={

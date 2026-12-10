@@ -1,5 +1,6 @@
+import { MapPin, Phone } from 'lucide-react';
 import type { PharmacyRecord } from '@/lib/pharmacy';
-import { FacilityDetailHero } from '@/app/(public)/_components/facility-detail-layout';
+import { FacilityDetailHero, MetaItem } from '@/app/(public)/_components/facility-detail-layout';
 import type { BreadcrumbItem } from '@/app/(public)/_components/facility-list-layout';
 
 interface Props { pharmacy: PharmacyRecord; breadcrumb: BreadcrumbItem[]; }
@@ -16,9 +17,9 @@ export function PharmacyHero({ pharmacy, breadcrumb }: Props) {
       }
       title={pharmacy.name}
       meta={[
-        `📍 ${pharmacy.address}`,
+        <MetaItem key="addr" icon={MapPin}>{pharmacy.address}</MetaItem>,
         pharmacy.tel && (
-          <a key="tel" href={`tel:${pharmacy.tel}`} className="font-semibold text-brand hover:underline">📞 {pharmacy.tel}</a>
+          <a key="tel" href={`tel:${pharmacy.tel}`} className="font-semibold text-brand hover:underline"><MetaItem icon={Phone}>{pharmacy.tel}</MetaItem></a>
         ),
       ]}
     />
