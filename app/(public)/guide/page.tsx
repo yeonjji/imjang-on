@@ -2,6 +2,10 @@ import Link from 'next/link';
 import { listPublishedGuides, listAllPublishedGuides } from '@/lib/guide/queries';
 import { groupGuidesByCategory } from '@/lib/guide/group';
 import { GUIDE_CATEGORIES, guideCategoryLabel } from '@/lib/guide/labels';
+import { PageHeader } from '@/components/ui/page-header';
+import { Section } from '@/components/ui/section';
+import { Block } from '@/components/ui/block';
+import { GuideRow, GuidePageLinks, guideChipClass } from './_components/guide-list-parts';
 import type { GuideCategory } from '@prisma/client';
 import type { Metadata } from 'next';
 
@@ -37,18 +41,6 @@ function buildHref(opts: { category?: GuideCategory; page?: number }): string {
   return qs ? `/guide?${qs}` : '/guide';
 }
 
-function chipClass(active: boolean): string {
-  return `rounded-chip px-3.5 py-1.5 text-sm font-semibold transition ${
-    active ? 'bg-[var(--color-blue)] text-white' : 'border border-[var(--color-line)] text-[var(--color-muted)] hover:border-[var(--color-blue)]'
-  }`;
-}
-
-function pageNums(current: number, total: number): number[] {
-  const lo = Math.max(1, current - 2);
-  const hi = Math.min(total, current + 2);
-  return Array.from({ length: hi - lo + 1 }, (_, i) => lo + i);
-}
-
 export default async function GuideListPage({ searchParams }: Props) {
   const sp = await searchParams;
   const parsedPage = Number(sp.page ?? 1);
@@ -56,27 +48,26 @@ export default async function GuideListPage({ searchParams }: Props) {
   const category = isCategory(sp.category) ? sp.category : undefined;
 
   return (
-    <div className="mx-auto max-w-[1180px] px-6 py-10">
-      {/* Hero card — shared */}
-      <div className="mb-6 rounded-card border border-[var(--color-line)] bg-white p-5 md:p-7">
-        <p className="mb-1 text-xs font-bold text-[var(--color-blue)]">가이드</p>
-        <h1 className="text-2xl font-black tracking-tight text-[var(--color-blue-dark)] md:text-3xl">생활·부동산 가이드</h1>
-        <p className="mt-2 text-sm text-[var(--color-muted)]">공공데이터를 토대로 개념·절차를 쉽게 풀어 설명합니다.</p>
+    <>
+      <PageHeader
+        eyebrow="가이드"
+        title="생활·부동산 가이드"
+        description="공공데이터를 토대로 개념·절차를 쉽게 풀어 설명합니다."
+        actions={
+          <>
+            <Link href={buildHref({})} aria-current={!category ? 'page' : undefined} className={guideChipClass(!category)}>전체</Link>
+            {GUIDE_CATEGORIES.map((c) => (
+              <Link key={c.value} href={buildHref({ category: c.value })} aria-current={category === c.value ? 'page' : undefined} className={guideChipClass(category === c.value)}>
+                {c.label}
+              </Link>
+            ))}
+          </>
+        }
+      />
+      <div className="mx-auto max-w-[960px] pb-16 md:px-6">
+        {!category ? <SectionContent /> : <GridContent page={page} category={category} />}
       </div>
-
-      {/* Chip filter — shared */}
-      <div className="mb-6 flex flex-wrap gap-2">
-        <Link href={buildHref({})} className={chipClass(!category)}>전체</Link>
-        {GUIDE_CATEGORIES.map((c) => (
-          <Link key={c.value} href={buildHref({ category: c.value })} className={chipClass(category === c.value)}>
-            {c.label}
-          </Link>
-        ))}
-      </div>
-
-      {/* Content region — branched */}
-      {!category ? <SectionContent /> : <GridContent page={page} category={category} />}
-    </div>
+    </>
   );
 }
 
@@ -86,78 +77,50 @@ async function SectionContent() {
 
   if (sections.length === 0) {
     return (
-      <div className="rounded-card border border-[var(--color-line)] bg-white p-12 text-center text-[var(--color-muted)]">
+      <Block standalone className="py-12 text-center text-muted md:mt-9 md:py-12">
         아직 게시된 가이드가 없습니다.
-      </div>
+      </Block>
     );
   }
 
   return (
-    <div className="flex flex-col gap-10">
+    <>
       {sections.map((section) => (
-        <section key={section.category}>
-          <div className="mb-3 border-b border-[var(--color-line)] pb-2">
-            <h2 className="text-lg font-black text-[var(--color-blue-dark)]">{section.label} 가이드</h2>
-          </div>
-          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {section.items.map((g) => (
-              <li key={g.slug} className="rounded-card border border-[var(--color-line)] bg-white p-5 transition hover:border-[var(--color-blue)]">
-                <span className="inline-block rounded-tag bg-[var(--color-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--color-blue)]">
-                  {guideCategoryLabel(g.category)}
-                </span>
-                <Link href={`/guide/${g.slug}`} className="mt-2 block text-lg font-bold text-[var(--color-blue-dark)] hover:underline">
-                  {g.title}
-                </Link>
-                <p className="mt-1 line-clamp-2 text-sm text-[var(--color-muted)]">{g.summary}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
+        <Section key={section.category} titleId={`guide-cat-${section.category}`} title={`${section.label} 가이드`} className="md:mt-9">
+          <Block className="md:overflow-hidden">
+            <ul>
+              {section.items.map((g) => (
+                <GuideRow key={g.slug} slug={g.slug} title={g.title} summary={g.summary} category={g.category} />
+              ))}
+            </ul>
+          </Block>
+        </Section>
       ))}
-    </div>
+    </>
   );
 }
 
 async function GridContent({ page, category }: { page: number; category: GuideCategory }) {
   const { rows, totalPages } = await listPublishedGuides({ page, category });
 
+  if (rows.length === 0) {
+    return (
+      <Block standalone className="py-12 text-center text-muted md:mt-9 md:py-12">
+        아직 게시된 가이드가 없습니다.
+      </Block>
+    );
+  }
+
   return (
     <>
-      {rows.length === 0 ? (
-        <div className="rounded-card border border-[var(--color-line)] bg-white p-12 text-center text-[var(--color-muted)]">
-          아직 게시된 가이드가 없습니다.
-        </div>
-      ) : (
-        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <Block standalone className="py-1 md:mt-9 md:overflow-hidden md:px-0 md:py-0">
+        <ul>
           {rows.map((g) => (
-            <li key={g.slug} className="rounded-card border border-[var(--color-line)] bg-white p-5 transition hover:border-[var(--color-blue)]">
-              <span className="inline-block rounded-tag bg-[var(--color-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--color-blue)]">
-                {guideCategoryLabel(g.category)}
-              </span>
-              <Link href={`/guide/${g.slug}`} className="mt-2 block text-lg font-bold text-[var(--color-blue-dark)] hover:underline">
-                {g.title}
-              </Link>
-              <p className="mt-1 line-clamp-2 text-sm text-[var(--color-muted)]">{g.summary}</p>
-            </li>
+            <GuideRow key={g.slug} slug={g.slug} title={g.title} summary={g.summary} category={g.category} />
           ))}
         </ul>
-      )}
-
-      {totalPages > 1 && (
-        <div className="mt-8 flex flex-wrap justify-center gap-2">
-          {pageNums(page, totalPages).map((p) => (
-            <Link
-              key={p}
-              href={buildHref({ category, page: p })}
-              className={`rounded-lg px-3.5 py-1.5 text-sm font-semibold transition ${
-                page === p ? 'bg-[var(--color-blue)] text-white' : 'border border-[var(--color-line)] text-[var(--color-muted)] hover:border-[var(--color-blue)]'
-              }`}
-            >
-              {p}
-            </Link>
-          ))}
-        </div>
-      )}
+      </Block>
+      <GuidePageLinks page={page} totalPages={totalPages} hrefFor={(p) => buildHref({ category, page: p })} />
     </>
   );
 }

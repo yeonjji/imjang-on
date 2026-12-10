@@ -277,6 +277,10 @@ radius 토큰: section 20px(섹션 블록) / card 14px(카드·상자) / field 1
 - `FacilityDetailLayout`/`FacilityDetailHero`/`FacilitySidebar`: PR4 상세 셸을 시설 상세 7종이 공유. `app/(public)/_components/facility-detail-layout.tsx`. `NearbyApartments variant="section"`: 상세 셸용 DetailSection 모양, 기본 card 불변 — PR7 청약 상세도 이것을 켠다.
 - `facility-detail-ui.ts`: 블록 안 정보 행·타일·범위 막대(중앙값 눈금 Ink)·주의 목록 클래스.
 
+가이드(PR9):
+- `.guide-prose`: `.board-prose` 위에 얹는 가이드 본문 전용 수식 클래스(globals.css). 게시판·admin 미리보기는 `.board-prose`만 써서 불변.
+- `RelatedGuidesView inline`·`BoardDetailCta stack`: 가이드 상세 전용 variant, 기본 출력 불변.
+
 ### Signature: SourceCaption
 출처 표기 인라인 캡션. 수치·표·카드 하단에 데이터 출처를 Label 크기·Muted 색으로 붙인다. `lib/data-sources.ts` 레지스트리가 단일 진실원(SSOT)이며, 새 소스는 레지스트리에 한 줄 추가하면 캡션이 따라온다.
 
