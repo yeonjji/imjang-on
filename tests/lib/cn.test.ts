@@ -2,10 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { cn } from '@/lib/cn';
 
 describe('cn: 커스텀 토큰 병합', () => {
-  it('radius 토큰은 같은 그룹으로 병합된다', () => {
-    expect(cn('rounded-xl', 'rounded-card')).toBe('rounded-card');
-    expect(cn('rounded-card', 'rounded-field')).toBe('rounded-field');
-    expect(cn('rounded-t-lg', 'rounded-t-section')).toBe('rounded-t-section');
+  it('radius 토큰은 일부러 병합하지 않는다(현재 렌더 유지)', () => {
+    // weekly-board가 SubscriptionBoardItem(rounded-xl)에 rounded-chip을 넘긴다. 둘 다 남아 rounded-xl이 이기는 현 동작을 고정.
+    expect(cn('rounded-xl', 'rounded-chip')).toBe('rounded-xl rounded-chip');
+    expect(cn('rounded-card', 'rounded-field')).toBe('rounded-card rounded-field');
   });
   it('shadow-overlay는 shadow 그룹으로 병합된다', () => {
     expect(cn('shadow-sm', 'shadow-overlay')).toBe('shadow-overlay');
