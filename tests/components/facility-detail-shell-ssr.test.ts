@@ -34,7 +34,7 @@ describe('FacilityDetailLayout', () => {
 describe('MetaItem', () => {
   it('lucide 아이콘(15, aria-hidden, text-muted) + 글자 span', () => {
     const h = r(createElement(MetaItem, { icon: MapPin, children: '서울특별시 중랑구 동일로 643' }));
-    for (const c of ['class="lucide lucide-map-pin', 'aria-hidden="true"', 'shrink-0 text-muted', 'width="15"', '<span class="min-w-0 break-words">서울특별시 중랑구 동일로 643</span>']) expect(h).toContain(c);
+    for (const c of ['class="lucide lucide-map-pin', 'aria-hidden="true"', 'shrink-0 text-muted', 'width="15"', '<span class="min-w-0 break-words group-hover/meta:underline">서울특별시 중랑구 동일로 643</span>']) expect(h).toContain(c);
     expect(h).toContain('inline-flex min-w-0 items-start gap-[5px]');
   });
 });

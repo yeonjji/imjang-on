@@ -19,7 +19,7 @@ export function PharmacyHero({ pharmacy, breadcrumb }: Props) {
       meta={[
         <MetaItem key="addr" icon={MapPin}>{pharmacy.address}</MetaItem>,
         pharmacy.tel && (
-          <a key="tel" href={`tel:${pharmacy.tel}`} className="font-semibold text-brand hover:underline"><MetaItem icon={Phone}>{pharmacy.tel}</MetaItem></a>
+          <a key="tel" href={`tel:${pharmacy.tel}`} className="group/meta font-semibold text-brand hover:underline"><MetaItem icon={Phone}>{pharmacy.tel}</MetaItem></a>
         ),
       ]}
     />

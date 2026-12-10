@@ -41,6 +41,7 @@ describe('ChargerStatusTable 아이콘 없는 표현', () => {
   it('statDotClass 색 매핑', () => {
     expect(statDotClass('2')).toBe('bg-deal-jeonse');
     expect(statDotClass('3')).toBe('bg-brand');
+    expect(statDotClass('6')).toBe('bg-brand');
     for (const s of ['1', '4', '5']) expect(statDotClass(s)).toBe('bg-danger');
     for (const s of ['0', '9', 'x']) expect(statDotClass(s)).toBe('bg-muted');
   });

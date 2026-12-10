@@ -22,10 +22,10 @@ export function HospitalHero({ hospital, breadcrumb, stats }: Props) {
       meta={[
         <MetaItem key="addr" icon={MapPin}>{hospital.address}</MetaItem>,
         hospital.tel && (
-          <a key="tel" href={`tel:${hospital.tel}`} className="font-semibold text-brand hover:underline"><MetaItem icon={Phone}>{hospital.tel}</MetaItem></a>
+          <a key="tel" href={`tel:${hospital.tel}`} className="group/meta font-semibold text-brand hover:underline"><MetaItem icon={Phone}>{hospital.tel}</MetaItem></a>
         ),
         hospital.homepage && (
-          <a key="hp" href={externalHref(hospital.homepage)} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand hover:underline">
+          <a key="hp" href={externalHref(hospital.homepage)} target="_blank" rel="noopener noreferrer" className="group/meta font-semibold text-brand hover:underline">
             <MetaItem icon={Globe}>홈페이지</MetaItem>
           </a>
         ),

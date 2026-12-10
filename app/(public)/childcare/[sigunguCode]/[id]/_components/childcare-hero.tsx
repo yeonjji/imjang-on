@@ -23,7 +23,7 @@ export function ChildcareHero({ item, breadcrumb }: { item: Childcare; breadcrum
         <MetaItem key="addr" icon={MapPin}>{item.address}</MetaItem>,
         item.tel && <MetaItem key="tel" icon={Phone}>{item.tel}</MetaItem>,
         item.homepage && (
-          <a key="home" href={externalHref(item.homepage)} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand hover:underline"><MetaItem icon={Globe}>홈페이지</MetaItem></a>
+          <a key="home" href={externalHref(item.homepage)} target="_blank" rel="noopener noreferrer" className="group/meta font-semibold text-brand hover:underline"><MetaItem icon={Globe}>홈페이지</MetaItem></a>
         ),
       ]}
       stats={

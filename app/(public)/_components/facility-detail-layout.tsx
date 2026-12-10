@@ -19,7 +19,7 @@ export function MetaItem({ icon: Icon, children }: { icon: LucideIcon; children:
   return (
     <span className="inline-flex min-w-0 items-start gap-[5px]">
       <Icon aria-hidden size={15} className="mt-[3px] shrink-0 text-muted" />
-      <span className="min-w-0 break-words">{children}</span>
+      <span className="min-w-0 break-words group-hover/meta:underline">{children}</span>
     </span>
   );
 }

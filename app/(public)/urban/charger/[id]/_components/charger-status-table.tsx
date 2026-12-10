@@ -12,7 +12,7 @@ import {
 /** 충전 상태 점 색: 충전대기 2, 충전중 3, 통신이상·운영중지·점검중 1·4·5, 그 밖 회색. */
 export function statDotClass(stat: string): string {
   if (stat === '2') return 'bg-deal-jeonse';
-  if (stat === '3') return 'bg-brand';
+  if (stat === '3' || stat === '6') return 'bg-brand';
   if (stat === '1' || stat === '4' || stat === '5') return 'bg-danger';
   return 'bg-muted';
 }

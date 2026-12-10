@@ -25,7 +25,7 @@ export function SchoolHero({ school, breadcrumb = [], nowYear = new Date().getUT
         ),
         school.tel && <MetaItem key="tel" icon={Phone}>{school.tel}</MetaItem>,
         school.homepage && (
-          <a key="home" href={externalHref(school.homepage)} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand hover:underline"><MetaItem icon={Globe}>홈페이지</MetaItem></a>
+          <a key="home" href={externalHref(school.homepage)} target="_blank" rel="noopener noreferrer" className="group/meta font-semibold text-brand hover:underline"><MetaItem icon={Globe}>홈페이지</MetaItem></a>
         ),
       ]}
     />
