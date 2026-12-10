@@ -10,6 +10,7 @@ import {
   boardTone,
   parseSigungu,
   assembleWeeklyBoard,
+  subscriptionStatusTone,
 } from '@/lib/subscription';
 import type { WeeklyNoticeRow } from '@/lib/subscription';
 
@@ -228,5 +229,21 @@ describe('assembleWeeklyBoard', () => {
     const item = b.days.flatMap((d) => d.items).find((i) => i.name === '마포 더하이츠')!;
     expect(item.id).toBe('7');
     expect(item.regionShort).toBe('마포구');
+  });
+});
+
+describe('subscriptionStatusTone', () => {
+  it.each([
+    [{ status: 'OPEN', dday: 0 }, 'sub-today'],
+    [{ status: 'OPEN', dday: 1 }, 'sub-d1'],
+    [{ status: 'OPEN', dday: 2 }, 'sub-open'],
+    [{ status: 'OPEN', dday: 30 }, 'sub-open'],
+    [{ status: 'UPCOMING', dday: 1 }, 'sub-upcoming'],
+    [{ status: 'CLOSED', dday: null }, 'sub-closed'],
+  ] as const)('%o → %s', (st, want) => expect(subscriptionStatusTone(st)).toBe(want));
+  it('deriveStatus와 이어서: 접수일이 없으면 마감 톤', () => {
+    expect(subscriptionStatusTone(deriveStatus(null, null, D('2026-11-24')))).toBe('sub-closed');
+    expect(subscriptionStatusTone(deriveStatus(D('2026-11-23'), D('2026-11-24'), D('2026-11-24')))).toBe('sub-today');
+    expect(subscriptionStatusTone(deriveStatus(null, D('2026-11-25'), D('2026-11-24')))).toBe('sub-d1');
   });
 });

@@ -1,12 +1,14 @@
-import Link from 'next/link';
 import { Suspense } from 'react';
 import { getSidoList } from '@/lib/region';
-import { slugsToCategories, type SubscriptionStatus } from '@/lib/subscription';
+import { slugsToCategories, type SubscriptionStatus, type SubscriptionStatusTone } from '@/lib/subscription';
 import { SubscriptionFilterPanel } from './_components/subscription-filter-panel';
 import { SubscriptionMobileFilterSheet } from './_components/subscription-mobile-filter-sheet';
 import { SubscriptionList } from './_components/subscription-list';
 import { SourceCaption } from '@/components/ui/source-caption';
 import type { Metadata } from 'next';
+import { PageHeader } from '@/components/ui/page-header';
+import { Badge } from '@/components/ui/badge';
+import { ListBreadcrumb } from '../_components/facility-list-layout';
 import { CategoryFaq } from '../_components/faq';
 
 export const metadata: Metadata = {
@@ -31,6 +33,14 @@ const STATUS_MAP: Record<string, SubscriptionStatus> = {
   closed: 'CLOSED',
 };
 
+const STATUS_LEGEND: { tone: SubscriptionStatusTone; label: string }[] = [
+  { tone: 'sub-today', label: '오늘 마감' },
+  { tone: 'sub-d1', label: 'D-1' },
+  { tone: 'sub-open', label: '접수중 D-2 이상' },
+  { tone: 'sub-upcoming', label: '예정' },
+  { tone: 'sub-closed', label: '마감' },
+];
+
 export default async function SubscriptionPage({
   searchParams,
 }: {
@@ -48,35 +58,36 @@ export default async function SubscriptionPage({
   const page = Math.max(1, Number(sp.page ?? '1'));
 
   return (
-    <div className="mx-auto max-w-[1180px] px-6 py-8">
-      <nav className="mb-6 flex items-center gap-2 text-sm text-[var(--color-muted)]">
-        <Link href="/">홈</Link>
-        <span>›</span>
-        <span className="font-semibold text-[var(--color-blue-dark)]">청약 목록</span>
-      </nav>
-
-      <div className="mb-6 rounded-card border border-[var(--color-line)] bg-white p-7">
-        <p className="mb-1 text-xs font-bold text-[var(--color-blue)]">청약·분양 통합</p>
-        <h1 className="text-3xl font-black tracking-tight text-[var(--color-blue-dark)]">청약 목록</h1>
-        <p className="mt-2 break-keep text-sm text-[var(--color-muted)]">
-          아파트·오피스텔·공공/민간임대·사전청약 분양 공고를 접수 일정과 분양가로 한 번에 확인하세요.
-        </p>
-      </div>
+    <>
+      <PageHeader
+        breadcrumb={<ListBreadcrumb items={[{ label: '홈', href: '/' }, { label: '청약 목록' }]} />}
+        eyebrow="청약·분양 통합"
+        title="청약 목록"
+        description="아파트·오피스텔·공공/민간임대·사전청약 분양 공고를 접수 일정과 분양가로 한 번에 확인하세요."
+      />
 
       <Suspense>
         <SubscriptionMobileFilterSheet sidoList={sidoList} />
       </Suspense>
 
-      <div className="flex items-start gap-6">
-        <aside className="sticky top-[88px] hidden w-[280px] shrink-0 md:block">
-          <div className="max-h-[calc(100vh-104px)] overflow-y-auto rounded-card border border-[var(--color-line)] bg-white p-5">
-            <Suspense fallback={<div className="h-96 animate-pulse rounded-xl bg-[var(--color-soft)]" />}>
-              <SubscriptionFilterPanel sidoList={sidoList} />
+      <div className="mx-auto max-w-[1180px] pb-16 md:flex md:items-start md:gap-5 md:px-6 md:pt-6">
+        <aside className="sticky top-[88px] hidden w-[260px] shrink-0 md:block">
+          <div className="max-h-[calc(100vh-104px)] overflow-y-auto rounded-section border border-line bg-surface px-5 pb-3.5 pt-1.5">
+            <Suspense fallback={<div className="h-96 animate-pulse rounded-card bg-fill" />}>
+              <SubscriptionFilterPanel sidoList={sidoList} showSort={false} />
             </Suspense>
           </div>
         </aside>
 
         <main className="min-w-0 flex-1">
+          <div className="mb-3 hidden flex-wrap items-center gap-1.5 md:flex">
+            <span className="mr-1 text-[13px] font-medium text-muted">상태 색</span>
+            {STATUS_LEGEND.map((l) => (
+              <Badge key={l.tone} tone={l.tone}>
+                {l.label}
+              </Badge>
+            ))}
+          </div>
           <SubscriptionList
             categories={categories}
             sido={sido}
@@ -84,11 +95,10 @@ export default async function SubscriptionPage({
             sort={sort}
             page={page}
           />
-          <SourceCaption ids={['applyhome', 'lh-presub']} />
+          <SourceCaption ids={['applyhome', 'lh-presub']} className="px-4 md:px-0" />
+          <CategoryFaq category="subscription" variant="block" />
         </main>
       </div>
-
-      <CategoryFaq category="subscription" />
-    </div>
+    </>
   );
 }

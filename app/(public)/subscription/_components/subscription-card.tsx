@@ -6,7 +6,7 @@ import {
   deriveStatus,
   ddayLabel,
   STATUS_LABEL,
-  STATUS_TONE,
+  subscriptionStatusTone,
   formatPriceRange,
   formatAreaRange,
   type SubscriptionListItem,
@@ -22,50 +22,48 @@ export function SubscriptionCard({ item }: { item: SubscriptionListItem }) {
       : '일정 미정';
 
   return (
-    <Link href={`/subscription/${item.id}`}>
-      <article className="rounded-card border border-[var(--color-line)] bg-white px-6 py-5 transition hover:border-[var(--color-sky)]">
-        <div className="mb-3 flex flex-wrap items-center gap-2">
-          <Badge tone="blue">{categoryLabel(item.category)}</Badge>
-          <Badge tone={STATUS_TONE[st.status]} className="whitespace-nowrap">
-            {STATUS_LABEL[st.status]}
-            {dday ? ` · ${dday}` : ''}
-          </Badge>
+    <Link
+      href={`/subscription/${item.id}`}
+      className="block border-b border-fill transition last:border-b-0 hover:bg-fill-subtle"
+    >
+      <article className="flex flex-col gap-1 px-4 py-4 md:px-[22px] xl:grid xl:grid-cols-[minmax(0,1fr)_auto] xl:items-center xl:gap-4">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <Badge tone={subscriptionStatusTone(st)} className="whitespace-nowrap">
+              {STATUS_LABEL[st.status]}
+              {dday ? ` · ${dday}` : ''}
+            </Badge>
+            <Badge tone="neutral">{categoryLabel(item.category)}</Badge>
+          </div>
+          <h3 className="mt-1 min-w-0 break-words text-base font-bold text-ink md:text-[17px]">
+            {item.name}
+          </h3>
+          <p className="text-[13px] font-medium text-muted">
+            {item.regionName ?? '지역 미정'}
+            {item.unitCount > 0 ? ` · 주택형 ${item.unitCount}개` : ''}
+          </p>
         </div>
 
-        <h3 className="mb-1 break-keep text-xl font-bold text-[var(--color-blue-dark)]">
-          {item.name}
-        </h3>
-        <p className="mb-4 text-sm text-[var(--color-muted)]">
-          {item.regionName ?? '지역 미정'}
-          {item.unitCount > 0 ? ` · 주택형 ${item.unitCount}개` : ''}
-        </p>
-
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-          <div className="rounded-[14px] bg-[var(--color-soft)] px-4 py-3">
-            <span className="mb-1 block text-xs text-[var(--color-muted)]">접수기간</span>
-            <strong className="block break-keep text-sm font-bold text-[var(--color-blue-dark)]">
-              {period}
-            </strong>
+        <dl className="mt-1.5 grid grid-cols-3 gap-2 xl:mt-0 xl:grid-cols-[212px_130px_90px] xl:gap-4">
+          <div className="min-w-0">
+            <dt className="text-[13px] text-muted">접수기간</dt>
+            <dd className="min-w-0 break-words text-sm font-bold text-ink tabular-nums xl:whitespace-nowrap">{period}</dd>
           </div>
-          <div className="rounded-[14px] bg-[var(--color-soft)] px-4 py-3">
-            <span className="mb-1 block text-xs text-[var(--color-muted)]">
-              {supplyAmountLabel(item.isRental)}
-            </span>
-            <strong className="block whitespace-nowrap text-sm font-bold text-[var(--color-blue-dark)]">
+          <div className="min-w-0 xl:text-right">
+            <dt className="text-[13px] text-muted">{supplyAmountLabel(item.isRental)}</dt>
+            <dd className="min-w-0 break-words text-sm font-bold text-ink tabular-nums">
               {formatPriceRange(item.minPrice, item.maxPrice)}
-            </strong>
+            </dd>
           </div>
-          <div className="rounded-[14px] bg-[var(--color-soft)] px-4 py-3">
-            <span className="mb-1 block text-xs text-[var(--color-muted)]">
-              {item.totalSupply != null ? '총 공급' : '전용면적'}
-            </span>
-            <strong className="block whitespace-nowrap text-sm font-bold text-[var(--color-blue-dark)]">
+          <div className="min-w-0 xl:text-right">
+            <dt className="text-[13px] text-muted">{item.totalSupply != null ? '총 공급' : '전용면적'}</dt>
+            <dd className="min-w-0 break-words text-sm font-bold text-ink tabular-nums">
               {item.totalSupply != null
                 ? `${item.totalSupply.toLocaleString('ko-KR')}세대`
                 : formatAreaRange(item.minArea, item.maxArea)}
-            </strong>
+            </dd>
           </div>
-        </div>
+        </dl>
       </article>
     </Link>
   );

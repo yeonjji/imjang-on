@@ -6,6 +6,8 @@ import {
 } from '@/lib/subscription';
 import { getNearbyApartments, getNearbyInfra } from '@/lib/amenity/nearby';
 import { getNearbySubwayStations } from '@/lib/subway/nearby';
+import { DetailSection } from '@/components/ui/detail-section';
+import { Block } from '@/components/ui/block';
 import { LocationViewer } from '@/components/ui/location-viewer';
 import { NearbyApartments } from '@/components/ui/nearby-apartments';
 import { NearbyInfra } from '@/components/ui/nearby-infra';
@@ -115,7 +117,7 @@ export default async function SubscriptionDetailPage({ params }: Params) {
   ]);
 
   return (
-    <div className="mx-auto max-w-[1180px] px-6 py-12">
+    <>
       <JsonLd
         data={[
           subscriptionPageSchema({ id: notice.id, name: notice.name, regionName: notice.regionName }),
@@ -127,8 +129,8 @@ export default async function SubscriptionDetailPage({ params }: Params) {
         ]}
       />
       <SubscriptionHero notice={notice} />
-      <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
-        <main className="flex min-w-0 flex-col gap-8">
+      <div className="mx-auto max-w-[1180px] pb-16 md:px-6 md:pt-7 lg:grid lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-5">
+        <main className="flex min-w-0 flex-col">
           <ScheduleTimeline notice={notice} />
           <UnitSupplyTable
             units={notice.units}
@@ -140,12 +142,11 @@ export default async function SubscriptionDetailPage({ params }: Params) {
           <SpecialSupplyBreakdown data={special} />
           <SubscriptionResultsSection data={results} category={notice.category} />
           <PriceComparison address={notice.address} rental={rental} newbuild={newbuild} peers={peers} guide={(guides as Awaited<ReturnType<typeof getSectionGuides>>).subscriptions?.[0] ?? null} />
-          <SourceCaption ids={['applyhome', 'lh-presub']} />
+          <SourceCaption ids={['applyhome', 'lh-presub']} className="px-4 md:px-1" />
 
           {coord ? (
             <>
-              <section id="map">
-                <h2 className="mb-4 text-lg font-bold text-[var(--color-blue-dark)]">위치</h2>
+              <DetailSection id="map" titleId="map-h" title="위치">
                 <LocationViewer
                   lat={coord.lat}
                   lng={coord.lng}
@@ -153,25 +154,25 @@ export default async function SubscriptionDetailPage({ params }: Params) {
                   mapId={notice.id}
                   name={notice.name}
                 />
-              </section>
-              <NearbyApartments items={nearbyApts} />
-              <NearbySubway data={subway} />
-              <NearbyInfra categories={infra} />
+              </DetailSection>
+              <NearbyApartments items={nearbyApts} variant="section" />
+              <NearbySubway data={subway} variant="section" />
+              <NearbyInfra categories={infra} variant="section" />
             </>
           ) : (
-            <div className="rounded-card border border-dashed border-[var(--color-line)] bg-white p-8 text-center text-sm text-[var(--color-muted)]">
+            <Block standalone className="py-8 text-center text-sm text-muted md:mt-9">
               위치 정보가 없어 주변 실거래가·편의시설 정보를 제공하지 않습니다.
-            </div>
+            </Block>
           )}
           <BoardBriefingSection />
-          <RelatedGuides pageKey="subscription" />
-          {subscriptionFaq && <Faq items={subscriptionFaq} />}
-          <MainSourceBlock id={subscriptionSource(notice.category)} />
+          <RelatedGuides pageKey="subscription" variant="section" />
+          {subscriptionFaq && <Faq items={subscriptionFaq} variant="block" />}
+          <MainSourceBlock id={subscriptionSource(notice.category)} variant="section" />
         </main>
         <aside className="min-w-0">
           <SubscriptionSidebar notice={notice} />
         </aside>
       </div>
-    </div>
+    </>
   );
 }

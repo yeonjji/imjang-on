@@ -50,6 +50,22 @@ export const STATUS_TONE: Record<SubscriptionStatus, 'green' | 'blue' | 'gray'> 
   CLOSED: 'gray',
 };
 
+export type SubscriptionStatusTone =
+  | 'sub-today'
+  | 'sub-d1'
+  | 'sub-open'
+  | 'sub-upcoming'
+  | 'sub-closed';
+
+/** 목록·상세·주변 청약 상태 배지 톤. 홈 주간 보드는 boardBadgeTone(접수시작 sub-start 포함). */
+export function subscriptionStatusTone(st: DerivedStatus): SubscriptionStatusTone {
+  if (st.status === 'CLOSED') return 'sub-closed';
+  if (st.status === 'UPCOMING') return 'sub-upcoming';
+  if (st.dday === 0) return 'sub-today';
+  if (st.dday === 1) return 'sub-d1';
+  return 'sub-open';
+}
+
 function dateInt(d: Date): number {
   return d.getUTCFullYear() * 10000 + (d.getUTCMonth() + 1) * 100 + d.getUTCDate();
 }

@@ -182,6 +182,7 @@ imjang-on은 흩어진 정부 부동산 데이터(실거래가, 청약, 학군·
 - 접수시작 `sub-start` #18794e / #e6f6ec
 - 예정 `sub-upcoming` #5b3fc4 / #f1edfd
 - 마감 `sub-closed` #646f7c / #f2f4f6
+매핑: 목록·상세·주변 청약은 lib/subscription.ts subscriptionStatusTone(), 홈 주간 보드는 boardBadgeTone(). 목록 상단에 범례(오늘 마감·D-1·접수중 D-2 이상·예정·마감).
 
 ### 금융 자금용도 태그
 글자 / 바탕: 주거 #1d44ae / #ebf1ff · 생계 #18794e / #e6f6ec · 운영·시설·운전 #5b3fc4 / #f1edfd · 창업 #8a5300 / #fff4d4 · 학자금 #a8174e / #fdeef4 · 저금리전환 #3f5266 / #eef2f6. 그 밖의 용도(의료비 등)는 중립 회색.

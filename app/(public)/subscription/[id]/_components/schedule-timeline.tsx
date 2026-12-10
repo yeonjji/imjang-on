@@ -1,4 +1,5 @@
-import { Card } from '@/components/ui/card';
+import { DetailSection } from '@/components/ui/detail-section';
+import { cn } from '@/lib/cn';
 import { formatDate, formatMoveInYm } from '@/lib/format';
 import type { SubscriptionDetail } from '@/lib/subscription';
 import { aptSchedule, type RankSchedule } from '@/lib/subscription/apt-detail';
@@ -34,32 +35,56 @@ export function ScheduleTimeline({ notice }: { notice: SubscriptionDetail }) {
     { label: '입주 예정', value: formatMoveInYm(notice.moveInYm) },
   ];
 
+  const horizontal = steps.every((s) => !(s.rank && s.rank.value === null));
+
   return (
-    <Card id="schedule">
-      <h2 className="mb-4 text-lg font-bold text-[var(--color-blue-dark)]">청약 일정</h2>
-      <ol className="flex flex-col gap-3">
-        {steps.map((s) => (
-          <li key={s.label} className="flex flex-col gap-2 border-b border-[var(--color-line)] pb-3 last:border-0 last:pb-0">
-            <div className="flex items-center justify-between gap-3">
-              <span className="shrink-0 text-sm font-semibold text-[var(--color-muted)]">{s.label}</span>
-              {s.value && (
-                <span className="break-keep text-right text-sm font-bold text-[var(--color-blue-dark)]">{s.value}</span>
+    <DetailSection id="schedule" titleId="schedule-h" title="청약 일정">
+      <div className="relative">
+        {horizontal && (
+          <span
+            aria-hidden
+            className="absolute left-4 top-[5px] hidden h-0.5 bg-line xl:block"
+            style={{ right: `calc(${100 / steps.length}% - 16px)` }}
+          />
+        )}
+        <ol className={cn('relative', horizontal && 'xl:flex')}>
+          {steps.map((s) => (
+            <li
+              key={s.label}
+              className={cn(
+                'grid grid-cols-[12px_minmax(0,1fr)_auto] items-center gap-x-2.5 border-t border-fill py-2.5 first:border-t-0',
+                horizontal && 'xl:relative xl:flex xl:flex-1 xl:flex-col xl:items-start xl:gap-1 xl:border-t-0 xl:px-2.5 xl:py-0',
               )}
-            </div>
-            {/* 세부 지역 날짜가 서로 다를 때만 펼친다 — 같으면 위 한 줄로 충분하다. */}
-            {s.rank && s.rank.value === null && (
-              <ul className="flex flex-col gap-1.5 rounded-xl bg-[var(--color-soft)] px-4 py-2.5">
-                {s.rank.areas.map((a) => (
-                  <li key={a.label} className="flex items-center justify-between gap-3 text-sm">
-                    <span className="text-[var(--color-text)]">{a.label}</span>
-                    <span className="break-keep text-right font-semibold text-[var(--color-blue-dark)]">{a.value}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </li>
-        ))}
-      </ol>
-    </Card>
+            >
+              <span aria-hidden className="h-3 w-3 rounded-full border-2 border-line bg-surface" />
+              <span className="text-sm font-semibold text-ink-sub xl:text-[13px] xl:font-medium xl:text-muted">{s.label}</span>
+              {s.value && (
+                <span className={cn('break-keep text-right text-sm font-bold text-ink tabular-nums xl:text-left', horizontal && 'xl:text-[13px]')}>
+                  {s.value.includes(' ~ ') ? (
+                    <>
+                      <span className="xl:whitespace-nowrap">{s.value.split(' ~ ')[0]} ~</span>{' '}
+                      <span className="xl:whitespace-nowrap">{s.value.split(' ~ ')[1]}</span>
+                    </>
+                  ) : (
+                    s.value
+                  )}
+                </span>
+              )}
+              {/* 세부 지역 날짜가 서로 다를 때만 펼친다 — 같으면 위 한 줄로 충분하다. */}
+              {s.rank && s.rank.value === null && (
+                <ul className="col-span-3 mt-2 flex flex-col gap-1.5 rounded-card bg-fill px-4 py-2.5">
+                  {s.rank.areas.map((a) => (
+                    <li key={a.label} className="flex items-center justify-between gap-3 text-sm">
+                      <span className="text-ink">{a.label}</span>
+                      <span className="break-keep text-right font-semibold text-ink tabular-nums">{a.value}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))}
+        </ol>
+      </div>
+    </DetailSection>
   );
 }

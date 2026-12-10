@@ -3,6 +3,7 @@ import { resolveSigunguFromAddress } from '@/lib/region/from-address';
 import { formatBillion } from '@/lib/format';
 import { SourceCaption } from '@/components/ui/source-caption';
 import Link from 'next/link';
+import { DetailSection } from '@/components/ui/detail-section';
 import type { NewbuildView } from '@/lib/subscription/newbuild-compare';
 import type { PeerCompetitionSnapshot } from '@/lib/subscription/peer-competition';
 
@@ -41,26 +42,26 @@ export function PriceComparisonView({
   const groupLabel = local && typeof local.label === 'string' && local.label.length > 0 ? local.label : FALLBACK_LABEL;
 
   return (
-    <section className="my-8 rounded-card border border-[var(--color-line)] bg-white p-5">
-      <h2 className="text-base font-bold text-[var(--color-blue-dark)]">
-        {newbuild ? '분양가와 주변 신축 시세' : `같은 ${groupLabel} 실거래 시세`}
-      </h2>
+    <DetailSection
+      titleId="price-compare-h"
+      title={newbuild ? '분양가와 주변 신축 시세' : `같은 ${groupLabel} 실거래 시세`}
+    >
       {newbuild && (
-        <div className="mt-3 flex flex-col gap-3">
-          <p className="text-sm text-[var(--color-text)]">
+        <div className="flex flex-col gap-3">
+          <p className="text-sm text-ink">
             주변 신축 대비 분양가{' '}
-            <strong className="text-lg text-[var(--color-blue-dark)]">
+            <strong className="text-lg text-ink">
               {newbuild.minRatio === newbuild.maxRatio ? ratio(newbuild.minRatio) : `${ratio(newbuild.minRatio)}~${ratio(newbuild.maxRatio)}`}
             </strong>
           </p>
-          <p className="break-keep text-sm leading-relaxed text-[var(--color-text)]">
+          <p className="break-keep text-sm leading-relaxed text-ink">
             반경 2km 안 준공 10년 이내 아파트 {newbuild.complexes}개 단지의 공고 전 12개월 매매 {newbuild.n.toLocaleString('ko-KR')}건과
             주택형별로 같은 면적대끼리 비교했습니다.
           </p>
-          <div className="overflow-x-auto rounded-2xl border border-[var(--color-line)]">
+          <div className="overflow-x-auto">
             <table className="w-full min-w-[480px] text-sm">
               <thead>
-                <tr className="bg-[var(--color-soft)] text-left text-xs text-[var(--color-muted)]">
+                <tr className="border-b border-line text-left text-[13px] text-muted">
                   <th className="px-4 py-2.5 font-semibold">주택형</th>
                   <th className="px-4 py-2.5 text-right font-semibold">분양가 전용 3.3㎡당</th>
                   <th className="px-4 py-2.5 text-right font-semibold">주변 신축 같은 면적대</th>
@@ -69,13 +70,13 @@ export function PriceComparisonView({
               </thead>
               <tbody>
                 {newbuild.rows.map((r) => (
-                  <tr key={r.houseType} className="border-t border-[var(--color-line)]">
-                    <td className="px-4 py-2.5 font-semibold text-[var(--color-blue-dark)]">{r.houseType}</td>
-                    <td className="px-4 py-2.5 text-right">{won33(r.ppa)}</td>
-                    <td className="px-4 py-2.5 text-right">
-                      {won33(r.nearbyMed)} <span className="text-xs text-[var(--color-muted)]">({r.nearbyN}건)</span>
+                  <tr key={r.houseType} className="border-t border-fill">
+                    <td className="px-4 py-2.5 font-semibold text-ink">{r.houseType}</td>
+                    <td className="px-4 py-2.5 text-right tabular-nums">{won33(r.ppa)}</td>
+                    <td className="px-4 py-2.5 text-right tabular-nums">
+                      {won33(r.nearbyMed)} <span className="text-[13px] text-muted">({r.nearbyN}건)</span>
                     </td>
-                    <td className="px-4 py-2.5 text-right font-bold text-[var(--color-blue-dark)]">{ratio(r.ratio)}</td>
+                    <td className="px-4 py-2.5 text-right font-bold text-ink tabular-nums">{ratio(r.ratio)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -83,12 +84,12 @@ export function PriceComparisonView({
           </div>
           {newbuild.top.length > 0 && (
             <div>
-              <p className="text-sm font-bold text-[var(--color-blue-dark)]">비교에 많이 쓰인 주변 신축 단지</p>
+              <p className="text-[15px] font-bold text-ink">비교에 많이 쓰인 주변 신축 단지</p>
               <ul className="mt-2 grid gap-2 sm:grid-cols-2">
                 {newbuild.top.map((c) => (
-                  <li key={c.name} className="rounded-xl bg-[var(--color-soft)] px-3 py-2 text-sm">
-                    <b className="text-[var(--color-blue-dark)]">{c.name}</b>
-                    <span className="block text-xs text-[var(--color-muted)]">
+                  <li key={c.name} className="rounded-card border border-fill px-3 py-2 text-sm">
+                    <b className="text-ink">{c.name}</b>
+                    <span className="block text-[13px] text-muted">
                       {c.builtYear}년 · {(c.distanceM / 1000).toFixed(1)}km · {c.n}건 · 전용 3.3㎡당 {won33(c.med)}
                     </span>
                   </li>
@@ -96,20 +97,20 @@ export function PriceComparisonView({
               </ul>
             </div>
           )}
-          <p className="text-xs leading-relaxed text-[var(--color-muted)]">
+          <p className="text-[13px] leading-relaxed text-muted">
             분양가는 주택형별 최고 공급금액이며 발코니 확장비·옵션은 빠져 있습니다. 주변 시세는 공고 전 12개월 매매(해제 거래 제외)라
             입주 시점 시세와 다릅니다. 같은 면적대 주변 거래가 10건 미만인 주택형은 표에서 뺐습니다.
           </p>
         </div>
       )}
       {local && (
-        <p className={`text-sm text-[var(--color-text)] ${newbuild ? 'mt-4 border-t border-[var(--color-line)] pt-3' : 'mt-3'}`}>
+        <p className={newbuild ? 'text-sm text-ink mt-4 border-t border-fill pt-3' : 'text-sm text-ink'}>
           {newbuild ? `${groupLabel} ` : ''}최근 12개월 아파트 매매 중위가 <strong>{formatBillion(local.median)}</strong>
-          <span className="text-[var(--color-muted)]"> · 거래 {local.count.toLocaleString('ko-KR')}건</span>
+          <span className="text-muted"> · 거래 {local.count.toLocaleString('ko-KR')}건</span>
         </p>
       )}
       {!newbuild && (
-        <p className="mt-3 text-xs text-[var(--color-muted)]">
+        <p className="mt-3 text-[13px] text-muted first:mt-0">
           {rental
             ? '이 공고는 임대주택이라, 공고의 공급금액을 매매 실거래가와 그대로 비교할 수 없습니다.'
             : '분양가는 공고에 적힌 최고 공급금액입니다. 실거래는 전용면적 기준이라, 면적당 단가는 비교하지 않았습니다.'}
@@ -117,50 +118,50 @@ export function PriceComparisonView({
       )}
       {peers && <PeerCompetition peers={peers} />}
       {(newbuild || peers) && guide && (
-        <Link href={`/guide/${guide.slug}`} className="mt-3 block text-sm font-bold text-[var(--color-blue)] hover:underline">
+        <Link href={`/guide/${guide.slug}`} className="mt-3 block text-sm font-bold text-brand hover:underline">
           관련 분석 · {guide.title} →
         </Link>
       )}
       <SourceCaption ids={['applyhome', 'molit-rtms']} />
-    </section>
+    </DetailSection>
   );
 }
 
 /** 같은 가격대 공고 경쟁률. 가격은 위 표와 같은 전용 3.3㎡당으로 보여준다. */
 function PeerCompetition({ peers }: { peers: PeerCompetitionSnapshot }) {
   return (
-    <div className="mt-4 rounded-2xl bg-[var(--color-soft)] p-4">
-      <h3 className="text-sm font-bold text-[var(--color-blue-dark)]">같은 가격대 공고 경쟁률</h3>
-      <p className="mt-0.5 break-keep text-xs text-[var(--color-muted)]">
+    <div className="mt-5 border-t border-fill pt-5">
+      <h3 className="text-[15px] font-bold text-ink">같은 가격대 공고 경쟁률</h3>
+      <p className="mt-0.5 break-keep text-[13px] text-muted">
         {peers.sido} · 최근 24개월 · 분양가 전용 3.3㎡당 {won33(peers.lo)}~{won33(peers.hi)} 공고 {peers.n}건
       </p>
       <dl className="mt-3 flex flex-wrap gap-x-8 gap-y-2">
         <div>
-          <dd className="text-lg font-bold text-[var(--color-blue-dark)] tabular-nums">{cmpRate(peers.med)}</dd>
-          <dt className="text-xs text-[var(--color-muted)]">비교 공고 1순위 해당지역 경쟁률 중간값</dt>
+          <dd className="text-[22px] font-extrabold text-ink tabular-nums md:text-2xl">{cmpRate(peers.med)}</dd>
+          <dt className="text-[13px] text-muted">비교 공고 1순위 해당지역 경쟁률 중간값</dt>
         </div>
         <div>
-          <dd className="text-lg font-bold text-[var(--color-blue-dark)] tabular-nums">{peers.own != null ? cmpRate(peers.own) : '—'}</dd>
-          <dt className="text-xs text-[var(--color-muted)]">{peers.own != null ? '이 공고' : '이 공고(청약 결과 수집 전)'}</dt>
+          <dd className="text-[22px] font-extrabold text-ink tabular-nums md:text-2xl">{peers.own != null ? cmpRate(peers.own) : '—'}</dd>
+          <dt className="text-[13px] text-muted">{peers.own != null ? '이 공고' : '이 공고(청약 결과 수집 전)'}</dt>
         </div>
       </dl>
-      <p className="mt-3 text-xs font-semibold text-[var(--color-muted)]">분양가가 가까운 공고</p>
-      <ul className="mt-1.5 divide-y divide-[var(--color-line)] rounded-xl border border-[var(--color-line)] bg-white">
+      <p className="mt-3 text-[13px] font-semibold text-muted">분양가가 가까운 공고</p>
+      <ul className="mt-1.5">
         {peers.top.map((p) => (
-          <li key={p.id} className="flex items-start justify-between gap-3 px-3 py-2.5 text-sm">
+          <li key={p.id} className="flex items-start justify-between gap-3 border-t border-fill py-2.5 text-sm first:border-t-0">
             <div className="min-w-0">
-              <Link href={`/subscription/${p.id}`} className="break-keep font-semibold text-[var(--color-blue)] hover:underline">
+              <Link href={`/subscription/${p.id}`} className="break-keep font-semibold text-brand hover:underline">
                 {p.name}
               </Link>
-              <span className="block text-xs text-[var(--color-muted)] tabular-nums">
+              <span className="block text-[13px] text-muted tabular-nums">
                 {p.ym} 공고 · 전용 3.3㎡당 {won33(p.ppa)}
               </span>
             </div>
-            <span className="shrink-0 font-bold text-[var(--color-blue-dark)] tabular-nums">{cmpRate(p.rate)}</span>
+            <span className="shrink-0 font-bold text-ink tabular-nums">{cmpRate(p.rate)}</span>
           </li>
         ))}
       </ul>
-      <p className="mt-2 text-xs leading-relaxed text-[var(--color-muted)]">
+      <p className="mt-2 text-[13px] leading-relaxed text-muted">
         경쟁률은 입지·공급 규모·시기에 따라 크게 달라지는 참고값입니다. 1 : 1 미만은 1순위 해당지역 접수가 공급보다 적었다는
         뜻입니다. 조합원 취소분 공고와 해당지역에 일부만 배정한 공고는 비교에서 뺐습니다.
       </p>
