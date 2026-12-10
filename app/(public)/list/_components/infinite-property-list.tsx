@@ -3,7 +3,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { withAdSlots } from '@/lib/property';
 import type { PropertyListItem, DealFilter } from '@/lib/property';
-import { PropertyListCard } from './property-list-card';
+import { Block } from '@/components/ui/block';
+import { cn } from '@/lib/cn';
+import { PropertyListCard, LIST_ROW_GRID } from './property-list-card';
 // 광고: 코드 유지, 화면 비표시. AdSense 연동 후 아래 import + 렌더를 활성화한다.
 // import { AdSlot } from './ad-slot';
 
@@ -71,7 +73,20 @@ export function InfinitePropertyList({ initialItems, totalPages, deal, query }: 
 
   return (
     <>
-      <div className="flex flex-col gap-3">
+      <Block className="border-y border-line bg-surface md:overflow-hidden">
+        <div
+          aria-hidden="true"
+          className={cn(
+            'hidden bg-fill-subtle px-[22px] py-[11px] text-[13px] font-semibold text-muted',
+            LIST_ROW_GRID,
+          )}
+        >
+          <span>단지</span>
+          <span>매매</span>
+          <span>전세</span>
+          <span>월세</span>
+          <span className="text-right">12개월 거래</span>
+        </div>
         {feed.map((entry) =>
           entry.type === 'ad' ? (
             // 광고 영역: 코드 유지, 화면 비표시. 연동 후 <AdSlot key={entry.key} />로 활성화.
@@ -80,16 +95,16 @@ export function InfinitePropertyList({ initialItems, totalPages, deal, query }: 
             <PropertyListCard key={entry.item.id} property={entry.item} deal={deal} />
           ),
         )}
-      </div>
+      </Block>
 
       {!done && (
-        <div className="mt-6 flex flex-col items-center gap-3">
+        <div className="mt-6 flex flex-col items-center gap-3 px-4 md:px-0">
           {canAuto && <div ref={sentinelRef} aria-hidden className="h-1 w-full" />}
-          {loading && <p className="text-sm text-[var(--color-muted)]">불러오는 중…</p>}
+          {loading && <p className="text-sm text-muted">불러오는 중…</p>}
           {error && (
             <button
               onClick={() => loadMore()}
-              className="h-11 rounded-xl border border-[var(--color-line)] px-5 text-sm font-bold text-[var(--color-blue)]"
+              className="h-11 rounded-field border border-line bg-surface px-5 text-sm font-bold text-brand"
             >
               다시 시도
             </button>
@@ -97,7 +112,7 @@ export function InfinitePropertyList({ initialItems, totalPages, deal, query }: 
           {!canAuto && !loading && !error && (
             <button
               onClick={() => loadMore(true)}
-              className="h-12 w-full max-w-sm rounded-2xl border border-[var(--color-blue)] bg-[var(--color-soft)] text-sm font-bold text-[var(--color-blue)] hover:bg-white"
+              className="h-12 w-full max-w-sm rounded-field border border-line bg-surface text-sm font-bold text-brand hover:bg-fill-subtle"
             >
               30개 더보기 ↓
             </button>
@@ -106,7 +121,7 @@ export function InfinitePropertyList({ initialItems, totalPages, deal, query }: 
       )}
 
       {done && (
-        <p className="mt-6 text-center text-sm text-[var(--color-muted)]">
+        <p className="mt-6 text-center text-sm text-muted">
           모든 결과를 불러왔습니다
         </p>
       )}

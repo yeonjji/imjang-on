@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { Chip } from '@/components/ui/chip';
 import { Button } from '@/components/ui/button';
 import { PriceRangeSlider } from './price-range-slider';
+import { SORT_OPTIONS } from './list-sort-chips';
 
 interface SidoItem {
   code: string;
@@ -23,9 +24,13 @@ interface Props {
   sidoList: SidoItem[];
   params?: URLSearchParams;
   onParamsChange?: (next: URLSearchParams) => void;
+  showSort?: boolean;
 }
 
-export function ListFilterPanel({ sidoList, params: externalParams, onParamsChange }: Props) {
+const FIELD_CLASS =
+  'h-11 w-full rounded-field border border-line bg-surface px-3 text-sm text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand-soft md:h-[42px]';
+
+export function ListFilterPanel({ sidoList, params: externalParams, onParamsChange, showSort = true }: Props) {
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -117,11 +122,11 @@ export function ListFilterPanel({ sidoList, params: externalParams, onParamsChan
     : '매매가 기준';
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col">
       {/* 주거유형 */}
-      <section>
-        <h3 className="text-sm font-bold text-[var(--color-blue-dark)]">주거유형</h3>
-        <div className="flex flex-wrap gap-2 mt-2">
+      <section className="border-t border-fill py-3 first:border-t-0 md:py-4">
+        <h3 className="text-sm font-bold text-ink">주거유형</h3>
+        <div className="mt-2 flex flex-wrap gap-1.5">
           <Chip active={type === 'all'} onClick={() => updateParams({ type: 'all' })}>전체</Chip>
           <Chip active={type === 'apt'} onClick={() => updateParams({ type: type === 'apt' ? 'all' : 'apt' })}>아파트</Chip>
           <Chip active={type === 'officetel'} onClick={() => updateParams({ type: type === 'officetel' ? 'all' : 'officetel' })}>오피스텔</Chip>
@@ -130,9 +135,9 @@ export function ListFilterPanel({ sidoList, params: externalParams, onParamsChan
       </section>
 
       {/* 거래유형 */}
-      <section>
-        <h3 className="text-sm font-bold text-[var(--color-blue-dark)]">거래유형</h3>
-        <div className="flex flex-wrap gap-2 mt-2">
+      <section className="border-t border-fill py-3 first:border-t-0 md:py-4">
+        <h3 className="text-sm font-bold text-ink">거래유형</h3>
+        <div className="mt-2 flex flex-wrap gap-1.5">
           <Chip active={deal === 'all'} onClick={() => updateParams({ deal: 'all', price_min: null, price_max: null })}>전체</Chip>
           <Chip active={deal === 'sale'} onClick={() => updateParams({ deal: deal === 'sale' ? 'all' : 'sale', price_min: null, price_max: null })}>매매</Chip>
           <Chip active={deal === 'jeonse'} onClick={() => updateParams({ deal: deal === 'jeonse' ? 'all' : 'jeonse', price_min: null, price_max: null })}>전세</Chip>
@@ -141,15 +146,15 @@ export function ListFilterPanel({ sidoList, params: externalParams, onParamsChan
       </section>
 
       {/* 지역 */}
-      <section>
-        <h3 className="text-sm font-bold text-[var(--color-blue-dark)]">지역</h3>
+      <section className="border-t border-fill py-3 first:border-t-0 md:py-4">
+        <h3 className="text-sm font-bold text-ink">지역</h3>
         <div className="flex flex-col gap-2 mt-2">
           <select
             value={sido ?? ''}
             onChange={(e) =>
               updateParams({ sido: e.target.value || null, region: null })
             }
-            className="w-full rounded-xl border border-[var(--color-line)] px-3 py-2 text-sm text-[var(--color-blue-dark)] focus:outline-none focus:ring-2 focus:ring-[var(--color-blue)]"
+            className={`${FIELD_CLASS} font-semibold`}
           >
             <option value="">시도 전체</option>
             {sidoList.map((s) => (
@@ -162,7 +167,7 @@ export function ListFilterPanel({ sidoList, params: externalParams, onParamsChan
               onChange={(e) =>
                 updateParams({ region: e.target.value || null })
               }
-              className="w-full rounded-xl border border-[var(--color-line)] px-3 py-2 text-sm text-[var(--color-blue-dark)] focus:outline-none focus:ring-2 focus:ring-[var(--color-blue)]"
+              className={`${FIELD_CLASS} font-semibold`}
             >
               <option value="">시군구 전체</option>
               {sigunguList.map((sg) => (
@@ -174,16 +179,16 @@ export function ListFilterPanel({ sidoList, params: externalParams, onParamsChan
       </section>
 
       {/* 지하철역 */}
-      <section>
-        <h3 className="text-sm font-bold text-[var(--color-blue-dark)]">지하철역</h3>
+      <section className="border-t border-fill py-3 first:border-t-0 md:py-4">
+        <h3 className="text-sm font-bold text-ink">지하철역</h3>
         {station ? (
-          <div className="mt-2 flex items-center justify-between gap-2 rounded-xl border border-[var(--color-line)] bg-[var(--color-soft)] px-3 py-2">
-            <span className="truncate text-sm font-semibold text-[var(--color-blue-dark)]">
-              🚇 {stationLabel ?? '선택한 역'} <span className="text-xs text-[var(--color-muted)]">800m 이내</span>
+          <div className="mt-2 flex items-center justify-between gap-2 rounded-field border border-line bg-fill px-3 py-2">
+            <span className="truncate text-sm font-semibold text-ink">
+              🚇 {stationLabel ?? '선택한 역'} <span className="text-[13px] text-muted">800m 이내</span>
             </span>
             <button
               onClick={() => { updateParams({ station: null }); setStationQuery(''); }}
-              className="shrink-0 text-xs font-bold text-[var(--color-blue)]"
+              className="shrink-0 text-[13px] font-bold text-brand"
             >✕</button>
           </div>
         ) : (
@@ -193,18 +198,18 @@ export function ListFilterPanel({ sidoList, params: externalParams, onParamsChan
               onChange={(e) => setStationQuery(e.target.value)}
               onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); void submitStationSearch(); } }}
               placeholder="역 이름 검색 (예: 강남)"
-              className="w-full rounded-xl border border-[var(--color-line)] px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--color-blue)]"
+              className={`${FIELD_CLASS} placeholder:text-muted`}
             />
             {stationOpts.length > 0 && (
-              <div className="absolute left-0 right-0 z-20 mt-1 rounded-xl border border-[var(--color-line)] bg-white p-1 shadow-overlay">
+              <div className="absolute left-0 right-0 z-20 mt-1 rounded-field border border-line bg-surface p-1 shadow-overlay">
                 {stationOpts.map((s) => (
                   <button
                     key={s.id}
                     onClick={() => selectStation(s)}
-                    className="block w-full rounded-lg px-3 py-2 text-left hover:bg-[var(--color-soft)]"
+                    className="block w-full rounded-chip px-3 py-2 text-left hover:bg-fill"
                   >
-                    <span className="text-sm font-semibold">🚇 {s.name}</span>
-                    <span className="ml-2 text-xs text-[var(--color-muted)]">{s.lines.join(' · ')}</span>
+                    <span className="text-sm font-semibold text-ink">🚇 {s.name}</span>
+                    <span className="ml-2 text-[13px] text-muted">{s.lines.join(' · ')}</span>
                   </button>
                 ))}
               </div>
@@ -214,9 +219,9 @@ export function ListFilterPanel({ sidoList, params: externalParams, onParamsChan
       </section>
 
       {/* 가격대 */}
-      <section>
-        <h3 className="text-sm font-bold text-[var(--color-blue-dark)]">
-          가격대<span className="ml-1 text-xs text-[var(--color-muted)]">{priceLabel}</span>
+      <section className="border-t border-fill py-3 first:border-t-0 md:py-4">
+        <h3 className="text-sm font-bold text-ink">
+          가격대<span className="ml-1 text-[13px] font-medium text-muted">{priceLabel}</span>
         </h3>
 
         {/* 데스크톱: 슬라이더 */}
@@ -237,7 +242,7 @@ export function ListFilterPanel({ sidoList, params: externalParams, onParamsChan
         </div>
 
         {/* 모바일: 기존 칩 */}
-        <div className="flex flex-wrap gap-2 mt-2 md:hidden">
+        <div className="mt-2 flex flex-wrap gap-1.5 md:hidden">
           <Chip
             active={!priceMin && !priceMax}
             onClick={() => updateParams({ price_min: null, price_max: null })}
@@ -262,9 +267,9 @@ export function ListFilterPanel({ sidoList, params: externalParams, onParamsChan
       </section>
 
       {/* 면적 */}
-      <section>
-        <h3 className="text-sm font-bold text-[var(--color-blue-dark)]">면적</h3>
-        <div className="flex flex-wrap gap-2 mt-2">
+      <section className="border-t border-fill py-3 first:border-t-0 md:py-4">
+        <h3 className="text-sm font-bold text-ink">면적</h3>
+        <div className="mt-2 flex flex-wrap gap-1.5">
           <Chip active={area === 'small'} onClick={() => updateParams({ area: area === 'small' ? null : 'small' })}>~59㎡</Chip>
           <Chip active={area === 'medium'} onClick={() => updateParams({ area: area === 'medium' ? null : 'medium' })}>60~84㎡</Chip>
           <Chip active={area === 'large'} onClick={() => updateParams({ area: area === 'large' ? null : 'large' })}>85~114㎡</Chip>
@@ -273,15 +278,16 @@ export function ListFilterPanel({ sidoList, params: externalParams, onParamsChan
       </section>
 
       {/* 정렬 */}
-      <section>
-        <h3 className="text-sm font-bold text-[var(--color-blue-dark)]">정렬</h3>
-        <div className="flex flex-wrap gap-2 mt-2">
-          <Chip active={sort === 'recent'} onClick={() => updateParams({ sort: 'recent' })}>최신거래순</Chip>
-          <Chip active={sort === 'volume'} onClick={() => updateParams({ sort: 'volume' })}>거래많은순</Chip>
-          <Chip active={sort === 'price_desc'} onClick={() => updateParams({ sort: 'price_desc' })}>가격 높은순</Chip>
-          <Chip active={sort === 'price_asc'} onClick={() => updateParams({ sort: 'price_asc' })}>가격 낮은순</Chip>
-        </div>
-      </section>
+      {showSort && (
+        <section className="border-t border-fill py-3 first:border-t-0 md:py-4">
+          <h3 className="text-sm font-bold text-ink">정렬</h3>
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            {SORT_OPTIONS.map((o) => (
+              <Chip key={o.key} active={sort === o.key} onClick={() => updateParams({ sort: o.key })}>{o.label}</Chip>
+            ))}
+          </div>
+        </section>
+      )}
 
       {hasActiveFilters && !onParamsChange && (
         <Button variant="ghost" size="sm" onClick={() => router.push('/list')}>

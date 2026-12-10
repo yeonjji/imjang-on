@@ -1,6 +1,8 @@
 import { getTopPropertiesByVolume } from '@/lib/property';
 import { PropertyCard } from '../_components/property-card';
 import { SourceCaption } from '@/components/ui/source-caption';
+import { PageHeader } from '@/components/ui/page-header';
+import { Section } from '@/components/ui/section';
 import { PropertyType } from '@prisma/client';
 import type { Metadata } from 'next';
 import { CategoryFaq } from '../_components/faq';
@@ -27,25 +29,19 @@ export default async function VillaHubPage() {
   });
 
   return (
-    <section className="mx-auto max-w-[1180px] px-6 py-16">
-      <h1 className="text-3xl font-black text-[var(--color-blue-dark)] md:text-4xl">
-        전국 연립·다세대 실거래가
-      </h1>
-      <p className="mt-3 max-w-xl text-[var(--color-muted)]">
-        공공데이터 기반 · 매일 갱신 · 매매/전세/월세 통합
-      </p>
-      <h2 className="mt-12 mb-5 text-xl font-bold text-[var(--color-blue-dark)]">
-        거래 많은 단지/건물 TOP {popular.length}
-      </h2>
-      <div className="grid gap-4 md:grid-cols-3">
-        {popular.map((p) => (
-          <PropertyCard key={String(p.id)} property={p} />
-        ))}
+    <>
+      <PageHeader title="전국 연립·다세대 실거래가" description="공공데이터 기반 · 매일 갱신 · 매매/전세/월세 통합" />
+      <div className="mx-auto max-w-[1180px] pb-16 md:px-6">
+        <Section titleId="hub-top-h" title={<>거래 많은 단지/건물 TOP {popular.length}</>} className="pb-0 md:mt-8">
+          <div className="-mx-4 md:mx-0 md:grid md:grid-cols-3 md:gap-3">
+            {popular.map((p) => (
+              <PropertyCard key={String(p.id)} property={p} />
+            ))}
+          </div>
+        </Section>
+        <SourceCaption ids={['molit-rtms']} className="px-4 md:px-0" />
+        <CategoryFaq category="villa" variant="block" />
       </div>
-
-      <SourceCaption ids={['molit-rtms']} />
-
-      <CategoryFaq category="villa" />
-    </section>
+    </>
   );
 }

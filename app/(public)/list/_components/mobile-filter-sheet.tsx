@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { SlidersHorizontal } from 'lucide-react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { BottomSheet } from '@/components/ui/bottom-sheet';
 import { Button } from '@/components/ui/button';
@@ -56,17 +57,18 @@ export function MobileFilterSheet({ sidoList }: Props) {
   );
 
   return (
-    <div className="flex md:hidden items-center gap-2 mb-4">
+    <div className="flex items-center gap-1.5 border-b border-line bg-surface px-4 py-2.5 md:hidden">
       <button
         onClick={() => {
           setPendingParams(new URLSearchParams(searchParams.toString()));
           setOpen(true);
         }}
-        className="flex items-center gap-1.5 rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-white"
+        className="flex items-center gap-1 rounded-chip border border-line bg-surface px-3 py-2 text-sm font-semibold text-ink"
       >
+        <SlidersHorizontal size={14} aria-hidden />
         필터
         {activeCount > 0 && (
-          <span className="rounded-full bg-white px-1.5 py-0.5 text-xs font-bold leading-none text-[var(--color-blue-dark)]">
+          <span className="rounded-tag bg-brand-soft px-1.5 py-0.5 text-xs font-bold leading-none text-brand-strong tabular-nums">
             {activeCount}
           </span>
         )}
