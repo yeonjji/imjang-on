@@ -1,17 +1,26 @@
 import Link from 'next/link';
-import { Card } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
+import { DetailSection } from '@/components/ui/detail-section';
+import { Badge, type BadgeProps } from '@/components/ui/badge';
 import { SourceCaption } from '@/components/ui/source-caption';
 import {
   deriveStatus,
   ddayLabel,
   STATUS_LABEL,
-  STATUS_TONE,
   formatPriceRange,
   formatAreaRange,
+  type DerivedStatus,
   type SubscriptionListItem,
 } from '@/lib/subscription';
 import { formatReceiptPeriodShort } from '@/lib/format';
+
+// 홈 주간 보드(boardBadgeTone)와 같은 상태 톤. 이 목록에는 '접수시작' 배지가 없어 sub-start는 쓰지 않는다.
+function statusTone(st: DerivedStatus): NonNullable<BadgeProps['tone']> {
+  if (st.status === 'CLOSED') return 'sub-closed';
+  if (st.status === 'UPCOMING') return 'sub-upcoming';
+  if (st.dday === 0) return 'sub-today';
+  if (st.dday === 1) return 'sub-d1';
+  return 'sub-open';
+}
 
 interface NearbySubscriptionsProps {
   id?: string;
@@ -24,31 +33,27 @@ export function NearbySubscriptions({ id, items, scopeLabel, sido }: NearbySubsc
   if (items.length === 0) return null;
 
   return (
-    <Card id={id}>
-      <div className="mb-2 flex items-center justify-between gap-3">
-        <h2 className="text-lg font-bold text-[var(--color-blue-dark)]">이 지역 청약</h2>
-        <Badge tone="blue">{scopeLabel}</Badge>
-      </div>
-      <ul className="divide-y divide-[var(--color-line)]">
+    <DetailSection id={id} titleId="subscriptions-nearby-h" title="이 지역 청약" caption={scopeLabel}>
+      <ul>
         {items.map((item) => {
           const st = deriveStatus(item.receiptBegin, item.receiptEnd);
           const dday = ddayLabel(st);
           return (
-            <li key={item.id}>
+            <li key={item.id} className="border-t border-fill first:border-t-0">
               <Link
                 href={`/subscription/${item.id}`}
                 className="flex flex-col gap-1 py-3 transition hover:opacity-80"
               >
                 <div className="flex min-w-0 items-center gap-2">
-                  <Badge tone={STATUS_TONE[st.status]} className="whitespace-nowrap">
+                  <Badge tone={statusTone(st)} className="whitespace-nowrap">
                     {STATUS_LABEL[st.status]}
                     {dday ? ` · ${dday}` : ''}
                   </Badge>
-                  <span className="min-w-0 truncate font-bold text-[var(--color-blue-dark)]">
+                  <span className="min-w-0 truncate font-bold text-ink">
                     {item.name}
                   </span>
                 </div>
-                <span className="text-sm text-[var(--color-muted)]">
+                <span className="text-[13px] text-muted tabular-nums">
                   {formatAreaRange(item.minArea, item.maxArea)} ·{' '}
                   {formatPriceRange(item.minPrice, item.maxPrice)} ·{' '}
                   {formatReceiptPeriodShort(item.receiptBegin, item.receiptEnd)}
@@ -60,11 +65,11 @@ export function NearbySubscriptions({ id, items, scopeLabel, sido }: NearbySubsc
       </ul>
       <Link
         href={`/subscription?sido=${encodeURIComponent(sido)}`}
-        className="mt-4 block text-right text-sm font-semibold text-[var(--color-blue-dark)] hover:underline"
+        className="mt-3 block text-right text-sm font-bold text-brand hover:underline"
       >
         {sido} 청약 더보기 →
       </Link>
       <SourceCaption ids={['applyhome', 'lh-presub']} />
-    </Card>
+    </DetailSection>
   );
 }

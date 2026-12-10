@@ -96,3 +96,16 @@ describe('PropertyDetailHero 지역 표기', () => {
     expect(html).not.toContain('가-');
   });
 });
+
+describe('PropertyDetailHero B안', () => {
+  it('B안: PageHeader 띠 + eyebrow + 핵심 수치 4칸', () => {
+    const p = { ...makeProperty('가락동 913'), saleLastPrice: 218000, jeonseLastDeposit: 105000, wolseLastDeposit: 30000, wolseLastRent: 237 } as unknown as Property;
+    const h = renderToStaticMarkup(createElement(PropertyDetailHero, { property: p, region, confirmed: true }));
+    expect(h.startsWith('<div class="border-b border-line bg-surface')).toBe(true);
+    expect(h).toMatch(/text-brand[^"]*">실거래가 상세<\/p>/);
+    expect(h).toMatch(/<h1[^>]*>헬리오시티<\/h1>/);
+    for (const s of ['최근 매매 실거래', '21.8억', '최근 전세 실거래', '10.5억', '최근 월세 실거래', '3억 / 237만', '최근 거래 흐름', '거래 활발', '서울특별시 송파구 가락동 913 · 2018년 준공 · 9,510세대']) expect(h).toContain(s);
+    for (const c of ['grid-cols-2', 'md:flex', 'md:border-l', 'md:first:border-l-0', 'text-[22px]', 'md:text-[28px]', 'tabular-nums', 'min-w-0', 'break-keep']) expect(h).toContain(c);
+    for (const bad of ['🏢', 'var(--color-', 'rounded-card', 'divide-x']) expect(h).not.toContain(bad);
+  });
+});

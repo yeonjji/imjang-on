@@ -40,4 +40,12 @@ describe('RelatedGuidesView SSR', () => {
     expect(html).toContain('bg-[var(--color-soft)]');
     expect(html).not.toContain('bg-white');
   });
+
+  it('variant="section": DetailSection·전체 보기·구분선 목록, 옛 타일 없음', () => {
+    const items: RelatedGuideItem[] = [{ id: 1n, slug: 'a', title: '가이드 A' }];
+    const html = renderToStaticMarkup(createElement(RelatedGuidesView, { items, variant: 'section' }));
+    for (const c of ['aria-labelledby="guides-h"', '전체 보기 →', 'border-t border-fill', 'md:rounded-section']) expect(html).toContain(c);
+    expect(html).not.toContain('bg-[var(--color-soft)]');
+    expect(renderToStaticMarkup(createElement(RelatedGuidesView, { items: [], variant: 'section' }))).toBe('');
+  });
 });

@@ -1,6 +1,5 @@
 import type { Property } from '@prisma/client';
 import { formatBillion } from '@/lib/format';
-import { Card } from '@/components/ui/card';
 
 const ANCHORS = [
   { href: '#summary', label: '핵심 요약' },
@@ -15,6 +14,8 @@ const ANCHORS = [
   { href: '#school-zone', label: '배정 초등학교', needsSchoolZone: true },
   { href: '#poi', label: '주변 생활 인프라' },
 ];
+
+const SIDEBAR_BLOCK = 'border-y border-line bg-surface md:rounded-section md:border';
 
 export function DetailSidebar({
   property,
@@ -32,18 +33,28 @@ export function DetailSidebar({
   showBuilding?: boolean;
 }) {
   return (
-    <div className="sticky top-24 flex flex-col gap-4">
-      <Card>
-        <h3 className="mb-3 text-sm font-bold text-[var(--color-blue-dark)]">실거래 요약</h3>
-        <ul className="space-y-1 text-sm text-[var(--color-muted)]">
-          <li>매매 최근 {formatBillion(property.saleLastPrice)}</li>
-          <li>전세 최근 {formatBillion(property.jeonseLastDeposit)}</li>
-          <li>12개월 거래 {Number(property.txCount12m)}건</li>
+    <div className="sticky top-24 flex flex-col gap-2.5 lg:max-h-[calc(100vh-7rem)] lg:gap-3 lg:overflow-y-auto">
+      <div className={`${SIDEBAR_BLOCK} px-4 py-4 md:p-[18px]`}>
+        <h3 className="text-[15px] font-bold text-ink">실거래 요약</h3>
+        <ul className="mt-1">
+          {[
+            ['매매 최근', formatBillion(property.saleLastPrice)],
+            ['전세 최근', formatBillion(property.jeonseLastDeposit)],
+            ['12개월 거래', `${Number(property.txCount12m)}건`],
+          ].map(([label, value]) => (
+            <li
+              key={label}
+              className="flex items-center justify-between gap-3 border-t border-fill py-3 text-sm first:border-t-0"
+            >
+              <span className="text-[13px] text-muted">{label}</span>{' '}
+              <b className="font-bold text-ink tabular-nums">{value}</b>
+            </li>
+          ))}
         </ul>
-      </Card>
-      <Card>
-        <h3 className="mb-3 text-sm font-bold text-[var(--color-blue-dark)]">바로가기</h3>
-        <ul className="flex flex-col gap-2">
+      </div>
+      <div className={`${SIDEBAR_BLOCK} p-2.5`}>
+        <h3 className="px-3 py-1.5 text-[15px] font-bold text-ink">바로가기</h3>
+        <ul className="flex flex-col">
           {ANCHORS.filter(
             (a) =>
               (!a.needsComplex || showComplex) &&
@@ -55,14 +66,14 @@ export function DetailSidebar({
             <li key={a.href}>
               <a
                 href={a.href}
-                className="block rounded-xl bg-[var(--color-soft)] px-4 py-2.5 text-sm font-semibold text-[var(--color-blue-dark)] transition-colors hover:bg-[var(--color-line)]"
+                className="block rounded-chip px-3 py-[7px] text-sm text-ink-sub transition-colors hover:bg-fill hover:text-ink"
               >
                 {a.label}
               </a>
             </li>
           ))}
         </ul>
-      </Card>
+      </div>
     </div>
   );
 }

@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { Card } from '@/components/ui/card';
+import { DetailSection } from '@/components/ui/detail-section';
+import { SegmentedControl } from '@/components/ui/segmented-control';
 import { formatNearbyPrice, formatNearbyParts, type NearbyProperty, type NearbyTab } from '@/lib/nearby';
 import type { AgeBaseline } from '@/lib/apt-region/compare';
 
@@ -30,40 +31,25 @@ export function NearbyPriceComparison({
   if (items.length === 0) return null;
 
   return (
-    <Card id={id}>
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-lg font-bold text-[var(--color-blue-dark)]">주변 단지 실거래가 비교</h2>
-        <div className="flex gap-1 rounded-lg bg-[var(--color-soft)] p-1">
-          {TABS.map((t) => (
-            <button
-              key={t.key}
-              type="button"
-              onClick={() => setTab(t.key)}
-              className={`rounded-md px-3 py-1 text-sm font-semibold transition-colors ${
-                tab === t.key
-                  ? 'bg-white text-[var(--color-blue-dark)] shadow-sm'
-                  : 'text-[var(--color-muted)] hover:text-brand'
-              }`}
-            >
-              {t.label}
-            </button>
-          ))}
-        </div>
-      </div>
+    <DetailSection
+      id={id}
+      titleId="nearby-h"
+      title="주변 단지 실거래가 비교"
+      action={<SegmentedControl options={TABS} value={tab} onChange={setTab} ariaLabel="거래유형" />}
+    >
       {baseline && (
-        <div className="mb-4 rounded-2xl border border-[var(--color-line)] p-4">
-          <p className="break-keep text-sm font-bold text-[var(--color-blue-dark)]">
+        <div className="mb-2">
+          <p className="break-keep text-[13px] text-muted">
             같은 면적대 · 비슷한 연식({baseline.ageLabel}) {baseline.label} 아파트와 비교
           </p>
-          <ul className="mt-2 grid gap-2 sm:grid-cols-3">
+          <ul className="mt-1 flex flex-wrap gap-x-7 gap-y-1">
             {baseline.rows.map((r) => (
-              <li key={r.pyeong} className="rounded-xl bg-[var(--color-soft)] px-3 py-2 text-sm">
-                <b className="text-[var(--color-blue-dark)]">{r.pyeong}평</b>{' '}
-                <span className="font-bold text-[var(--color-blue-dark)]">
-                  {r.diffPct >= 0.5 ? '+' : r.diffPct <= -0.5 ? '−' : ''}
+              <li key={r.pyeong}>
+                <b className="text-[17px] font-bold text-ink tabular-nums md:text-lg">
+                  {r.pyeong}평 {r.diffPct >= 0.5 ? '+' : r.diffPct <= -0.5 ? '−' : ''}
                   {Math.abs(Math.round(r.diffPct))}%
-                </span>
-                <span className="block text-xs text-[var(--color-muted)]">
+                </b>{' '}
+                <span className="text-[13px] text-muted tabular-nums">
                   ㎡당 {Math.round(r.ppa).toLocaleString('ko-KR')}만원 · 지역 {Math.round(r.regionMedian).toLocaleString('ko-KR')}만원 ({r.regionCount.toLocaleString('ko-KR')}건)
                 </span>
               </li>
@@ -71,18 +57,18 @@ export function NearbyPriceComparison({
           </ul>
         </div>
       )}
-      <ul className="divide-y divide-[var(--color-line)]">
+      <ul>
         {items.map((it) => (
-          <li key={it.id}>
+          <li key={it.id} className="border-t border-fill first:border-t-0">
             <Link prefetch={false} href={`/${slug}/${it.id}`} className="flex items-center justify-between gap-3 py-3">
               <div className="min-w-0">
-                <p className="truncate text-sm font-semibold">{it.name}</p>
-                <p className="text-xs text-[var(--color-muted)]">
+                <p className="truncate text-[15px] font-bold text-ink">{it.name}</p>
+                <p className="text-[13px] text-muted tabular-nums">
                   {it.region} · {it.distKm.toFixed(2)}km
                 </p>
               </div>
               {tab === 'ALL' ? (
-                <div className="shrink-0 text-right text-sm font-bold text-[var(--color-blue-dark)]">
+                <div className="shrink-0 text-right text-sm font-semibold text-ink tabular-nums">
                   {/* 데스크톱: 한 줄 */}
                   <span className="hidden whitespace-nowrap sm:inline">
                     {formatNearbyPrice(it, 'ALL')}
@@ -91,7 +77,7 @@ export function NearbyPriceComparison({
                   <span className="flex flex-col items-end gap-0.5 sm:hidden">
                     {formatNearbyParts(it).map((p) => (
                       <span key={p.label} className="whitespace-nowrap">
-                        <span className="text-xs font-medium text-[var(--color-muted)]">
+                        <span className="text-[13px] font-medium text-muted">
                           {p.label}{' '}
                         </span>
                         {p.value}
@@ -100,7 +86,7 @@ export function NearbyPriceComparison({
                   </span>
                 </div>
               ) : (
-                <p className="shrink-0 whitespace-nowrap text-right text-sm font-bold text-[var(--color-blue-dark)]">
+                <p className="shrink-0 whitespace-nowrap text-right text-sm font-semibold text-ink tabular-nums">
                   {formatNearbyPrice(it, tab)}
                 </p>
               )}
@@ -108,6 +94,6 @@ export function NearbyPriceComparison({
           </li>
         ))}
       </ul>
-    </Card>
+    </DetailSection>
   );
 }

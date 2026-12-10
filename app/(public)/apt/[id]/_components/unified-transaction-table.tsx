@@ -1,7 +1,8 @@
 'use client';
 
 import { useState, useTransition, useRef } from 'react';
-import { Card } from '@/components/ui/card';
+import { DetailSection } from '@/components/ui/detail-section';
+import { SegmentedControl } from '@/components/ui/segmented-control';
 import { Pagination } from '@/components/ui/pagination';
 import { SourceCaption } from '@/components/ui/source-caption';
 import { formatBillion, formatPyeong } from '@/lib/format';
@@ -24,7 +25,7 @@ function dealBadgeClass(dealType: DealType): string {
 
 // 해제 거래: 회색 테두리 배지로 거래유형 배지(색)와 구분한다. 행 글자는 흐리게 하지 않고 금액만 취소선.
 const CANCELLED_BADGE =
-  'ml-1 inline-block whitespace-nowrap rounded-tag border border-slate-300 bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-600';
+  'ml-1 inline-block whitespace-nowrap rounded-tag border border-line bg-fill px-2 py-0.5 text-xs font-bold text-ink-sub';
 const CANCELLED_NOTE = '계약 후 해제 신고된 거래예요. 시세·평균·거래 건수 통계에는 넣지 않아요.';
 const NO_CANCELLED: Record<DealType, number> = { SALE: 0, JEONSE: 0, WOLSE: 0 };
 
@@ -34,7 +35,7 @@ function CancelledBadge() {
 
 function Price({ row }: { row: UnifiedTxRow }) {
   const text = formatPrice(row);
-  return row.cancelled ? <s className="text-slate-500">{text}</s> : <>{text}</>;
+  return row.cancelled ? <s className="text-muted">{text}</s> : <>{text}</>;
 }
 
 function formatPrice(row: UnifiedTxRow): string {
@@ -106,94 +107,78 @@ export function UnifiedTransactionTable({
   }
 
   return (
-    <section ref={ref} id={id}>
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-xl font-bold text-[var(--color-blue-dark)]">
-          최근 실거래 내역{' '}
-          <span className="text-sm font-medium text-[var(--color-muted)]">
-            ({activeLabel} {totalCount}건
-            {cancelledCount > 0 && ` · 정상 ${totalCount - cancelledCount}건 · 해제 ${cancelledCount}건`})
-          </span>
-        </h2>
-        <div className="flex gap-1 rounded-lg bg-[var(--color-soft)] p-1">
-          {TABS.map((t) => (
-            <button
-              key={t.key}
-              type="button"
-              onClick={() => changeTab(t.key)}
-              disabled={pending}
-              className={`rounded-md px-3 py-1 text-sm font-semibold transition-colors ${
-                tab === t.key
-                  ? 'bg-white text-[var(--color-blue-dark)] shadow-sm'
-                  : 'text-[var(--color-muted)] hover:text-brand'
-              }`}
-            >
-              {t.label}
-            </button>
-          ))}
-        </div>
-      </div>
+    <DetailSection
+      ref={ref}
+      id={id}
+      titleId="transactions-h"
+      title="최근 실거래 내역"
+      caption={
+        <span className="tabular-nums">
+          ({activeLabel} {totalCount}건
+          {cancelledCount > 0 && ` · 정상 ${totalCount - cancelledCount}건 · 해제 ${cancelledCount}건`})
+        </span>
+      }
+      action={<SegmentedControl options={TABS} value={tab} onChange={changeTab} ariaLabel="거래유형" disabled={pending} />}
+    >
       {totalCount === 0 ? (
-        <Card>
-          <p className="text-sm text-[var(--color-muted)]">거래 내역이 없습니다.</p>
-        </Card>
+        <p className="text-sm text-muted">거래 내역이 없습니다.</p>
       ) : (
-        <Card className="!p-0 overflow-hidden">
+        <>
           {/* 태블릿 이상: 표 */}
-          <table className="hidden w-full text-sm sm:table">
-            <thead className="bg-[var(--color-soft)]">
-              <tr className="text-left text-xs font-bold uppercase text-[var(--color-muted)]">
-                <th className="px-4 py-3">유형</th>
-                <th className="px-4 py-3">계약일</th>
-                <th className="px-4 py-3">평형</th>
-                <th className="px-4 py-3">층</th>
-                <th className="px-4 py-3 text-right">거래가</th>
+          <table className="hidden w-full text-sm tabular-nums sm:table">
+            <thead>
+              <tr>
+                <th className="border-b border-line px-1.5 py-[9px] text-left text-[13px] font-semibold text-muted">유형</th>
+                <th className="border-b border-line px-1.5 py-[9px] text-left text-[13px] font-semibold text-muted">계약일</th>
+                <th className="border-b border-line px-1.5 py-[9px] text-left text-[13px] font-semibold text-muted">평형</th>
+                <th className="border-b border-line px-1.5 py-[9px] text-left text-[13px] font-semibold text-muted">층</th>
+                <th className="border-b border-line px-1.5 py-[9px] text-right text-[13px] font-semibold text-muted">거래가</th>
               </tr>
             </thead>
             <tbody>
               {rows.map((r) => (
-                <tr key={r.id} className="border-t border-[var(--color-line)]">
-                  <td className="whitespace-nowrap px-4 py-3">
+                <tr key={r.id}>
+                  <td className="whitespace-nowrap border-b border-fill px-1.5 py-2.5">
                     <span className={dealBadgeClass(r.dealType)}>{DEAL_LABEL[r.dealType]}</span>
                     {r.cancelled && <CancelledBadge />}
                   </td>
-                  <td className="whitespace-nowrap px-4 py-3">{r.contractDate}</td>
-                  <td className="whitespace-nowrap px-4 py-3">{formatPyeong(r.exclusiveArea)}</td>
-                  <td className="whitespace-nowrap px-4 py-3">{r.floor ? `${r.floor}층` : '-'}</td>
-                  <td className="px-4 py-3 text-right font-semibold"><Price row={r} /></td>
+                  <td className="whitespace-nowrap border-b border-fill px-1.5 py-2.5">{r.contractDate}</td>
+                  <td className="whitespace-nowrap border-b border-fill px-1.5 py-2.5">{formatPyeong(r.exclusiveArea)}</td>
+                  <td className="whitespace-nowrap border-b border-fill px-1.5 py-2.5">{r.floor ? `${r.floor}층` : '-'}</td>
+                  <td className="border-b border-fill px-1.5 py-2.5 text-right font-bold text-ink"><Price row={r} /></td>
                 </tr>
               ))}
             </tbody>
           </table>
 
           {/* 모바일: 카드 리스트 */}
-          <ul className="divide-y divide-[var(--color-line)] sm:hidden">
+          <ul className="divide-y divide-fill sm:hidden">
             {rows.map((r) => (
-              <li key={r.id} className="px-4 py-3">
+              <li key={r.id} className="py-3 first:pt-0">
                 <div className="flex items-center justify-between gap-2">
                   <span>
                     <span className={dealBadgeClass(r.dealType)}>{DEAL_LABEL[r.dealType]}</span>
                     {r.cancelled && <CancelledBadge />}
                   </span>
-                  <span className="whitespace-nowrap text-xs text-[var(--color-muted)]">
+                  <span className="whitespace-nowrap text-[13px] text-muted tabular-nums">
                     {r.contractDate}
                   </span>
                 </div>
-                <div className="mt-1.5 text-sm text-[var(--color-muted)]">
+                <div className="mt-1.5 text-[13px] text-muted tabular-nums">
                   {formatPyeong(r.exclusiveArea)} · {r.floor ? `${r.floor}층` : '-'}
                 </div>
-                <div className="mt-0.5 font-semibold"><Price row={r} /></div>
+                <div className="mt-0.5 font-bold text-ink tabular-nums"><Price row={r} /></div>
               </li>
             ))}
           </ul>
 
           {showNote && (
-            <p className="flex items-start gap-1.5 border-t border-[var(--color-line)] px-4 py-2.5 text-sm text-[var(--color-muted)]">
+            <p className="flex items-start gap-1.5 border-t border-fill pt-2.5 text-sm text-muted">
               <span className={`${CANCELLED_BADGE} ml-0 shrink-0`}>해제</span>
               <span>{CANCELLED_NOTE}</span>
             </p>
           )}
-          <div className="border-t border-[var(--color-line)] px-4">
+          <div className="mt-1 border-t border-fill">
             <Pagination
               current={page}
               totalPages={Math.ceil(totalCount / PER_PAGE)}
@@ -203,9 +188,9 @@ export function UnifiedTransactionTable({
               disabled={pending}
             />
           </div>
-        </Card>
+        </>
       )}
       <SourceCaption ids={['molit-rtms']} />
-    </section>
+    </DetailSection>
   );
 }

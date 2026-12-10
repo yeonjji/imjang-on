@@ -74,7 +74,14 @@ describe('InsightDashboard', () => {
   it('하락은 파랑, 상승은 빨강 (한국 관례)', () => {
     const up = html({ ...FULL, display: [{ shape: 'tile', key: 'trend', label: '가격 흐름', value: '+17%', tone: 'up' }] });
     const down = html({ ...FULL, display: [{ shape: 'tile', key: 'trend', label: '가격 흐름', value: '−3%', tone: 'down' }] });
-    expect(up).toContain('--color-red');
-    expect(down).toContain('--color-blue');
+    expect(up).toContain('text-up');
+    expect(down).toContain('text-brand');
+  });
+
+  it('B안: Section 제목 + 흰 블록, 타일 균등 줄, 행 구분선, 상승 up 토큰', () => {
+    const out = html(FULL);
+    expect(out).toMatch(/<section[^>]*aria-labelledby="insight-h"/); expect(out).toContain('<h2 id="insight-h"');
+    for (const c of ['md:rounded-section', 'md:flex-row', 'flex-1', 'border-t border-fill', 'text-up', 'rounded-chip bg-fill', 'text-[15px]']) expect(out).toContain(c);
+    for (const bad of ['var(--color-', 'text-xs', 'text-[var(--color-red)]']) expect(out).not.toContain(bad);
   });
 });

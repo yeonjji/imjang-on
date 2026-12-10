@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Card } from '@/components/ui/card';
+import { DetailSection } from '@/components/ui/detail-section';
 import { guideCategoryForPage } from '@/lib/guide/page-category';
 import { getGuidesByCategory, type RelatedGuideItem } from '@/lib/guide/queries';
 
@@ -10,11 +11,39 @@ import { getGuidesByCategory, type RelatedGuideItem } from '@/lib/guide/queries'
 export function RelatedGuidesView({
   items,
   className,
+  variant = 'card',
 }: {
   items: RelatedGuideItem[];
   className?: string;
+  variant?: 'card' | 'section';
 }) {
   if (items.length === 0) return null;
+
+  if (variant === 'section') {
+    return (
+      <DetailSection
+        titleId="guides-h"
+        title="관련 가이드"
+        caption="실제 절차·개념을 정리한 안내 글"
+        action={
+          <Link href="/guide" className="text-sm font-bold text-brand hover:underline">
+            전체 보기 →
+          </Link>
+        }
+        bodyClassName="md:px-6 md:py-1"
+      >
+        {items.map((g) => (
+          <Link
+            key={g.slug}
+            href={`/guide/${g.slug}`}
+            className="flex items-center border-t border-fill py-3 first:border-t-0 hover:text-brand"
+          >
+            <h3 className="line-clamp-2 min-w-0 break-words text-[15px] font-semibold leading-snug text-ink">{g.title}</h3>
+          </Link>
+        ))}
+      </DetailSection>
+    );
+  }
 
   return (
     <Card className={className}>
@@ -53,13 +82,15 @@ export async function RelatedGuides({
   pageKey,
   className,
   limit = 4,
+  variant,
 }: {
   pageKey: string;
   className?: string;
   limit?: number;
+  variant?: 'card' | 'section';
 }) {
   const category = guideCategoryForPage(pageKey);
   if (!category) return null;
   const items = await getGuidesByCategory(category, limit);
-  return <RelatedGuidesView items={items} className={className} />;
+  return <RelatedGuidesView items={items} className={className} variant={variant} />;
 }

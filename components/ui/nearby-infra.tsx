@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { Card } from '@/components/ui/card';
+import { DetailSection } from '@/components/ui/detail-section';
 import { Modal } from '@/components/ui/modal';
 import { SourceCaption } from '@/components/ui/source-caption';
 import type { InfraCategory, InfraCategoryKey, InfraItem } from '@/lib/amenity/infra';
@@ -22,37 +23,57 @@ const INFRA_SOURCE: Record<InfraCategoryKey, DataSourceId> = {
   childcare: 'childcare',
 };
 
-export function NearbyInfra({ categories }: { categories: InfraCategory[] }) {
+export function NearbyInfra({ categories, variant = 'card' }: { categories: InfraCategory[]; variant?: 'card' | 'section' }) {
   const [modalCat, setModalCat] = useState<InfraCategory | null>(null);
   if (categories.length === 0) return null;
   const sourceIds = Array.from(new Set(categories.map((c) => INFRA_SOURCE[c.key])));
-  return (
+  const section = variant === 'section';
+  const chip = section
+    ? 'rounded-chip bg-fill px-[11px] py-[5px] text-sm font-semibold text-ink-sub'
+    : 'rounded-tag border border-[var(--color-line)] bg-[var(--color-soft)] px-3 py-1.5 text-xs font-bold text-[var(--color-blue-dark)]';
+  const accent = section ? 'text-brand' : 'text-[var(--color-blue)]';
+
+  const body = (
     <>
-      <Card id="poi">
-        <h2 className="text-lg font-bold text-[var(--color-blue-dark)]">주변 생활 인프라</h2>
-        <p className="mb-3 text-xs text-[var(--color-muted)]">반경 500m~1km · 가까운 순</p>
+        {!section && (
+          <>
+            <h2 className="text-lg font-bold text-[var(--color-blue-dark)]">주변 생활 인프라</h2>
+            <p className="mb-3 text-xs text-[var(--color-muted)]">반경 500m~1km · 가까운 순</p>
+          </>
+        )}
 
         <div className="mb-4 -mx-1 flex gap-2 overflow-x-auto border-b border-[var(--color-line)] px-1 pb-4">
           {categories.map((c) => (
             <span
               key={c.key}
-              className="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-tag border border-[var(--color-line)] bg-[var(--color-soft)] px-3 py-1.5 text-xs font-bold text-[var(--color-blue-dark)]"
+              className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap ${chip}`}
             >
               <span>{c.icon}</span>
               {c.label}
-              <span className="text-[var(--color-blue)]">{c.items.length}{c.capped ? '+' : ''} · {c.items[0].distanceMeters}m</span>
+              <span className={accent}>{c.items.length}{c.capped ? '+' : ''} · {c.items[0].distanceMeters}m</span>
             </span>
           ))}
         </div>
 
         <div className="grid grid-cols-1 gap-3 items-start md:grid-cols-2 md:[grid-auto-rows:1fr] md:items-stretch">
           {categories.map((c) => (
-            <InfraBlock key={c.key} category={c} onOpenModal={setModalCat} />
+            <InfraBlock key={c.key} category={c} onOpenModal={setModalCat} variant={variant} />
           ))}
         </div>
 
         <SourceCaption ids={sourceIds} />
-      </Card>
+    </>
+  );
+
+  return (
+    <>
+      {section ? (
+        <DetailSection id="poi" titleId="poi-h" title="주변 생활 인프라" caption="반경 500m~1km · 가까운 순">
+          {body}
+        </DetailSection>
+      ) : (
+        <Card id="poi">{body}</Card>
+      )}
 
       <Modal
         open={modalCat !== null}
@@ -101,9 +122,11 @@ function InfraRow({ item: it }: { item: InfraItem }) {
 function InfraBlock({
   category,
   onOpenModal,
+  variant,
 }: {
   category: InfraCategory;
   onOpenModal: (c: InfraCategory) => void;
+  variant: 'card' | 'section';
 }) {
   const [expanded, setExpanded] = useState(false);
   const visible = expanded ? category.items : category.items.slice(0, DISPLAY_CAP);
@@ -119,7 +142,13 @@ function InfraBlock({
   };
 
   return (
-    <div className="flex flex-col rounded-2xl border border-[var(--color-line)] bg-[var(--color-soft)] p-3.5">
+    <div
+      className={
+        variant === 'section'
+          ? 'flex flex-col rounded-card border border-fill bg-surface p-3.5'
+          : 'flex flex-col rounded-2xl border border-[var(--color-line)] bg-[var(--color-soft)] p-3.5'
+      }
+    >
       <div className="mb-1.5 text-sm font-bold text-[var(--color-blue-dark)]">
         <span className="mr-1">{category.icon}</span>
         {category.label}

@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { Card } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { DetailSection } from '@/components/ui/detail-section';
 import { SourceCaption } from '@/components/ui/source-caption';
 import type { SchoolZoneView, ZoneSchool } from '@/lib/insights/school-zone';
 
@@ -13,22 +14,17 @@ export function SchoolZoneSection({ view, id }: { view: SchoolZoneView | null; i
   const single = v.primary.length === 1;
 
   return (
-    <Card id={id}>
-      <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="text-xl font-bold text-[var(--color-blue-dark)]">배정 초등학교</h2>
-        <span className="text-[13px] text-[var(--color-muted)]">학구도 기준일 {v.baseDateLabel}</span>
-      </div>
-
-      <p className="mb-1.5 text-[13px] text-[var(--color-muted)]">단지 대표 위치 기준 통학구역</p>
+    <DetailSection id={id} titleId="school-zone-h" title="배정 초등학교" caption={`학구도 기준일 ${v.baseDateLabel}`}>
+      <p className="mb-1.5 text-[13px] text-muted">단지 대표 위치 기준 통학구역</p>
       {single ? (
         <PrimaryCard school={v.primary[0]} zoneName={v.zoneName} />
       ) : (
         <>
-          <p className="mb-2.5 text-sm leading-relaxed">
+          <p className="mb-2.5 text-sm leading-relaxed text-ink">
             {v.kindLabel && (
-              <span className="mr-1.5 inline-block rounded-tag bg-[var(--color-sky-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--color-blue-dark)]">
+              <Badge tone="brand" className="mr-1.5">
                 {v.kindLabel}
-              </span>
+              </Badge>
             )}
             여러 학교가 함께 지정된 구역입니다.
           </p>
@@ -38,17 +34,17 @@ export function SchoolZoneSection({ view, id }: { view: SchoolZoneView | null; i
 
       {v.others.length > 0 && (
         <div className="mt-5">
-          <h3 className="mb-2 text-[15px] font-bold">광역통학구역으로 함께 지정된 학교</h3>
+          <h3 className="mb-2 text-[15px] font-bold text-ink">광역통학구역으로 함께 지정된 학교</h3>
           <SchoolList schools={v.others} />
         </div>
       )}
 
-      <p className="mt-5 rounded-2xl bg-[var(--color-soft)] px-4 py-3.5 text-sm leading-relaxed">
+      <p className="mt-5 rounded-card border border-fill px-4 py-3.5 text-sm leading-relaxed text-ink-sub">
         통학구역은 교육청이 조정할 수 있고 동·호수에 따라 다를 수 있습니다. 실제 배정 학교는{' '}
-        <strong>{v.eduName ?? '관할 교육지원청'}</strong>에 확인하세요.
+        <strong className="text-ink">{v.eduName ?? '관할 교육지원청'}</strong>에 확인하세요.
       </p>
 
-      <div className="mt-4 border-t border-[var(--color-line)] pt-3 text-xs leading-relaxed text-[var(--color-muted)]">
+      <div className="mt-4 border-t border-fill pt-3 text-[13px] leading-relaxed text-muted">
         <p>
           출처: 재단법인 한국지방교육행정연구재단 학구도(기준일 {v.baseDateLabel})
           {v.loadedAtLabel ? ` · ${v.loadedAtLabel} 조회` : ''} · 학구명: {v.zoneName} · 직선거리는 임장ON 계산(단지 대표
@@ -56,42 +52,42 @@ export function SchoolZoneSection({ view, id }: { view: SchoolZoneView | null; i
         </p>
         <SourceCaption ids={['kedi-school-zone']} className="mt-1" />
       </div>
-    </Card>
+    </DetailSection>
   );
 }
 
 function PrimaryCard({ school, zoneName }: { school: ZoneSchool; zoneName: string }) {
   const sub = [school.distanceLabel ? `직선거리 ${school.distanceLabel}` : null, zoneName].filter(Boolean).join(' · ');
   const body = (
-    <div>
-      <p className="text-[20px] font-extrabold text-[var(--color-blue-dark)]">{school.name}</p>
-      <p className="mt-0.5 text-[13px] text-[var(--color-muted)]">{sub}</p>
+    <div className="min-w-0">
+      <p className="break-words text-[17px] font-bold text-ink md:text-lg">{school.name}</p>
+      <p className="mt-0.5 text-[13px] text-muted">{sub}</p>
     </div>
   );
-  const box = 'flex items-center justify-between gap-3 rounded-2xl bg-[var(--color-soft)] px-[18px] py-4';
+  const box = 'flex items-center justify-between gap-3 rounded-card border border-fill px-[18px] py-4';
   if (!school.href) return <div className={box}>{body}</div>;
   return (
-    <Link href={school.href} prefetch={false} className={`${box} transition-colors hover:bg-[var(--color-line)]`}>
+    <Link href={school.href} prefetch={false} className={`${box} transition-colors hover:bg-fill-subtle`}>
       {body}
-      <span className="whitespace-nowrap text-sm font-bold text-[var(--color-blue)]">학교 정보 →</span>
+      <span className="whitespace-nowrap text-sm font-bold text-brand">학교 정보 →</span>
     </Link>
   );
 }
 
 function SchoolList({ schools }: { schools: ZoneSchool[] }) {
   return (
-    <ul className="border-t border-[var(--color-line)]">
+    <ul className="rounded-card border border-fill px-4">
       {schools.map((s) => (
-        <li key={s.name} className="flex items-center justify-between gap-3 border-b border-[var(--color-soft)] px-0.5 py-3 text-[15px]">
+        <li key={s.name} className="flex items-center justify-between gap-3 border-t border-fill py-3 text-[15px] first:border-t-0">
           {s.href ? (
-            <Link href={s.href} prefetch={false} className="font-medium hover:text-[var(--color-blue)]">
-              {s.name} <span className="font-bold text-[var(--color-blue)]">→</span>
+            <Link href={s.href} prefetch={false} className="min-w-0 break-words font-medium text-ink hover:text-brand">
+              {s.name} <span className="font-bold text-brand">→</span>
             </Link>
           ) : (
-            <span className="font-medium">{s.name}</span>
+            <span className="min-w-0 break-words font-medium text-ink">{s.name}</span>
           )}
           {s.distanceLabel && (
-            <span className="whitespace-nowrap text-sm text-[var(--color-muted)]">직선 {s.distanceLabel}</span>
+            <span className="whitespace-nowrap text-sm text-muted tabular-nums">직선 {s.distanceLabel}</span>
           )}
         </li>
       ))}

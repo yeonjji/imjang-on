@@ -50,4 +50,15 @@ describe('UnifiedTransactionTable 해제 거래 표시', () => {
     expect(html).toContain('해제 2건');
     expect(html).not.toContain('계약 후 해제 신고된');
   });
+
+  it('B안: 건수 괄호 문구는 h2 밖 캡션, 거래유형 세그먼트, 토큰 표', () => {
+    const html = render([row('1')], { SALE: 2, JEONSE: 0, WOLSE: 0 });
+    expect(html).toMatch(/<h2 id="transactions-h"[^>]*>최근 실거래 내역<\/h2>/);
+    expect(html).toContain('(전체 5건 · 정상 3건 · 해제 2건)');
+    expect(html).toMatch(/role="group" aria-label="거래유형"/);
+    expect(html).toMatch(/aria-pressed="true"[^>]*>전체</);
+    for (const c of ['text-[13px]', 'border-fill', 'md:rounded-section']) expect(html).toContain(c);
+    // SegmentedControl 선택면의 1px 선 shadow-[0_1px_0_var(--color-line)]은 공용 컴포넌트 규격이라 제외
+    for (const bad of ['slate-', 'var(--color-', 'uppercase', 'shadow-sm']) expect(html.replaceAll('var(--color-line)', '')).not.toContain(bad);
+  });
 });

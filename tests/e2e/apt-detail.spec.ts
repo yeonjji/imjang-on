@@ -117,3 +117,11 @@ test('apt detail: FAQ는 단지 값 문항만(공통 문항 없음) + 관리비�
   await expect(page.getByText('실거래가와 호가는 어떻게 다른가요?')).toHaveCount(0);
   await expect(page.getByRole('link', { name: '자주 묻는 질문 전체 보기 →' })).toHaveAttribute('href', '/faq');
 });
+
+test('apt detail: 390 폭 가로 넘침 없음(B안 셸)', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`/apt/${propertyId}`);
+  await expect(page.locator('#summary')).toBeVisible();
+  const w = await page.evaluate(() => document.scrollingElement!.scrollWidth);
+  expect(w).toBe(390);
+});

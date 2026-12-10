@@ -8,12 +8,15 @@ export interface SectionProps {
   action?: React.ReactNode;
   id?: string;
   className?: string;
+  ref?: React.Ref<HTMLElement>;
+  actionClassName?: string;
   children: React.ReactNode;
 }
 
-export function Section({ titleId, title, caption, action, id, className, children }: SectionProps) {
+export function Section({ titleId, title, caption, action, id, className, ref, actionClassName, children }: SectionProps) {
   return (
     <section
+      ref={ref}
       id={id}
       aria-labelledby={titleId}
       className={cn(
@@ -26,7 +29,7 @@ export function Section({ titleId, title, caption, action, id, className, childr
           {title}
         </h2>
         {caption ? <p className="text-sm text-muted">{caption}</p> : null}
-        {action ? <div className="ml-auto flex items-center gap-1.5">{action}</div> : null}
+        {action ? <div className={cn('ml-auto flex items-center gap-1.5', actionClassName)}>{action}</div> : null}
       </div>
       {children}
     </section>

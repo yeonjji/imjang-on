@@ -74,3 +74,16 @@ describe('DongTransactionSection', () => {
     expect(html(TX)).toContain('/apt/10');
   });
 });
+
+describe('B안 DongTransactionSection', () => {
+  const BAD = ['var(--color-', 'rounded-2xl', 'rounded-xl', 'text-[11px]', '<div class="rounded-card border border-line bg-surface p-6'];
+  it('B안: DetailSection·Badge·토큰 유틸리티', () => {
+    const SALE_TX: DongTransaction = { ...TX[0], id: '3', dealType: 'SALE', dealAmount: 150000, deposit: null };
+    const h = html([...TX, SALE_TX]);
+    expect(h).toContain('aria-labelledby="dong-h"');
+    expect(h).toContain('md:rounded-section');
+    for (const c of ['min-w-[560px]', 'overflow-x-auto', 'bg-deal-sale-bg', 'text-[13px]']) expect(h).toContain(c);
+    for (const bad of BAD) expect(h).not.toContain(bad);
+    expect(h).toContain('같은 동네 다른 단지의 계약일순 내역입니다');
+  });
+});

@@ -43,3 +43,21 @@ test('villa detail: 건축물 정보와 근린생활시설 안내', async ({ pag
   await expect(sec.getByText('세대당 0.86대')).toBeVisible();
   await expect(sec.getByText(/근린생활시설 용도가 포함되어 있습니다/)).toBeVisible();
 });
+
+test('officetel detail: 390 폭 가로 넘침 없음(B안 셸)', async ({ page }) => {
+  const id = await idByName('센트럴오피스텔');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`/officetel/${id}`);
+  await expect(page.locator('#summary')).toBeVisible();
+  const w = await page.evaluate(() => document.scrollingElement!.scrollWidth);
+  expect(w).toBe(390);
+});
+
+test('villa detail: 390 폭 가로 넘침 없음(B안 셸)', async ({ page }) => {
+  const id = await idByName('서초빌라');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`/villa/${id}`);
+  await expect(page.locator('#summary')).toBeVisible();
+  const w = await page.evaluate(() => document.scrollingElement!.scrollWidth);
+  expect(w).toBe(390);
+});

@@ -263,8 +263,11 @@ radius 토큰: section 20px(섹션 블록) / card 14px(카드·상자) / field 1
 ### Mobile
 섹션 블록은 좌우를 꽉 채우고(테두리는 위아래만), 블록 사이에 10px 회색(Bg) 간격을 둔다.
 
-### 예정 컴포넌트 (PR4)
-`Section`·`Block`/`Row`(PR2), `PageHeader`·`AdSlot` 스타일(PR3)은 `components/ui`·`list/_components/ad-slot.tsx`에 있다. `SegmentedControl`(Fill 트랙 + 흰 선택 면)은 PR4에서 추가된다. 명세는 `docs/superpowers/specs/2026-12-08-design-system-b-rollout.md` §3.
+### 상세 컴포넌트
+`Section`·`Block`/`Row`(PR2), `PageHeader`·`AdSlot` 스타일(PR3)은 `components/ui`·`list/_components/ad-slot.tsx`에 있다. 명세는 `docs/superpowers/specs/2026-12-08-design-system-b-rollout.md` §3. 아래 셋은 PR4에서 `components/ui`에 추가됐다.
+- `SegmentedControl`: Fill 트랙 + 흰 선택 면, `role="group"` + `aria-pressed`. 지금 전환이 있는 곳에만 쓴다.
+- `DetailSection`: Section+Block 상세 프리셋. 데스크톱 섹션 간격 36px, 모바일은 꽉 찬 띠.
+- `PageHeader stats`: 제목·설명 아래 Fill 구분선으로 나누는 핵심 수치 슬롯.
 
 ### Signature: SourceCaption
 출처 표기 인라인 캡션. 수치·표·카드 하단에 데이터 출처를 Label 크기·Muted 색으로 붙인다. `lib/data-sources.ts` 레지스트리가 단일 진실원(SSOT)이며, 새 소스는 레지스트리에 한 줄 추가하면 캡션이 따라온다.

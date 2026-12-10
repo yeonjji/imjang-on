@@ -16,7 +16,7 @@ import { NearbyInfra } from '@/components/ui/nearby-infra';
 import { NearbySubway } from '@/components/ui/nearby-subway';
 import { LocationViewer } from '@/components/ui/location-viewer';
 import { AddressLine } from '@/components/ui/address-line';
-import { Card } from '@/components/ui/card';
+import { DetailSection } from '@/components/ui/detail-section';
 import { MainSourceBlock } from '@/components/ui/main-source-block';
 import { PropertyType } from '@prisma/client';
 import { PropertyDetailHero } from '../../apt/[id]/_components/property-detail-hero';
@@ -199,7 +199,7 @@ export default async function VillaDetailPage({ params }: Params) {
     addr.street !== null ? await cachedHasSingleJibun(propId).catch(() => false) : false;
 
   return (
-    <div className="mx-auto max-w-[1180px] px-6 py-12">
+    <>
       <JsonLd
         data={[
           residenceSchema({
@@ -232,15 +232,12 @@ export default async function VillaDetailPage({ params }: Params) {
         confirmed={jibunConfirmed}
         builtYear={resolveBuiltYear(property.builtYear, complexFacts?.usedate ?? null)}
       />
-      {narrative && <InsightSection sentences={narrative.sentences} />}
-      <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
-        <main className="flex flex-col gap-8">
+      <div className="mx-auto max-w-[1180px] pb-16 md:px-6 md:pt-7 lg:grid lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-5">
+        <main className="flex min-w-0 flex-col">
+          {narrative && <InsightSection sentences={narrative.sentences} />}
           <DealSummarySection id="summary" property={property} />
           {coord && (
-            <Card id="map">
-              <h2 className="mb-4 text-lg font-bold text-[var(--color-blue-dark)]">
-                위치 · 로드뷰
-              </h2>
+            <DetailSection id="map" titleId="map-h" title="위치 · 로드뷰">
               {/* 지도/로드뷰 바로 위. 좌표 없는 단지(414개, 0.2%)는 이 카드 자체가 없어 주소·출처가 노출되지 않는다 */}
               {addr.street && <AddressLine display={addr.display} confirmed={jibunConfirmed} />}
               <LocationViewer
@@ -250,7 +247,7 @@ export default async function VillaDetailPage({ params }: Params) {
                 mapId={property.id}
                 name={property.name}
               />
-            </Card>
+            </DetailSection>
           )}
           <UnifiedTransactionTable
             id="transactions"
@@ -259,12 +256,7 @@ export default async function VillaDetailPage({ params }: Params) {
             counts={counts}
             cancelledCounts={cancelledCounts}
           />
-          <section id="chart">
-            <h2 className="mb-4 text-xl font-bold text-[var(--color-blue-dark)]">
-              가격 흐름 그래프
-            </h2>
-            <PriceCharts data={chart} latest={latestTx} areaSummary={areaSummary} />
-          </section>
+          <PriceCharts id="chart" data={chart} latest={latestTx} areaSummary={areaSummary} />
           <DongTransactionSection
             id="dong"
             items={dongTx}
@@ -278,17 +270,17 @@ export default async function VillaDetailPage({ params }: Params) {
           <FloorPremiumView id="floor-premium" data={floorPremium} />
           <TransactionFlagsView id="data-notes" data={flags} />
           <NearbyPriceComparison id="nearby" items={nearby} slug="villa" />
-          <NearbySubway data={subway} />
-          <NearbyInfra categories={infra} />
+          <NearbySubway data={subway} variant="section" />
+          <NearbyInfra categories={infra} variant="section" />
           <BoardBriefingSection />
-          <RelatedGuides pageKey="villa" />
-          {villaFaq && <Faq items={villaFaq} />}
-          <MainSourceBlock id="molit-rtms" />
+          <RelatedGuides pageKey="villa" variant="section" />
+          {villaFaq && <Faq items={villaFaq} variant="block" />}
+          <MainSourceBlock id="molit-rtms" variant="section" />
         </main>
-        <aside>
+        <aside className="mt-2.5 md:mt-9 lg:mt-0">
           <DetailSidebar property={property} showComplex={showComplex} showDong={dongTx.length > 0} showBuilding={building !== null} />
         </aside>
       </div>
-    </div>
+    </>
   );
 }

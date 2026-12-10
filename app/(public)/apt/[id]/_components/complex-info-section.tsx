@@ -1,4 +1,4 @@
-import { Card } from '@/components/ui/card';
+import { DetailSection } from '@/components/ui/detail-section';
 import { SourceCaption } from '@/components/ui/source-caption';
 import {
   buildDensity,
@@ -82,21 +82,20 @@ export function ComplexInfoSection({
   ].filter(Boolean);
 
   return (
-    <Card id={id}>
-      <h2 className="mb-4 text-xl font-bold text-[var(--color-blue-dark)]">단지 정보</h2>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+    <DetailSection id={id} titleId="complex-h" title="단지 정보">
+      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
         {tiles.map((t) => (
-          <div key={t.key} className="rounded-2xl bg-[var(--color-soft)] p-4">
-            <p className="text-xs text-[var(--color-muted)]">{t.label}</p>
-            <p className="mt-1 text-[17px] font-bold text-[var(--color-blue-dark)]">{t.value}</p>
-            {t.sub && <p className="mt-0.5 text-xs text-[var(--color-muted)]">{t.sub}</p>}
+          <div key={t.key} className="min-w-0 rounded-card border border-fill px-4 py-3.5">
+            <p className="text-[13px] text-muted">{t.label}</p>
+            <p className="mt-1 text-[17px] font-bold text-ink tabular-nums">{t.value}</p>
+            {t.sub && <p className="mt-0.5 text-[13px] text-muted tabular-nums">{t.sub}</p>}
           </div>
         ))}
       </div>
       {unitMix && (
-        <div className="mt-4 rounded-2xl bg-[var(--color-sky-soft)] p-4">
-          <p className="text-xs font-bold text-[var(--color-blue-dark)]">면적 구성</p>
-          <div className="mt-2 flex h-2.5 overflow-hidden rounded-full bg-[var(--color-line)]">
+        <div className="mt-2.5 rounded-card border border-fill px-4 py-3.5">
+          <p className="text-[13px] font-bold text-ink">면적 구성</p>
+          <div className="mt-2 flex h-2.5 overflow-hidden rounded-full bg-fill">
             {unitMix.bands
               .filter((b) => b.pct > 0)
               .map((b, i) => (
@@ -107,7 +106,7 @@ export function ComplexInfoSection({
                 />
               ))}
           </div>
-          <p className="mt-2 break-keep text-xs text-[var(--color-muted)]">
+          <p className="mt-2 break-keep text-[13px] text-muted tabular-nums">
             {unitMix.bands
               .filter((b) => b.pct > 0)
               .map((b) => `${b.label} ${b.pct}%`)
@@ -116,19 +115,19 @@ export function ComplexInfoSection({
         </div>
       )}
       {structure.length > 0 && (
-        <p className="mt-4 break-keep text-sm text-[var(--color-text)]">{structure.join(' · ')}</p>
+        <p className="mt-4 break-keep text-sm text-ink">{structure.join(' · ')}</p>
       )}
       {f.builder && (
-        <p className="mt-1 break-keep text-sm text-[var(--color-muted)]">
+        <p className="mt-1 break-keep text-sm text-muted">
           시공사 {f.builder.split(',').map((s) => s.trim()).filter(Boolean).join(' · ')}
         </p>
       )}
       <SourceCaption ids={['molit-apt-complex']} />
       {f.fetchedAt && (
-        <p className="mt-1 text-xs text-[var(--color-muted)]">
+        <p className="mt-1 text-[13px] text-muted">
           {f.fetchedAt.toISOString().slice(0, 10)} 수집
         </p>
       )}
-    </Card>
+    </DetailSection>
   );
 }

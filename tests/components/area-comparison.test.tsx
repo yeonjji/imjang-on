@@ -56,3 +56,22 @@ describe('AreaComparison', () => {
     expect(out).not.toContain('같은 면적대');
   });
 });
+
+describe('B안 AreaComparison', () => {
+  const BAD = ['var(--color-', 'rounded-2xl', 'rounded-xl', 'text-[11px]', '<div class="rounded-card border border-line bg-surface p-6'];
+  it('B안: DetailSection·토큰 유틸리티·분포 막대', () => {
+    const h = renderToStaticMarkup(
+      <AreaComparison
+        areas={AREAS}
+        regionLabel="강남구"
+        regionRows={{ 34: { bandLabel: '102~135㎡', ppa: 1735, pct: 40.2, position: '하위 40%', regionMedian: 1900, regionCount: 812, dist: [1200, 1500, 1900, 2300, 2700], regionChangePct: 3.21 } }}
+      />,
+    );
+    expect(h).toContain('aria-labelledby="area-h"');
+    expect(h).toContain('md:rounded-section');
+    for (const c of ['md:grid-cols-[120px_minmax(0,1fr)]', 'bg-[#C3D3F7]', 'bg-ink', 'md:p-0', 'text-[13px]']) expect(h).toContain(c);
+    for (const bad of BAD) expect(h).not.toContain(bad);
+    expect(h).not.toContain('bg-[var(--color-sky-soft)]');
+    expect(renderToStaticMarkup(<AreaComparison areas={[]} />)).toBe('');
+  });
+});
