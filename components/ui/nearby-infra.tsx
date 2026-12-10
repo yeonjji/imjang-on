@@ -31,7 +31,7 @@ export function NearbyInfra({ categories, variant = 'card' }: { categories: Infr
   const chip = section
     ? 'rounded-chip bg-fill px-[11px] py-[5px] text-sm font-semibold text-ink-sub'
     : 'rounded-tag border border-[var(--color-line)] bg-fill px-3 py-1.5 text-xs font-bold text-ink';
-  const accent = section ? 'text-brand' : 'text-brand';
+  const accent = 'text-brand';
 
   const body = (
     <>

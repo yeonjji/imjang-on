@@ -39,6 +39,7 @@ describe('옛 색 별칭 재유입 가드', () => {
   it('별칭만 잡고 다른 토큰 접두어는 오탐하지 않는다', () => {
     expect(findLegacyAliasUses('text-[var(--color-blue-dark)] bg-[var(--color-soft)]')).toHaveLength(2);
     expect(findLegacyAliasUses('text-[var(--color-blue-strong)] bg-fill text-ink var(--color-sky-softer)')).toHaveLength(0);
+    expect(findLegacyAliasUses('shadow-[var(--shadow-soft)]')).toHaveLength(1);
     expect(findLegacyAliasUses('var(--color-brand-soft) var(--color-deal-jeonse-bg)')).toHaveLength(0);
   });
 });
