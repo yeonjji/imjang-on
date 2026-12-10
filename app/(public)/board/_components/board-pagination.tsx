@@ -19,10 +19,10 @@ interface Props {
 }
 
 const STEP_BASE = 'flex h-11 items-center gap-1 rounded-xl border px-4 text-sm font-bold';
-const STEP_ON = 'border-[var(--color-blue)] text-[var(--color-blue)] hover:bg-[var(--color-soft)]';
+const STEP_ON = 'border-brand text-brand hover:bg-fill';
 const STEP_OFF = 'border-[var(--color-line)] text-[var(--color-muted)] opacity-50';
 const JUMP =
-  'flex h-11 items-center rounded-xl border border-[var(--color-line)] bg-[var(--color-soft)] px-3 text-xs font-semibold text-[var(--color-muted)] hover:bg-white';
+  'flex h-11 items-center rounded-xl border border-[var(--color-line)] bg-fill px-3 text-xs font-semibold text-[var(--color-muted)] hover:bg-white';
 
 export function BoardPagination({ current, totalPages, totalItems, perPage, hrefFor }: Props) {
   if (totalPages <= 1) return null;
@@ -46,7 +46,7 @@ export function BoardPagination({ current, totalPages, totalItems, perPage, href
     <nav className="py-3" aria-label="페이지네이션">
       <p className="mb-3 text-center text-xs text-[var(--color-muted)]">
         {totalItems.toLocaleString('ko-KR')}건 중{' '}
-        <span className="font-semibold text-[var(--color-blue-dark)]">
+        <span className="font-semibold text-ink">
           {start.toLocaleString('ko-KR')}–{end.toLocaleString('ko-KR')}
         </span>{' '}
         표시중
@@ -57,7 +57,7 @@ export function BoardPagination({ current, totalPages, totalItems, perPage, href
         <Step href={current > 1 ? hrefFor(current - 1) : undefined} label="이전 페이지">
           {prevLabel}
         </Step>
-        <span className="text-sm font-bold text-[var(--color-blue-dark)]">
+        <span className="text-sm font-bold text-ink">
           {current.toLocaleString('ko-KR')} / {totalPages.toLocaleString('ko-KR')}
         </span>
         <Step href={current < totalPages ? hrefFor(current + 1) : undefined} label="다음 페이지">
@@ -89,8 +89,8 @@ export function BoardPagination({ current, totalPages, totalItems, perPage, href
             aria-current={p === current ? 'page' : undefined}
             className={`flex h-11 min-w-[44px] items-center justify-center rounded-xl px-2 text-sm font-bold ${
               p === current
-                ? 'bg-[var(--color-blue)] text-white'
-                : 'text-[var(--color-muted)] hover:bg-[var(--color-soft)]'
+                ? 'bg-brand text-white'
+                : 'text-[var(--color-muted)] hover:bg-fill'
             }`}
           >
             {p}

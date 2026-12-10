@@ -43,24 +43,11 @@
   --color-loan-refi: #3f5266;
   --color-loan-refi-bg: #eef2f6;
 
-  /* 옛 이름 별칭 — 점진 치환용 */
-  --color-card: var(--color-surface);
-  --color-soft: var(--color-fill);
-  --color-text: var(--color-ink);
-  --color-blue-dark: var(--color-ink);
-  --color-muted-on-soft: var(--color-ink-sub);
-  --color-blue: var(--color-brand);
-  --color-sky: var(--color-brand);
-  --color-sky-soft: var(--color-brand-soft);
-  --color-green: var(--color-deal-jeonse);
-  --color-red: var(--color-danger);
-
   --radius-section: 20px;
   --radius-card: 14px;
   --radius-field: 10px;
   --radius-chip: 8px;
   --radius-tag: 6px;
-  --shadow-soft: none;
   --shadow-overlay: 0 8px 24px rgba(25, 31, 40, .10);
 
   --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", sans-serif;
@@ -88,7 +75,7 @@ body {
 .board-prose h2 {
   font-size: 1.4rem;
   font-weight: 800;
-  color: var(--color-blue-dark);
+  color: var(--color-ink);
   margin: 2.5rem 0 1rem;
   padding-bottom: 0.4rem;
   border-bottom: 1px solid var(--color-line);
@@ -98,7 +85,7 @@ body {
 .board-prose h3 {
   font-size: 1.1rem;
   font-weight: 700;
-  color: var(--color-blue-dark);
+  color: var(--color-ink);
   margin: 1.75rem 0 0.6rem;
 }
 .board-prose p { margin: 0.75rem 0; }
@@ -106,8 +93,8 @@ body {
 .board-prose li { margin: 0.25rem 0; }
 .board-prose table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 14px; }
 .board-prose th, .board-prose td { border: 1px solid var(--color-line); padding: 0.5rem 0.75rem; text-align: left; }
-.board-prose th { background: var(--color-soft); font-weight: 700; }
-.board-prose a { color: var(--color-blue); text-decoration: underline; }
+.board-prose th { background: var(--color-fill); font-weight: 700; }
+.board-prose a { color: var(--color-brand); text-decoration: underline; }
 .board-prose strong { font-weight: 700; }
 
 /* 가이드 본문 전용 수식(.board-prose 위에 얹음) — 게시판·admin은 영향 없음 */

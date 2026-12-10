@@ -58,8 +58,8 @@ function buildHref(opts: { category?: PostCategory; page?: number; preview?: str
 function chipClass(active: boolean): string {
   return `rounded-chip px-3.5 py-1.5 text-sm font-semibold transition ${
     active
-      ? 'bg-[var(--color-blue)] text-white'
-      : 'border border-[var(--color-line)] text-[var(--color-muted)] hover:border-[var(--color-blue)]'
+      ? 'bg-brand text-white'
+      : 'border border-[var(--color-line)] text-[var(--color-muted)] hover:border-brand'
   }`;
 }
 
@@ -81,8 +81,8 @@ export default async function BoardListPage({ searchParams }: Props) {
   return (
     <div className="mx-auto max-w-[1180px] px-6 py-10">
       <div className="mb-6 rounded-card border border-[var(--color-line)] bg-white p-5 md:p-7">
-        <p className="mb-1 text-xs font-bold text-[var(--color-blue)]">소식</p>
-        <h1 className="text-2xl font-black tracking-tight text-[var(--color-blue-dark)] md:text-3xl">
+        <p className="mb-1 text-xs font-bold text-brand">소식</p>
+        <h1 className="text-2xl font-black tracking-tight text-ink md:text-3xl">
           임장ON 브리핑
         </h1>
       </div>
@@ -124,17 +124,17 @@ export default async function BoardListPage({ searchParams }: Props) {
                   {rows.map((p) => (
                     <tr
                       key={p.slug}
-                      className="border-b border-[var(--color-line)] transition last:border-b-0 hover:bg-[var(--color-soft)]"
+                      className="border-b border-[var(--color-line)] transition last:border-b-0 hover:bg-fill"
                     >
                       <td className="px-4 py-3 align-middle">
-                        <span className="inline-block whitespace-nowrap rounded-tag bg-[var(--color-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--color-blue)]">
+                        <span className="inline-block whitespace-nowrap rounded-tag bg-fill px-2.5 py-0.5 text-xs font-bold text-brand">
                           {categoryLabel(p.category)}
                         </span>
                       </td>
                       <td className="px-2 py-3 align-middle">
                         <Link
                           href={`${boardPath(p.id)}${previewQs}`}
-                          className="block truncate text-sm font-semibold text-[var(--color-blue-dark)] hover:underline"
+                          className="block truncate text-sm font-semibold text-ink hover:underline"
                         >
                           {p.title}
                         </Link>
@@ -165,23 +165,23 @@ export default async function BoardListPage({ searchParams }: Props) {
 
         <aside className="mt-8 flex flex-col gap-3 lg:mt-0 lg:w-[230px] lg:shrink-0">
           <div className="rounded-card border border-[var(--color-line)] bg-white p-5">
-            <p className="mb-2 text-xs font-bold text-[var(--color-blue-dark)]">이 게시판은</p>
+            <p className="mb-2 text-xs font-bold text-ink">이 게시판은</p>
             <p className="text-sm leading-relaxed text-[var(--color-muted)]">
               공공기관 보도자료·고시를 토대로 사실만 정리합니다. 전망·투자 추천은 담지 않습니다.
             </p>
           </div>
 
           <div className="rounded-card border border-[var(--color-line)] bg-white p-5">
-            <p className="mb-2 text-xs font-bold text-[var(--color-blue-dark)]">분야별 글</p>
+            <p className="mb-2 text-xs font-bold text-ink">분야별 글</p>
             <ul className="text-sm">
               {BOARD_CATEGORIES.map((c) => (
                 <li key={c.value} className="border-t border-[var(--color-line)] first:border-t-0">
                   <Link
                     href={buildHref({ category: c.value, preview: sp.preview })}
-                    className="flex items-center justify-between py-1.5 text-[var(--color-text)] transition hover:text-[var(--color-blue)]"
+                    className="flex items-center justify-between py-1.5 text-ink transition hover:text-brand"
                   >
                     <span>{c.label}</span>
-                    <span className="font-bold text-[var(--color-blue)]">{counts[c.value]}</span>
+                    <span className="font-bold text-brand">{counts[c.value]}</span>
                   </Link>
                 </li>
               ))}
@@ -190,12 +190,12 @@ export default async function BoardListPage({ searchParams }: Props) {
 
           {orgs.length > 0 && (
             <div className="rounded-card border border-[var(--color-line)] bg-white p-5">
-              <p className="mb-2 text-xs font-bold text-[var(--color-blue-dark)]">출처 기관</p>
+              <p className="mb-2 text-xs font-bold text-ink">출처 기관</p>
               <div className="flex flex-wrap gap-1.5">
                 {orgs.map((o) => (
                   <span
                     key={o}
-                    className="rounded-tag bg-[var(--color-soft)] px-2.5 py-0.5 text-xs font-semibold text-[var(--color-blue-dark)]"
+                    className="rounded-tag bg-fill px-2.5 py-0.5 text-xs font-semibold text-ink"
                   >
                     {o}
                   </span>

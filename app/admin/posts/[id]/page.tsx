@@ -24,14 +24,14 @@ export default async function AdminPostEditPage({ params }: Params) {
     <div className="mx-auto max-w-[1180px] px-6 py-12">
       <Link href="/admin/posts" className="text-sm text-[var(--color-muted)] underline">← 목록</Link>
       <div className="mt-3 flex items-center gap-2">
-        <h1 className="text-xl font-bold text-[var(--color-blue-dark)]">초안 검토</h1>
-        <span className="rounded-tag bg-[var(--color-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--color-blue)]">{post.status}</span>
+        <h1 className="text-xl font-bold text-ink">초안 검토</h1>
+        <span className="rounded-tag bg-fill px-2.5 py-0.5 text-xs font-bold text-brand">{post.status}</span>
         {previewToken && post.status === 'PUBLISHED' && (
           <a
             href={`${boardPath(post.id)}?preview=${previewToken}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="ml-auto text-sm font-semibold text-[var(--color-blue)] underline"
+            className="ml-auto text-sm font-semibold text-brand underline"
           >
             공개 미리보기 ↗
           </a>
@@ -47,13 +47,13 @@ export default async function AdminPostEditPage({ params }: Params) {
           type={post.type}
           category={post.category}
         />
-        <aside className="rounded-[18px] border border-[var(--color-line)] bg-[var(--color-soft)] p-5 text-sm">
-          <p className="font-bold text-[var(--color-blue-dark)]">근거 자료</p>
+        <aside className="rounded-[18px] border border-[var(--color-line)] bg-fill p-5 text-sm">
+          <p className="font-bold text-ink">근거 자료</p>
           <p className="mt-2 text-[var(--color-muted)]">출처: {post.sourceName}</p>
           <p className="mt-1 text-[var(--color-muted)]">기준일: {post.sourceDate.toISOString().slice(0, 10)}</p>
-          <a href={post.sourceUrl} target="_blank" rel="noopener noreferrer" className="mt-1 block break-all text-[var(--color-blue)] underline">{post.sourceUrl}</a>
-          <p className="mt-4 font-bold text-[var(--color-blue-dark)]">원문 발췌</p>
-          <p className="mt-2 whitespace-pre-wrap text-[var(--color-text)]">{post.sourceExcerpt}</p>
+          <a href={post.sourceUrl} target="_blank" rel="noopener noreferrer" className="mt-1 block break-all text-brand underline">{post.sourceUrl}</a>
+          <p className="mt-4 font-bold text-ink">원문 발췌</p>
+          <p className="mt-2 whitespace-pre-wrap text-ink">{post.sourceExcerpt}</p>
         </aside>
       </div>
     </div>

@@ -60,7 +60,7 @@ export default function GlobalError({
               {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
               <a
                 href="/"
-                className="inline-flex items-center justify-center gap-1.5 rounded-field border border-[var(--color-line)] bg-white px-5 py-2.5 text-sm font-bold text-[var(--color-blue-dark)] transition hover:bg-[var(--color-soft)]"
+                className="inline-flex items-center justify-center gap-1.5 rounded-field border border-[var(--color-line)] bg-white px-5 py-2.5 text-sm font-bold text-ink transition hover:bg-fill"
               >
                 홈으로
               </a>
