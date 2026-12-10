@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ChevronRight } from 'lucide-react';
 import { LIFE_GROUPS } from '../_components/life-menu';
 import { isBoardPublic } from '@/lib/board/visibility';
+import { InfoPage, InfoSection } from '../_components/info-page';
 
 export const metadata: Metadata = {
   title: '사이트맵',
@@ -52,49 +54,45 @@ const PRIMARY: { heading: string; links: { href: string; label: string }[] }[] =
 
 export default function SitemapPage() {
   return (
-    <article className="mx-auto max-w-2xl px-6 py-16">
-      <h1 className="text-3xl font-black text-[var(--color-blue-dark)]">사이트맵</h1>
-
-      <div className="mt-8 space-y-8">
-        {PRIMARY.map((group) => (
-          <section key={group.heading}>
-            <h2 className="text-lg font-bold text-[var(--color-text)]">{group.heading}</h2>
-            <ul className="mt-3 space-y-2">
-              {group.links.map((l) => (
-                <li key={l.href}>
-                  <Link href={l.href} className="underline hover:text-brand">
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
-
-        <section>
-          <h2 className="text-lg font-bold text-[var(--color-text)]">생활편의</h2>
-          <div className="mt-3 space-y-4">
-            {LIFE_GROUPS.map((g) => (
-              <div key={g.slug}>
-                <Link href={g.items[0].href} className="font-semibold underline hover:text-brand">
-                  {g.label}
+    <InfoPage title="사이트맵">
+      {PRIMARY.map((group, i) => (
+        <InfoSection key={group.heading} id={`sitemap-${i}`} title={group.heading}>
+          <ul>
+            {group.links.map((l) => (
+              <li key={l.href} className="border-t border-fill first:border-t-0">
+                <Link
+                  href={l.href}
+                  className="flex items-center justify-between gap-2 py-3 text-[15px] font-semibold text-ink hover:text-brand"
+                >
+                  {l.label}
+                  <ChevronRight aria-hidden className="size-4 shrink-0 text-muted" />
                 </Link>
-                <ul className="mt-2 space-y-2 pl-4">
-                  {g.items
-                    .filter((item) => item.live)
-                    .map((item) => (
-                      <li key={item.href}>
-                        <Link href={item.href} className="underline hover:text-brand">
-                          {item.label}
-                        </Link>
-                      </li>
-                    ))}
-                </ul>
-              </div>
+              </li>
             ))}
+          </ul>
+        </InfoSection>
+      ))}
+
+      <InfoSection id="sitemap-life" title="생활편의">
+        {LIFE_GROUPS.map((g) => (
+          <div key={g.slug} className="border-t border-fill py-3 first:border-t-0">
+            <Link href={g.items[0].href} className="text-[15px] font-bold text-ink hover:text-brand">
+              {g.label}
+            </Link>
+            <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-2">
+              {g.items
+                .filter((item) => item.live)
+                .map((item) => (
+                  <li key={item.href}>
+                    <Link href={item.href} className="text-sm text-ink-sub hover:text-brand">
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+            </ul>
           </div>
-        </section>
-      </div>
-    </article>
+        ))}
+      </InfoSection>
+    </InfoPage>
   );
 }

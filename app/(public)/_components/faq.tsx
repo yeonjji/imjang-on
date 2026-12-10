@@ -12,15 +12,21 @@ export function FaqList({
   items,
   title = '자주 묻는 질문',
   variant = 'cards',
+  id,
+  className,
 }: {
   items: FaqItem[];
   title?: string;
   variant?: FaqVariant;
+  /** block 전용: 섹션 앵커(+고유 제목 id). 없으면 지금 그대로. */
+  id?: string;
+  /** block 전용: Section className으로 전달. */
+  className?: string;
 }) {
   if (!items.length) return null;
   if (variant === 'block') {
     return (
-      <Section titleId="faq-h" title={title}>
+      <Section id={id} titleId={id ? `${id}-h` : 'faq-h'} title={title} className={className}>
         <Block className="md:px-6 md:py-1">
           {items.map((it) => (
             <details key={it.q} className="border-t border-fill py-[15px] first:border-t-0">

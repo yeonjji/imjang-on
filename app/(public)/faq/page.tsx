@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { FAQ_PAGE_ORDER, FAQ_CATEGORY_LABEL, resolveFaq } from '@/lib/faq/data';
 import { getFaqStats } from '@/lib/faq/stats';
 import { FaqList } from '../_components/faq';
+import { InfoHeader } from '../_components/info-page';
+import { FaqTocChips, FaqTocAside } from './_components/faq-toc';
 import { faqSchema, breadcrumbSchema, JsonLd } from '@/lib/seo/json-ld';
 import { SITE_URL } from '@/lib/site';
 
@@ -20,20 +22,33 @@ export default async function FaqPage() {
   const sections = FAQ_PAGE_ORDER.map((c) => ({ c, items: resolveFaq(c, stats) }));
   const allItems = sections.flatMap((s) => s.items);
 
+  const toc = sections
+    .filter((s) => s.items.length > 0)
+    .map((s) => ({ id: `faq-${s.c}`, label: FAQ_CATEGORY_LABEL[s.c] }));
+
   return (
-    <article className="mx-auto max-w-3xl px-6 py-16">
-      <h1 className="text-3xl font-black text-[var(--color-blue-dark)]">자주 묻는 질문</h1>
-      <p className="mt-3 break-keep text-[var(--color-muted)]">
-        임장ON이 다루는 공공데이터를 어디서 받아 어떻게 정리하는지 모았습니다.
-      </p>
-      {stats && (
-        <p className="mt-1 text-xs text-[var(--color-muted)]">답 속 숫자는 매일 새로 계산합니다 · {stats.asOf} 기준</p>
-      )}
-
-      {sections.map(({ c, items }) => (
-        <FaqList key={c} items={items} title={FAQ_CATEGORY_LABEL[c]} />
-      ))}
-
+    <>
+      <InfoHeader
+        title="자주 묻는 질문"
+        description={<span className="break-keep">임장ON이 다루는 공공데이터를 어디서 받아 어떻게 정리하는지 모았습니다.</span>}
+        meta={stats ? `답 속 숫자는 매일 새로 계산합니다 · ${stats.asOf} 기준` : undefined}
+      />
+      <FaqTocChips items={toc} />
+      <div className="mx-auto max-w-[1180px] pb-16 md:px-6 lg:flex lg:items-start lg:gap-7">
+        <FaqTocAside items={toc} />
+        <article className="min-w-0 flex-1 md:max-w-[760px]">
+          {sections.map(({ c, items }) => (
+            <FaqList
+              key={c}
+              id={`faq-${c}`}
+              className="scroll-mt-[140px] md:mt-8 lg:scroll-mt-24"
+              items={items}
+              title={FAQ_CATEGORY_LABEL[c]}
+              variant="block"
+            />
+          ))}
+        </article>
+      </div>
       <JsonLd
         data={[
           faqSchema(allItems),
@@ -43,6 +58,6 @@ export default async function FaqPage() {
           ]),
         ]}
       />
-    </article>
+    </>
   );
 }

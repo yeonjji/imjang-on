@@ -26,21 +26,21 @@ interface ErrorStateProps {
 
 export function ErrorState({ code, title, description, icon, actions, links, digest }: ErrorStateProps) {
   return (
-    <main className="grid min-h-[70vh] place-items-center px-6 py-16">
+    <main className="grid min-h-[70vh] place-items-center px-4 py-16">
       <Card className="w-full max-w-md px-8 py-10 text-center">
         {icon && (
           <div
             aria-hidden
-            className="mx-auto mb-5 grid h-16 w-16 place-items-center rounded-full bg-[var(--color-sky-soft)] text-[var(--color-blue)]"
+            className="mx-auto mb-5 grid h-16 w-16 place-items-center rounded-full bg-brand-soft text-brand"
           >
             {icon}
           </div>
         )}
         {code && (
-          <p className="mb-2 text-xs font-bold tracking-wide text-[var(--color-muted)]">{code}</p>
+          <p className="mb-2 text-[13px] font-bold tracking-wide text-muted tabular-nums">{code}</p>
         )}
-        <h1 className="text-2xl font-black text-[var(--color-blue-dark)]">{title}</h1>
-        <p className="mt-3 text-sm leading-relaxed text-[var(--color-muted)]">{description}</p>
+        <h1 className="text-2xl font-extrabold tracking-[-0.03em] text-ink">{title}</h1>
+        <p className="mt-3 text-sm leading-relaxed text-ink-sub">{description}</p>
         <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
           {actions}
         </div>
@@ -50,7 +50,7 @@ export function ErrorState({ code, title, description, icon, actions, links, dig
               <Link
                 key={l.href}
                 href={l.href}
-                className="inline-flex items-center justify-center rounded-field border border-[var(--color-line)] bg-white px-4 py-2 text-sm font-semibold text-[var(--color-blue-dark)] transition hover:bg-[var(--color-soft)]"
+                className="inline-flex items-center justify-center rounded-field border border-line bg-surface px-4 py-2 text-sm font-semibold text-ink transition hover:bg-fill"
               >
                 {l.label}
               </Link>
@@ -58,7 +58,7 @@ export function ErrorState({ code, title, description, icon, actions, links, dig
           </div>
         )}
         {digest && (
-          <p className="mt-6 text-[11px] text-[var(--color-muted)]">오류 코드: {digest}</p>
+          <p className="mt-6 text-[13px] text-muted">오류 코드: {digest}</p>
         )}
       </Card>
     </main>
