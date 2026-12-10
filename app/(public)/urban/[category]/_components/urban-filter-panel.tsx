@@ -139,11 +139,11 @@ export function UrbanFilterPanel({ def, basePath, sidoList, params: ext, onParam
             <h3 className={FILTER_TITLE_CLASS}>부가</h3>
             <label className="mt-2 flex items-center gap-2 text-sm text-ink-sub">
               <input type="checkbox" className="h-4 w-4 accent-brand" checked={pwd} onChange={(e) => update({ pwd: e.target.checked ? 'on' : null })} />
-              ♿ 장애인전용 구획 있음
+              장애인전용 구획 있음
             </label>
             <label className="mt-1 flex items-center gap-2 text-sm text-ink-sub">
               <input type="checkbox" className="h-4 w-4 accent-brand" checked={open24} onChange={(e) => update({ open24: e.target.checked ? 'on' : null })} />
-              ⏰ 24시간 운영 (평일 기준)
+              24시간 운영 (평일 기준)
             </label>
           </section>
         </>

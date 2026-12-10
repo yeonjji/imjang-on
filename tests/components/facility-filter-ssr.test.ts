@@ -48,7 +48,8 @@ describe('시설 필터 패널', () => {
   });
   it('주차장 체크박스 문구·이모지 그대로(e2e /24시간/)', () => {
     const h = r(PANELS[4][1]());
-    expect(h).toContain('⏰ 24시간 운영 (평일 기준)'); expect(h).toContain('♿ 장애인전용 구획 있음');
+    expect(h).toContain('24시간 운영 (평일 기준)'); expect(h).toContain('장애인전용 구획 있음');
+    expect(h).not.toContain('⏰'); expect(h).not.toContain('♿');
   });
   it('MobileFilterButton: 흰 칩 버튼 + 아이콘 + brand-soft 개수 점', () => {
     const on = r(createElement(MobileFilterButton, { activeCount: 2, onClick: () => {} }));

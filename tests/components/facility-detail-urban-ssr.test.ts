@@ -86,6 +86,11 @@ describe('시설 상세 도시인프라·충전소 (B안)', () => {
     expect(p).toContain('lucide-map-pin'); expect(p).toContain('>서울 강남구 1<');
   });
 
+  it('ParkingExtras: 장애인전용 구획 배지에 이모지 없음', () => {
+    const h = r(createElement(ParkingExtras, { row: { ...parking, pwdbsPpkZoneYn: true } as never }));
+    expect(h).toContain('>장애인전용 구획<'); expect(h).not.toContain('♿');
+  });
+
   it.each([
     ['ParkingHoursTable', 'hours', '운영시간', () => createElement(ParkingHoursTable, { row: parking })],
     ['ParkingFeeGrid', 'fee', '요금', () => createElement(ParkingFeeGrid, { row: parking })],

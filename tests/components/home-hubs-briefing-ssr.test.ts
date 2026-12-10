@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, it, expect } from 'vitest';
 import * as React from 'react';
 import { createElement } from 'react';
@@ -26,6 +27,25 @@ const FIXTURE: MarketBriefingData = {
   hashtags: ['#a', '#b', '#c'],
 };
 
+describe('홈 뉴스·준비중 모달·이모지', () => {
+  it('홈 뉴스 제목, 준비중 모달 제목에 이모지 없음', () => {
+    const news = readFileSync('app/(public)/_components/home-news.tsx', 'utf8');
+    expect(news).toContain('>임장ON 브리핑<'); expect(news).not.toContain('📰');
+    const modal = readFileSync('app/(public)/_components/soon-modal.tsx', 'utf8');
+    expect(modal).toContain('title={`${topic} 정보는 곧 만나요`}'); expect(modal).not.toContain('🚧');
+  });
+  it('전세 발견 섹션·목록 필터·어린이집/학교 목록 소스에 이모지 없음', () => {
+    const jd = readFileSync('app/(public)/jeonse-guarantee/[grntDvcd]/_components/jeonse-discovery-section.tsx', 'utf8');
+    for (const l of ['오늘 등록된 실거래', '최고가 거래', '가장 많이 거래된 지역']) expect(jd).toContain(`"${l}"`);
+    for (const e of ['🧾', '🔥', '🚀']) expect(jd).not.toContain(e);
+    const lf = readFileSync('app/(public)/list/_components/list-filter-panel.tsx', 'utf8');
+    expect(lf).not.toContain('🚇');
+    for (const f of ['childcare', 'school']) expect(readFileSync(`app/(public)/${f}/page.tsx`, 'utf8')).not.toContain('📍');
+    expect(readFileSync('app/(public)/childcare/page.tsx', 'utf8')).toContain('지역별 어린이집 찾기 →');
+    expect(readFileSync('app/(public)/school/page.tsx', 'utf8')).toContain('지역별 학교 찾기 →');
+  });
+});
+
 describe('홈 허브·브리핑 B안', () => {
   const t = r(createElement(TypeHub));
   it('실거래 허브: Section + 블록 행, 색 원 tint 없음', () => {
@@ -33,6 +53,8 @@ describe('홈 허브·브리핑 B안', () => {
     expect(t).toContain('md:rounded-section');
     expect(t).toContain('first:border-t-0');
     for (const s of ['#ede9fe', '#dcfce7', 'rounded-full']) expect(t).not.toContain(s);
+    for (const l of ['아파트 실거래가', '오피스텔 실거래가', '다세대 실거래가']) expect(t).toContain(l);
+    for (const e of ['🏢', '🏬', '🏘️']) expect(t).not.toContain(e);
     for (const href of ['/list?type=apt', '/list?type=officetel', '/list?type=villa']) expect(t).toContain(`href="${href}"`);
   });
   const a = r(createElement(AmenityHub));
@@ -49,7 +71,10 @@ describe('홈 허브·브리핑 B안', () => {
     expect((b.match(/md:rounded-section/g) ?? []).length).toBe(3);
     for (const c of ['md:border-l', 'border-fill', 'grid-cols-2', 'text-deal-jeonse', 'bg-brand']) expect(b).toContain(c);
     for (const s of ['border-dashed', '#e8f8f1', 'bg-[var(--color-sky-soft)]']) expect(b).not.toContain(s);
-    expect(b).toContain('📈');
+    expect(b).toContain('>오늘의 부동산 한입 브리핑<');
+    for (const k of ['오늘 등록된 실거래', '최고가 거래', '최저가 거래', '가장 많이 거래된 지역', '최다 거래 평형']) expect(b).toContain(`>${k}<`);
+    expect(b).toMatch(/<a [^>]*>구1<small/);
+    for (const e of ['📈', '🧾', '🔥', '📉', '🚀', '💡', '📍']) expect(b).not.toContain(e);
     expect(r(createElement(MarketBriefing, { briefing: null }))).toBe('');
   });
   it('세 컴포넌트 모두 표면 그림자 없음', () => {

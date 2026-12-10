@@ -50,12 +50,12 @@ describe('시설 목록 행(FacilityRow)', () => {
     ['Pharmacy', () => createElement(PharmacyCard, { pharmacy: PHARM }), '/medical/pharmacy/', '개설 2015년'],
     ['Childcare', () => createElement(ChildcareCard, { item: CC }), '/childcare/11710/', '정원 40 · 75%'],
     ['School', () => createElement(SchoolCard, { school: SCH }), '/school/11710/', '공립'],
-    ['Urban parking', () => createElement(UrbanCard, { item: PRK, def: parkingDef }), '/urban/parking/', '24시간 ⏰'],
+    ['Urban parking', () => createElement(UrbanCard, { item: PRK, def: parkingDef }), '/urban/parking/', '24시간'],
     ['Park', () => createElement(UrbanCard, { item: PARK, def: parkDef }), '/urban/park/', '근린공원'],
   ])('%s: FacilityRow 구조·문구 그대로·이모지 타일 없음', (_n, el, href, t) => {
     const h = r(el());
     expect(h).toMatch(new RegExp(`^<a [^>]*href="${href}`)); expect(h).toContain('<article ');
-    expect(text(h)).toContain(t);
+    expect(text(h)).toContain(t); expect(h).not.toContain('⏰');
     for (const bad of ['var(--color-', 'grid h-12 w-12', 'truncate']) expect(h).not.toContain(bad);
   });
   it('어린이집: 휴지 주의 톤·재개 green 유지, 전화는 메타 줄, 수치 항목', () => {
@@ -66,7 +66,8 @@ describe('시설 목록 행(FacilityRow)', () => {
   it('주차장: 이름이 태그 앞, 무료 green·♿ orange, 요약은 def 계산값', () => {
     const h = r(createElement(UrbanCard, { item: PRK, def: parkingDef }));
     expect(h.indexOf('</h3>')).toBeLessThan(h.indexOf('공영</span>'));
-    expect(h).toMatch(/bg-deal-jeonse-bg text-deal-jeonse[^"]*">무료</); expect(h).toMatch(/bg-deal-monthly-bg text-deal-monthly[^"]*">♿</);
+    expect(h).toMatch(/bg-deal-jeonse-bg text-deal-jeonse[^"]*">무료</); expect(h).toMatch(/bg-deal-monthly-bg text-deal-monthly[^"]*">장애인전용</);
+    expect(h).not.toContain('♿'); expect(h).not.toContain('⏰');
     expect(text(h)).toContain(parkingDef.inferRowSummary(PRK)!);
   });
 });

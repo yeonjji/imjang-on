@@ -65,11 +65,3 @@ const ALL_LIFE_GROUPS: LifeGroup[] = [
 export const LIFE_GROUPS: LifeGroup[] = ALL_LIFE_GROUPS.filter(
   (g) => g.slug !== 'amenity' || isAmenityPublic(),
 );
-
-/** 하위 항목 label → emoji 매핑 (그룹 허브, /life 인덱스, sibling 탭 공용) */
-export const LIFE_ITEM_EMOJI: Record<string, string> = {
-  '학교': '🏫', '어린이집': '👶',
-  '병원·의원': '🏥', '약국': '💊',
-  '편의점': '🏪', '마트': '🛒', '카페': '☕', '전통시장': '🏬',
-  '공원': '🌳', '충전소': '⚡', '주차장': '🅿️',
-};

@@ -21,14 +21,14 @@ export function UrbanCard({ item, def }: { item: UrbanItem; def: UrbanCategoryDe
         <>
           {r.prkplceSe && <Badge tone="neutral">{r.prkplceSe}</Badge>}
           {r.chargeInfo && <Badge tone={r.chargeInfo === '무료' ? 'green' : 'gray'}>{r.chargeInfo}</Badge>}
-          {r.pwdbsPpkZoneYn && <Badge tone="orange">♿</Badge>}
+          {r.pwdbsPpkZoneYn && <Badge tone="orange">장애인전용</Badge>}
         </>
       }
       meta={item.address}
       sub={
         summary || open24 ? (
           <>
-            {summary}{summary && open24 ? ' · ' : ''}{open24 ? '24시간 ⏰' : ''}
+            {summary}{summary && open24 ? ' · ' : ''}{open24 ? '24시간' : ''}
           </>
         ) : null
       }

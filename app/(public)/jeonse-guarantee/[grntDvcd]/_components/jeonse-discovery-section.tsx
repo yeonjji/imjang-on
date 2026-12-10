@@ -102,10 +102,10 @@ function TransactionTeaserCard({ briefing }: { briefing: MarketBriefing }) {
   const { summary } = briefing;
   return (
     <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-      <TxTile label="🧾 오늘 등록된 실거래" value={`${summary.txCount.toLocaleString('ko-KR')}건`} sub="전국 매매 신고분" />
+      <TxTile label="오늘 등록된 실거래" value={`${summary.txCount.toLocaleString('ko-KR')}건`} sub="전국 매매 신고분" />
       {summary.highest && (
         <TxTile
-          label="🔥 최고가 거래"
+          label="최고가 거래"
           value={formatBillion(summary.highest.amountManwon)}
           sub={`${summary.highest.regionLabel} · ${summary.highest.propertyName}`}
           href={`/${summary.highest.slug}/${summary.highest.propertyId}`}
@@ -113,7 +113,7 @@ function TransactionTeaserCard({ briefing }: { briefing: MarketBriefing }) {
       )}
       {summary.topRegion && (
         <TxTile
-          label="🚀 가장 많이 거래된 지역"
+          label="가장 많이 거래된 지역"
           value={summary.topRegion.label}
           sub={`${summary.topRegion.count}건`}
           href={`/list?region=${summary.topRegion.sigunguCode}&sido=${encodeURIComponent(summary.topRegion.sido)}`}
