@@ -269,6 +269,10 @@ radius 토큰: section 20px(섹션 블록) / card 14px(카드·상자) / field 1
 - `DetailSection`: Section+Block 상세 프리셋. 데스크톱 섹션 간격 36px, 모바일은 꽉 찬 띠.
 - `PageHeader stats`: 제목·설명 아래 Fill 구분선으로 나누는 핵심 수치 슬롯.
 
+시설 목록(PR5):
+- `PageHeader actions/tabs`: `actions`는 설명 아래 링크 줄, `tabs`는 띠 바닥 탭 슬롯(있으면 바닥 여백 0). 형제 탭은 Brand 글자 + 2px Brand 밑줄이며 띠 바닥선에 겹친다.
+- `FacilityListLayout`/`FacilityRow`: 260px 필터 사이드바 + 건수 줄 + 행 블록(`<a><article>`) 공용 셸. `app/(public)/_components/facility-list-layout.tsx`.
+
 ### Signature: SourceCaption
 출처 표기 인라인 캡션. 수치·표·카드 하단에 데이터 출처를 Label 크기·Muted 색으로 붙인다. `lib/data-sources.ts` 레지스트리가 단일 진실원(SSOT)이며, 새 소스는 레지스트리에 한 줄 추가하면 캡션이 따라온다.
 

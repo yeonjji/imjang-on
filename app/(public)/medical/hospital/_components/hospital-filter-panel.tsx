@@ -2,6 +2,8 @@
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useState } from 'react';
 import { FilterSelect } from '@/app/(public)/_components/filter-select';
+import { FILTER_FIELD_CLASS, FILTER_GROUP_CLASS, FILTER_TITLE_CLASS } from '@/app/(public)/_components/facility-filter';
+import { cn } from '@/lib/cn';
 
 interface Region { sido: string; sigungu: string; sigunguCode: string; }
 interface TypeCode { typeCode: string; typeName: string; }
@@ -51,20 +53,20 @@ export function HospitalFilterPanel({
   const curType = p.get('type') ?? '';
 
   return (
-    <div className="flex flex-col gap-6">
-      <section>
-        <h3 className="text-sm font-bold text-[var(--color-blue-dark)]">병원 이름</h3>
+    <div className="flex flex-col">
+      <section className={FILTER_GROUP_CLASS}>
+        <h3 className={FILTER_TITLE_CLASS}>병원 이름</h3>
         <input
           defaultValue={p.get('q') ?? ''}
           onBlur={(e) => update({ q: e.target.value || null })}
           onKeyDown={(e) => { if (e.key === 'Enter') update({ q: (e.target as HTMLInputElement).value || null }); }}
           placeholder="예) 세브란스"
-          className="mt-2 w-full rounded-xl border border-[var(--color-line)] bg-[var(--color-soft)] px-3 py-2 text-sm"
+          className={cn('mt-2', FILTER_FIELD_CLASS, 'placeholder:text-muted')}
         />
       </section>
 
-      <section>
-        <h3 className="text-sm font-bold text-[var(--color-blue-dark)]">지역</h3>
+      <section className={FILTER_GROUP_CLASS}>
+        <h3 className={FILTER_TITLE_CLASS}>지역</h3>
         <div className="mt-2 flex flex-col gap-2">
           <FilterSelect
             value={selectedSido}
@@ -85,8 +87,8 @@ export function HospitalFilterPanel({
         </div>
       </section>
 
-      <section>
-        <h3 className="text-sm font-bold text-[var(--color-blue-dark)]">종류</h3>
+      <section className={FILTER_GROUP_CLASS}>
+        <h3 className={FILTER_TITLE_CLASS}>종류</h3>
         <div className="mt-2">
           <FilterSelect
             value={curType}

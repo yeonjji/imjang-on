@@ -1,5 +1,5 @@
-import Link from 'next/link';
 import { Badge } from '@/components/ui/badge';
+import { FacilityRow } from '../../_components/facility-row';
 
 interface ChildcareCardItem {
   id: bigint;
@@ -28,30 +28,26 @@ export function ChildcareCard({ item }: { item: ChildcareCardItem }) {
       ? Math.round((item.currentCount / item.capacity) * 100)
       : null;
   return (
-    <Link prefetch={false} href={`/childcare/${item.sigunguCode}/${item.id}`}>
-      <article className="flex items-center gap-4 rounded-card border border-[var(--color-line)] bg-white px-5 py-4 transition hover:border-[var(--color-sky)]">
-        <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-[var(--color-sky-soft)] text-2xl">👶</div>
-        <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <h3 className="text-base font-bold text-[var(--color-blue-dark)]">{item.name}</h3>
-            {item.crType && <Badge tone="blue">{item.crType}</Badge>}
-            {item.status === '휴지' && <Badge tone="gray">휴지</Badge>}
-            {item.status === '재개' && <Badge tone="green">재개</Badge>}
-          </div>
-          <p className="mt-1.5 truncate text-sm text-[var(--color-muted)]">
-            {item.address}
-            {item.capacity != null && <span className="ml-2 rounded-md bg-[var(--color-sky-soft)] px-1.5 py-0.5 text-xs font-bold text-[var(--color-blue)]">정원 {item.capacity}{fillPct != null ? ` · ${fillPct}%` : ''}</span>}
-          </p>
-          <p className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[var(--color-muted)]">
-            {item.waitCntTot != null && item.waitCntTot > 0 && <span>대기 {item.waitCntTot}명</span>}
-            {item.emRoleTeacher != null && item.emRoleTeacher > 0 && <span>보육교사 {item.emRoleTeacher}명</span>}
-            {item.cctvCount != null && item.cctvCount > 0 && <span>CCTV {item.cctvCount}대</span>}
-            {operatesVehicle(item.vehicleOp) && <span>통학차량</span>}
-            {item.tel && <span>{item.tel}</span>}
-          </p>
-        </div>
-        <span className="shrink-0 text-xs text-[var(--color-muted)]">상세 →</span>
-      </article>
-    </Link>
+    <FacilityRow
+      href={`/childcare/${item.sigunguCode}/${item.id}`}
+      title={item.name}
+      tags={
+        <>
+          {item.crType && <Badge tone="neutral">{item.crType}</Badge>}
+          {item.status === '휴지' && <Badge tone="sub-d1">휴지</Badge>}
+          {item.status === '재개' && <Badge tone="green">재개</Badge>}
+        </>
+      }
+      meta={`${item.address}${item.tel ? ` · ${item.tel}` : ''}`}
+      stats={[
+        item.capacity != null && (
+          <>정원 <b className="font-bold text-ink">{item.capacity}</b>{fillPct != null ? <> · <b className="font-bold text-ink">{fillPct}%</b></> : null}</>
+        ),
+        item.waitCntTot != null && item.waitCntTot > 0 && <>대기 <b className="font-bold text-ink">{item.waitCntTot}</b>명</>,
+        item.emRoleTeacher != null && item.emRoleTeacher > 0 && <>보육교사 <b className="font-bold text-ink">{item.emRoleTeacher}</b>명</>,
+        item.cctvCount != null && item.cctvCount > 0 && <>CCTV <b className="font-bold text-ink">{item.cctvCount}</b>대</>,
+        operatesVehicle(item.vehicleOp) && '통학차량',
+      ]}
+    />
   );
 }

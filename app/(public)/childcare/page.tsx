@@ -9,6 +9,8 @@ import { ChildcarePagination } from './_components/childcare-pagination';
 import { SiblingTabs } from '../_components/sibling-tabs';
 import type { Metadata } from 'next';
 import { CategoryFaq } from '../_components/faq';
+import { FacilityListLayout, ListBreadcrumb } from '@/app/(public)/_components/facility-list-layout';
+import { PageHeader } from '@/components/ui/page-header';
 
 export const metadata: Metadata = {
   title: '어린이집찾기 — 전국 국공립·민간·가정',
@@ -36,60 +38,30 @@ export default async function ChildcareListPage({ searchParams }: Props) {
   const { rows, total, totalPages, perPage } = await getChildcareList(filter, page);
 
   return (
-    <div className="mx-auto max-w-[1180px] px-6 py-8">
-      <nav className="mb-6 flex flex-wrap items-center gap-2 text-sm text-[var(--color-muted)]">
-        <Link href="/">홈</Link><span>›</span>
-        <span className="font-semibold text-[var(--color-blue-dark)]">어린이집찾기</span>
-      </nav>
-
-      <div className="mb-6 rounded-card border border-[var(--color-line)] bg-white p-5 md:p-7">
-        <p className="mb-1 text-xs font-bold text-[var(--color-blue)]">생활편의 · 어린이집찾기</p>
-        <h1 className="text-2xl font-black tracking-tight text-[var(--color-blue-dark)] md:text-3xl">어린이집찾기</h1>
-        <p className="mt-2 text-sm text-[var(--color-muted)]">지역·운영유형으로 좁혀보세요. 어린이집을 누르면 정원·연령별 현황과 주변 아파트 실거래가까지 확인할 수 있어요.</p>
-        <Link
-          href="/childcare/regions"
-          className="mt-4 inline-flex items-center gap-1 rounded-xl border border-[var(--color-line)] bg-[var(--color-soft)] px-4 py-2 text-sm font-semibold text-[var(--color-blue)] transition hover:border-[var(--color-sky)]"
-        >
-          📍 지역별 어린이집 찾기 →
-        </Link>
-      </div>
-
-      <SiblingTabs currentHref="/childcare" />
-
-      <Suspense><ChildcareMobileFilterSheet basePath={basePath} sidoList={sidoList} /></Suspense>
-
-      <div className="flex items-start gap-6">
-        <aside className="sticky top-[88px] hidden w-[280px] shrink-0 md:block">
-          <div className="rounded-card border border-[var(--color-line)] bg-white p-5">
-            <Suspense fallback={<div className="h-80 animate-pulse rounded-xl bg-[var(--color-soft)]" />}>
-              <ChildcareFilterPanel basePath={basePath} sidoList={sidoList} />
-            </Suspense>
-          </div>
-          {/* 광고 영역 (AdSense 미연동 — 연동 후 활성화)
-          <div className="mt-4 rounded-card border border-dashed border-[#93c5fd] bg-white/65 p-5 text-center text-xs text-[var(--color-muted)]">광고 영역</div>
-          */}
-        </aside>
-
-        <main className="min-w-0 flex-1">
-          <div className="mb-4 rounded-card border border-[var(--color-line)] bg-white px-5 py-3">
-            <p className="text-base font-bold text-[var(--color-blue-dark)]"><span className="text-[var(--color-blue)]">{total.toLocaleString('ko-KR')}</span>개 어린이집</p>
-          </div>
-          {rows.length === 0 ? (
-            <div className="rounded-card border border-[var(--color-line)] bg-white p-12 text-center text-[var(--color-muted)]">조건에 맞는 어린이집이 없습니다.</div>
-          ) : (
-            <div className="flex flex-col gap-3">
-              {rows.map((c) => <ChildcareCard key={String(c.id)} item={c} />)}
-            </div>
-          )}
-          {totalPages > 1 && (
-            <div className="mt-6">
-              <Suspense><ChildcarePagination basePath={basePath} current={page} totalPages={totalPages} totalItems={total} perPage={perPage} /></Suspense>
-            </div>
-          )}
-        </main>
-      </div>
-
-      <CategoryFaq category="childcare" />
-    </div>
+    <FacilityListLayout
+      header={
+        <PageHeader
+          breadcrumb={<ListBreadcrumb items={[{ label: '홈', href: '/' }, { label: '어린이집찾기' }]} />}
+          eyebrow="생활편의 · 어린이집찾기"
+          title="어린이집찾기"
+          description="지역·운영유형으로 좁혀보세요. 어린이집을 누르면 정원·연령별 현황과 주변 아파트 실거래가까지 확인할 수 있어요."
+          actions={
+            <Link href="/childcare/regions" className="inline-flex items-center gap-1 rounded-chip border border-line bg-surface px-3 py-2 text-sm font-semibold text-brand hover:bg-fill-subtle">
+              📍 지역별 어린이집 찾기 →
+            </Link>
+          }
+          tabs={<SiblingTabs currentHref="/childcare" />}
+        />
+      }
+      mobileFilter={<Suspense><ChildcareMobileFilterSheet basePath={basePath} sidoList={sidoList} /></Suspense>}
+      filterPanel={<Suspense fallback={<div className="h-80 animate-pulse rounded-card bg-fill" />}><ChildcareFilterPanel basePath={basePath} sidoList={sidoList} /></Suspense>}
+      countLabel={<><span className="tabular-nums">{total.toLocaleString('ko-KR')}</span>개 어린이집</>}
+      isEmpty={rows.length === 0}
+      emptyText="조건에 맞는 어린이집이 없습니다."
+      pagination={totalPages > 1 ? <Suspense><ChildcarePagination basePath={basePath} current={page} totalPages={totalPages} totalItems={total} perPage={perPage} /></Suspense> : null}
+      faq={<CategoryFaq category="childcare" variant="block" />}
+    >
+      {rows.map((c) => <ChildcareCard key={String(c.id)} item={c} />)}
+    </FacilityListLayout>
   );
 }

@@ -4,6 +4,8 @@ import { useEffect, useState } from 'react';
 import { Chip } from '@/components/ui/chip';
 import { FilterSelect } from '@/app/(public)/_components/filter-select';
 import type { AmenityCategoryView } from '@/lib/amenity/category';
+import { FILTER_FIELD_CLASS, FILTER_GROUP_CLASS, FILTER_TITLE_CLASS } from '@/app/(public)/_components/facility-filter';
+import { cn } from '@/lib/cn';
 
 interface SidoItem { code: string; sido: string; fullName: string; }
 interface SigunguItem { code: string; sigungu: string; fullName: string; sigunguCode: string; }
@@ -48,21 +50,21 @@ export function AmenityFilterPanel({ def, basePath, sidoList, params: ext, onPar
   const subCur = sub ? (p.get(subKey) ?? sub.defaultSlug) : null;
 
   return (
-    <div className="flex flex-col gap-6">
-      <section>
-        <h3 className="text-sm font-bold text-[var(--color-blue-dark)]">{def.label} 이름</h3>
+    <div className="flex flex-col">
+      <section className={FILTER_GROUP_CLASS}>
+        <h3 className={FILTER_TITLE_CLASS}>{def.label} 이름</h3>
         <input
           defaultValue={p.get('q') ?? ''}
           onBlur={(e) => update({ q: e.target.value || null })}
           onKeyDown={(e) => { if (e.key === 'Enter') update({ q: (e.target as HTMLInputElement).value || null }); }}
           placeholder={`예) ${def.label}명`}
-          className="mt-2 w-full rounded-xl border border-[var(--color-line)] bg-[var(--color-soft)] px-3 py-2 text-sm"
+          className={cn('mt-2', FILTER_FIELD_CLASS, 'placeholder:text-muted')}
         />
       </section>
 
       {sidoList && (
-        <section>
-          <h3 className="text-sm font-bold text-[var(--color-blue-dark)]">지역</h3>
+        <section className={FILTER_GROUP_CLASS}>
+          <h3 className={FILTER_TITLE_CLASS}>지역</h3>
           <div className="mt-2 flex flex-col gap-2">
             <FilterSelect value={sido ?? ''} onChange={(e) => update({ sido: e.target.value || null, region: null })}>
               <option value="">시도 전체</option>
@@ -79,9 +81,9 @@ export function AmenityFilterPanel({ def, basePath, sidoList, params: ext, onPar
       )}
 
       {sub && (
-        <section>
-          <h3 className="text-sm font-bold text-[var(--color-blue-dark)]">{def.label} 종류</h3>
-          <div className="mt-2 flex flex-wrap gap-2">
+        <section className={FILTER_GROUP_CLASS}>
+          <h3 className={FILTER_TITLE_CLASS}>{def.label} 종류</h3>
+          <div className="mt-2 flex flex-wrap gap-1.5">
             {sub.options.map((opt) => (
               <Chip key={opt.slug} active={subCur === opt.slug}
                 onClick={() => update({ [subKey]: opt.slug === sub.defaultSlug ? null : opt.slug })}>
