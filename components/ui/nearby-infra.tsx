@@ -30,14 +30,14 @@ export function NearbyInfra({ categories, variant = 'card' }: { categories: Infr
   const section = variant === 'section';
   const chip = section
     ? 'rounded-chip bg-fill px-[11px] py-[5px] text-sm font-semibold text-ink-sub'
-    : 'rounded-tag border border-[var(--color-line)] bg-[var(--color-soft)] px-3 py-1.5 text-xs font-bold text-[var(--color-blue-dark)]';
-  const accent = section ? 'text-brand' : 'text-[var(--color-blue)]';
+    : 'rounded-tag border border-[var(--color-line)] bg-fill px-3 py-1.5 text-xs font-bold text-ink';
+  const accent = 'text-brand';
 
   const body = (
     <>
         {!section && (
           <>
-            <h2 className="text-lg font-bold text-[var(--color-blue-dark)]">주변 생활 인프라</h2>
+            <h2 className="text-lg font-bold text-ink">주변 생활 인프라</h2>
             <p className="mb-3 text-xs text-[var(--color-muted)]">반경 500m~1km · 가까운 순</p>
           </>
         )}
@@ -91,11 +91,11 @@ function InfraRow({ item: it }: { item: InfraItem }) {
   const inner = (
     <>
       <div className="min-w-0">
-        <p className="truncate text-sm font-semibold text-[var(--color-text)]">{it.name}</p>
+        <p className="truncate text-sm font-semibold text-ink">{it.name}</p>
         {it.sub && <p className="truncate text-xs text-[var(--color-muted)]">{it.sub}</p>}
       </div>
       <div className="flex shrink-0 items-center gap-1">
-        <span className="rounded-tag bg-[var(--color-sky-soft)] px-2 py-0.5 text-xs font-bold text-[var(--color-blue)]">
+        <span className="rounded-tag bg-brand-soft px-2 py-0.5 text-xs font-bold text-brand">
           {it.distanceMeters}m
         </span>
         {it.href && <span aria-hidden className="text-[var(--color-muted)]">›</span>}
@@ -107,7 +107,7 @@ function InfraRow({ item: it }: { item: InfraItem }) {
       {it.href ? (
         <Link prefetch={false}
           href={it.href}
-          className="-mx-1.5 flex items-center justify-between gap-2.5 rounded-lg px-1.5 py-2 transition-colors hover:bg-[var(--color-sky-soft)]"
+          className="-mx-1.5 flex items-center justify-between gap-2.5 rounded-lg px-1.5 py-2 transition-colors hover:bg-brand-soft"
         >
           {inner}
         </Link>
@@ -145,10 +145,10 @@ function InfraBlock({
       className={
         variant === 'section'
           ? 'flex flex-col rounded-card border border-fill bg-surface p-3.5'
-          : 'flex flex-col rounded-2xl border border-[var(--color-line)] bg-[var(--color-soft)] p-3.5'
+          : 'flex flex-col rounded-2xl border border-[var(--color-line)] bg-fill p-3.5'
       }
     >
-      <div className="mb-1.5 text-sm font-bold text-[var(--color-blue-dark)]">
+      <div className="mb-1.5 text-sm font-bold text-ink">
         {category.label}
         <span className="ml-1 text-xs font-semibold text-[var(--color-muted)]">{category.items.length}{category.capped ? '+' : ''}곳</span>
       </div>
@@ -160,7 +160,7 @@ function InfraBlock({
       {hiddenCount > 0 && !expanded ? (
         <button
           onClick={handleMore}
-          className="mt-auto pt-2 text-left text-xs font-bold text-[var(--color-blue)]"
+          className="mt-auto pt-2 text-left text-xs font-bold text-brand"
         >
           +{hiddenCount}곳 더보기 →
         </button>

@@ -46,7 +46,7 @@ export function CopyButton({ value, label }: CopyButtonProps) {
             // 복사 상태를 설정하지 않는다 — 실패한 복사를 성공으로 표시하지 않는다.
           }
         }}
-        className="rounded-field border border-[var(--color-line)] px-2.5 py-0.5 text-xs font-bold text-[var(--color-blue)] transition hover:bg-[var(--color-soft)]"
+        className="rounded-field border border-[var(--color-line)] px-2.5 py-0.5 text-xs font-bold text-brand transition hover:bg-fill"
       >
         복사
       </button>

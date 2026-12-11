@@ -30,12 +30,12 @@ export function PostEditor({ id, title, summary, body: initialBody, type, catego
 
       <label className="text-sm font-semibold text-[var(--color-muted)]">
         제목
-        <input name="title" defaultValue={title} className="mt-1 w-full rounded-lg border border-[var(--color-line)] px-3 py-2 text-base text-[var(--color-text)]" />
+        <input name="title" defaultValue={title} className="mt-1 w-full rounded-lg border border-[var(--color-line)] px-3 py-2 text-base text-ink" />
       </label>
 
       <label className="text-sm font-semibold text-[var(--color-muted)]">
         요약
-        <input name="summary" defaultValue={summary} className="mt-1 w-full rounded-lg border border-[var(--color-line)] px-3 py-2 text-base text-[var(--color-text)]" />
+        <input name="summary" defaultValue={summary} className="mt-1 w-full rounded-lg border border-[var(--color-line)] px-3 py-2 text-base text-ink" />
       </label>
 
       <div className="flex gap-4">
@@ -61,24 +61,24 @@ export function PostEditor({ id, title, summary, body: initialBody, type, catego
             value={body}
             onChange={(e) => setBody(e.target.value)}
             rows={24}
-            className="mt-1 w-full rounded-lg border border-[var(--color-line)] px-3 py-2 font-mono text-sm text-[var(--color-text)]"
+            className="mt-1 w-full rounded-lg border border-[var(--color-line)] px-3 py-2 font-mono text-sm text-ink"
           />
         </label>
         <div className="text-sm font-semibold text-[var(--color-muted)]">
           미리보기
-          <div className="board-prose mt-1 rounded-lg border border-[var(--color-line)] bg-white px-4 py-3 text-[15px] leading-relaxed text-[var(--color-text)]">
+          <div className="board-prose mt-1 rounded-lg border border-[var(--color-line)] bg-white px-4 py-3 text-[15px] leading-relaxed text-ink">
             <ReactMarkdown remarkPlugins={[[remarkGfm, { singleTilde: false }]]}>{body}</ReactMarkdown>
           </div>
         </div>
       </div>
 
       <div className="flex flex-wrap items-center gap-3">
-        <button type="submit" disabled={saving} className="rounded-lg border border-[var(--color-line)] px-4 py-2 font-semibold text-[var(--color-text)] disabled:opacity-50">
+        <button type="submit" disabled={saving} className="rounded-lg border border-[var(--color-line)] px-4 py-2 font-semibold text-ink disabled:opacity-50">
           {saving ? '저장 중…' : '저장'}
         </button>
         {saveState?.ok === true && <span className="text-sm font-medium text-green-600">저장됨</span>}
         {saveState?.ok === false && <span className="text-sm font-medium text-red-600">저장 실패</span>}
-        <button formAction={publishPostAction} className="rounded-lg bg-[var(--color-blue)] px-4 py-2 font-semibold text-white">게시</button>
+        <button formAction={publishPostAction} className="rounded-lg bg-brand px-4 py-2 font-semibold text-white">게시</button>
         <button formAction={rejectPostAction} className="rounded-lg border border-[var(--color-line)] px-4 py-2 font-semibold text-[var(--color-muted)]">반려</button>
         <button formAction={deletePostAction} className="rounded-lg border border-red-300 px-4 py-2 font-semibold text-red-600">삭제</button>
       </div>

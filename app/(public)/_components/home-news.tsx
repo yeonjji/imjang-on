@@ -24,7 +24,7 @@ export function HomeNews({ posts }: { posts: HomePostItem[] }) {
           <h2 className="text-xl font-black tracking-tight md:text-[22px]">임장ON 브리핑</h2>
           <p className="mt-1 text-[13px] text-[var(--color-muted)]">공공기관 보도자료·고시를 사실 위주로 정리</p>
         </div>
-        <Link href="/board" className="text-[13px] font-bold text-[var(--color-blue)] hover:underline">
+        <Link href="/board" className="text-[13px] font-bold text-brand hover:underline">
           전체 보기 →
         </Link>
       </div>
@@ -33,15 +33,15 @@ export function HomeNews({ posts }: { posts: HomePostItem[] }) {
         {/* 대표(최신 1건) */}
         <Link
           href={boardPath(featured.id)}
-          className="flex flex-col rounded-card border border-[var(--color-line)] bg-[var(--color-soft)] p-5 transition hover:border-[var(--color-blue)]"
+          className="flex flex-col rounded-card border border-[var(--color-line)] bg-fill p-5 transition hover:border-brand"
         >
-          <span className="inline-block w-fit rounded-tag bg-white px-2.5 py-0.5 text-xs font-bold text-[var(--color-blue)]">
+          <span className="inline-block w-fit rounded-tag bg-white px-2.5 py-0.5 text-xs font-bold text-brand">
             {categoryLabel(featured.category)}
           </span>
-          <h3 className="mt-2.5 text-[17px] font-black leading-snug tracking-tight text-[var(--color-blue-dark)] md:text-lg">
+          <h3 className="mt-2.5 text-[17px] font-black leading-snug tracking-tight text-ink md:text-lg">
             {featured.title}
           </h3>
-          <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-[var(--color-text)]">
+          <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-ink">
             {featured.summary}
           </p>
           <span className="mt-auto flex items-center gap-1.5 pt-3 text-xs text-[var(--color-muted)]">
@@ -58,12 +58,12 @@ export function HomeNews({ posts }: { posts: HomePostItem[] }) {
               <li key={p.slug} className="border-b border-[var(--color-line)] last:border-0">
                 <Link
                   href={boardPath(p.id)}
-                  className="flex items-center gap-2.5 px-2 py-3 transition hover:bg-[var(--color-soft)]"
+                  className="flex items-center gap-2.5 px-2 py-3 transition hover:bg-fill"
                 >
-                  <span className="inline-block flex-none rounded-tag bg-[var(--color-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--color-blue)]">
+                  <span className="inline-block flex-none rounded-tag bg-fill px-2.5 py-0.5 text-xs font-bold text-brand">
                     {categoryLabel(p.category)}
                   </span>
-                  <span className="min-w-0 flex-1 truncate text-sm font-bold text-[var(--color-blue-dark)]">
+                  <span className="min-w-0 flex-1 truncate text-sm font-bold text-ink">
                     {p.title}
                   </span>
                   <span className="flex-none whitespace-nowrap text-[11px] text-[var(--color-muted)]">

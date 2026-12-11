@@ -29,13 +29,13 @@ export default async function AdminPostsPage({ searchParams }: Props) {
   return (
     <div className="mx-auto max-w-[1180px] px-6 py-12">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold text-[var(--color-blue-dark)]">게시글 관리</h1>
+        <h1 className="text-2xl font-bold text-ink">게시글 관리</h1>
         {previewToken && (
           <a
             href={`/board?preview=${previewToken}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-field border border-[var(--color-line)] px-3 py-1.5 text-sm font-semibold text-[var(--color-blue)] hover:border-[var(--color-blue)]"
+            className="rounded-field border border-[var(--color-line)] px-3 py-1.5 text-sm font-semibold text-brand hover:border-brand"
           >
             게시판 미리보기 ↗
           </a>
@@ -50,7 +50,7 @@ export default async function AdminPostsPage({ searchParams }: Props) {
             key={t.value}
             href={`/admin/posts?status=${t.value}`}
             className={`rounded-chip px-3.5 py-1.5 text-sm font-semibold ${
-              status === t.value ? 'bg-[var(--color-blue)] text-white' : 'border border-[var(--color-line)] text-[var(--color-muted)]'
+              status === t.value ? 'bg-brand text-white' : 'border border-[var(--color-line)] text-[var(--color-muted)]'
             }`}
           >
             {t.label}
@@ -71,7 +71,7 @@ export default async function AdminPostsPage({ searchParams }: Props) {
             {rows.map((r) => (
               <tr key={String(r.id)} className="border-t border-[var(--color-line)]">
                 <td className="py-2">
-                  <Link href={`/admin/posts/${r.id}`} className="font-semibold text-[var(--color-blue)] underline">
+                  <Link href={`/admin/posts/${r.id}`} className="font-semibold text-brand underline">
                     {r.title}
                   </Link>
                   {previewToken && r.status === 'PUBLISHED' && (

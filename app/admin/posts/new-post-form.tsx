@@ -5,7 +5,7 @@ import { generateFromTopicAction, type TopicGenResult } from './actions';
 import { licenseLabel } from '@/lib/board/source-policy';
 
 const card = 'mt-6 rounded-xl border border-[var(--color-line)] bg-white p-5';
-const input = 'w-full rounded-lg border border-[var(--color-line)] px-3 py-2 text-base text-[var(--color-text)]';
+const input = 'w-full rounded-lg border border-[var(--color-line)] px-3 py-2 text-base text-ink';
 
 export function NewPostForm() {
   const [topic, setTopic] = useState('');
@@ -14,7 +14,7 @@ export function NewPostForm() {
 
   return (
     <form action={action} className={card}>
-      <h2 className="text-lg font-bold text-[var(--color-blue-dark)]">주제로 새 글 생성</h2>
+      <h2 className="text-lg font-bold text-ink">주제로 새 글 생성</h2>
       <p className="mt-1 text-sm text-[var(--color-muted)]">
         주제를 입력하면 공공저작물(공공누리 이용가능)에서 근거를 모아 초안을 만듭니다. 근거를 못 찾으면 직접 붙여넣을 수 있습니다.
       </p>
@@ -30,7 +30,7 @@ export function NewPostForm() {
         <button
           type="submit"
           disabled={pending || !topic.trim()}
-          className="rounded-lg bg-[var(--color-blue)] px-4 py-2 font-semibold text-white disabled:opacity-50"
+          className="rounded-lg bg-brand px-4 py-2 font-semibold text-white disabled:opacity-50"
         >
           {pending ? '검색·생성 중… (최대 1분)' : '생성'}
         </button>

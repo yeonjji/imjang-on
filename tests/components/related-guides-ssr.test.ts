@@ -37,7 +37,7 @@ describe('RelatedGuidesView SSR', () => {
   it('안쪽 타일은 흰 카드가 아니라 연한 배경을 쓴다', () => {
     const items: RelatedGuideItem[] = [{ id: 1n, slug: 'a', title: '가이드 A' }];
     const html = renderToStaticMarkup(createElement(RelatedGuidesView, { items }));
-    expect(html).toContain('bg-[var(--color-soft)]');
+    expect(html).toContain('bg-fill');
     expect(html).not.toContain('bg-white');
   });
 
@@ -45,7 +45,7 @@ describe('RelatedGuidesView SSR', () => {
     const items: RelatedGuideItem[] = [{ id: 1n, slug: 'a', title: '가이드 A' }];
     const html = renderToStaticMarkup(createElement(RelatedGuidesView, { items, variant: 'section' }));
     for (const c of ['aria-labelledby="guides-h"', '전체 보기 →', 'border-t border-fill', 'md:rounded-section']) expect(html).toContain(c);
-    expect(html).not.toContain('bg-[var(--color-soft)]');
+    expect(html).not.toContain('bg-fill');
     expect(renderToStaticMarkup(createElement(RelatedGuidesView, { items: [], variant: 'section' }))).toBe('');
   });
 

@@ -83,10 +83,10 @@ export function RelatedGuidesView({
     <Card className={className}>
       <div className="flex flex-wrap items-end justify-between gap-x-2.5 gap-y-1">
         <div>
-          <h2 className="text-lg font-bold text-[var(--color-blue-dark)]">관련 가이드</h2>
+          <h2 className="text-lg font-bold text-ink">관련 가이드</h2>
           <p className="mt-1 text-[13px] text-[var(--color-muted)]">실제 절차·개념을 정리한 안내 글</p>
         </div>
-        <Link href="/guide" className="text-[13px] font-bold text-[var(--color-blue)] hover:underline">
+        <Link href="/guide" className="text-[13px] font-bold text-brand hover:underline">
           전체 보기 →
         </Link>
       </div>
@@ -96,9 +96,9 @@ export function RelatedGuidesView({
           <Link
             key={g.slug}
             href={`/guide/${g.slug}`}
-            className="flex flex-col rounded-[16px] border border-[var(--color-line)] bg-[var(--color-soft)] p-4 transition hover:border-[var(--color-blue)] hover:bg-[var(--color-sky-soft)]"
+            className="flex flex-col rounded-[16px] border border-[var(--color-line)] bg-fill p-4 transition hover:border-brand hover:bg-brand-soft"
           >
-            <h3 className="line-clamp-2 text-[15px] font-black leading-snug tracking-tight text-[var(--color-blue-dark)]">
+            <h3 className="line-clamp-2 text-[15px] font-black leading-snug tracking-tight text-ink">
               {g.title}
             </h3>
           </Link>

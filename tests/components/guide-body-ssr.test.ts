@@ -39,9 +39,9 @@ describe('GuideBody / BlockShell / guide-prose', () => {
   });
 
   it('globals.css: board-prose 원본 불변 + guide-prose 복합 선택자', () => {
-    expect(css).toContain(".board-prose h2 {\n  font-size: 1.4rem;\n  font-weight: 800;\n  color: var(--color-blue-dark);");
-    expect(css).toContain('.board-prose th { background: var(--color-soft); font-weight: 700; }');
-    expect(css).toContain('.board-prose a { color: var(--color-blue); text-decoration: underline; }');
+    expect(css).toContain(".board-prose h2 {\n  font-size: 1.4rem;\n  font-weight: 800;\n  color: var(--color-ink);");
+    expect(css).toContain('.board-prose th { background: var(--color-fill); font-weight: 700; }');
+    expect(css).toContain('.board-prose a { color: var(--color-brand); text-decoration: underline; }');
     const start = css.indexOf('.board-prose.guide-prose');
     const g = css.slice(start, css.indexOf('/* guide-prose 끝 */'));
     expect(start).toBeGreaterThan(css.indexOf('.board-prose strong'));

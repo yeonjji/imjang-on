@@ -47,7 +47,7 @@ export function Nav() {
             onClick={() => setMenuOpen(true)}
             aria-label="메뉴 열기"
             aria-expanded={menuOpen}
-            className="ml-auto grid h-10 w-10 place-items-center rounded-lg text-[var(--color-text)] hover:bg-[var(--color-soft)] md:hidden"
+            className="ml-auto grid h-10 w-10 place-items-center rounded-lg text-ink hover:bg-fill md:hidden"
           >
             <Menu size={22} />
           </button>

@@ -24,7 +24,7 @@ export default async function AdminGuidesPage({ searchParams }: Props) {
 
   return (
     <div className="mx-auto max-w-[1180px] px-6 py-12">
-      <h1 className="text-2xl font-bold text-[var(--color-blue-dark)]">가이드 관리</h1>
+      <h1 className="text-2xl font-bold text-ink">가이드 관리</h1>
 
       <div className="mt-5 flex gap-2">
         {TABS.map((t) => (
@@ -32,7 +32,7 @@ export default async function AdminGuidesPage({ searchParams }: Props) {
             key={t.value}
             href={`/admin/guides?status=${t.value}`}
             className={`rounded-chip px-3.5 py-1.5 text-sm font-semibold ${
-              status === t.value ? 'bg-[var(--color-blue)] text-white' : 'border border-[var(--color-line)] text-[var(--color-muted)]'
+              status === t.value ? 'bg-brand text-white' : 'border border-[var(--color-line)] text-[var(--color-muted)]'
             }`}
           >
             {t.label}
@@ -53,7 +53,7 @@ export default async function AdminGuidesPage({ searchParams }: Props) {
             {rows.map((r) => (
               <tr key={String(r.id)} className="border-t border-[var(--color-line)]">
                 <td className="py-2">
-                  <Link href={`/admin/guides/${r.id}`} className="font-semibold text-[var(--color-blue)] underline">
+                  <Link href={`/admin/guides/${r.id}`} className="font-semibold text-brand underline">
                     {r.title}
                   </Link>
                 </td>

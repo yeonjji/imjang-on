@@ -68,7 +68,7 @@ export function HeroSearch({ popularRegions }: { popularRegions: PopularRegion[]
             <>
               <p className="px-3 py-1 text-xs font-bold text-[var(--color-muted)]">단지</p>
               {results.properties.map((p) => (
-                <Link key={p.id} href={`/list?q=${encodeURIComponent(p.name)}`} className="block rounded-lg px-3 py-2 hover:bg-[var(--color-soft)]" onClick={() => setOpen(false)}>
+                <Link key={p.id} href={`/list?q=${encodeURIComponent(p.name)}`} className="block rounded-lg px-3 py-2 hover:bg-fill" onClick={() => setOpen(false)}>
                   <p className="text-sm font-semibold">{p.name}</p>
                   <p className="text-xs text-[var(--color-muted)]">{p.region}</p>
                 </Link>
@@ -79,7 +79,7 @@ export function HeroSearch({ popularRegions }: { popularRegions: PopularRegion[]
             <>
               <p className="mt-2 px-3 py-1 text-xs font-bold text-[var(--color-muted)]">지역</p>
               {results.regions.map((r) => (
-                <Link key={r.code} href={`/list?region=${r.code.slice(0, 5)}`} className="block rounded-lg px-3 py-2 hover:bg-[var(--color-soft)]" onClick={() => setOpen(false)}>
+                <Link key={r.code} href={`/list?region=${r.code.slice(0, 5)}`} className="block rounded-lg px-3 py-2 hover:bg-fill" onClick={() => setOpen(false)}>
                   <p className="text-sm">{r.fullName}</p>
                 </Link>
               ))}

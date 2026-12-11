@@ -55,7 +55,7 @@ export function LifeDropdown({ onSoon }: Props) {
               <Link
                 href={group.items[0].href}
                 onClick={() => setOpen(false)}
-                className="mb-1 flex items-center justify-between gap-1 border-b border-[var(--color-line)] px-2 pb-1.5 text-[14px] font-bold text-[var(--color-blue-dark)] hover:bg-[var(--color-soft)]"
+                className="mb-1 flex items-center justify-between gap-1 border-b border-[var(--color-line)] px-2 pb-1.5 text-[14px] font-bold text-ink hover:bg-fill"
               >
                 {group.label}
                 <span aria-hidden className="text-[var(--color-muted)]">›</span>
@@ -66,7 +66,7 @@ export function LifeDropdown({ onSoon }: Props) {
                     key={item.label}
                     href={item.href}
                     onClick={() => setOpen(false)}
-                    className="rounded-lg px-2 py-1.5 text-[14px] text-[var(--color-text)] hover:bg-[var(--color-soft)]"
+                    className="rounded-lg px-2 py-1.5 text-[14px] text-ink hover:bg-fill"
                   >
                     {item.label}
                   </Link>
@@ -78,7 +78,7 @@ export function LifeDropdown({ onSoon }: Props) {
                       setOpen(false);
                       onSoon(item.label);
                     }}
-                    className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-left text-[14px] text-[var(--color-muted)] hover:bg-[var(--color-soft)]"
+                    className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-left text-[14px] text-[var(--color-muted)] hover:bg-fill"
                   >
                     {item.label}
                     {item.soon && <Badge tone="gray">Soon</Badge>}

@@ -32,7 +32,7 @@ describe('B안 디자인 토큰', () => {
     expect(get('--color-brand-strong')).toBe('#1d44ae');
     expect(get('--color-line')).toBe('#e5e8eb');
     expect(get('--radius-card')).toBe('14px');
-    expect(get('--shadow-soft')).toBe('none');
+    expect(get('--shadow-soft')).toBeUndefined();
     expect(get('--shadow-overlay')).toBe('0 8px 24px rgba(25,31,40,.10)'.replace(/\s+/g, ''));
   });
 
@@ -53,21 +53,9 @@ describe('B안 디자인 토큰', () => {
     for (const [k, v] of Object.entries(expected)) expect(get(k), k).toBe(v);
   });
 
-  it('옛 이름 별칭', () => {
-    const aliases: Record<string, string> = {
-      card: 'surface',
-      soft: 'fill',
-      text: 'ink',
-      'blue-dark': 'ink',
-      'muted-on-soft': 'ink-sub',
-      blue: 'brand',
-      sky: 'brand',
-      'sky-soft': 'brand-soft',
-      green: 'deal-jeonse',
-      red: 'danger',
-    };
-    for (const [old, next] of Object.entries(aliases)) {
-      expect(get(`--color-${old}`), old).toBe(`var(--color-${next})`);
+  it('옛 이름 별칭은 선언되지 않는다', () => {
+    for (const old of ['card', 'soft', 'text', 'blue-dark', 'muted-on-soft', 'blue', 'sky', 'sky-soft', 'green', 'red']) {
+      expect(get(`--color-${old}`), old).toBeUndefined();
     }
   });
 

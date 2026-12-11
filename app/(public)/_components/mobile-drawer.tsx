@@ -67,7 +67,7 @@ export function MobileDrawer({ open, onClose, onSoonClick }: Props) {
             ref={closeBtnRef}
             onClick={onClose}
             aria-label="메뉴 닫기"
-            className="grid h-9 w-9 place-items-center rounded-lg text-[var(--color-muted)] hover:bg-[var(--color-soft)]"
+            className="grid h-9 w-9 place-items-center rounded-lg text-[var(--color-muted)] hover:bg-fill"
           >
             <X size={20} />
           </button>
@@ -82,7 +82,7 @@ export function MobileDrawer({ open, onClose, onSoonClick }: Props) {
             key={l.href}
             href={l.href}
             onClick={onClose}
-            className="rounded-lg px-2 py-3 text-[15px] font-semibold text-[var(--color-text)] hover:bg-[var(--color-soft)]"
+            className="rounded-lg px-2 py-3 text-[15px] font-semibold text-ink hover:bg-fill"
           >
             {l.label}
           </Link>
@@ -92,7 +92,7 @@ export function MobileDrawer({ open, onClose, onSoonClick }: Props) {
           type="button"
           onClick={() => setFinanceOpen((v) => !v)}
           aria-expanded={financeOpen}
-          className="inline-flex items-center justify-between rounded-lg px-2 py-3 text-left text-[15px] font-semibold text-[var(--color-text)] hover:bg-[var(--color-soft)]"
+          className="inline-flex items-center justify-between rounded-lg px-2 py-3 text-left text-[15px] font-semibold text-ink hover:bg-fill"
         >
           금융정보
           <ChevronDown size={18} className={`transition-transform ${financeOpen ? 'rotate-180' : ''}`} />
@@ -104,7 +104,7 @@ export function MobileDrawer({ open, onClose, onSoonClick }: Props) {
                 key={it.href}
                 href={it.href}
                 onClick={onClose}
-                className="block rounded-lg px-3 py-2 text-[14px] text-[var(--color-text)] hover:bg-[var(--color-soft)]"
+                className="block rounded-lg px-3 py-2 text-[14px] text-ink hover:bg-fill"
               >
                 {it.label}
               </Link>
@@ -116,7 +116,7 @@ export function MobileDrawer({ open, onClose, onSoonClick }: Props) {
           type="button"
           onClick={() => setLifeOpen((v) => !v)}
           aria-expanded={lifeOpen}
-          className="inline-flex items-center justify-between rounded-lg px-2 py-3 text-left text-[15px] font-semibold text-[var(--color-text)] hover:bg-[var(--color-soft)]"
+          className="inline-flex items-center justify-between rounded-lg px-2 py-3 text-left text-[15px] font-semibold text-ink hover:bg-fill"
         >
           생활편의
           <ChevronDown size={18} className={`transition-transform ${lifeOpen ? 'rotate-180' : ''}`} />
@@ -129,7 +129,7 @@ export function MobileDrawer({ open, onClose, onSoonClick }: Props) {
                 <Link
                   href={group.items[0].href}
                   onClick={onClose}
-                  className="mb-1 flex items-center justify-between rounded-lg border-b border-[var(--color-line)] px-2 py-3 text-[14px] font-bold text-[var(--color-blue-dark)] hover:bg-[var(--color-soft)]"
+                  className="mb-1 flex items-center justify-between rounded-lg border-b border-[var(--color-line)] px-2 py-3 text-[14px] font-bold text-ink hover:bg-fill"
                 >
                   {group.label}
                   <span aria-hidden className="text-[var(--color-muted)]">›</span>
@@ -140,7 +140,7 @@ export function MobileDrawer({ open, onClose, onSoonClick }: Props) {
                       key={item.label}
                       href={item.href}
                       onClick={onClose}
-                      className="block rounded-lg px-3 py-2 text-[14px] text-[var(--color-text)] hover:bg-[var(--color-soft)]"
+                      className="block rounded-lg px-3 py-2 text-[14px] text-ink hover:bg-fill"
                     >
                       {item.label}
                     </Link>
@@ -149,7 +149,7 @@ export function MobileDrawer({ open, onClose, onSoonClick }: Props) {
                       key={item.label}
                       type="button"
                       onClick={() => onSoonClick(item.label)}
-                      className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-left text-[14px] text-[var(--color-muted)] hover:bg-[var(--color-soft)]"
+                      className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-left text-[14px] text-[var(--color-muted)] hover:bg-fill"
                     >
                       {item.label}
                       {item.soon && <Badge tone="gray">Soon</Badge>}
@@ -164,7 +164,7 @@ export function MobileDrawer({ open, onClose, onSoonClick }: Props) {
         <Link
           href="/guide"
           onClick={onClose}
-          className="rounded-lg px-2 py-3 text-[15px] font-semibold text-[var(--color-text)] hover:bg-[var(--color-soft)]"
+          className="rounded-lg px-2 py-3 text-[15px] font-semibold text-ink hover:bg-fill"
         >
           가이드
         </Link>
@@ -173,7 +173,7 @@ export function MobileDrawer({ open, onClose, onSoonClick }: Props) {
           <Link
             href="/board"
             onClick={onClose}
-            className="rounded-lg px-2 py-3 text-[15px] font-semibold text-[var(--color-text)] hover:bg-[var(--color-soft)]"
+            className="rounded-lg px-2 py-3 text-[15px] font-semibold text-ink hover:bg-fill"
           >
             임장ON 브리핑
           </Link>

@@ -18,14 +18,14 @@ export function NearbySubway({ data, variant = 'card' }: { data: NearbySubwayRes
   const section = variant === 'section';
   const chip = section
     ? 'rounded-chip bg-fill px-[11px] py-[5px] text-sm font-semibold text-ink-sub'
-    : 'rounded-tag border border-[var(--color-line)] bg-[var(--color-soft)] px-3 py-1.5 text-xs font-bold text-[var(--color-blue-dark)]';
-  const accent = section ? 'text-brand' : 'text-[var(--color-blue)]';
+    : 'rounded-tag border border-[var(--color-line)] bg-fill px-3 py-1.5 text-xs font-bold text-ink';
+  const accent = 'text-brand';
 
   const body = (
     <>
       {!section && (
         <div className="mb-3.5 flex items-baseline justify-between gap-2">
-          <h2 className="text-lg font-bold text-[var(--color-blue-dark)]">근처 지하철역</h2>
+          <h2 className="text-lg font-bold text-ink">근처 지하철역</h2>
           <span className="text-xs text-[var(--color-muted)]">
             {fallback ? '가장 가까운 역' : '반경 800m · 가까운 순'}
           </span>
@@ -33,8 +33,8 @@ export function NearbySubway({ data, variant = 'card' }: { data: NearbySubwayRes
       )}
 
       {fallback ? (
-        <div className="mb-3 rounded-2xl border border-dashed border-[var(--color-line)] bg-[var(--color-soft)] px-3.5 py-3 text-sm text-[var(--color-muted)]">
-          반경 800m 내 지하철역이 없습니다. <b className="text-[var(--color-blue-dark)]">가장 가까운 역</b>을 안내해 드려요.
+        <div className="mb-3 rounded-2xl border border-dashed border-[var(--color-line)] bg-fill px-3.5 py-3 text-sm text-[var(--color-muted)]">
+          반경 800m 내 지하철역이 없습니다. <b className="text-ink">가장 가까운 역</b>을 안내해 드려요.
         </div>
       ) : (
         <div className="mb-3 flex gap-2 overflow-x-auto border-b border-[var(--color-line)] pb-3.5">
@@ -87,7 +87,7 @@ function StationRow({ station }: { station: NearbySubwayStation }) {
           })}
         </div>
         <div className="min-w-0">
-          <p className="truncate text-sm font-bold text-[var(--color-text)]">
+          <p className="truncate text-sm font-bold text-ink">
             {station.name}
             {station.isTransfer && (
               <span className="ml-1.5 rounded-md bg-[#fde7f0] px-1.5 py-0.5 text-[11px] font-bold text-[#E6186C]">환승</span>
@@ -97,7 +97,7 @@ function StationRow({ station }: { station: NearbySubwayStation }) {
         </div>
       </div>
       <div className="flex shrink-0 flex-col items-end gap-0.5">
-        <span className="rounded-tag bg-[var(--color-sky-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--color-blue)]">
+        <span className="rounded-tag bg-brand-soft px-2.5 py-0.5 text-xs font-bold text-brand">
           {formatDistance(station.distanceMeters)}
         </span>
         <span className="text-[11px] text-[var(--color-muted)]">도보 {walkMinutes(station.distanceMeters)}분</span>

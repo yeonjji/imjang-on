@@ -189,9 +189,6 @@ imjang-on은 흩어진 정부 부동산 데이터(실거래가, 청약, 학군·
 
 구현: `usageTagTone()`(`lib/loan/usage-tone.ts`). 주거·생계·운영·창업은 `sub-open`·`sub-start`·`sub-upcoming`·`sub-d1` 톤을 재사용, 학자금·저금리전환은 `loan-edu`·`loan-refi`.
 
-### 옛 이름 별칭
-점진 치환용으로 `--color-card`·`soft`·`text`·`blue-dark`·`muted-on-soft`·`blue`·`sky`·`sky-soft`·`green`·`red`가 새 토큰을 가리킨다. 새 코드는 새 이름을 쓰고, 별칭은 마지막 PR에서 정리한다.
-
 ### Named Rules
 **The Sourced-Number Rule.** 화면에 노출되는 모든 핵심 수치에는 출처(`lib/data-sources.ts` 레지스트리 + SourceCaption)가 인라인으로 붙는다. 출처 없는 숫자는 두지 않는다.
 
@@ -227,7 +224,6 @@ imjang-on은 흩어진 정부 부동산 데이터(실거래가, 청약, 학군·
 
 ### Shadow Vocabulary
 - **Overlay** (`box-shadow: 0 8px 24px rgba(25, 31, 40, 0.10)`): 드롭다운·모달·바텀시트·서랍처럼 화면 위에 뜨는 레이어에만(`--shadow-overlay`).
-- `--shadow-soft`는 별칭으로만 남아 값이 `none`이다. 새 코드에서 쓰지 않는다.
 
 ### Named Rules
 **The Overlay-Only Shadow Rule.** 그림자는 떠 있는 레이어의 `--shadow-overlay` 하나뿐이다. 표면에는 그림자 대신 `border border-line`을 쓴다.

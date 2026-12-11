@@ -35,20 +35,20 @@ export function NearbyApartments({ items, variant = 'card' }: { items: NearbyApa
   }
   return (
     <Card id="apt">
-      <h2 className="mb-4 text-lg font-bold text-[var(--color-blue-dark)]">주변 아파트 실거래가 <span className="text-sm font-normal text-[var(--color-muted)]">· 반경 1km</span></h2>
+      <h2 className="mb-4 text-lg font-bold text-ink">주변 아파트 실거래가 <span className="text-sm font-normal text-[var(--color-muted)]">· 반경 1km</span></h2>
       <ul className="divide-y divide-[var(--color-line)]">
         {items.map((a) => (
           <li key={String(a.id)}>
             <Link prefetch={false} href={`/apt/${a.id}`} className="flex items-center justify-between py-3">
               <div className="min-w-0">
-                <p className="text-sm font-semibold text-[var(--color-blue-dark)]">
+                <p className="text-sm font-semibold text-ink">
                   {a.name}
-                  <span className="ml-2 rounded-md bg-[var(--color-sky-soft)] px-1.5 py-0.5 text-xs font-bold text-[var(--color-blue)]">{a.distanceMeters}m</span>
+                  <span className="ml-2 rounded-md bg-brand-soft px-1.5 py-0.5 text-xs font-bold text-brand">{a.distanceMeters}m</span>
                 </p>
                 <p className="mt-0.5 text-xs text-[var(--color-muted)]">{a.region}{a.builtYear ? ` · ${a.builtYear}년` : ''}{a.households ? ` · ${a.households.toLocaleString('ko-KR')}세대` : ''}</p>
               </div>
               <div className="shrink-0 text-right">
-                <p className="text-sm font-bold text-[var(--color-blue-dark)]">{formatBillion(a.saleLastPrice)}</p>
+                <p className="text-sm font-bold text-ink">{formatBillion(a.saleLastPrice)}</p>
                 {a.jeonseLastDeposit != null && <p className="text-xs text-[var(--color-muted)]">전세 {formatBillion(a.jeonseLastDeposit)}</p>}
               </div>
             </Link>
