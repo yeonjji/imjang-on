@@ -25,7 +25,7 @@ export function NearbySubway({ data, variant = 'card' }: { data: NearbySubwayRes
     <>
       {!section && (
         <div className="mb-3.5 flex items-baseline justify-between gap-2">
-          <h2 className="text-lg font-bold text-[var(--color-blue-dark)]">🚇 근처 지하철역</h2>
+          <h2 className="text-lg font-bold text-[var(--color-blue-dark)]">근처 지하철역</h2>
           <span className="text-xs text-[var(--color-muted)]">
             {fallback ? '가장 가까운 역' : '반경 800m · 가까운 순'}
           </span>
@@ -39,7 +39,7 @@ export function NearbySubway({ data, variant = 'card' }: { data: NearbySubwayRes
       ) : (
         <div className="mb-3 flex gap-2 overflow-x-auto border-b border-[var(--color-line)] pb-3.5">
           <span className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap ${chip}`}>
-            🚇 {stations.length}개 역 <span className={accent}>· 최단 {formatDistance(stations[0].distanceMeters)}</span>
+            {stations.length}개 역 <span className={accent}>· 최단 {formatDistance(stations[0].distanceMeters)}</span>
           </span>
           {transferCount > 0 && (
             <span className={`flex shrink-0 items-center ${chip}`}>환승역 {transferCount}곳</span>
@@ -60,7 +60,7 @@ export function NearbySubway({ data, variant = 'card' }: { data: NearbySubwayRes
 
   if (section) {
     return (
-      <DetailSection id="subway" titleId="subway-h" title="🚇 근처 지하철역" caption={fallback ? '가장 가까운 역' : '반경 800m · 가까운 순'}>
+      <DetailSection id="subway" titleId="subway-h" title="근처 지하철역" caption={fallback ? '가장 가까운 역' : '반경 800m · 가까운 순'}>
         {body}
       </DetailSection>
     );

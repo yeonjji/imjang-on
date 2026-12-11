@@ -4,9 +4,9 @@ import { Block, rowClass } from '@/components/ui/block';
 import { cn } from '@/lib/cn';
 
 const HUB_ITEMS = [
-  { type: 'apt', label: '아파트 실거래가', desc: '단지별 매매·전세·월세 실거래가', icon: '🏢' },
-  { type: 'officetel', label: '오피스텔 실거래가', desc: '오피스텔 실거래가 한눈에', icon: '🏬' },
-  { type: 'villa', label: '다세대 실거래가', desc: '연립·다세대 실거래가', icon: '🏘️' },
+  { type: 'apt', label: '아파트 실거래가', desc: '단지별 매매·전세·월세 실거래가' },
+  { type: 'officetel', label: '오피스텔 실거래가', desc: '오피스텔 실거래가 한눈에' },
+  { type: 'villa', label: '다세대 실거래가', desc: '연립·다세대 실거래가' },
 ] as const;
 
 export function TypeHub() {
@@ -19,9 +19,6 @@ export function TypeHub() {
             href={`/list?type=${item.type}`}
             className={cn(rowClass, 'justify-start gap-3.5 py-3.5 hover:bg-fill-subtle')}
           >
-            <span className="text-xl" aria-hidden>
-              {item.icon}
-            </span>
             <span className="min-w-0">
               <span className="block text-base font-bold text-ink">{item.label}</span>
               <span className="block text-sm text-muted">{item.desc}</span>

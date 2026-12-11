@@ -27,7 +27,7 @@ export function SoonModal({ open, topic, onClose }: { open: boolean; topic: stri
   }
 
   return (
-    <Modal open={open} onOpenChange={(v) => !v && onClose()} title={`🚧 ${topic} 정보는 곧 만나요`}>
+    <Modal open={open} onOpenChange={(v) => !v && onClose()} title={`${topic} 정보는 곧 만나요`}>
       {status === 'done' ? (
         <div className="text-sm text-[var(--color-muted)]">
           신청해주셔서 감사해요. 출시 시점에 알려드릴게요.

@@ -20,7 +20,7 @@ export function ParkingExtras({ row }: { row: ParkingRaw }) {
   return (
     <DetailSection id="extras" titleId="extras-h" title="부대정보">
       <div className="mb-3 flex flex-wrap gap-2">
-        {row.pwdbsPpkZoneYn && <Badge tone="orange">♿ 장애인전용 구획</Badge>}
+        {row.pwdbsPpkZoneYn && <Badge tone="orange">장애인전용 구획</Badge>}
         {row.enforceSe && <Badge tone="gray">단속 {row.enforceSe}</Badge>}
         {row.feedingSe && <Badge tone={row.feedingSe === '무료' ? 'green' : 'gray'}>{row.feedingSe}</Badge>}
       </div>

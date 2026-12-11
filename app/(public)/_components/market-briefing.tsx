@@ -22,7 +22,7 @@ export function MarketBriefing({ briefing }: { briefing: MarketBriefing | null }
   return (
     <Section
       titleId="home-briefing-h"
-      title="📈 오늘의 부동산 한입 브리핑"
+      title="오늘의 부동산 한입 브리핑"
       caption={`${Number(mm)}월 ${Number(dd)}일${isFallback ? ' 최근' : ''} 수집 기준 · 매매`}
     >
       <div className="mb-3 flex flex-wrap gap-1.5">
@@ -37,17 +37,17 @@ export function MarketBriefing({ briefing }: { briefing: MarketBriefing | null }
       <Block className="md:px-2 md:py-[22px]">
         <h3 className="text-base font-bold text-ink md:px-5">오늘 시장에서 무슨 일이 있었나</h3>
         <div className="mt-3 grid grid-cols-2 gap-3.5 md:flex md:flex-wrap md:gap-0">
-          <Tile k="🧾 오늘 등록된 실거래" v={`${summary.txCount.toLocaleString('ko-KR')}건`} sub="전국 매매 신고분" href="/list" />
+          <Tile k="오늘 등록된 실거래" v={`${summary.txCount.toLocaleString('ko-KR')}건`} sub="전국 매매 신고분" href="/list" />
           {summary.highest && (
-            <Tile k="🔥 최고가 거래" v={formatBillion(summary.highest.amountManwon)} sub={`${summary.highest.regionLabel} · ${summary.highest.propertyName}`} href={`/${summary.highest.slug}/${summary.highest.propertyId}`} />
+            <Tile k="최고가 거래" v={formatBillion(summary.highest.amountManwon)} sub={`${summary.highest.regionLabel} · ${summary.highest.propertyName}`} href={`/${summary.highest.slug}/${summary.highest.propertyId}`} />
           )}
           {summary.lowest && (
-            <Tile k="📉 최저가 거래" v={formatBillion(summary.lowest.amountManwon)} sub={`${summary.lowest.regionLabel} · ${summary.lowest.propertyName}`} href={`/${summary.lowest.slug}/${summary.lowest.propertyId}`} />
+            <Tile k="최저가 거래" v={formatBillion(summary.lowest.amountManwon)} sub={`${summary.lowest.regionLabel} · ${summary.lowest.propertyName}`} href={`/${summary.lowest.slug}/${summary.lowest.propertyId}`} />
           )}
           {summary.topRegion && (
-            <Tile k="🚀 가장 많이 거래된 지역" v={summary.topRegion.label} sub={`${summary.topRegion.count}건`} href={listRegionHref(summary.topRegion)} />
+            <Tile k="가장 많이 거래된 지역" v={summary.topRegion.label} sub={`${summary.topRegion.count}건`} href={listRegionHref(summary.topRegion)} />
           )}
-          {summary.topAreaBand && <Tile k="💡 최다 거래 평형" v={summary.topAreaBand.label.replace('전용 ', '')} sub="전용면적 기준" href={`/list?area=${summary.topAreaBand.areaRange}`} />}
+          {summary.topAreaBand && <Tile k="최다 거래 평형" v={summary.topAreaBand.label.replace('전용 ', '')} sub="전용면적 기준" href={`/list?area=${summary.topAreaBand.areaRange}`} />}
         </div>
       </Block>
 
@@ -80,7 +80,7 @@ export function MarketBriefing({ briefing }: { briefing: MarketBriefing | null }
               {surgeRegions.map((s) => (
                 <li key={s.code} className={rowClass}>
                   <Link href={listRegionHref(s)} className="text-sm font-bold text-ink hover:underline">
-                    📍 {s.label}
+                    {s.label}
                     <small className="mt-0.5 block text-[13px] font-medium text-muted">최근 30일 {s.recent}건 (직전 {s.prev}건)</small>
                   </Link>
                   <span className="text-[15px] font-bold tabular-nums text-deal-jeonse">+{s.changePct}%</span>

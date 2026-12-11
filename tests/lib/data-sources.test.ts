@@ -6,7 +6,6 @@ import {
   sourceShortLabel,
   subscriptionSource,
   sourceHost,
-  sourceCategoryIcon,
   type DataSourceId,
 } from '@/lib/data-sources';
 
@@ -64,14 +63,6 @@ describe('sourceHost', () => {
     expect(sourceHost('https://rt.molit.go.kr')).toBe('rt.molit.go.kr');
     expect(sourceHost('https://www.applyhome.co.kr')).toBe('applyhome.co.kr');
     expect(sourceHost('https://www.data.go.kr')).toBe('data.go.kr');
-  });
-});
-
-describe('sourceCategoryIcon', () => {
-  it('모든 카테고리에 비어있지 않은 아이콘이 있다', () => {
-    for (const c of DATA_SOURCE_CATEGORY_ORDER) {
-      expect(sourceCategoryIcon(c).length, c).toBeGreaterThan(0);
-    }
   });
 });
 

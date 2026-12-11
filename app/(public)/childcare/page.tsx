@@ -47,7 +47,7 @@ export default async function ChildcareListPage({ searchParams }: Props) {
           description="지역·운영유형으로 좁혀보세요. 어린이집을 누르면 정원·연령별 현황과 주변 아파트 실거래가까지 확인할 수 있어요."
           actions={
             <Link href="/childcare/regions" className="inline-flex items-center gap-1 rounded-chip border border-line bg-surface px-3 py-2 text-sm font-semibold text-brand hover:bg-fill-subtle">
-              📍 지역별 어린이집 찾기 →
+              지역별 어린이집 찾기 →
             </Link>
           }
           tabs={<SiblingTabs currentHref="/childcare" />}

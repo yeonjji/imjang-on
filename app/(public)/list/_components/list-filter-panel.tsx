@@ -184,7 +184,7 @@ export function ListFilterPanel({ sidoList, params: externalParams, onParamsChan
         {station ? (
           <div className="mt-2 flex items-center justify-between gap-2 rounded-field border border-line bg-fill px-3 py-2">
             <span className="truncate text-sm font-semibold text-ink">
-              🚇 {stationLabel ?? '선택한 역'} <span className="text-[13px] text-muted">800m 이내</span>
+              {stationLabel ?? '선택한 역'} <span className="text-[13px] text-muted">800m 이내</span>
             </span>
             <button
               onClick={() => { updateParams({ station: null }); setStationQuery(''); }}
@@ -208,7 +208,7 @@ export function ListFilterPanel({ sidoList, params: externalParams, onParamsChan
                     onClick={() => selectStation(s)}
                     className="block w-full rounded-chip px-3 py-2 text-left hover:bg-fill"
                   >
-                    <span className="text-sm font-semibold text-ink">🚇 {s.name}</span>
+                    <span className="text-sm font-semibold text-ink">{s.name}</span>
                     <span className="ml-2 text-[13px] text-muted">{s.lines.join(' · ')}</span>
                   </button>
                 ))}

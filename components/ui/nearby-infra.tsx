@@ -48,7 +48,6 @@ export function NearbyInfra({ categories, variant = 'card' }: { categories: Infr
               key={c.key}
               className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap ${chip}`}
             >
-              <span>{c.icon}</span>
               {c.label}
               <span className={accent}>{c.items.length}{c.capped ? '+' : ''} · {c.items[0].distanceMeters}m</span>
             </span>
@@ -78,7 +77,7 @@ export function NearbyInfra({ categories, variant = 'card' }: { categories: Infr
       <Modal
         open={modalCat !== null}
         onOpenChange={(o) => { if (!o) setModalCat(null); }}
-        title={modalCat ? `${modalCat.icon} ${modalCat.label} ${modalCat.items.length}${modalCat.capped ? '+' : ''}곳` : ''}
+        title={modalCat ? `${modalCat.label} ${modalCat.items.length}${modalCat.capped ? '+' : ''}곳` : ''}
       >
         <ul className="max-h-[60vh] overflow-y-auto">
           {modalCat?.items.map((it) => <InfraRow key={it.id} item={it} />)}
@@ -150,7 +149,6 @@ function InfraBlock({
       }
     >
       <div className="mb-1.5 text-sm font-bold text-[var(--color-blue-dark)]">
-        <span className="mr-1">{category.icon}</span>
         {category.label}
         <span className="ml-1 text-xs font-semibold text-[var(--color-muted)]">{category.items.length}{category.capped ? '+' : ''}곳</span>
       </div>

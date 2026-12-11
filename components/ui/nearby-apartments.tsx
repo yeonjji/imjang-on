@@ -9,7 +9,7 @@ export function NearbyApartments({ items, variant = 'card' }: { items: NearbyApa
   if (items.length === 0) return null;
   if (variant === 'section') {
     return (
-      <DetailSection id="apt" titleId="apt-h" title="🏠 주변 아파트 실거래가" caption="반경 1km" bodyClassName="md:px-6 md:pt-1 md:pb-4">
+      <DetailSection id="apt" titleId="apt-h" title="주변 아파트 실거래가" caption="반경 1km" bodyClassName="md:px-6 md:pt-1 md:pb-4">
         <ul>
           {items.map((a) => (
             <li key={String(a.id)} className="border-t border-fill first:border-t-0">
@@ -35,7 +35,7 @@ export function NearbyApartments({ items, variant = 'card' }: { items: NearbyApa
   }
   return (
     <Card id="apt">
-      <h2 className="mb-4 text-lg font-bold text-[var(--color-blue-dark)]">🏠 주변 아파트 실거래가 <span className="text-sm font-normal text-[var(--color-muted)]">· 반경 1km</span></h2>
+      <h2 className="mb-4 text-lg font-bold text-[var(--color-blue-dark)]">주변 아파트 실거래가 <span className="text-sm font-normal text-[var(--color-muted)]">· 반경 1km</span></h2>
       <ul className="divide-y divide-[var(--color-line)]">
         {items.map((a) => (
           <li key={String(a.id)}>

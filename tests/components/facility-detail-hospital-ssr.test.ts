@@ -66,8 +66,9 @@ describe('HospitalHero', () => {
     const H = { name: '늘찬병원', typeName: '병원', openedAt: new Date('2016-06-01T00:00:00Z'), address: '서울특별시 중랑구 동일로 643', tel: '02-1644-0710', homepage: 'www.example.com' } as unknown as HospitalWithRelations;
     const bc = [{ label: '홈', href: '/' }, { label: '늘찬병원' }];
     const h = r(createElement(HospitalHero, { hospital: H, breadcrumb: bc, stats: createElement('dl', { 'data-s': '1' }) }));
-    expect(h).toContain('병원 · 2016년 개원'); expect(h).toContain('📍 서울특별시 중랑구 동일로 643');
-    expect(h).toMatch(/href="tel:02-1644-0710"[^>]*text-brand/); expect(h).toContain('🌐 홈페이지');
+    expect(h).toContain('병원 · 2016년 개원'); expect(h).toContain('lucide-map-pin'); expect(h).toContain('>서울특별시 중랑구 동일로 643<');
+    expect(h).toMatch(/href="tel:02-1644-0710"[^>]*text-brand/); expect(h).toMatch(/href="tel:02-1644-0710"[^>]*class="[^"]*group\/meta/); expect(h).toContain('lucide-phone'); expect(h).toContain('lucide-globe'); expect(h).toContain('>홈페이지<');
+    for (const bad of ['📍', '📞', '🌐']) expect(h).not.toContain(bad);
     expect(h).toMatch(/border-t border-fill[^"]*"><dl data-s="1"/); expect(h).not.toContain('🏥');
     expect(r(createElement(HospitalHero, { hospital: H, breadcrumb: bc }))).not.toContain('border-t border-fill');
   });
@@ -77,7 +78,8 @@ describe('HospitalTabs', () => {
   it('세그먼트 3칸(aria-pressed 1) + 세 패널 SSR, standalone 블록', () => {
     const h = r(createElement(HospitalTabs, { hospital: mockHospital, hours: effectiveHours(mockHospital.detail, null) }));
     expect(h).toMatch(/role="group" aria-label="병원 정보"/); expect(h.match(/aria-pressed="true"/g)).toHaveLength(1);
-    for (const s of ['🩺 진료정보', '🏥 시설·장비', '🕐 운영·교통', '병상 현황', '진료시간']) expect(h).toContain(s);
+    for (const s of ['>진료정보<', '>시설·장비<', '>운영·교통<', '병상 현황', '진료시간']) expect(h).toContain(s);
+    for (const bad of ['🩺', '🏥', '🕐', '📍', '📞', '🌐']) expect(h).not.toContain(bad);
     for (const c of ['md:rounded-section', 'md:p-6', 'w-full', 'border-t border-fill']) expect(h).toContain(c);
     // 공용 SegmentedControl의 선택 칸 선(shadow-[…var(--color-line)])은 이 PR 밖이라 걷어내고 본다
     const own = h.replaceAll('shadow-[0_1px_0_var(--color-line)]', '');

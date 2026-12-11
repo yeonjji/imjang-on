@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { GuideCategory } from '@prisma/client';
-import { LIFE_GROUPS, LIFE_ITEM_EMOJI } from '@/app/(public)/_components/life-menu';
+import { LIFE_GROUPS } from '@/app/(public)/_components/life-menu';
 import { BoardDetailCta } from '@/app/(public)/board/[id]/_components/board-detail-cta';
 
 function pick(slug: (typeof LIFE_GROUPS)[number]['slug']) {
@@ -33,7 +33,7 @@ function CtaBlock({
 }
 
 /** 좌표 앵커가 없어 각 시설의 전국 목록으로 보내는 링크 행. */
-function LinkRows({ links }: { links: { href: string; label: string; emoji?: string }[] }) {
+function LinkRows({ links }: { links: { href: string; label: string }[] }) {
   return (
     <>
       {links.map((l) => (
@@ -43,7 +43,6 @@ function LinkRows({ links }: { links: { href: string; label: string; emoji?: str
           className="flex items-center justify-between gap-2 border-t border-fill py-3 text-[15px] font-semibold text-ink first:border-t-0 hover:text-brand"
         >
           <span className="flex min-w-0 items-center gap-2.5 break-keep">
-            {l.emoji && <span aria-hidden>{l.emoji}</span>}
             {l.label}
           </span>
           <span aria-hidden className="shrink-0 text-brand">
@@ -66,7 +65,7 @@ export function GuideCta({ category }: { category: GuideCategory }) {
       const g = pick('medical');
       return (
         <CtaBlock titleId="guide-cta-medical" title="우리 동네 의료 인프라" subtitle={g.intro}>
-          <LinkRows links={g.items.map((i) => ({ href: i.href, label: i.label, emoji: LIFE_ITEM_EMOJI[i.label] }))} />
+          <LinkRows links={g.items.map((i) => ({ href: i.href, label: i.label }))} />
         </CtaBlock>
       );
     }
@@ -75,7 +74,7 @@ export function GuideCta({ category }: { category: GuideCategory }) {
       const g = pick('education');
       return (
         <CtaBlock titleId="guide-cta-education" title="교육·보육 시설 둘러보기" subtitle={g.intro}>
-          <LinkRows links={g.items.map((i) => ({ href: i.href, label: i.label, emoji: LIFE_ITEM_EMOJI[i.label] }))} />
+          <LinkRows links={g.items.map((i) => ({ href: i.href, label: i.label }))} />
         </CtaBlock>
       );
     }

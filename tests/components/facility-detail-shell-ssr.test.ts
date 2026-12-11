@@ -5,7 +5,8 @@ import { renderToStaticMarkup } from 'react-dom/server';
 
 (globalThis as unknown as { React: typeof React }).React = React;
 
-import { FacilityDetailLayout, FacilityDetailHero, FacilitySidebar } from '@/app/(public)/_components/facility-detail-layout';
+import { MapPin } from 'lucide-react';
+import { FacilityDetailLayout, FacilityDetailHero, FacilitySidebar, MetaItem } from '@/app/(public)/_components/facility-detail-layout';
 import { NearbyApartments } from '@/components/ui/nearby-apartments';
 import type { NearbyApartment } from '@/lib/amenity/nearby';
 
@@ -28,6 +29,13 @@ describe('FacilityDetailLayout', () => {
     for (const c of ['max-w-[1180px] pb-16 md:px-6 md:pt-7', 'lg:grid-cols-[minmax(0,1fr)_280px]', 'lg:gap-5', '<main class="flex min-w-0 flex-col">', '<aside class="mt-2.5 md:mt-9 lg:mt-0 empty:hidden">']) expect(h).toContain(c);
     expect(h).not.toContain('items-start'); expect(h).not.toContain('_320px');
     expect(h.indexOf('H')).toBeLessThan(h.indexOf('<main')); expect(h.indexOf('M')).toBeLessThan(h.indexOf('<aside'));
+  });
+});
+describe('MetaItem', () => {
+  it('lucide 아이콘(15, aria-hidden, text-muted) + 글자 span', () => {
+    const h = r(createElement(MetaItem, { icon: MapPin, children: '서울특별시 중랑구 동일로 643' }));
+    for (const c of ['class="lucide lucide-map-pin', 'aria-hidden="true"', 'shrink-0 text-muted', 'width="15"', '<span class="min-w-0 break-words group-hover/meta:underline">서울특별시 중랑구 동일로 643</span>']) expect(h).toContain(c);
+    expect(h).toContain('inline-flex min-w-0 items-start gap-[5px]');
   });
 });
 describe('FacilityDetailHero', () => {
@@ -75,7 +83,7 @@ describe('FacilitySidebar', () => {
 describe('NearbyApartments section', () => {
   it('section: DetailSection id="apt", 캡션 반경 1km, 행 border-fill, 출처', () => {
     const h = r(createElement(NearbyApartments, { items: APTS, variant: 'section' }));
-    expect(h).toMatch(/<section[^>]*id="apt"/); expect(h).toContain('<h2 id="apt-h"'); expect(h).toContain('🏠 주변 아파트 실거래가');
+    expect(h).toMatch(/<section[^>]*id="apt"/); expect(h).toContain('<h2 id="apt-h"'); expect(h).toContain('>주변 아파트 실거래가'); expect(h).not.toContain('🏠');
     expect(h).toMatch(/text-muted">반경 1km</); expect(h).toContain('전세 ');
     for (const c of ['md:rounded-section', 'border-t border-fill first:border-t-0', 'tabular-nums', 'break-words', '출처:']) expect(h).toContain(c);
     expect(h).not.toContain('var(--color-');

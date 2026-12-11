@@ -81,7 +81,8 @@ describe('BoardDetailCta SSR', () => {
     const h = r(await BoardDetailCta({ variant: 'stack' }));
     expect(h).toMatch(/^<section class="flex flex-col gap-2.5 md:gap-3">/);
     expect(h.match(/border-y border-line bg-surface px-4 py-5 md:rounded-section md:border md:p-\[18px\]/g)).toHaveLength(2);
-    for (const t of ['📊 오늘의 실거래가', '12월 8일 수집 기준', '신고 건수', '127건', '최다 거래 지역', '북구 (25건)', '실거래가 보기 →', '🏠 가장 가까운 청약', '호반써밋 에디션 위례', '청약 일정 보기 →', '💳 금융정보도 둘러보세요', '바로가기 →']) expect(h).toContain(t);
+    for (const t of ['>오늘의 실거래가<', '12월 8일 수집 기준', '신고 건수', '127건', '최다 거래 지역', '북구 (25건)', '실거래가 보기 →', '>가장 가까운 청약<', '호반써밋 에디션 위례', '청약 일정 보기 →', '금융정보도 둘러보세요', '바로가기 →']) expect(h).toContain(t);
+    for (const e of ['📊', '🏠', '💳']) expect(h).not.toContain(e);
     expect(h).toContain('text-[13px] text-muted">12월 8일 수집 기준');
     for (const bad of ['sm:grid-cols-2', 'mt-12', 'rounded-card']) expect(h).not.toContain(bad);
   });
@@ -92,6 +93,6 @@ describe('BoardDetailCta SSR', () => {
     const h = r(await BoardDetailCta({ variant: 'stack' }));
     expect(h).not.toContain('오늘의 실거래가');
     expect(h).not.toContain('가장 가까운 청약');
-    expect(h).toContain('💳 금융정보도 둘러보세요');
+    expect(h).toContain('금융정보도 둘러보세요'); expect(h).not.toContain('💳');
   });
 });

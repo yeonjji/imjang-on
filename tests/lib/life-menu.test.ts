@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { LIFE_GROUPS, LIFE_ITEM_EMOJI } from '@/app/(public)/_components/life-menu';
+import { LIFE_GROUPS } from '@/app/(public)/_components/life-menu';
 
 // 공개 상태(복구 시 동작)를 검증한다. 비공개 상태는 tests/lib/amenity-hidden.test.ts.
 vi.mock('@/lib/amenity/visibility', () => ({ isAmenityPublic: () => true }));
@@ -58,13 +58,6 @@ describe('LIFE_GROUPS', () => {
     for (const g of LIFE_GROUPS) {
       expect(typeof g.intro).toBe('string');
       expect(g.intro.length).toBeGreaterThan(0);
-    }
-  });
-
-  it('LIFE_ITEM_EMOJI는 모든 하위 항목 label에 대해 이모지를 가진다', () => {
-    const labels = LIFE_GROUPS.flatMap((g) => g.items.map((i) => i.label));
-    for (const label of labels) {
-      expect(LIFE_ITEM_EMOJI[label], `emoji missing for ${label}`).toBeTruthy();
     }
   });
 });

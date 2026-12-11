@@ -48,7 +48,7 @@ export default async function SchoolListPage({ searchParams }: Props) {
           description="지역·학교급으로 좁혀보세요. 학교를 누르면 주변 아파트 실거래가까지 확인할 수 있어요."
           actions={
             <Link href="/school/regions" className="inline-flex items-center gap-1 rounded-chip border border-line bg-surface px-3 py-2 text-sm font-semibold text-brand hover:bg-fill-subtle">
-              📍 지역별 학교 찾기 →
+              지역별 학교 찾기 →
             </Link>
           }
           tabs={<SiblingTabs currentHref="/school" />}

@@ -6,7 +6,6 @@ import { signedPct, type VolumeCompare, type RentCompare } from '@/lib/apt-regio
 
 const ITEMS = [
   {
-    icon: '📌',
     title: '최근 매매가',
     getValue: (p: Property) =>
       p.saleLastPrice
@@ -14,7 +13,6 @@ const ITEMS = [
         : '최근 거래 없음',
   },
   {
-    icon: '🔁',
     title: '거래 분위기',
     getValue: (p: Property) =>
       Number(p.txCount12m) > 0
@@ -22,7 +20,6 @@ const ITEMS = [
         : '최근 12개월 거래 없음',
   },
   {
-    icon: '🏠',
     title: '전세 흐름',
     getValue: (p: Property) =>
       p.jeonseLastDeposit
@@ -30,7 +27,6 @@ const ITEMS = [
         : '최근 전세 거래 없음',
   },
   {
-    icon: '💬',
     title: '월세 현황',
     getValue: (p: Property) =>
       p.wolseLastDeposit != null
@@ -59,7 +55,6 @@ export function DealSummarySection({
       <div className="grid gap-2.5 sm:grid-cols-2">
         {ITEMS.map((item) => (
           <div key={item.title} className="flex gap-3 rounded-card border border-fill p-4">
-            <span className="text-xl">{item.icon}</span>
             <div className="min-w-0">
               <p className="text-[13px] font-medium text-muted">{item.title}</p>
               <p className="mt-0.5 break-keep text-[15px] font-bold text-ink tabular-nums">{item.getValue(property)}</p>

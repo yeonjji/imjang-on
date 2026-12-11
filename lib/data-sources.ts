@@ -245,20 +245,3 @@ export function subscriptionSource(category: string): DataSourceId {
 export function sourceHost(url: string): string {
   return new URL(url).hostname.replace(/^www\./, '');
 }
-
-/** 카테고리별 블록 아이콘(정보 보조용, 장식 최소). */
-const CATEGORY_ICON: Record<DataSourceCategory, string> = {
-  '부동산 거래': '🏛️',
-  청약: '📋',
-  의료: '🏥',
-  '교육·보육': '🏫',
-  생활편의: '🏪',
-  교통: '🚇',
-  주거금융: '🏦',
-  공통: '🗂️',
-};
-
-/** 메인 출처 블록 좌측 아이콘. */
-export function sourceCategoryIcon(category: DataSourceCategory): string {
-  return CATEGORY_ICON[category];
-}

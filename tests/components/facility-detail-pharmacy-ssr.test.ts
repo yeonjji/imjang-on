@@ -61,6 +61,10 @@ describe('약국 상세 B안', () => {
     expect(h).toContain('약국');
     expect(h).toContain('2015년 개설');
     expect(h).not.toContain('💊');
+    expect(h).toContain('lucide-map-pin');
+    expect(h).toContain('>서울특별시 송파구 중대로 1, 1층<');
+    expect(h).toContain('lucide-phone');
+    for (const bad of ['📍', '📞']) expect(h).not.toContain(bad);
     expect(h).toContain('text-brand');
     expect(h).not.toContain('var(--color-');
   });

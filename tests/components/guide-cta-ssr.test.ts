@@ -24,9 +24,11 @@ describe('GuideCta', () => {
     for (const i of pick('medical').items) expect(h).toContain(`href="${i.href}"`);
     for (const c of ['md:rounded-section', 'border-t border-fill', 'min-w-0', 'text-[13px] text-muted']) expect(h).toContain(c);
     for (const bad of ['sm:grid-cols-2', 'rounded-card', 'var(--color-', 'mt-12']) expect(h).not.toContain(bad);
+    for (const i of pick('medical').items) expect(h).toContain(i.label);
+    for (const e of ['🏥', '💊', '🏫', '👶']) expect(h).not.toContain(e);
   });
   it('학교·보육: 교육 그룹', () => {
-    for (const c of ['SCHOOL', 'CHILDCARE'] as const) expect(r(createElement(GuideCta, { category: c }))).toContain('교육·보육 시설 둘러보기');
+    for (const c of ['SCHOOL', 'CHILDCARE'] as const) { const h = r(createElement(GuideCta, { category: c })); expect(h).toContain('교육·보육 시설 둘러보기'); for (const e of ['🏫', '👶']) expect(h).not.toContain(e); }
   });
   it('생활: 4그룹 링크 행(그리드 카드 아님)', () => {
     const h = r(createElement(GuideCta, { category: 'LIFE' }));

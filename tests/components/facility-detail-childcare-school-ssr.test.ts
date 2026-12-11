@@ -64,6 +64,8 @@ describe('어린이집·학교 상세 B안', () => {
     expect(h).toContain('rounded-full');
     expect(h).toContain('width:66%');
     expect(h).not.toContain('👶');
+    for (const c of ['lucide-map-pin', '>서울 마포구 1<', 'lucide-phone', '>02-1<', 'lucide-globe', '>홈페이지<']) expect(h).toContain(c);
+    for (const bad of ['📍', '📞', '🔗']) expect(h).not.toContain(bad);
     expect(h).not.toContain('line-clamp-2');
     expect(h).not.toContain('var(--color-');
     expect(r(createElement(ChildcareHero, { item: { ...cc, capacity: null } as unknown as Childcare, breadcrumb: crumbs }))).not.toContain('border-t border-fill');
@@ -75,6 +77,8 @@ describe('어린이집·학교 상세 B안', () => {
     expect(h).toMatch(/font-semibold text-ink">개교 \d+년</);
     expect(h).not.toContain('<nav');
     expect(h).not.toContain('🏫');
+    for (const c of ['lucide-map-pin', '>서울 송파구 송이로 42<', 'lucide-phone', '>02-416-4658<', 'lucide-globe', '>홈페이지<']) expect(h).toContain(c);
+    for (const bad of ['📍', '📞', '🔗']) expect(h).not.toContain(bad);
     expect(h).not.toContain('var(--color-');
     expect(r(createElement(SchoolHero, { school, nowYear: 2026, breadcrumb: crumbs }))).toContain('<nav');
   });
