@@ -33,6 +33,13 @@ describe('WeeklyBoard SSR', () => {
     expect(html).toContain('+2건 더보기 ↓');
   });
 
+  it('보드 항목 모서리는 8px 하나만 남는다(시안 .ev)', () => {
+    const html = renderToStaticMarkup(createElement(WeeklyBoard, { days: [day({ items: [item('1')] })] }));
+    const link = /<a [^>]*href="\/subscription\/1"[^>]*class="([^"]*)"|<a [^>]*class="([^"]*)"[^>]*href="\/subscription\/1"/.exec(html);
+    const cls = (link?.[1] ?? link?.[2] ?? '').split(/\s+/);
+    expect(cls.filter((c) => c.startsWith('rounded'))).toEqual(['rounded-[8px]']);
+  });
+
   it('빈 날짜는 청약 일정 없음 안내', () => {
     const days: WeekModelDay[] = [day({ items: [] })];
     const html = renderToStaticMarkup(createElement(WeeklyBoard, { days, perDay: 4 }));

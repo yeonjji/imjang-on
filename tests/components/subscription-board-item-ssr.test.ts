@@ -35,4 +35,11 @@ describe('SubscriptionBoardItem SSR', () => {
     expect(h).toContain('bg-sub-d1-bg');
     expect(h).toContain('D-1');
   });
+  it('기본은 rounded-xl, 홈 보드가 넘기는 8px 모서리는 하나만 남는다', () => {
+    const def = renderToStaticMarkup(createElement(SubscriptionBoardItem, { item }));
+    expect(def).toContain('rounded-xl');
+    const home = renderToStaticMarkup(createElement(SubscriptionBoardItem, { item, className: 'rounded-[8px]' }));
+    expect(home).toContain('rounded-[8px]');
+    expect(home).not.toContain('rounded-xl');
+  });
 });
