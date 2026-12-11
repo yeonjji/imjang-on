@@ -38,7 +38,7 @@ function DayCell({ day, perDay }: { day: WeekModelDay; perDay: number }) {
               <SubscriptionBoardItem
                 key={item.id}
                 item={item}
-                className={day.isToday ? 'rounded-chip border-transparent bg-surface p-2' : 'rounded-chip border-transparent bg-fill-subtle p-2'}
+                className={day.isToday ? 'rounded-[8px] border-transparent bg-surface p-2' : 'rounded-[8px] border-transparent bg-fill-subtle p-2'}
               />
             ))}
             {overflow > 0 && (

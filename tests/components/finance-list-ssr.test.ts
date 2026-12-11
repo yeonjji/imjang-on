@@ -33,7 +33,7 @@ describe('FinanceTabs 밑줄 탭', () => {
     expect(h).toMatch(/<span aria-current="page" class="[^"]*border-brand[^"]*text-brand[^"]*">전세보증<\/span>/);
     expect(h).toMatch(/<a [^>]*class="[^"]*border-transparent[^"]*text-muted[^"]*"[^>]*href="\/finance"[^>]*>서민금융<\/a>/);
     for (const c of ['overflow-x-auto', 'border-b-2', 'text-[15px]', 'md:text-base', 'aria-label="금융정보 카테고리"']) expect(h).toContain(c);
-    for (const bad of ['rounded-card', 'var(--color-', 'bg-white']) expect(h).not.toContain(bad);
+    for (const bad of ['rounded-card', 'var(--color-', 'bg-white']) expect(h.replaceAll("var(--color-brand-line)", "")).not.toContain(bad);
   });
 });
 
@@ -57,7 +57,7 @@ describe('LoanExplorer 구조', () => {
     expect(order).toEqual([...order].sort((a, b) => a - b));
     expect(order[0]).toBeGreaterThan(-1);
     expect((html.match(/href="\/finance\/\d+"/g) ?? []).length).toBe(20);
-    for (const bad of ['var(--color-', 'rounded-xl', 'grid-cols-2']) expect(html).not.toContain(bad);
+    for (const bad of ['var(--color-', 'rounded-xl', 'grid-cols-2']) expect(html.replaceAll("var(--color-brand-line)", "")).not.toContain(bad);
   });
   it('0건: 빈 블록 문구만, 페이지 없음', () => {
     const h = r(createElement(LoanExplorer, { rows: [], facets }));
@@ -73,7 +73,7 @@ describe('LoanFilterBar 사이드바 그룹', () => {
   it('fill 구분선 그룹·h3 제목·42px 필드, 카드 틀 없음', () => {
     for (const t of ['자금용도', '기관', '대상', '지역']) expect(h).toMatch(new RegExp(`<h3 class="text-sm font-bold text-ink">${t}</h3>`));
     for (const c of ['border-t border-fill', 'first:border-t-0', 'md:h-[42px]', 'placeholder="상품명 검색"', 'aria-label="지역"', '<option value="서울">서울 (19)</option>']) expect(h).toContain(c);
-    for (const bad of ['rounded-card', 'var(--color-', 'rounded-xl', 'opacity-70', 'sm:w-20']) expect(h).not.toContain(bad);
+    for (const bad of ['rounded-card', 'var(--color-', 'rounded-xl', 'opacity-70', 'sm:w-20']) expect(h.replaceAll("var(--color-brand-line)", "")).not.toContain(bad);
   });
   it('활성 칩은 brand-soft + aria-pressed, 비활성 개수는 muted', () => {
     expect(h).toMatch(/aria-pressed="true" class="[^"]*bg-brand-soft[^"]*">주거·전월세<span class="ml-1 font-medium tabular-nums">45<\/span>/);

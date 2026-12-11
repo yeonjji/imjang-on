@@ -40,7 +40,7 @@ describe('JeonseFinder 목록', () => {
     expect(h).not.toMatch(/text-\[13px\][^"]*">한도 상한은/);
     expect(h).toContain('상품 기준 최대치');
     expect(h.indexOf('상품 기준 최대치')).toBeLessThan(h.indexOf('FAQ-SLOT'));
-    for (const bad of ['var(--color-', 'rounded-xl', 'text-[11px]', 'text-[12px]', 'green-', 'amber-', 'bg-[var']) expect(h).not.toContain(bad);
+    for (const bad of ['var(--color-', 'rounded-xl', 'text-[11px]', 'text-[12px]', 'green-', 'amber-', 'bg-[var']) expect(h.replaceAll("var(--color-brand-line)", "")).not.toContain(bad);
   });
   it('0건이면 빈 블록 문구', () => {
     const e = r(createElement(JeonseFinder, { ...props, products: [] } as never));

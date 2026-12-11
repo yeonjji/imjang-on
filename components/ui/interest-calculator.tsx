@@ -42,7 +42,7 @@ function initialRate(rate: LoanRateSpec): string {
 
 const chipBase =
   'min-h-[36px] rounded-chip px-3 py-1.5 text-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand disabled:cursor-not-allowed disabled:opacity-40';
-const chipOn = 'bg-brand-soft font-semibold text-brand-strong shadow-[inset_0_0_0_1px_#C3D3F7]';
+const chipOn = 'bg-brand-soft font-semibold text-brand-strong shadow-[inset_0_0_0_1px_var(--color-brand-line)]';
 const chipOff = 'bg-fill text-ink-sub hover:text-ink';
 const fieldBox =
   'flex min-h-[46px] items-center rounded-field border border-line bg-surface px-4 focus-within:border-brand focus-within:ring-2 focus-within:ring-brand-soft';

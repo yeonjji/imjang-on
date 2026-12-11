@@ -28,7 +28,7 @@ describe('필터 패널 B안', () => {
   it('그룹은 fill 구분선, 필드는 rounded-field + brand 포커스', () => {
     const h = panel('deal=jeonse&sort=price_desc');
     for (const c of ['border-t border-fill', 'first:border-t-0', 'rounded-field', 'md:h-[42px]', 'focus:ring-brand-soft', 'ring-brand']) expect(h).toContain(c);
-    for (const bad of ['rounded-xl', 'var(--color-', 'shadow-md', 'gap-6']) expect(h).not.toContain(bad);
+    for (const bad of ['rounded-xl', 'var(--color-', 'shadow-md', 'gap-6']) expect(h.replaceAll("var(--color-brand-line)", "")).not.toContain(bad);
     expect(h).toMatch(/text-\[13px\][^"]*">전세 보증금 기준/);
   });
   it('정렬 그룹: 기본 표시, showSort=false면 없음', () => {
@@ -61,7 +61,7 @@ describe('필터 패널 B안', () => {
     expect(h).toContain('검색 결과');
     expect(h).toContain('1,234');
     expect(h).toContain('tabular-nums');
-    expect(h).not.toContain('text-[var(--color-blue)]');
+    expect(h.replaceAll("var(--color-brand-line)", "")).not.toContain('text-[var(--color-blue)]');
     expect(h).toContain('최신거래순');
   });
 });

@@ -17,7 +17,7 @@ describe('guide-list-parts SSR', () => {
     for (const bad of ['var(--color-', 'rounded-card', 'bg-white']) expect(h).not.toContain(bad);
   });
   it('guideChipClass: 활성 brand-soft(검정 금지), 비활성 fill', () => {
-    expect(guideChipClass(true)).toContain('bg-brand-soft text-brand-strong shadow-[inset_0_0_0_1px_#C3D3F7]');
+    expect(guideChipClass(true)).toContain('bg-brand-soft text-brand-strong shadow-[inset_0_0_0_1px_var(--color-brand-line)]');
     expect(guideChipClass(false)).toContain('bg-fill text-ink-sub');
     expect(guideChipClass(true)).not.toMatch(/bg-ink|bg-brand(?![-\w])|text-white/);
   });

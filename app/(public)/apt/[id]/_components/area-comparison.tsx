@@ -95,7 +95,7 @@ function RegionPosition({ row, label }: { row: AreaRegionRow; label: string }) {
       <div className="relative mt-2 h-4" aria-hidden="true">
         <div className="absolute inset-x-0 top-[7px] h-0.5 bg-line" />
         <div
-          className="absolute top-1 h-2 rounded bg-[#C3D3F7]"
+          className="absolute top-1 h-2 rounded bg-brand-line"
           style={{ left: at(p25), width: `calc(${at(p75)} - ${at(p25)})` }}
         />
         <div className="absolute top-0.5 h-3 w-0.5 bg-ink" style={{ left: at(p50) }} />

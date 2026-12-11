@@ -32,7 +32,7 @@ describe('PriceCharts B안', () => {
     expect(h.match(/aria-pressed="true"/g)).toHaveLength(2);
     for (const c of ['text-[26px]', 'grid-cols-4', 'bg-deal-sale-bg', 'bg-deal-jeonse-bg', 'bg-sub-today-bg', 'border-fill']) expect(h).toContain(c);
     // SegmentedControl 선택면의 1px 선 shadow-[0_1px_0_var(--color-line)]은 공용 컴포넌트 규격이라 제외
-    for (const bad of ['bg-[#2563eb]', 'text-[11px]', 'var(--color-', 'rounded-xl']) expect(h.replaceAll('var(--color-line)', '').replaceAll('stop-color="var(--color-brand)"', '')).not.toContain(bad);
+    for (const bad of ['bg-[#2563eb]', 'text-[11px]', 'var(--color-', 'rounded-xl']) expect(h.replaceAll('var(--color-line)', '').replaceAll('var(--color-brand-line)', '').replaceAll('stop-color="var(--color-brand)"', '')).not.toContain(bad);
     // 차트 그라디언트는 토큰 변수로 색을 낸다(SSR에 나타나는 유일한 차트 색)
     expect(h).toContain('stop-color="var(--color-brand)"');
   });

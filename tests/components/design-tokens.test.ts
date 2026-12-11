@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { execSync } from 'node:child_process';
 
 const css = readFileSync(join(process.cwd(), 'app/globals.css'), 'utf8');
 const theme = /@theme\s*\{([\s\S]*?)\n\}/.exec(css)?.[1] ?? '';
@@ -31,6 +32,7 @@ describe('B안 디자인 토큰', () => {
     expect(get('--color-brand')).toBe('#2b5bd7');
     expect(get('--color-brand-strong')).toBe('#1d44ae');
     expect(get('--color-line')).toBe('#e5e8eb');
+    expect(get('--color-brand-line')).toBe('#c3d3f7');
     expect(get('--radius-card')).toBe('14px');
     expect(get('--shadow-soft')).toBeUndefined();
     expect(get('--shadow-overlay')).toBe('0 8px 24px rgba(25,31,40,.10)'.replace(/\s+/g, ''));
@@ -82,5 +84,17 @@ describe('B안 디자인 토큰', () => {
     for (const bg of ['--color-bg', '--color-surface', '--color-brand-soft']) {
       expect(contrast(muted, get(bg)!), bg).toBeGreaterThanOrEqual(4.5);
     }
+  });
+});
+
+describe('활성 테두리 색 토큰화', () => {
+  it('app·components·lib에 #c3d3f7 하드코딩이 남지 않는다', () => {
+    let out = '';
+    try {
+      out = execSync('grep -rniE "c3d3f7" app components lib', { cwd: process.cwd(), encoding: 'utf8' });
+    } catch {
+      out = '';
+    }
+    expect(out.split('\n').filter((l) => !l.startsWith('app/globals.css'))).toEqual(['']);
   });
 });
