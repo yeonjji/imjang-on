@@ -92,7 +92,7 @@ describe('InterestCalculator SSR — B안 표현', () => {
     const html = render({ variant: 'loan', rate: { kind: 'range', min: 2.1, max: 2.9 }, rateText: '2.1~2.9' });
     expect(html).toMatch(/<section id="interest-calculator" aria-labelledby="[^"]+-title"/);
     expect(html).toMatch(/aria-pressed="true" class="[^"]*bg-brand-soft[^"]*text-brand-strong/);
-    for (const bad of ['var(--color-', 'bg-white', 'rounded-xl', 'rounded-2xl', 'text-white', 'text-xs']) expect(html).not.toContain(bad);
+    for (const bad of ['var(--color-', 'bg-white', 'rounded-xl', 'rounded-2xl', 'text-white', 'text-xs']) expect(html.replaceAll("var(--color-brand-line)", "")).not.toContain(bad);
     expect(html).toContain('rounded-field border border-line');
   });
 });

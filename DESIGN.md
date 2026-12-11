@@ -13,6 +13,7 @@ colors:
   brand: "#2b5bd7"
   brand-strong: "#1d44ae"
   brand-soft: "#ebf1ff"
+  brand-line: "#c3d3f7"
   up: "#c2410c"
   danger: "#c9302c"
   deal-sale: "#1d44ae"
@@ -156,6 +157,7 @@ imjang-on은 흩어진 정부 부동산 데이터(실거래가, 청약, 학군·
 - **Brand** (#2b5bd7): 1차 버튼·링크·검색 테두리·차트 강조. 화면에서 가장 의지가 실린 색.
 - **Brand Strong** (#1d44ae): 1차 버튼 hover·눌림, 활성 칩 글자.
 - **Brand Soft** (#ebf1ff): 정보 배지 바탕, 활성 칩 면, 오늘 표시.
+- **Brand Line** (#c3d3f7): 활성 칩·페이지 버튼의 1px 안쪽 테두리, 보조 막대 색 (`--color-brand-line`).
 
 ### Neutral
 - **Ink** (#191f28): 본문·제목. 활성 표시에는 쓰지 않는다(검정 면은 답답하거나 마감처럼 읽힌다).
@@ -242,7 +244,7 @@ radius 토큰: section 20px(섹션 블록) / card 14px(카드·상자) / field 1
 
 ### Chips
 - **Style:** `rounded-chip`, `text-sm font-semibold`, `px-3 py-1.5`. 필터 토글용.
-- **State:** 비활성 = Fill 면 + Ink Sub 글자; 활성 = Brand Soft 면 + Brand Strong 글자 + 1px `#c3d3f7` 안쪽 테두리. `aria-pressed`로 상태 노출. Pagination도 같은 규칙.
+- **State:** 비활성 = Fill 면 + Ink Sub 글자; 활성 = Brand Soft 면 + Brand Strong 글자 + 1px Brand Line(`#c3d3f7`) 안쪽 테두리. `aria-pressed`로 상태 노출. Pagination도 같은 규칙.
 
 ### Badges
 - `rounded-tag`. variant: 거래유형 3종(sale·jeonse·monthly), neutral, brand, 청약 상태 색. 항상 라벨을 함께 쓴다.

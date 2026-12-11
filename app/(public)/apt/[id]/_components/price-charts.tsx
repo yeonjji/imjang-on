@@ -191,7 +191,7 @@ export function PriceCharts({ data, latest, areaSummary, id }: Props) {
               aria-pressed={on}
               onClick={() => setDeal(d.key)}
               className={`min-w-0 rounded-card p-2.5 text-left ${
-                on ? 'bg-brand-soft shadow-[inset_0_0_0_1px_#C3D3F7]' : 'bg-fill'
+                on ? 'bg-brand-soft shadow-[inset_0_0_0_1px_var(--color-brand-line)]' : 'bg-fill'
               }`}
             >
               <Badge tone={DEAL_TONE[d.key]}>{d.label}</Badge>

@@ -182,7 +182,7 @@ function Trend({ points }: { points: { label: string; perM2: number }[] }) {
           <div key={p.label + i} className="flex h-full flex-1 flex-col items-center justify-end gap-1">
             <span className={`text-[13px] tabular-nums ${i === points.length - 1 ? 'font-bold text-ink' : 'text-muted'}`}>{p.perM2.toLocaleString('ko-KR')}</span>
             <div
-              className={`w-full rounded-t-md ${i === points.length - 1 ? 'bg-brand' : 'bg-[#C3D3F7]'}`}
+              className={`w-full rounded-t-md ${i === points.length - 1 ? 'bg-brand' : 'bg-brand-line'}`}
               style={{ height: `${Math.round((p.perM2 / max) * 120)}px` }}
             />
           </div>

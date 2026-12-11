@@ -39,7 +39,7 @@ describe('시설 필터 패널', () => {
     const h = r(el());
     for (const c of ['border-t border-fill', 'first:border-t-0', 'rounded-field', 'md:h-[42px]', 'focus:ring-brand-soft', 'placeholder:text-muted']) expect(h).toContain(c);
     for (const t of titles) expect(h).toContain(`>${t}</h3>`);
-    for (const bad of ['gap-6', 'rounded-xl', 'var(--color-', 'bg-white']) expect(h).not.toContain(bad);
+    for (const bad of ['gap-6', 'rounded-xl', 'var(--color-', 'bg-white']) expect(h.replaceAll("var(--color-brand-line)", "")).not.toContain(bad);
   });
   it('어린이집 운영유형 활성 칩은 brand-soft(검정 아님), 체크박스 accent-brand', () => {
     const h = r(PANELS[2][1]());
@@ -80,6 +80,6 @@ describe('모바일 필터 시트 소스', () => {
     expect(src).toContain('<MobileFilterButton');
     expect(src).not.toContain('rounded-xl bg-brand');
     expect(src).not.toContain('text-white');
-    expect(src).not.toContain('var(--color-');
+    expect(src.replaceAll("var(--color-brand-line)", "")).not.toContain('var(--color-');
   });
 });

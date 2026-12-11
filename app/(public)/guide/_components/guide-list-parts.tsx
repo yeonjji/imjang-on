@@ -7,7 +7,7 @@ import type { GuideListItem } from '@/lib/guide/queries';
 export function guideChipClass(active: boolean): string {
   return (
     'rounded-chip px-3 py-1.5 text-sm font-semibold transition ' +
-    (active ? 'bg-brand-soft text-brand-strong shadow-[inset_0_0_0_1px_#C3D3F7]' : 'bg-fill text-ink-sub hover:text-ink')
+    (active ? 'bg-brand-soft text-brand-strong shadow-[inset_0_0_0_1px_var(--color-brand-line)]' : 'bg-fill text-ink-sub hover:text-ink')
   );
 }
 

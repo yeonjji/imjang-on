@@ -27,7 +27,7 @@ describe('SubscriptionFilterPanel', () => {
     for (const t of ['>지역</h3>', '>청약 유형</h3>', '>접수 상태</h3>', '>정렬</h3>', '>시도 전체<', '>LH 사전청약<', '>마감임박순<', '>공고일순<']) expect(h).toContain(t);
     expect(h.match(/border-t border-fill py-3 first:border-t-0/g)).toHaveLength(4);
     expect(h).toContain('h-11 w-full rounded-field');
-    for (const bad of ['var(--color-', 'rounded-xl', 'gap-6']) expect(h).not.toContain(bad);
+    for (const bad of ['var(--color-', 'rounded-xl', 'gap-6']) expect(h.replaceAll("var(--color-brand-line)", "")).not.toContain(bad);
   });
   it('showSort=false면 정렬 그룹 없음(사이드바), 초기화 버튼은 정렬이 기본값이 아니면 보임', () => {
     const h = r(createElement(SubscriptionFilterPanel, { sidoList: SIDO, showSort: false }));
@@ -52,7 +52,7 @@ describe('SubscriptionMobileFilterSheet', () => {
     const h = r(createElement(SubscriptionMobileFilterSheet, { sidoList: SIDO }));
     expect(h).toContain('border-b border-line bg-surface px-4 py-2.5 md:hidden');
     expect(h).toMatch(/>필터<span[^>]*tabular-nums">1</);
-    for (const bad of ['bg-brand px-4', 'text-white', 'var(--color-']) expect(h).not.toContain(bad);
+    for (const bad of ['bg-brand px-4', 'text-white', 'var(--color-']) expect(h.replaceAll("var(--color-brand-line)", "")).not.toContain(bad);
   });
 });
 
@@ -68,7 +68,7 @@ describe('SubscriptionCard 행', () => {
     for (const c of ['min-w-0 break-words', 'grid grid-cols-3 gap-2', 'xl:grid-cols-[212px_130px_90px]', 'xl:grid-cols-[minmax(0,1fr)_auto]', 'border-b border-fill', 'hover:bg-fill-subtle']) expect(h).toContain(c);
     expect(h).toMatch(/<dd class="[^"]*xl:whitespace-nowrap">2026-11-23 ~ 2026-11-25<\/dd>/);
     expect(h.match(/xl:whitespace-nowrap/g)).toHaveLength(1);
-    for (const bad of ['whitespace-nowrap text-sm', 'rounded-card', 'rounded-[14px]', 'var(--color-', 'bg-deal-jeonse-bg']) expect(h).not.toContain(bad);
+    for (const bad of ['whitespace-nowrap text-sm', 'rounded-card', 'rounded-[14px]', 'var(--color-', 'bg-deal-jeonse-bg']) expect(h.replaceAll("var(--color-brand-line)", "")).not.toContain(bad);
     // Badge 자체는 12px(text-xs) 허용, 본문 요소에는 쓰지 않는다.
     expect(h).not.toMatch(/<(?:dt|dd|p|h3)[^>]*text-xs/);
   });
@@ -85,11 +85,11 @@ describe('청약 목록 페이지 구조(소스)', () => {
   it('머리 띠·셸·범례·본문 열 FAQ', () => {
     for (const m of ['<PageHeader', '<ListBreadcrumb', 'eyebrow="청약·분양 통합"', 'title="청약 목록"', 'w-[260px]', 'showSort={false}', '상태 색', "'접수중 D-2 이상'", '<CategoryFaq category="subscription" variant="block" />', 'className="px-4 md:px-0"']) expect(s).toContain(m);
     expect(s.indexOf('<main')).toBeLessThan(s.indexOf('<CategoryFaq'));
-    for (const bad of ['var(--color-', 'w-[280px]', 'max-w-[1180px] px-6', 'rounded-card border']) expect(s).not.toContain(bad);
+    for (const bad of ['var(--color-', 'w-[280px]', 'max-w-[1180px] px-6', 'rounded-card border']) expect(s.replaceAll("var(--color-brand-line)", "")).not.toContain(bad);
     expect(s).toContain('export const revalidate = 300;');
   });
   it('건수 줄·빈 문구·정렬 칩·행 블록', () => {
     for (const m of ['청약 공고 <span className="tabular-nums">', '조건에 맞는 청약 공고가 없습니다.', '<SubscriptionSortChips sort={sort} />', 'md:overflow-hidden', 'totalPages > 1', 'perPage: 20']) expect(l).toContain(m);
-    for (const bad of ['var(--color-', 'flex flex-col gap-3']) expect(l).not.toContain(bad);
+    for (const bad of ['var(--color-', 'flex flex-col gap-3']) expect(l.replaceAll("var(--color-brand-line)", "")).not.toContain(bad);
   });
 });

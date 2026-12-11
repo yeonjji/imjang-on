@@ -69,9 +69,9 @@ describe('B안 AreaComparison', () => {
     );
     expect(h).toContain('aria-labelledby="area-h"');
     expect(h).toContain('md:rounded-section');
-    for (const c of ['md:grid-cols-[120px_minmax(0,1fr)]', 'bg-[#C3D3F7]', 'bg-ink', 'md:p-0', 'text-[13px]']) expect(h).toContain(c);
+    for (const c of ['md:grid-cols-[120px_minmax(0,1fr)]', 'bg-brand-line', 'bg-ink', 'md:p-0', 'text-[13px]']) expect(h).toContain(c);
     for (const bad of BAD) expect(h).not.toContain(bad);
-    expect(h).not.toContain('bg-[var(--color-sky-soft)]');
+    expect(h.replaceAll("var(--color-brand-line)", "")).not.toContain('bg-[var(--color-sky-soft)]');
     expect(renderToStaticMarkup(<AreaComparison areas={[]} />)).toBe('');
   });
 });

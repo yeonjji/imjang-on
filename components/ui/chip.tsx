@@ -14,7 +14,7 @@ export const Chip = forwardRef<HTMLButtonElement, ChipProps>(
       className={cn(
         'rounded-chip px-3 py-1.5 text-sm font-semibold transition',
         active
-          ? 'bg-brand-soft text-brand-strong shadow-[inset_0_0_0_1px_#C3D3F7]'
+          ? 'bg-brand-soft text-brand-strong shadow-[inset_0_0_0_1px_var(--color-brand-line)]'
           : 'bg-fill text-ink-sub hover:text-ink',
         className,
       )}

@@ -68,7 +68,7 @@ export function Pagination({
             className={cn(
               'h-11 min-w-[44px] rounded-chip px-2 text-sm font-bold',
               p === current
-                ? 'bg-brand-soft text-brand-strong shadow-[inset_0_0_0_1px_#C3D3F7]'
+                ? 'bg-brand-soft text-brand-strong shadow-[inset_0_0_0_1px_var(--color-brand-line)]'
                 : 'bg-fill text-ink-sub hover:text-ink',
             )}
           >

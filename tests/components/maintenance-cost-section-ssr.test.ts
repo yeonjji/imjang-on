@@ -81,7 +81,7 @@ describe('B안 MaintenanceCostSection', () => {
     const h = html(base);
     expect(h).toContain('aria-labelledby="maintenance-cost-h"');
     expect(h).toContain('md:rounded-section');
-    for (const c of ['bg-fill', 'bg-[#C3D3F7]', 'bg-brand', 'border-fill', 'bg-ink-sub', 'text-[13px]']) expect(h).toContain(c);
+    for (const c of ['bg-fill', 'bg-brand-line', 'bg-brand', 'border-fill', 'bg-ink-sub', 'text-[13px]']) expect(h).toContain(c);
     for (const bad of BAD) expect(h).not.toContain(bad);
     expect(h).toContain('부과분');
     expect(html(null)).toBe('');

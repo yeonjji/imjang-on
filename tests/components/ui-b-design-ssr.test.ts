@@ -29,7 +29,7 @@ describe('공통 UI B안 클래스', () => {
     expect(a).toContain('aria-pressed="true"');
     expect(a).toContain('bg-brand-soft');
     expect(a).toContain('text-brand-strong');
-    expect(a).toContain('shadow-[inset_0_0_0_1px_#C3D3F7]');
+    expect(a).toContain('shadow-[inset_0_0_0_1px_var(--color-brand-line)]');
     expect(a).not.toContain('bg-ink');
     const i = render(createElement(Chip, null, '칩'));
     expect(i).toContain('bg-fill');
