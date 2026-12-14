@@ -28,9 +28,16 @@ describe('데이터로 읽는 부동산', () => {
 
 describe('목적별 카드', () => {
   const h = r(createElement(HomePurposeCards));
-  it('카드 4개가 실제 경로로 간다', () => {
+  it('카드 4개의 제목·경로·링크 문구는 그대로다', () => {
     for (const href of ['/list', '/subscription', '#housing-cost', '#life']) expect(h).toContain(`href="${href}"`);
     for (const t of ['우리 동네 집값', '청약 기회 찾기', '내 주거비 계산', '동네 생활환경']) expect(h).toContain(t);
+    for (const t of ['실거래가 보기', '청약 일정 보기', '계산해 보기', '생활시설 보기']) expect(h).toContain(t);
+  });
+  // 2026-12-14 D안: 히어로 왼쪽 빈자리로 올라가면서 독립 섹션(제목)이 없어졌다.
+  it('독립 섹션 제목 없이 히어로용 바로가기로만 그린다', () => {
+    expect(h).not.toContain('어떤 정보를 찾고 계세요?');
+    expect(h).not.toContain('<section');
+    expect(h).not.toContain('aria-labelledby');
   });
 });
 
@@ -79,10 +86,10 @@ describe('리뷰 M-2·M-8', () => {
 
 describe('B안 레이아웃', () => {
   const purpose = r(createElement(HomePurposeCards));
-  it('목적별: 한 블록 안 4칸(데스크톱 세로 구분선, 모바일 가로 구분선)', () => {
-    for (const c of ['md:rounded-section', 'md:grid-cols-4', 'md:divide-x', 'divide-y', 'divide-fill']) expect(purpose).toContain(c);
-    expect(purpose).not.toContain('rounded-card');
-    expect(purpose).toContain('aria-labelledby="home-purpose-h"');
+  it('목적별: 히어로 안 2×2 작은 카드(구분선 위, 흰 카드·1px 선·14px 모서리, brand-soft 아이콘 칸)', () => {
+    for (const c of ['grid-cols-2', 'border-t', 'border-fill', 'rounded-card', 'border-line', 'bg-surface', 'bg-brand-soft', 'text-brand', 'text-[15px]', 'text-ink', 'text-[13px]', 'text-muted']) expect(purpose).toContain(c);
+    expect(purpose).not.toContain('md:grid-cols-4');
+    expect(purpose).toContain('›');
   });
   const fa = r(createElement(HomeFeaturedAnalysis));
   it('대표 분석: Section + 블록, 막대는 토큰색', () => {

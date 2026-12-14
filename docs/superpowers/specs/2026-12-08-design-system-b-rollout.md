@@ -123,7 +123,7 @@ B안 시각 언어(무채색 회색 바탕 + 흰 블록 + 경계선 구분, 블�
 
 | # | 템플릿 | 라우트 | 시안 |
 |---|---|---|---|
-| T1 | 홈 | `/` | ✅ 있음 |
+| T1 | 홈 | `/` | ✅ 있음 · 2026-12-14 승인 D안: 목적별 카드 4개를 본문 섹션('어떤 정보를 찾고 계세요?')에서 히어로 왼쪽 버튼 아래 2×2로 이동 |
 | T2 | 실거래 목록 | `list`, `apt`, `officetel`, `villa` | ✅ `list` 있음 · 허브 3개는 확인 필요 |
 | T3 | 실거래 상세 | `apt/[id]`, `officetel/[id]`, `villa/[id]` | ✅ apt 있음 · officetel·villa 차이 섹션 확인 필요 |
 | T4 | 시설 목록·지역 | `amenity/[category]`, `childcare`(+`[sigunguCode]`, `regions`), `school`(+`[sigunguCode]`, `regions`), `medical/hospital`, `medical/pharmacy`, `urban/[category]` | ✅ 병원·의원 목록 (D/M) |
