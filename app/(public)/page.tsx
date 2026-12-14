@@ -5,7 +5,6 @@ import { MarketBriefing } from './_components/market-briefing';
 import { WeeklySubscriptionBoard } from './_components/weekly-subscription-board';
 import { HomeNews } from './_components/home-news';
 import { DongTransactionPanel } from './_components/dong-transaction-panel';
-import { HomePurposeCards } from './_components/home-purpose-cards';
 import { HomeFeaturedAnalysis } from './_components/home-featured-analysis';
 import { HousingCostCalculator } from './_components/housing-cost-calculator';
 import { HomeRecommendedGuides } from './_components/home-recommended-guides';
@@ -104,10 +103,9 @@ export default async function HomePage() {
 
       <div className={HOME_BODY_CLASS}>
 
-      {/* 2026-12-08 개편 순서: 목적별 카드 → 대표 분석 → 청약 → 주거비 계산기 → 추천 가이드 → 기존 허브 → 브리핑 → 출처 안내.
+      {/* 2026-12-08 개편 순서: 대표 분석 → 청약 → 주거비 계산기 → 추천 가이드 → 기존 허브 → 브리핑 → 출처 안내.
+          목적별 카드는 2026-12-14 D안으로 히어로(HeroSection) 안으로 올라갔다.
           데이터 보유량 통계 바는 비공개 데이터가 섞인 수치라 홈에서 뺐다(lib/stats는 그대로). */}
-      <HomePurposeCards />
-
       <HomeFeaturedAnalysis />
 
       <WeeklySubscriptionBoard board={weeklyBoard} />

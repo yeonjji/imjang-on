@@ -59,7 +59,8 @@ describe('HeroSection', () => {
 describe('B안 히어로', () => {
   it('카드 껍데기 없이 띠·2px brand 검색·유틸리티 색만 쓴다', () => {
     const out = html();
-    expect(out).not.toContain('rounded-card');
+    // 히어로 자신(첫 section 태그)은 카드 껍데기가 없다. 안쪽 목적별 바로가기 카드는 rounded-card를 쓴다.
+    expect(out.match(/^<section[^>]*>/)?.[0]).not.toContain('rounded-card');
     for (const c of ['bg-surface', 'border-b', 'xl:bg-transparent', 'xl:border-0', 'md:text-[38px]', 'text-[27px]']) {
       expect(out).toContain(c);
     }
@@ -72,5 +73,18 @@ describe('B안 히어로', () => {
     );
     expect(withRegions).toContain('# 송파구');
     expect(withRegions).toMatch(/rounded-chip[^"]*bg-fill|bg-fill[^"]*rounded-chip/);
+  });
+});
+
+describe('D안: 목적별 바로가기가 히어로 안에 있다', () => {
+  it('버튼 아래에 카드 4개(제목·경로·링크 문구 그대로)', () => {
+    const out = html();
+    const buttons = out.indexOf('실거래가 찾기');
+    for (const t of ['우리 동네 집값', '청약 기회 찾기', '내 주거비 계산', '동네 생활환경']) {
+      expect(out).toContain(t);
+      expect(out.indexOf(t)).toBeGreaterThan(buttons);
+    }
+    for (const href of ['/list', '/subscription', '#housing-cost', '#life']) expect(out).toContain(`href="${href}"`);
+    expect(out).not.toContain('어떤 정보를 찾고 계세요?');
   });
 });

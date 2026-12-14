@@ -1,10 +1,12 @@
 import Link from 'next/link';
 import { HeroSearch } from './hero-search';
+import { HomePurposeCards } from './home-purpose-cards';
 import type { PopularRegion } from '@/lib/region';
 
 /**
- * 홈 히어로의 파란 박스. 서비스 가치 문구 + 검색·인기 지역·주요 버튼.
- * 예전 이모지 아이콘 그리드(TypeIconGrid)는 2026-12-08 개편으로 목적별 카드(page.tsx)로 바뀌었다.
+ * 홈 히어로의 파란 박스. 서비스 가치 문구 + 검색·인기 지역·주요 버튼 + 목적별 바로가기 카드.
+ * 예전 이모지 아이콘 그리드(TypeIconGrid)는 2026-12-08 개편으로 목적별 카드가 됐고, 2026-12-14 D안으로
+ * 그 카드가 본문 섹션에서 버튼 아래로 올라왔다(오른쪽 패널보다 짧던 왼쪽 빈자리 채움).
  *
  * 2열 배치(오른쪽 동네 거래 카드와 나란히)는 page.tsx의 래퍼가 정한다. 히어로가
  * 스스로 그리드가 되면 카드가 이 박스의 패딩 안에 들어가고, 그러면 박스 전체가
@@ -40,6 +42,8 @@ export function HeroSection({ popularRegions }: { popularRegions: PopularRegion[
           청약 일정 보기
         </Link>
       </div>
+
+      <HomePurposeCards />
     </section>
   );
 }
