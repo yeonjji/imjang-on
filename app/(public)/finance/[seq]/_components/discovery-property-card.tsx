@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Badge } from '@/components/ui/badge';
+import { Badge, propertyTypeTone } from '@/components/ui/badge';
 import { formatBillion } from '@/lib/format';
 import { typeToSlug } from '@/lib/property';
 import type { DiscoveryProperty } from '@/lib/loan/discovery';
@@ -22,7 +22,7 @@ export function DiscoveryPropertyCard({ property: p }: { property: DiscoveryProp
     >
       <span className="min-w-0">
         <span className="flex flex-wrap items-center gap-1.5">
-          <Badge tone="neutral">{TYPE_LABEL[p.propertyType]}</Badge>
+          <Badge tone={propertyTypeTone(p.propertyType)}>{TYPE_LABEL[p.propertyType]}</Badge>
           <b className="break-words text-[15px] font-bold text-ink">{p.name}</b>
         </span>
         <span className="block text-[13px] text-muted">

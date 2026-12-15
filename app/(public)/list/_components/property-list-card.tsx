@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Badge } from '@/components/ui/badge';
+import { Badge, propertyTypeTone } from '@/components/ui/badge';
 import { cn } from '@/lib/cn';
 import { formatBillion, formatAreaTypes } from '@/lib/format';
 import { typeToSlug } from '@/lib/property';
@@ -63,7 +63,7 @@ export function PropertyListCard({ property: p, deal }: Props) {
         {/* 단지 */}
         <div className="min-w-0">
           <div className="flex items-start justify-between gap-2 xl:items-center xl:justify-start xl:gap-1.5">
-            <Badge tone="neutral" className="order-last shrink-0 xl:order-first">
+            <Badge tone={propertyTypeTone(p.propertyType)} className="order-last shrink-0 xl:order-first">
               {TYPE_LABEL[p.propertyType]}
             </Badge>
             <h3 className="min-w-0 text-base font-bold text-ink">{p.name}</h3>

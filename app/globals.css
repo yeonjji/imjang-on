@@ -25,6 +25,14 @@
   --color-deal-monthly: #b23c0a;
   --color-deal-monthly-bg: #fff1e6;
 
+  /* 주거유형 태그 (글자 / 바탕) — 값은 deal-sale·sub-upcoming·deal-jeonse와 동일 */
+  --color-ptype-apt: #1d44ae;
+  --color-ptype-apt-bg: #ebf1ff;
+  --color-ptype-offi: #5b3fc4;
+  --color-ptype-offi-bg: #f1edfd;
+  --color-ptype-villa: #0b6f68;
+  --color-ptype-villa-bg: #e3f6f4;
+
   /* 청약 상태 (글자 / 바탕) */
   --color-sub-today: #b42318;
   --color-sub-today-bg: #fdecea;

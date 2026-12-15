@@ -22,6 +22,12 @@ colors:
   deal-jeonse-bg: "#e3f6f4"
   deal-monthly: "#b23c0a"
   deal-monthly-bg: "#fff1e6"
+  ptype-apt: "#1d44ae"
+  ptype-apt-bg: "#ebf1ff"
+  ptype-offi: "#5b3fc4"
+  ptype-offi-bg: "#f1edfd"
+  ptype-villa: "#0b6f68"
+  ptype-villa-bg: "#e3f6f4"
   sub-today: "#b42318"
   sub-today-bg: "#fdecea"
   sub-d1: "#8a5300"
@@ -176,6 +182,12 @@ imjang-on은 흩어진 정부 부동산 데이터(실거래가, 청약, 학군·
 - 매매 `deal-sale` #1d44ae / #ebf1ff
 - 전세 `deal-jeonse` #0b6f68 / #e3f6f4
 - 월세 `deal-monthly` #b23c0a / #fff1e6
+
+### 주거유형 태그 (글자 / 바탕, 라벨 병행 필수)
+- 아파트 `ptype-apt` #1d44ae / #ebf1ff
+- 오피스텔 `ptype-offi` #5b3fc4 / #f1edfd
+- 연립·다세대 `ptype-villa` #0b6f68 / #e3f6f4
+그 밖의 유형은 중립 회색. 구현: `propertyTypeTone()`(`components/ui/badge.tsx`), 목록 행·금융 상세 단지 행에서 사용. 값은 deal-sale·sub-upcoming·deal-jeonse와 같다.
 
 ### 청약 상태 (글자 / 바탕, 라벨 병행 필수)
 - 오늘 마감 `sub-today` #b42318 / #fdecea
