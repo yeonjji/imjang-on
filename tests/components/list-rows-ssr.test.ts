@@ -16,6 +16,7 @@ vi.mock('@/lib/property', async (orig) => ({
 
 import { getPropertyList } from '@/lib/property';
 import type { PropertyListItem } from '@/lib/property';
+import { propertyTypeTone } from '@/components/ui/badge';
 import { PropertyListCard, LIST_ROW_GRID } from '@/app/(public)/list/_components/property-list-card';
 import { InfinitePropertyList } from '@/app/(public)/list/_components/infinite-property-list';
 import { PropertyList } from '@/app/(public)/list/_components/property-list';
@@ -30,14 +31,23 @@ const ITEM: PropertyListItem = { id: '1', propertyType: 'APARTMENT', name: '금�
   wolseCount12m: 2, wolseLastDeposit: 1000, wolseLastRent: 75, region: { fullName: '대구광역시 북구' } } as PropertyListItem;
 
 describe('목록 행 B안', () => {
-  it('행: 표 그리드·xl:contents·sr-only 라벨·중립 유형 태그', () => {
+  it('행: 표 그리드·xl:contents·sr-only 라벨·유형 태그', () => {
     const h = r(createElement(PropertyListCard, { property: ITEM }));
     expect(h).toContain('<article'); expect(h).toContain(LIST_ROW_GRID); expect(h).toContain('xl:contents');
     expect(h.match(/xl:sr-only/g)!.length).toBeGreaterThanOrEqual(4);
-    expect(h).toMatch(/bg-fill text-ink-sub[^"]*"[^>]*>아파트/);
+    expect(h).toMatch(/bg-ptype-apt-bg text-ptype-apt[^"]*"[^>]*>아파트/);
     for (const bad of ['bg-[#eff6ff]', 'rounded-[14px]', 'min-w-[8rem]', 'var(--color-', 'rounded-card']) expect(h).not.toContain(bad);
     const t = text(h);
     for (const s of ['12개월 거래 17건', '매매 13건', '전세 2건', '월세 2건', '대구광역시 북구 · 1995년']) expect(t).toContain(s);
+  });
+  it('주거유형 태그 색: 오피스텔 보라·연립다세대 청록·미지정은 중립', () => {
+    const tag = (t: string) => r(createElement(PropertyListCard, { property: { ...ITEM, propertyType: t } as PropertyListItem }));
+    expect(tag('OFFICETEL')).toMatch(/bg-ptype-offi-bg text-ptype-offi[^"]*"[^>]*>오피스텔/);
+    expect(tag('ROW_HOUSE')).toMatch(/bg-ptype-villa-bg text-ptype-villa[^"]*"[^>]*>다세대/);
+    expect(tag('MULTIPLEX')).toMatch(/bg-ptype-villa-bg text-ptype-villa/);
+    expect(propertyTypeTone('APARTMENT')).toBe('ptype-apt');
+    expect(propertyTypeTone('UNKNOWN')).toBe('neutral');
+    expect(tag('UNKNOWN')).toMatch(/bg-fill text-ink-sub/);
   });
   it('건수 줄은 줄바꿈 가능(390 넘침 방지)', () => {
     const h = r(createElement(PropertyListCard, { property: ITEM }));
