@@ -1,7 +1,7 @@
 import type { HospitalWithRelations } from '@/lib/hospital';
 import { Badge } from '@/components/ui/badge';
 import { TAG } from '@/app/(public)/_components/facility-detail-ui';
-import { hospitalDoctorRows, type DoctorCounts } from '@/lib/hospital/display';
+import { hospitalDoctorRows, sortDeptsBySpecialists, type DoctorCounts } from '@/lib/hospital/display';
 
 interface Props {
   depts: HospitalWithRelations['depts'];
@@ -44,7 +44,7 @@ export function HospitalTabDiagnosis({ depts, staff, specialties, specialTreatme
         <section>
           <h3 className="mb-2 text-[15px] font-bold text-ink">진료과목 ({depts.length}개)</h3>
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
-            {depts.map(d => (
+            {sortDeptsBySpecialists(depts).map(d => (
               <div key={String(d.id)} className="flex min-w-0 items-center justify-between gap-2 rounded-card border border-fill px-3.5 py-2.5 text-sm">
                 <span className="min-w-0 break-words">{d.deptName}</span>
                 {d.specialistCount != null && (
