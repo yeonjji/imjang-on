@@ -75,3 +75,18 @@ export function hospitalHasHourInfo(detail: Partial<DetailHourFields> | null, ho
     (hira && !!(detail?.lunchWeekday || detail?.lunchSaturday || detail?.closedSunday || detail?.closedHoliday))
   );
 }
+
+// 진료과목 표시 순서: 전문의 수 내림차순, 미등록(null/undefined)은 뒤, 동점은 원래 순서 유지. 입력은 바꾸지 않는다.
+export function sortDeptsBySpecialists<T extends { specialistCount?: number | null }>(depts: readonly T[]): T[] {
+  return depts
+    .map((d, i) => ({ d, i }))
+    .sort((a, b) => {
+      const ca = a.d.specialistCount;
+      const cb = b.d.specialistCount;
+      if (ca == null && cb == null) return a.i - b.i;
+      if (ca == null) return 1;
+      if (cb == null) return -1;
+      return cb - ca || a.i - b.i;
+    })
+    .map(({ d }) => d);
+}
