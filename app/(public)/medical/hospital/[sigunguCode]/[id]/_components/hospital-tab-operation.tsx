@@ -90,13 +90,15 @@ export function HospitalTabOperation({ detail, transits, hours, tel }: Props) {
             </section>
           )}
 
-          {detail.parkingCapacity != null && (
+          {(detail.parkingCapacity != null || detail.parkingNote) && (
             <section>
               <h3 className="mb-2 text-[15px] font-bold text-ink">주차</h3>
-              <p className="text-sm">
-                {detail.parkingCapacity.toLocaleString()}대
-                {detail.parkingFee != null && ` · ${detail.parkingFee === 'Y' ? '유료' : '무료'}`}
-              </p>
+              {detail.parkingCapacity != null && (
+                <p className="text-sm">
+                  {detail.parkingCapacity.toLocaleString()}대
+                  {detail.parkingFee != null && ` · ${detail.parkingFee === 'Y' ? '유료' : '무료'}`}
+                </p>
+              )}
               {detail.parkingNote && (
                 <p className="mt-1 text-[13px] text-muted">{detail.parkingNote}</p>
               )}

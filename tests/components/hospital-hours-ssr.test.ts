@@ -44,6 +44,18 @@ describe('진료시간 탭', () => {
     }));
     expect(html).toContain('2026-10-25 조회');
   });
+  it('주차 대수 없이 안내만 있어도 주차 칸이 보인다(대수 줄은 없음)', () => {
+    const detail = { parkingCapacity: null, parkingFee: null, parkingNote: '건물 앞 주차 가능' } as never;
+    const html = renderToStaticMarkup(createElement(HospitalTabOperation, { detail, transits: [], hours: null, tel: null }));
+    expect(html).toContain('주차');
+    expect(html).toContain('건물 앞 주차 가능');
+    expect(html).not.toMatch(/\d+대/);
+  });
+  it('주차 대수가 있으면 기존처럼 대수·요금', () => {
+    const detail = { parkingCapacity: 10, parkingFee: 'N', parkingNote: null } as never;
+    const html = renderToStaticMarkup(createElement(HospitalTabOperation, { detail, transits: [], hours: null, tel: null }));
+    expect(html).toContain('10대 · 무료');
+  });
   it('진료시간도 상세도 교통도 없으면 기존 빈 문구', () => {
     const html = renderToStaticMarkup(createElement(HospitalTabOperation, { detail: null, transits: [], hours: null, tel: null }));
     expect(html).toContain('운영·교통 정보가 등록되어 있지 않습니다.');
