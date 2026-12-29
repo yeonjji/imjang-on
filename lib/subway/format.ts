@@ -5,7 +5,7 @@ export function formatStationDistance(m: number): string {
   return m < 1000 ? `${m}m` : `${(m / 1000).toFixed(1)}km`;
 }
 
-const baseName = (name: string) => name.replace(/역$/, '');
+export const baseName = (name: string) => name.replace(/역$/, '');
 
 /** 가장 가까운 역 한 줄. 같은 역의 노선별 행(이름만 '역' 유무로 다른 경우)은 노선을 합친다. */
 export function nearestStationLine(result: NearbySubwayResult): string | null {
