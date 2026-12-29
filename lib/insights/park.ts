@@ -1,3 +1,4 @@
+import { josa } from '@/lib/seo/josa';
 import { accessInsight, priceContextInsight, assembleNarrative, type Insight, type Narrative } from './shared';
 
 export interface ParkInsightInput {
@@ -7,6 +8,10 @@ export interface ParkInsightInput {
   nearestStation: { name: string; lines: string[]; distanceMeters: number } | null;
   infra: { label: string; count: number }[];
   nearbyAptSaleManwon: number[];
+  // 고유 값 문장(extras)용. 색인 판정과 무관하다.
+  designatedYear?: number | null;
+  facilities?: string[];
+  managingOrg?: string | null;
 }
 
 function formatArea(area: number): string {
@@ -29,6 +34,15 @@ function intro(d: ParkInsightInput): Insight | null {
   return { key: 'intro', text: `${typeWord}입니다.` };
 }
 
+// 공원 고유 값 문장. fired에 들어가지 않는다(게이트는 mods만 본다).
+function extras(d: ParkInsightInput): Insight[] {
+  const out: Insight[] = [];
+  if (d.designatedYear != null) out.push({ key: 'designated', text: `${d.designatedYear}년 지정됐습니다.` });
+  if (d.facilities?.length) out.push({ key: 'facilities', text: `${d.facilities.join('·')} 시설이 있습니다.` });
+  if (d.managingOrg) out.push({ key: 'managing', text: `관리는 ${josa(d.managingOrg, '이', '가')} 맡습니다.` });
+  return out;
+}
+
 export function buildParkNarrative(d: ParkInsightInput): Narrative | null {
   // 자연 순서: 소개(면적·유형) → 입지(접근성) → 시세.
   const mods = [
@@ -36,5 +50,5 @@ export function buildParkNarrative(d: ParkInsightInput): Narrative | null {
     accessInsight({ nearestStation: d.nearestStation, infra: d.infra }),
     priceContextInsight({ nearbyAptSaleManwon: d.nearbyAptSaleManwon }),
   ];
-  return assembleNarrative(d.name, mods, { minFired: 2, requireKeys: ['intro'] });
+  return assembleNarrative(d.name, mods, { minFired: 2, requireKeys: ['intro'], extras: extras(d) });
 }

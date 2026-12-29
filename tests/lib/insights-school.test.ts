@@ -67,4 +67,33 @@ describe('buildSchoolNarrative', () => {
     const n = buildSchoolNarrative({ ...base, nearbyAptSaleManwon: [] })!;
     expect(n.fired).toEqual(['intro', 'district', 'access']);
   });
+
+  describe('고유 값 문장(extras)', () => {
+    const full: SchoolInsightInput = {
+      ...base,
+      foundedYear: 1990,
+      specialPurpose: '예술계열',
+      hsType: '특성화고',
+      latestStat: { year: 2026, students: 1051, perClass: 35 },
+    };
+    it('개교·계열·공시 문장이 붙고 fired는 그대로', () => {
+      const n = buildSchoolNarrative(full)!;
+      expect(n.text).toContain('1990년 개교했습니다.');
+      expect(n.text).toContain('예술계열 특성화고입니다.');
+      expect(n.text).toContain('2026년 공시 기준 학생 1,051명, 학급당 35.0명입니다.');
+      expect(n.fired).toEqual(buildSchoolNarrative(base)!.fired);
+    });
+    it('hsType이 없으면 특목고', () => {
+      expect(buildSchoolNarrative({ ...full, hsType: null })!.text).toContain('예술계열 특목고입니다.');
+    });
+    it('specialPurpose가 없으면 계열 문장이 없다', () => {
+      const t = buildSchoolNarrative({ ...full, specialPurpose: null })!.text;
+      expect(t).not.toContain('특성화고입니다');
+      expect(t).not.toContain('계열');
+    });
+    it('latestStat이 null이거나 값이 비면 공시 문장이 없다', () => {
+      expect(buildSchoolNarrative({ ...full, latestStat: null })!.text).not.toContain('공시 기준');
+      expect(buildSchoolNarrative({ ...full, latestStat: { year: 2026, students: 100, perClass: null } })!.text).not.toContain('공시 기준');
+    });
+  });
 });

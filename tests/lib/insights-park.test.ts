@@ -66,4 +66,34 @@ describe('buildParkNarrative', () => {
   it('parkType 없고 area만 있으면 "도시공원"으로 대체', () => {
     expect(buildParkNarrative({ ...base, parkType: null, area: 32000 })!.text).toContain('면적 3.2만㎡의 도시공원입니다');
   });
+
+  describe('고유 값 문장(extras)', () => {
+    const full: ParkInsightInput = {
+      ...base,
+      name: '한남공원',
+      parkType: '소공원',
+      area: 432,
+      designatedYear: 2010,
+      facilities: ['조합놀이대'],
+      managingOrg: '서울특별시 용산구청',
+    };
+    it('소개 뒤에 지정연도·시설·관리기관 순으로 붙고 fired는 그대로', () => {
+      const n = buildParkNarrative(full)!;
+      expect(n.text.startsWith('한남공원은 면적 432㎡의 소규모 소공원입니다. 2010년 지정됐습니다. 조합놀이대 시설이 있습니다. 관리는 서울특별시 용산구청이 맡습니다.')).toBe(true);
+      expect(n.fired).toEqual(['intro', 'access', 'price']);
+      expect(n.fired).toEqual(buildParkNarrative(base)!.fired);
+      expect(n.text.slice(0, 150)).toContain('지정');
+    });
+    it('값이 없으면 문장도 없고 null·undefined 문자열이 새지 않는다', () => {
+      const n = buildParkNarrative({ ...full, designatedYear: null, facilities: [], managingOrg: null })!;
+      expect(n.text).not.toContain('null');
+      expect(n.text).not.toContain('undefined');
+      expect(n.text).not.toContain('지정');
+      expect(n.text).not.toContain('시설이 있습니다');
+      expect(n.text).not.toContain('관리는');
+    });
+    it('extras만 있어도 게이트는 그대로(null 여부 불변)', () => {
+      expect(buildParkNarrative({ ...full, parkType: null, area: null })).toBeNull();
+    });
+  });
 });
