@@ -1,4 +1,5 @@
 import { prisma } from '@/lib/db';
+import { baseName } from '@/lib/subway/format';
 
 export interface NearbySubwayStation {
   id: string;
@@ -16,6 +17,7 @@ export interface NearbySubwayResult {
 const RADIUS_METERS = 800;
 const FALLBACK_MAX_METERS = 5000;
 const LIMIT = 8;
+const FALLBACK_FETCH = 5; // 환승역은 노선별 행으로 저장돼 있어 몇 행을 받아 같은 역만 남긴다
 
 interface Row {
   id: bigint;
@@ -45,9 +47,11 @@ export async function getNearbySubwayStations(lat: number, lng: number): Promise
     WHERE location IS NOT NULL
       AND ST_DWithin(location, ST_SetSRID(ST_MakePoint(${lng}, ${lat}), 4326)::geography, ${FALLBACK_MAX_METERS})
     ORDER BY distance_meters
-    LIMIT 1
+    LIMIT ${FALLBACK_FETCH}
   `;
-  return { stations: nearest.map(mapRow), fallback: nearest.length > 0 };
+  const key = nearest[0] ? baseName(nearest[0].name) : null;
+  const sameStation = nearest.filter((r) => baseName(r.name) === key);
+  return { stations: sameStation.map(mapRow), fallback: sameStation.length > 0 };
 }
 
 function mapRow(r: Row): NearbySubwayStation {

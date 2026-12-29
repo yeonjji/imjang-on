@@ -51,4 +51,16 @@ describe('NearbySummary', () => {
   it('아파트 0곳이면 아파트 칸이 없다', () => {
     expect(render({ kind: '공원', infra: [cat('park', '공원', 3, false)], apartments: [] })).not.toContain('아파트 실거래가');
   });
+  it('기타 생활편의(etc)는 칸을 만들지 않는다 — 가까운 12곳의 나머지라 실제 개수가 아니다', () => {
+    const html = render({ kind: '공원', infra: [cat('park', '공원', 3, false), cat('etc', '기타 생활편의', 5, false)] });
+    expect(html).not.toContain('기타 생활편의');
+    expect(html).toContain('공원');
+  });
+  it('etc만 남으면 섹션 자체를 렌더하지 않는다', () => {
+    expect(render({ kind: '공원', infra: [cat('etc', '기타 생활편의', 5, false)], apartments: [] })).toBe('');
+  });
+  it('칸은 대화상자를 연다고 알린다', () => {
+    const html = render({ kind: '학교', infra: [cat('park', '공원', 3, false)], apartments: apts(2) });
+    expect(html.match(/aria-haspopup="dialog"/g)).toHaveLength(2);
+  });
 });
