@@ -35,8 +35,9 @@ export async function getNearbyEvChargers(
   lng: number,
   radiusMeters = 500,
   limit = 10,
+  excludeId: bigint | null = null,
 ): Promise<NearbyEvCharger[]> {
-  return prisma.$queryRaw<NearbyEvCharger[]>`
+  const rows = await prisma.$queryRaw<NearbyEvCharger[]>`
     SELECT
       id,
       name,
@@ -55,8 +56,9 @@ export async function getNearbyEvChargers(
       ${radiusMeters}
     )
     ORDER BY "distanceMeters"
-    LIMIT ${limit}
+    LIMIT ${limit + 1}
   `;
+  return rows.filter((r) => excludeId == null || r.id !== excludeId).slice(0, limit);
 }
 
 export async function getNearbyTraditionalMarkets(
@@ -179,8 +181,9 @@ export async function getNearbyParks(
   lng: number,
   radiusMeters = 1000,
   limit = 5,
+  excludeId: bigint | null = null,
 ): Promise<NearbyPark[]> {
-  return prisma.$queryRaw<NearbyPark[]>`
+  const rows = await prisma.$queryRaw<NearbyPark[]>`
     SELECT id, name, address, "parkType", area,
       ROUND(ST_Distance(
         location, ST_SetSRID(ST_MakePoint(${lng}, ${lat}), 4326)::geography
@@ -190,8 +193,9 @@ export async function getNearbyParks(
       location, ST_SetSRID(ST_MakePoint(${lng}, ${lat}), 4326)::geography, ${radiusMeters}
     )
     ORDER BY "distanceMeters"
-    LIMIT ${limit}
+    LIMIT ${limit + 1}
   `;
+  return rows.filter((r) => excludeId == null || r.id !== excludeId).slice(0, limit);
 }
 
 export interface NearbyChildcare {
@@ -318,8 +322,9 @@ export async function getNearbyParking(
   lng: number,
   radiusMeters = 500,
   limit = 5,
+  excludeId: bigint | null = null,
 ): Promise<NearbyParking[]> {
-  return prisma.$queryRaw<NearbyParking[]>`
+  const rows = await prisma.$queryRaw<NearbyParking[]>`
     SELECT id, name, address, "prkplceSe", "prkcmprt",
       ROUND(ST_Distance(
         location, ST_SetSRID(ST_MakePoint(${lng}, ${lat}), 4326)::geography
@@ -330,8 +335,9 @@ export async function getNearbyParking(
         location, ST_SetSRID(ST_MakePoint(${lng}, ${lat}), 4326)::geography, ${radiusMeters}
       )
     ORDER BY "distanceMeters"
-    LIMIT ${limit}
+    LIMIT ${limit + 1}
   `;
+  return rows.filter((r) => excludeId == null || r.id !== excludeId).slice(0, limit);
 }
 
 // 상세 "주변 생활 인프라" — 카테고리를 정규화해 반환. 빈 카테고리는 제외됨. (좌표만 받는 범용)
@@ -353,10 +359,10 @@ export async function getNearbyInfra(
     getNearbyStores(lat, lng, 500, INFRA_FETCH_LIMIT),
     getNearbyHospitals(lat, lng, 500, INFRA_FETCH_LIMIT, opts.excludeHospitalId ?? null),
     getNearbyPharmacies(lat, lng, 500, INFRA_FETCH_LIMIT, opts.excludePharmacyId ?? null),
-    getNearbyParks(lat, lng, 1000, INFRA_FETCH_LIMIT),
+    getNearbyParks(lat, lng, 1000, INFRA_FETCH_LIMIT, opts.excludeParkId ?? null),
     getNearbyTraditionalMarkets(lat, lng, 1000, INFRA_FETCH_LIMIT),
-    getNearbyEvChargers(lat, lng, 500, INFRA_FETCH_LIMIT),
-    getNearbyParking(lat, lng, 500, INFRA_FETCH_LIMIT),
+    getNearbyEvChargers(lat, lng, 500, INFRA_FETCH_LIMIT, opts.excludeChargerId ?? null),
+    getNearbyParking(lat, lng, 500, INFRA_FETCH_LIMIT, opts.excludeParkingId ?? null),
     opts.includeChildcare
       ? getNearbyChildcare(lat, lng, 1000, INFRA_FETCH_LIMIT)
       : Promise.resolve([] as NearbyChildcare[]),
@@ -365,20 +371,14 @@ export async function getNearbyInfra(
     opts.excludeStoreId != null ? stores.filter((s) => s.id !== opts.excludeStoreId) : stores;
   const filteredMarkets =
     opts.excludeMarketId != null ? markets.filter((m) => m.id !== opts.excludeMarketId) : markets;
-  const filteredParks =
-    opts.excludeParkId != null ? parks.filter((p) => p.id !== opts.excludeParkId) : parks;
-  const filteredParking =
-    opts.excludeParkingId != null ? parking.filter((p) => p.id !== opts.excludeParkingId) : parking;
-  const filteredChargers =
-    opts.excludeChargerId != null ? chargers.filter((c) => c.id !== opts.excludeChargerId) : chargers;
   return buildInfraCategories({
     stores: filteredStores,
     hospitals,
     pharmacies,
-    parks: filteredParks,
+    parks,
     markets: filteredMarkets,
-    chargers: filteredChargers,
-    parking: filteredParking,
+    chargers,
+    parking,
     childcare,
   });
 }
