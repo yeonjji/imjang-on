@@ -17,45 +17,48 @@ export function HospitalTabFacility({ facility, equipment, mealSurcharges }: Pro
       {facility && (
         <section>
           {facility.foundTypeName && (
-            <p className="mb-3 text-sm text-muted">
-              설립구분: <span className="font-semibold text-ink">{facility.foundTypeName}</span>
-            </p>
+            <dl className="mb-3 text-sm text-muted">
+              <div>
+                <dt className="inline">설립구분:</dt>{' '}
+                <dd className="m-0 inline font-semibold text-ink">{facility.foundTypeName}</dd>
+              </div>
+            </dl>
           )}
           <h3 className="mb-2 text-[15px] font-bold text-ink">병상 현황</h3>
-          <div>
+          <dl>
             {hospitalVisibleBeds(facility).map(r => (
               <div key={r.key} className="flex items-center justify-between gap-3 border-t border-fill py-2.5 text-sm first:border-t-0">
-                <span className="min-w-0 break-words text-ink-sub">{r.label}</span>
-                <span className="shrink-0 text-right font-semibold text-ink">{(facility[r.key] as number).toLocaleString()}개</span>
+                <dt className="min-w-0 break-words text-ink-sub">{r.label}</dt>
+                <dd className="m-0 shrink-0 text-right font-semibold text-ink">{(facility[r.key] as number).toLocaleString()}개</dd>
               </div>
             ))}
-          </div>
+          </dl>
         </section>
       )}
       {equipment.length > 0 && (
         <section>
           <h3 className="mb-2 text-[15px] font-bold text-ink">의료장비 ({equipment.length}종)</h3>
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
+          <dl className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
             {equipment.map(e => (
               <div key={String(e.id)} className="flex min-w-0 items-center justify-between gap-2 rounded-card border border-fill px-3.5 py-2.5 text-sm">
-                <span className="min-w-0 break-words">{e.equipName}</span>
-                {e.equipCount != null && <span className="text-[13px] text-muted tabular-nums">{e.equipCount}대</span>}
+                <dt className="min-w-0 break-words">{e.equipName}</dt>
+                {e.equipCount != null && <dd className="m-0 text-[13px] text-muted tabular-nums">{e.equipCount}대</dd>}
               </div>
             ))}
-          </div>
+          </dl>
         </section>
       )}
       {mealSurcharges.length > 0 && (
         <section>
           <h3 className="mb-2 text-[15px] font-bold text-ink">식대가산</h3>
-          <div className="flex flex-col">
+          <dl className="flex flex-col">
             {mealSurcharges.map(m => (
               <div key={String(m.id)} className="flex items-center justify-between gap-3 border-t border-fill py-2.5 text-sm first:border-t-0">
-                <span className="min-w-0 break-words text-ink-sub">{m.typeName}</span>
-                {m.treatmentGrade && <span className="min-w-0 break-words text-right font-semibold text-ink">{m.treatmentGrade}</span>}
+                <dt className="min-w-0 break-words text-ink-sub">{m.typeName}</dt>
+                {m.treatmentGrade && <dd className="m-0 min-w-0 break-words text-right font-semibold text-ink">{m.treatmentGrade}</dd>}
               </div>
             ))}
-          </div>
+          </dl>
         </section>
       )}
     </div>

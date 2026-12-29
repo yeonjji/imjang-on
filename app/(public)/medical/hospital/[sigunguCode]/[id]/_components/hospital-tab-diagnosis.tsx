@@ -24,37 +24,37 @@ export function HospitalTabDiagnosis({ depts, staff, specialties, specialTreatme
       {(doctorRows.length > 0 || hasMidwife) && (
         <section>
           <h3 className="mb-2 text-[15px] font-bold text-ink">의사 인력 (자격별)</h3>
-          <div className="flex flex-col">
+          <dl className="flex flex-col">
             {doctorRows.map(r => (
               <div key={r.label} className="flex items-center justify-between gap-3 border-t border-fill py-2.5 text-sm first:border-t-0">
-                <span className="min-w-0 break-words text-ink-sub">{r.label}</span>
-                <span className="min-w-0 break-words text-right font-semibold text-ink">{r.parts}</span>
+                <dt className="min-w-0 break-words text-ink-sub">{r.label}</dt>
+                <dd className="m-0 min-w-0 break-words text-right font-semibold text-ink">{r.parts}</dd>
               </div>
             ))}
             {hasMidwife && (
               <div className="flex items-center justify-between gap-3 border-t border-fill py-2.5 text-sm first:border-t-0">
-                <span className="min-w-0 break-words text-ink-sub">조산사</span>
-                <span className="min-w-0 break-words text-right font-semibold text-ink">{doctors.midwife}명</span>
+                <dt className="min-w-0 break-words text-ink-sub">조산사</dt>
+                <dd className="m-0 min-w-0 break-words text-right font-semibold text-ink">{doctors.midwife}명</dd>
               </div>
             )}
-          </div>
+          </dl>
         </section>
       )}
       {depts.length > 0 && (
         <section>
           <h3 className="mb-2 text-[15px] font-bold text-ink">진료과목 ({depts.length}개)</h3>
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
+          <dl className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
             {sortDeptsBySpecialists(depts).map(d => (
               <div key={String(d.id)} className="flex min-w-0 items-center justify-between gap-2 rounded-card border border-fill px-3.5 py-2.5 text-sm">
-                <span className="min-w-0 break-words">{d.deptName}</span>
+                <dt className="min-w-0 break-words">{d.deptName}</dt>
                 {d.specialistCount != null && (
-                  <span className="text-[13px] text-muted tabular-nums">
+                  <dd className="m-0 text-[13px] text-muted tabular-nums">
                     전문의 {d.specialistCount}명
-                  </span>
+                  </dd>
                 )}
               </div>
             ))}
-          </div>
+          </dl>
         </section>
       )}
       {staff.length > 0 && (
@@ -92,14 +92,14 @@ export function HospitalTabDiagnosis({ depts, staff, specialties, specialTreatme
       {nursingGrades.length > 0 && (
         <section>
           <h3 className="mb-2 text-[15px] font-bold text-ink">간호등급</h3>
-          <div className="flex flex-col">
+          <dl className="flex flex-col">
             {nursingGrades.map(n => (
               <div key={String(n.id)} className="flex items-center justify-between gap-3 border-t border-fill py-2.5 text-sm first:border-t-0">
-                <span className="min-w-0 break-words text-ink-sub">{n.typeName}</span>
-                {n.nursingGrade && <span className="min-w-0 break-words text-right font-semibold text-ink">{n.nursingGrade}등급</span>}
+                <dt className="min-w-0 break-words text-ink-sub">{n.typeName}</dt>
+                {n.nursingGrade && <dd className="m-0 min-w-0 break-words text-right font-semibold text-ink">{n.nursingGrade}등급</dd>}
               </div>
             ))}
-          </div>
+          </dl>
         </section>
       )}
     </div>

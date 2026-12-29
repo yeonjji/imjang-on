@@ -26,3 +26,33 @@ describe('HospitalTabs SSR', () => {
     expect(html).toContain('진료시간');   // 운영 탭 헤딩이 SSR 마크업에 포함돼야 한다 (회귀 방지)
   });
 });
+
+describe('HospitalTabs 이름표-값 dl 마크업', () => {
+  const hospital = {
+    depts: [{ id: 1, deptName: '신경외과', specialistCount: 3 }, { id: 2, deptName: '내과', specialistCount: null }],
+    staff: [], specialties: [], specialTreatments: [],
+    nursingGrades: [{ id: 1, typeName: '입원료', nursingGrade: '2' }],
+    facility: { generalBedNormal: 195, foundTypeName: '개인' },
+    equipment: [{ id: 1, equipName: 'CT', equipCount: 2 }],
+    mealSurcharges: [{ id: 1, typeName: '일반식', treatmentGrade: '가산' }],
+    detail: {
+      openMon: 930, closeMon: 1700, lunchWeekday: '12시~13시', erDayOpen: 'Y', erDayTel1: '02-000-0000', erNightOpen: 'N',
+    },
+    transits: [],
+  } as unknown as HospitalWithRelations;
+  const html = renderToStaticMarkup(createElement(HospitalTabs, { hospital, hours: effectiveHours(hospital.detail, null) }));
+
+  it('시설 탭: 병상 행이 dt/dd', () => {
+    expect(html).toMatch(/<dt[^>]*>일반병상\(일반\)<\/dt><dd class="m-0[^"]*">195개<\/dd>/);
+  });
+  it('운영 탭: 요일별 진료시간이 dt/dd', () => {
+    expect(html).toMatch(/<dt[^>]*>월<\/dt><dd[^>]*>09:30 ~ 17:00<\/dd>/);
+  });
+  it('운영 탭: 점심 문구는 같은 가시 텍스트를 유지한다', () => {
+    expect(html.replace(/<[^>]+>/g, '')).toContain('점심(평일): 12시~13시');
+  });
+  it('진료과목 탭: 과목이 dt, 값 없는 과는 dt만', () => {
+    expect(html).toMatch(/<dt[^>]*>신경외과<\/dt>/);
+    expect(html).toMatch(/<dt[^>]*>내과<\/dt><\/div>/);
+  });
+});

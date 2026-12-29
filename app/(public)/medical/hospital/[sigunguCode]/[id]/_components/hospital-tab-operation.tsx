@@ -21,6 +21,14 @@ export function HospitalTabOperation({ detail, transits, hours, tel }: Props) {
   const hira = hours?.source !== 'nemc';
   const days = hours?.days ?? [];
   // 점심·일요일·공휴일 휴진 문구는 심평원 값이라 심평원 출처일 때만 보인다(출처를 섞지 않는다).
+  const hiraLines = hira && detail
+    ? [
+        { label: '점심(평일)', value: detail.lunchWeekday, mt: 'mt-2' },
+        { label: '점심(토요일)', value: detail.lunchSaturday, mt: 'mt-1' },
+        { label: '일요일', value: detail.closedSunday, mt: 'mt-1' },
+        { label: '공휴일', value: detail.closedHoliday, mt: 'mt-1' },
+      ].filter(l => l.value)
+    : [];
   const hasHourInfo = hospitalHasHourInfo(detail, hours);
   return (
     <div className="flex flex-col gap-6">
@@ -28,26 +36,24 @@ export function HospitalTabOperation({ detail, transits, hours, tel }: Props) {
         <section>
           <h3 className="mb-2 text-[15px] font-bold text-ink">진료시간</h3>
           {days.length > 0 && (
-            <div>
+            <dl>
               {days.map(d => (
                 <div key={d.label} className="flex items-center justify-between gap-3 border-t border-fill py-2.5 text-sm first:border-t-0">
-                  <span className="min-w-0 break-words font-semibold text-ink">{d.label}</span>
-                  <span className="min-w-0 break-words text-right text-ink-sub tabular-nums">{d.hours}</span>
+                  <dt className="min-w-0 break-words font-semibold text-ink">{d.label}</dt>
+                  <dd className="m-0 min-w-0 break-words text-right text-ink-sub tabular-nums">{d.hours}</dd>
                 </div>
               ))}
-            </div>
+            </dl>
           )}
-          {hira && detail?.lunchWeekday && (
-            <p className="mt-2 text-[13px] text-muted">점심(평일): {detail.lunchWeekday}</p>
-          )}
-          {hira && detail?.lunchSaturday && (
-            <p className="mt-1 text-[13px] text-muted">점심(토요일): {detail.lunchSaturday}</p>
-          )}
-          {hira && detail?.closedSunday && (
-            <p className="mt-1 text-[13px] text-muted">일요일: {detail.closedSunday}</p>
-          )}
-          {hira && detail?.closedHoliday && (
-            <p className="mt-1 text-[13px] text-muted">공휴일: {detail.closedHoliday}</p>
+          {hiraLines.length > 0 && (
+            <dl>
+              {hiraLines.map(l => (
+                <div key={l.label} className={`${l.mt} text-[13px] text-muted`}>
+                  <dt className="inline">{l.label}:</dt>{' '}
+                  <dd className="m-0 inline">{l.value}</dd>
+                </div>
+              ))}
+            </dl>
           )}
           {hours?.source === 'nemc' && (
             <>
@@ -67,26 +73,26 @@ export function HospitalTabOperation({ detail, transits, hours, tel }: Props) {
           {(detail.erDayOpen != null || detail.erNightOpen != null) && (
             <section>
               <h3 className="mb-2 text-[15px] font-bold text-ink">응급실</h3>
-              <div className="flex flex-col gap-2 text-sm">
+              <dl className="flex flex-col gap-2 text-sm">
                 {detail.erDayOpen != null && (
                   <div className="flex items-center gap-3">
-                    <span className="w-8 text-ink-sub">주간</span>
-                    <span className={detail.erDayOpen === 'Y' ? 'font-semibold text-deal-jeonse' : 'text-danger'}>
+                    <dt className="w-8 text-ink-sub">주간</dt>
+                    <dd className={`m-0 ${detail.erDayOpen === 'Y' ? 'font-semibold text-deal-jeonse' : 'text-danger'}`}>
                       {detail.erDayOpen === 'Y' ? '운영' : '미운영'}
-                    </span>
-                    {detail.erDayTel1 && <span className="text-muted">{detail.erDayTel1}</span>}
+                    </dd>
+                    {detail.erDayTel1 && <dd className="m-0 text-muted">{detail.erDayTel1}</dd>}
                   </div>
                 )}
                 {detail.erNightOpen != null && (
                   <div className="flex items-center gap-3">
-                    <span className="w-8 text-ink-sub">야간</span>
-                    <span className={detail.erNightOpen === 'Y' ? 'font-semibold text-deal-jeonse' : 'text-danger'}>
+                    <dt className="w-8 text-ink-sub">야간</dt>
+                    <dd className={`m-0 ${detail.erNightOpen === 'Y' ? 'font-semibold text-deal-jeonse' : 'text-danger'}`}>
                       {detail.erNightOpen === 'Y' ? '운영' : '미운영'}
-                    </span>
-                    {detail.erNightTel1 && <span className="text-muted">{detail.erNightTel1}</span>}
+                    </dd>
+                    {detail.erNightTel1 && <dd className="m-0 text-muted">{detail.erNightTel1}</dd>}
                   </div>
                 )}
-              </div>
+              </dl>
             </section>
           )}
 

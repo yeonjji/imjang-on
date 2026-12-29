@@ -95,8 +95,8 @@ describe('HospitalTabs', () => {
       transits: [],
     } as unknown as HospitalWithRelations;
     const h = r(createElement(HospitalTabs, { hospital: hosp, hours: null }));
-    expect(h).toMatch(/<h3[^>]*>의사 인력 \(자격별\)<\/h3><div[^>]*><div class="[^"]*border-t border-fill[^"]*"><span class="[^"]*">의사</);
-    for (const t of ['<span class="min-w-0 break-words">내과</span>', '<span class="min-w-0 break-words">CT</span>', '<span class="min-w-0 break-words text-ink-sub">일반병상(일반)</span>', '<span class="min-w-0 break-words text-ink-sub">일반식</span>']) expect(h).toContain(t);
+    expect(h).toMatch(/<h3[^>]*>의사 인력 \(자격별\)<\/h3><dl[^>]*><div class="[^"]*border-t border-fill[^"]*"><dt class="[^"]*">의사</);
+    for (const t of ['<dt class="min-w-0 break-words">내과</dt>', '<dt class="min-w-0 break-words">CT</dt>', '<dt class="min-w-0 break-words text-ink-sub">일반병상(일반)</dt>', '<dt class="min-w-0 break-words text-ink-sub">일반식</dt>']) expect(h).toContain(t);
   });
   it('응급실 표시는 토큰 색', () => {
     const hosp = { ...mockHospital, detail: { erDayOpen: 'Y', erNightOpen: 'N' } } as unknown as HospitalWithRelations;
