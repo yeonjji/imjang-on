@@ -20,8 +20,8 @@ describe('UnifiedTransactionTable 해제 거래 표시', () => {
 
   it('해제 행에 배지와 취소선, 표 아래 범례', () => {
     const html = render(rows, { SALE: 2, JEONSE: 0, WOLSE: 0 });
-    expect(html).toContain('data-cancelled-badge'); // 표·모바일 카드 둘 다
-    expect(html.match(/data-cancelled-badge/g)).toHaveLength(2);
+    expect(html).toContain('data-cancelled-badge'); // 표 한 벌
+    expect(html.match(/data-cancelled-badge/g)).toHaveLength(1);
     expect(html).toMatch(/<s[^>]*>31억<\/s>/);
     expect(html).toContain('계약 후 해제 신고된 거래예요. 시세·평균·거래 건수 통계에는 넣지 않아요.');
   });
@@ -60,5 +60,18 @@ describe('UnifiedTransactionTable 해제 거래 표시', () => {
     for (const c of ['text-[13px]', 'border-fill', 'md:rounded-section']) expect(html).toContain(c);
     // SegmentedControl 선택면의 1px 선 shadow-[0_1px_0_var(--color-line)]은 공용 컴포넌트 규격이라 제외
     for (const bad of ['slate-', 'var(--color-', 'uppercase', 'shadow-sm']) expect(html.replaceAll('var(--color-line)', '')).not.toContain(bad);
+  });
+
+  it('행은 HTML에 한 번만', () => {
+    const html = render([row('1', { dealAmount: 310000 })]);
+    expect(html.match(/31억/g)).toHaveLength(1);
+  });
+
+  it('모바일 머리줄은 sr-only', () => {
+    expect(render([row('1')])).toMatch(/<thead[^>]*class="[^"]*max-sm:sr-only/);
+  });
+
+  it('모바일 sm:hidden 목록이 없다', () => {
+    expect(render([row('1')])).not.toContain('sm:hidden');
   });
 });
