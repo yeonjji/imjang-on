@@ -19,7 +19,7 @@ import { Modal } from '@/components/ui/modal';
 describe('Modal', () => {
   it('아이콘뿐인 닫기 버튼에 접근 가능한 이름(닫기)이 있다', () => {
     const html = renderToStaticMarkup(
-      createElement(Modal, { open: true, onOpenChange: () => {}, title: '제목' }, '본문'),
+      createElement(Modal, { open: true, onOpenChange: () => {}, title: '제목', children: '본문' }),
     );
     expect(html).toContain('aria-label="닫기"');
   });
