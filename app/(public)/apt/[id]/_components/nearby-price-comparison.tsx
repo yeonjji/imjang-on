@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import Link from 'next/link';
 import { DetailSection } from '@/components/ui/detail-section';
 import { SegmentedControl } from '@/components/ui/segmented-control';
@@ -31,6 +32,7 @@ export function NearbyPriceComparison({
 }) {
   const [tab, setTab] = useState<NearbyTab>('ALL');
   const [expanded, setExpanded] = useState(false);
+  const listRef = useRef<HTMLUListElement>(null);
 
   if (items.length === 0) return null;
 
@@ -64,7 +66,7 @@ export function NearbyPriceComparison({
           </ul>
         </div>
       )}
-      <ul>
+      <ul ref={listRef}>
         {shown.map((it) => (
           <li key={it.id} className="border-t border-fill first:border-t-0">
             <Link prefetch={false} href={`/${slug}/${it.id}`} className="flex items-center justify-between gap-3 py-3">
@@ -103,7 +105,11 @@ export function NearbyPriceComparison({
       {hiddenCount > 0 && (
         <button
           type="button"
-          onClick={() => setExpanded(true)}
+          onClick={() => {
+            // '더 보기'는 눌리면 사라져 포커스가 body로 떨어진다 — 새로 보이는 첫 단지 링크로 옮긴다.
+            flushSync(() => setExpanded(true));
+            listRef.current?.querySelectorAll('a')[shown.length]?.focus();
+          }}
           className="mt-1 flex min-h-11 w-full items-center justify-center text-sm font-semibold text-brand"
         >
           주변 단지 {hiddenCount}곳 더 보기
