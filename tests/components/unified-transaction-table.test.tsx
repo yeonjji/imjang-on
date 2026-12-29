@@ -74,4 +74,10 @@ describe('UnifiedTransactionTable 해제 거래 표시', () => {
   it('모바일 sm:hidden 목록이 없다', () => {
     expect(render([row('1')])).not.toContain('sm:hidden');
   });
+
+  it('모바일 카드 grid와 층 셀 구분점 클래스', () => {
+    const html = render([row('1')]);
+    expect(html).toContain('max-sm:grid');
+    expect(html).toContain('max-sm:before:content-[&#x27;_·_&#x27;]');
+  });
 });

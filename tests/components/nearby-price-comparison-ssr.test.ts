@@ -18,6 +18,11 @@ describe('NearbyPriceComparison SSR', () => {
   it('가격은 한 번만', () => {
     expect(render(3).match(/1\.7억/g)).toHaveLength(1);
   });
+  it('구분점은 CSS이고 첫 항목에는 없다', () => {
+    const html = render(1);
+    expect(html).toContain('sm:first:before:content-none');
+    expect(html).toContain('sm:before:content-[&#x27;_·_&#x27;]');
+  });
   it('limit=5면 5곳 + 더 보기', () => {
     const html = render(7, 5);
     expect(html).toContain('단지5');
