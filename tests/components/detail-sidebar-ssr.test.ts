@@ -24,4 +24,11 @@ describe('DetailSidebar', () => {
     expect(h).toContain('lg:max-h-[calc(100vh-7rem)]');
     expect(h).toContain('href="#complex"'); expect(h).not.toContain('href="#maintenance-cost"');
   });
+
+  it('nearAnchor면 #poi 대신 #near(주변 시설), 기본은 #poi', () => {
+    const on = r(createElement(DetailSidebar, { property: P, nearAnchor: true }));
+    expect(on).toContain('href="#near"'); expect(on).not.toContain('href="#poi"'); expect(text(on)).toContain('주변 시설');
+    const off = r(createElement(DetailSidebar, { property: P }));
+    expect(off).toContain('href="#poi"'); expect(off).not.toContain('href="#near"');
+  });
 });

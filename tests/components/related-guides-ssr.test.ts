@@ -3,7 +3,7 @@ import * as React from 'react';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { RelatedGuidesView } from '@/app/(public)/_components/related-guides';
-import type { RelatedGuideItem } from '@/lib/guide/queries';
+import { orderBySlugs, type RelatedGuideItem } from '@/lib/guide/queries';
 
 // 컴포넌트는 자동 JSX 런타임을 쓰지만 vitest(esbuild)는 classic 런타임으로 변환해
 // React.createElement를 전역에서 찾는다. 전역 shim으로 맞춘다.(hospital-tabs-ssr.test.ts와 동일)
@@ -58,5 +58,12 @@ describe('RelatedGuidesView SSR', () => {
 
   it('inline: 비면 렌더 안 함', () => {
     expect(renderToStaticMarkup(createElement(RelatedGuidesView, { items: [], variant: 'inline' }))).toBe('');
+  });
+});
+
+describe('orderBySlugs', () => {
+  it('인자 순서대로 정렬하고 없는 slug는 뺀다', () => {
+    const rows = [{ slug: 'b' }, { slug: 'a' }, { slug: 'c' }];
+    expect(orderBySlugs(rows, ['c', 'x', 'a'])).toEqual([{ slug: 'c' }, { slug: 'a' }]);
   });
 });

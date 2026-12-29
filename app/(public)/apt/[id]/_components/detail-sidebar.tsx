@@ -15,6 +15,8 @@ const ANCHORS = [
   { href: '#poi', label: '주변 생활 인프라' },
 ];
 
+const NEAR_ANCHOR = { href: '#near', label: '주변 시설' };
+
 const SIDEBAR_BLOCK = 'border-y border-line bg-surface md:rounded-section md:border';
 
 export function DetailSidebar({
@@ -24,6 +26,7 @@ export function DetailSidebar({
   showMaintenance = false,
   showSchoolZone = false,
   showBuilding = false,
+  nearAnchor = false,
 }: {
   property: Property;
   showComplex?: boolean;
@@ -31,6 +34,8 @@ export function DetailSidebar({
   showMaintenance?: boolean;
   showSchoolZone?: boolean;
   showBuilding?: boolean;
+  /** true면 '#poi'(주변 생활 인프라) 대신 '#near'(주변 시설)로 이동. */
+  nearAnchor?: boolean;
 }) {
   return (
     <div className="sticky top-24 flex flex-col gap-2.5 lg:max-h-[calc(100vh-7rem)] lg:gap-3 lg:overflow-y-auto">
@@ -62,7 +67,7 @@ export function DetailSidebar({
               (!a.needsMaintenance || showMaintenance) &&
               (!a.needsSchoolZone || showSchoolZone) &&
               (!a.needsBuilding || showBuilding),
-          ).map((a) => (
+          ).map((a) => (nearAnchor && a.href === '#poi' ? NEAR_ANCHOR : a)).map((a) => (
             <li key={a.href}>
               <a
                 href={a.href}

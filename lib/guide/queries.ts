@@ -70,3 +70,22 @@ export async function listAllPublishedGuides(): Promise<GuideListItem[]> {
   });
   return rows.map((r) => ({ ...r, publishedAt: r.publishedAt! }));
 }
+
+/** slug 지정 순서대로 정렬. 조회되지 않은 slug는 뺀다. */
+export function orderBySlugs<T extends { slug: string }>(rows: T[], slugs: string[]): T[] {
+  const bySlug = new Map(rows.map((r) => [r.slug, r]));
+  return slugs.flatMap((s) => {
+    const r = bySlug.get(s);
+    return r ? [r] : [];
+  });
+}
+
+/** slug 지정 '관련 가이드'용: PUBLISHED만, 인자 순서대로. */
+export async function getGuidesBySlugs(slugs: string[]): Promise<RelatedGuideItem[]> {
+  if (slugs.length === 0) return [];
+  const rows = await prisma.guide.findMany({
+    where: { status: 'PUBLISHED', slug: { in: slugs } },
+    select: { id: true, slug: true, title: true },
+  });
+  return orderBySlugs(rows, slugs);
+}
