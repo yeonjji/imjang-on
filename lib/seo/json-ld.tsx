@@ -240,8 +240,10 @@ export function JsonLd({ data }: { data: Json | Json[] }) {
 const KOGL_LICENSE = 'https://www.kogl.or.kr/info/license.do';
 
 /**
- * 실거래가/공공데이터 상세 공용 출처·신선도 노드
- * (WebPage·GovernmentOrganization·Dataset). 출처는 DATA_SOURCES[sourceId]에서 주입.
+ * 실거래가/공공데이터 상세 공용 출처·신선도 노드. WebPage 1개만 반환한다.
+ * 출처는 isBasedOn에 DATA_SOURCES[sourceId].url 문자열로만 담는다(url 없는 출처면 키 생략).
+ * Dataset·GovernmentOrganization 노드는 쓰지 않는다 — Dataset은 dataset canonical 페이지용이라
+ * 상세 페이지에 두지 않는다 (spec 2026-12-29 W7).
  */
 export function provenanceNodes(input: {
   url: string;
@@ -249,38 +251,20 @@ export function provenanceNodes(input: {
   sourceId: DataSourceId;
   entityId: string;        // 엔티티 노드 @id (예: `${url}#childcare`)
   dateModified?: string;   // YYYY-MM-DD UTC
-  datasetSameAs?: string;  // data.go.kr URL, 미전달 시 생략
 }): Json[] {
   const src = DATA_SOURCES[input.sourceId];
-  const orgId = `${SITE_URL}/#src-${input.sourceId}`;
-  const pageId = `${input.url}#webpage`;
-  const dsId = `${input.url}#dataset`;
   return [
     {
       ...ctx,
       '@type': 'WebPage',
-      '@id': pageId,
+      '@id': `${input.url}#webpage`,
       url: input.url,
       name: `${input.name} | 임장ON`,
       inLanguage: 'ko-KR',
       mainEntity: { '@id': input.entityId },
-      isBasedOn: { '@id': dsId },
-      sourceOrganization: { '@id': orgId },
+      ...(src.url ? { isBasedOn: src.url } : {}),
       license: KOGL_LICENSE,
       ...(input.dateModified ? { dateModified: input.dateModified } : {}),
-    },
-    { ...ctx, '@type': 'GovernmentOrganization', '@id': orgId, name: src.provider, url: src.url },
-    {
-      ...ctx,
-      '@type': 'Dataset',
-      '@id': dsId,
-      name: src.dataset,
-      // Google Dataset 구조화 데이터 필수 필드. 누락 시 GSC '데이터세트' 리포트에서 무효 처리된다.
-      description: `${src.provider} 제공 공공데이터 '${src.dataset}'. ${input.name}의 상세 정보를 포함하며, 임장ON에서 실거래가·생활 인프라 정보와 함께 열람할 수 있습니다.`,
-      url: src.url,
-      creator: { '@id': orgId },
-      license: KOGL_LICENSE,
-      ...(input.datasetSameAs ? { sameAs: input.datasetSameAs } : {}),
     },
   ];
 }
@@ -289,7 +273,6 @@ export function aptProvenanceNodes(input: {
   url: string;
   name: string;
   dateModified?: string;
-  datasetSameAs?: string;
 }): Json[] {
   return provenanceNodes({ ...input, sourceId: 'molit-rtms', entityId: `${input.url}#residence` });
 }

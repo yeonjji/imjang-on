@@ -5,16 +5,13 @@ import { DATA_SOURCES } from '@/lib/data-sources';
 const URL = 'https://imjangon.co.kr/apt/123';
 
 describe('aptProvenanceNodes', () => {
-  it('WebPage·GovernmentOrganization·Dataset 3노드를 @id로 연결한다', () => {
+  it('WebPage 1노드, isBasedOn은 원천 URL', () => {
     const nodes = aptProvenanceNodes({ url: URL, name: '○○아파트' }) as Record<string, any>[];
-    const page = nodes.find((n) => n['@type'] === 'WebPage')!;
-    const gov = nodes.find((n) => n['@type'] === 'GovernmentOrganization')!;
-    const ds = nodes.find((n) => n['@type'] === 'Dataset')!;
-    expect(nodes).toHaveLength(3);
-    expect(page.isBasedOn['@id']).toBe(ds['@id']);
-    expect(page.sourceOrganization['@id']).toBe(gov['@id']);
-    expect(ds.creator['@id']).toBe(gov['@id']);
-    expect(gov.name).toBe('국토교통부');
+    expect(nodes).toHaveLength(1);
+    const page = nodes[0];
+    expect(page['@type']).toBe('WebPage');
+    expect(page.isBasedOn).toBe(DATA_SOURCES['molit-rtms'].url);
+    expect('sourceOrganization' in page).toBe(false);
     expect(page.mainEntity['@id']).toBe(`${URL}#residence`);
   });
 
@@ -23,11 +20,6 @@ describe('aptProvenanceNodes', () => {
     expect('dateModified' in without).toBe(false);
     const withDate = aptProvenanceNodes({ url: URL, name: 'x', dateModified: '2026-06-20' })[0] as Record<string, any>;
     expect(withDate.dateModified).toBe('2026-06-20');
-  });
-
-  it('datasetSameAs는 전달 시에만 포함된다(미전달=추정 금지)', () => {
-    const ds = (aptProvenanceNodes({ url: URL, name: 'x' }) as Record<string, any>[]).find((n) => n['@type'] === 'Dataset')!;
-    expect('sameAs' in ds).toBe(false);
   });
 });
 
@@ -46,23 +38,27 @@ describe('residenceSchema 확장', () => {
 
 describe('provenanceNodes (일반화)', () => {
   const URL = 'https://imjangon.co.kr/childcare/41110/10120';
-  it('sourceId로 출처 기관·데이터셋을 주입한다', () => {
+  it('sourceId의 url을 isBasedOn으로', () => {
     const nodes = provenanceNodes({ url: URL, name: '○○어린이집', sourceId: 'childcare', entityId: `${URL}#childcare` }) as Record<string, any>[];
-    const page = nodes.find((n) => n['@type'] === 'WebPage')!;
-    const gov = nodes.find((n) => n['@type'] === 'GovernmentOrganization')!;
-    const ds = nodes.find((n) => n['@type'] === 'Dataset')!;
-    expect(gov.name).toBe(DATA_SOURCES['childcare'].provider);
-    expect(ds.name).toBe(DATA_SOURCES['childcare'].dataset);
+    expect(nodes).toHaveLength(1);
+    const page = nodes[0];
+    expect(page['@type']).toBe('WebPage');
+    expect(page.isBasedOn).toBe(DATA_SOURCES['childcare'].url);
     expect(page.mainEntity['@id']).toBe(`${URL}#childcare`);
-    expect(page.isBasedOn['@id']).toBe(ds['@id']);
-    expect(page.sourceOrganization['@id']).toBe(gov['@id']);
-    expect(ds.creator['@id']).toBe(gov['@id']);
+    expect('sourceOrganization' in page).toBe(false);
+    expect(nodes.find((n) => n['@type'] === 'Dataset')).toBeUndefined();
+    expect(nodes.find((n) => n['@type'] === 'GovernmentOrganization')).toBeUndefined();
   });
-  it('dateModified·datasetSameAs는 전달 시에만', () => {
+  it('dateModified는 전달 시에만', () => {
     const [page] = provenanceNodes({ url: URL, name: 'x', sourceId: 'childcare', entityId: `${URL}#childcare` }) as Record<string, any>[];
     expect('dateModified' in page).toBe(false);
     const with2 = provenanceNodes({ url: URL, name: 'x', sourceId: 'childcare', entityId: `${URL}#childcare`, dateModified: '2026-06-28' })[0] as Record<string, any>;
     expect(with2.dateModified).toBe('2026-06-28');
+  });
+  it('mainEntityOfPage 참조 유지: residence가 가리키는 WebPage @id가 provenance WebPage @id와 같다', () => {
+    const [page] = aptProvenanceNodes({ url: URL, name: 'x' }) as Record<string, any>[];
+    const r = residenceSchema({ name: 'x', address: '주소', url: URL, id: `${URL}#residence`, mainEntityOfPageId: `${URL}#webpage` }) as Record<string, any>;
+    expect(r.mainEntityOfPage['@id']).toBe(page['@id']);
   });
 });
 
