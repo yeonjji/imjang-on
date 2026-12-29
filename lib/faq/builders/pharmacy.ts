@@ -23,7 +23,7 @@ export function buildPharmacyFaq(p: PharmacyFaqInput): FaqItem[] {
   if (p.tel) {
     items.push({
       q: `${p.name} 전화번호는 무엇인가요?`,
-      a: `${p.name} 전화번호는 ${p.tel}입니다. 임장ON은 약국 운영시간을 아직 제공하지 않아, 방문 전 이 번호로 영업 여부를 확인하세요.`,
+      a: `${p.name} 전화번호는 ${p.tel}입니다. 영업시간은 바뀔 수 있으니 방문 전 이 번호로 확인하세요.`,
       source: HIRA,
     });
   }

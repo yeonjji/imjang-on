@@ -45,10 +45,11 @@ describe('FAQ 레지스트리 무결성', () => {
 
 describe('사이트가 실제로 하는 일과 맞는 문장(리뷰 지적)', () => {
   const a = (c: FaqCategory, q: RegExp, st: FaqStats | null = STATS) => resolveFaq(c, st).find((i) => q.test(i.q))!.a;
-  it('약국 운영시간은 아직 제공하지 않는다', () => {
+  it('약국 영업시간은 국립중앙의료원 자료로 보여 주되 바뀔 수 있다고 안내한다', () => {
     for (const st of [STATS, null]) {
       expect(a('pharmacy', /어디서 가져오나요/, st)).not.toContain('운영시간을 정리');
-      expect(a('pharmacy', /어디서 가져오나요/, st)).toContain('운영시간은 아직 제공하지 않아');
+      expect(a('pharmacy', /어디서 가져오나요/, st)).not.toContain('아직 제공하지');
+      expect(a('pharmacy', /어디서 가져오나요/, st)).toContain('영업시간은 국립중앙의료원 자료로 보여 주며, 바뀔 수 있어 방문 전 전화로 확인하세요.');
     }
   });
   it('병원 요일별 진료시간은 공개한 병원만', () => {

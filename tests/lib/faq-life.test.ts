@@ -19,7 +19,7 @@ describe('buildPharmacyFaq', () => {
     expect(items).toHaveLength(3);
     noJunk(items);
     expect(items[0].a).toContain('02-123-4567');
-    expect(items[0].a).toContain('운영시간을 아직 제공하지 않아');
+    expect(items[0].a).toBe('온누리약국 전화번호는 02-123-4567입니다. 영업시간은 바뀔 수 있으니 방문 전 이 번호로 확인하세요.');
     expect(items[1].q).toBe('온누리약국은 언제 문을 열었나요?');
     expect(items[1].a).toBe('2016년에 개설해 올해 11년차입니다. 역삼동 약국 12곳 중 3번째로 문을 열었습니다.');
     expect(items[2].a).toContain('반경 500m 안에 일요일 진료시간을 공개한 병·의원이 2곳');
