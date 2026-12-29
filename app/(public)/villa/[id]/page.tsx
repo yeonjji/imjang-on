@@ -233,7 +233,7 @@ export default async function VillaDetailPage({ params }: Params) {
         builtYear={resolveBuiltYear(property.builtYear, complexFacts?.usedate ?? null)}
       />
       <div className="mx-auto max-w-[1180px] pb-16 md:px-6 md:pt-7 lg:grid lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-5">
-        <main className="flex min-w-0 flex-col">
+        <div className="flex min-w-0 flex-col">
           {narrative && <InsightSection sentences={narrative.sentences} />}
           <DealSummarySection id="summary" property={property} />
           {coord && (
@@ -276,7 +276,7 @@ export default async function VillaDetailPage({ params }: Params) {
           <RelatedGuides pageKey="villa" variant="section" />
           {villaFaq && <Faq items={villaFaq} variant="block" />}
           <MainSourceBlock id="molit-rtms" variant="section" />
-        </main>
+        </div>
         <aside className="mt-2.5 md:mt-9 lg:mt-0">
           <DetailSidebar property={property} showComplex={showComplex} showDong={dongTx.length > 0} showBuilding={building !== null} />
         </aside>

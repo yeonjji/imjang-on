@@ -73,7 +73,7 @@ export default async function ListPage({
         </aside>
 
         {/* 메인 영역 */}
-        <main className="min-w-0 flex-1">
+        <div className="min-w-0 flex-1">
           <Suspense fallback={<ListSkeleton />}>
             <PropertyList
               types={types}
@@ -90,7 +90,7 @@ export default async function ListPage({
             />
           </Suspense>
           <SourceCaption ids={['molit-rtms']} className="px-4 md:px-0" />
-        </main>
+        </div>
       </div>
     </>
   );

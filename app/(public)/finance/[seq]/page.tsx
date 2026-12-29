@@ -102,7 +102,7 @@ export default async function LoanDetailPage({ params }: { params: Promise<{ seq
       <LoanHero product={product} headline={headline} />
 
       <div className="mx-auto max-w-[1180px] pb-16 md:px-6 md:pt-7 lg:grid lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-5">
-        <main className="flex min-w-0 flex-col">
+        <div className="flex min-w-0 flex-col">
           {LOAN_SECTIONS.map((section, i) => {
             const visible = visibleSectionFields(raw, section);
             if (visible.length === 0) return null;
@@ -142,7 +142,7 @@ export default async function LoanDetailPage({ params }: { params: Promise<{ seq
           <BoardBriefingSection />
           <RelatedGuides pageKey="finance" variant="section" />
           {loanFaq && <Faq items={loanFaq} variant="block" />}
-        </main>
+        </div>
 
         <aside className="min-w-0">
           <LoanSidebar product={product} rltsite={rltsite} />

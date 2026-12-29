@@ -84,7 +84,9 @@ describe('청약 목록 페이지 구조(소스)', () => {
   const l = readFileSync(join(process.cwd(), 'app/(public)/subscription/_components/subscription-list.tsx'), 'utf8');
   it('머리 띠·셸·범례·본문 열 FAQ', () => {
     for (const m of ['<PageHeader', '<ListBreadcrumb', 'eyebrow="청약·분양 통합"', 'title="청약 목록"', 'w-[260px]', 'showSort={false}', '상태 색', "'접수중 D-2 이상'", '<CategoryFaq category="subscription" variant="block" />', 'className="px-4 md:px-0"']) expect(s).toContain(m);
-    expect(s.indexOf('<main')).toBeLessThan(s.indexOf('<CategoryFaq'));
+    const body = s.indexOf('<div className="min-w-0 flex-1">');
+    expect(body).toBeGreaterThanOrEqual(0);
+    expect(body).toBeLessThan(s.indexOf('<CategoryFaq'));
     for (const bad of ['var(--color-', 'w-[280px]', 'max-w-[1180px] px-6', 'rounded-card border']) expect(s.replaceAll("var(--color-brand-line)", "")).not.toContain(bad);
     expect(s).toContain('export const revalidate = 300;');
   });

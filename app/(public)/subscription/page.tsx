@@ -79,7 +79,7 @@ export default async function SubscriptionPage({
           </div>
         </aside>
 
-        <main className="min-w-0 flex-1">
+        <div className="min-w-0 flex-1">
           <div className="mb-3 hidden flex-wrap items-center gap-1.5 md:flex">
             <span className="mr-1 text-[13px] font-medium text-muted">상태 색</span>
             {STATUS_LEGEND.map((l) => (
@@ -97,7 +97,7 @@ export default async function SubscriptionPage({
           />
           <SourceCaption ids={['applyhome', 'lh-presub']} className="px-4 md:px-0" />
           <CategoryFaq category="subscription" variant="block" />
-        </main>
+        </div>
       </div>
     </>
   );

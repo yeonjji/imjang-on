@@ -63,7 +63,7 @@ export function FacilityListLayout({
           <div className="mt-4 rounded-card border border-dashed border-[#93c5fd] bg-white/65 p-5 text-center text-xs text-[var(--color-muted)]">광고 영역</div>
           */}
         </aside>
-        <main className="min-w-0 flex-1">
+        <div className="min-w-0 flex-1">
           <p className="px-4 pb-2 pt-3 text-sm font-bold text-ink md:px-0 md:pb-3 md:pt-0 md:text-base">
             {countLabel}
           </p>
@@ -75,7 +75,7 @@ export function FacilityListLayout({
           {pagination ? <div className="mt-4 px-4 md:mt-6 md:px-0">{pagination}</div> : null}
           {source}
           {faq}
-        </main>
+        </div>
       </div>
     </>
   );

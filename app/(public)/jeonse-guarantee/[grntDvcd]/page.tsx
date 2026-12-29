@@ -103,7 +103,7 @@ export default async function JeonseGuaranteeDetailPage({ params }: { params: Pr
 
       <div className="mx-auto max-w-[1180px] pb-16 md:px-6 md:pt-7">
         <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-5">
-          <main className="flex min-w-0 flex-col">
+          <div className="flex min-w-0 flex-col">
             {targets.length > 0 && (
               <DetailSection titleId="jg-targets-h" title="신청 대상" bodyClassName="md:px-6 md:py-1">
                 <ul>
@@ -150,7 +150,7 @@ export default async function JeonseGuaranteeDetailPage({ params }: { params: Pr
             <div className="mt-2.5 px-4 md:mt-4 md:px-0">
               <SourceCaption ids={['hf-jeonse-guarantee']} />
             </div>
-          </main>
+          </div>
 
           <aside className="min-w-0">
             <JeonseSidebar
