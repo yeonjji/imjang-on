@@ -116,7 +116,7 @@ export const loadAptInsight = cache(
       flags,
       unitMix: complexFacts ? buildUnitMix(complexFacts) : null,
       density: complexFacts ? buildDensity(complexFacts) : null,
-    });
+    }, { accessText: isApt });
 
     const dateModified = toUtcDate(property.saleLastAt ?? property.jeonseLastAt ?? property.wolseLastAt);
     return { narrative, dateModified, complexFacts };
