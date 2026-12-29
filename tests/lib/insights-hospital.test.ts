@@ -23,6 +23,9 @@ describe('buildHospitalNarrative', () => {
     expect(n.fired).toContain('doctors');
     expect(n.fired).toContain('access');
     expect(n.fired).toContain('price');
+    for (const s of ['인근 지하철역은', '생활 편의가 양호한 편입니다', '기본 생활 인프라를 갖췄습니다', '도보권 아파트 실거래가']) {
+      expect(n.text).not.toContain(s);
+    }
   });
   it('소개: 유형 + 진료과 수', () => {
     expect(buildHospitalNarrative(base)!.text).toContain('의원으로 진료과 5개과를 운영합니다');

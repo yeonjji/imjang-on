@@ -15,6 +15,9 @@ describe('buildParkNarrative', () => {
     const n = buildParkNarrative(base)!;
     expect(n.sentences[0].startsWith('중앙근린공원은')).toBe(true);
     expect(n.fired).toEqual(['intro', 'access', 'price']);
+    for (const s of ['인근 지하철역은', '생활 편의가 양호한 편입니다', '기본 생활 인프라를 갖췄습니다', '도보권 아파트 실거래가']) {
+      expect(n.text).not.toContain(s);
+    }
   });
 
   it('intro 대규모: 면적 10만㎡ 이상이면 "대규모" 수식', () => {

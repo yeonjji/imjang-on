@@ -17,6 +17,9 @@ describe('buildSchoolNarrative', () => {
     const n = buildSchoolNarrative(base)!;
     expect(n.sentences[0].startsWith('서울중앙중학교은') || n.sentences[0].startsWith('서울중앙중학교는')).toBe(true);
     expect(n.fired).toEqual(['intro', 'district', 'access', 'price']);
+    for (const s of ['인근 지하철역은', '생활 편의가 양호한 편입니다', '기본 생활 인프라를 갖췄습니다', '도보권 아파트 실거래가']) {
+      expect(n.text).not.toContain(s);
+    }
   });
 
   it('intro: 공립 + 남여공학 → "공립 남녀공학 중학교"(정규화)', () => {
