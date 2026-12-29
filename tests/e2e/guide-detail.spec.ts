@@ -15,8 +15,9 @@ test('표식이 없는 가이드: 기존과 동일하게 렌더된다 (회귀 �
   await expect(page.locator('table')).toHaveCount(0);
 });
 
-test('작성일과 편집자가 노출된다', async ({ page }) => {
+test('작성일과 운영자 바이라인, 글 끝 작성·검수 고지가 노출된다', async ({ page }) => {
   await page.goto('/guide/ut-guide-plain');
   await expect(page.getByText('2026.06.29')).toBeVisible();
-  await expect(page.getByText('편집 임장ON 편집자')).toBeVisible();
+  await expect(page.getByText('글 임장ON 운영자')).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: '작성과 검수 방식' })).toBeVisible();
 });
