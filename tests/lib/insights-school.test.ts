@@ -73,13 +73,13 @@ describe('buildSchoolNarrative', () => {
       ...base,
       foundedYear: 1990,
       specialPurpose: '예술계열',
-      hsType: '특성화고',
+      hsType: '특목고',
       latestStat: { year: 2026, students: 1051, perClass: 35 },
     };
-    it('개교·계열·공시 문장이 붙고 fired는 그대로', () => {
+    it('설립·계열·공시 문장이 붙고 fired는 그대로', () => {
       const n = buildSchoolNarrative(full)!;
-      expect(n.text).toContain('1990년 개교했습니다.');
-      expect(n.text).toContain('예술계열 특성화고입니다.');
+      expect(n.text).toContain('1990년 설립됐습니다.');
+      expect(n.text).toContain('예술계열 특목고입니다.');
       expect(n.text).toContain('2026년 공시 기준 학생 1,051명, 학급당 35.0명입니다.');
       expect(n.fired).toEqual(buildSchoolNarrative(base)!.fired);
     });
@@ -88,7 +88,7 @@ describe('buildSchoolNarrative', () => {
     });
     it('specialPurpose가 없으면 계열 문장이 없다', () => {
       const t = buildSchoolNarrative({ ...full, specialPurpose: null })!.text;
-      expect(t).not.toContain('특성화고입니다');
+      expect(t).not.toContain('특목고입니다');
       expect(t).not.toContain('계열');
     });
     it('latestStat이 null이거나 값이 비면 공시 문장이 없다', () => {

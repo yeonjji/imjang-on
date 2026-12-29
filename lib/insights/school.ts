@@ -46,7 +46,7 @@ function district(d: SchoolInsightInput): Insight | null {
 // 학교 고유 값 문장. fired에 들어가지 않는다(게이트는 mods만 본다).
 function extras(d: SchoolInsightInput): Insight[] {
   const out: Insight[] = [];
-  if (d.foundedYear != null) out.push({ key: 'founded', text: `${d.foundedYear}년 개교했습니다.` });
+  if (d.foundedYear != null) out.push({ key: 'founded', text: `${d.foundedYear}년 설립됐습니다.` });
   if (d.specialPurpose) out.push({ key: 'special', text: `${d.specialPurpose} ${d.hsType ?? '특목고'}입니다.` });
   const st = d.latestStat;
   if (st && st.students != null && st.perClass != null) {

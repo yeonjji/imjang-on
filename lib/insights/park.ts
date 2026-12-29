@@ -1,4 +1,4 @@
-import { josa } from '@/lib/seo/josa';
+import { josaName } from '@/lib/seo/josa';
 import { accessInsight, priceContextInsight, assembleNarrative, type Insight, type Narrative } from './shared';
 
 export interface ParkInsightInput {
@@ -39,7 +39,7 @@ function extras(d: ParkInsightInput): Insight[] {
   const out: Insight[] = [];
   if (d.designatedYear != null) out.push({ key: 'designated', text: `${d.designatedYear}년 지정됐습니다.` });
   if (d.facilities?.length) out.push({ key: 'facilities', text: `${d.facilities.join('·')} 시설이 있습니다.` });
-  if (d.managingOrg) out.push({ key: 'managing', text: `관리는 ${josa(d.managingOrg, '이', '가')} 맡습니다.` });
+  if (d.managingOrg) out.push({ key: 'managing', text: `관리는 ${josaName(d.managingOrg, '이', '가')} 맡습니다.` });
   return out;
 }
 

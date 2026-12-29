@@ -84,6 +84,10 @@ describe('buildParkNarrative', () => {
       expect(n.fired).toEqual(buildParkNarrative(base)!.fired);
       expect(n.text.slice(0, 150)).toContain('지정');
     });
+    it('관리기관명이 괄호로 끝나면 괄호 앞 말 기준으로 조사를 붙인다', () => {
+      const t = buildParkNarrative({ ...full, managingOrg: '용산구청(공원녹지과)' })!.text;
+      expect(t).toContain('관리는 용산구청(공원녹지과)이 맡습니다.');
+    });
     it('값이 없으면 문장도 없고 null·undefined 문자열이 새지 않는다', () => {
       const n = buildParkNarrative({ ...full, designatedYear: null, facilities: [], managingOrg: null })!;
       expect(n.text).not.toContain('null');

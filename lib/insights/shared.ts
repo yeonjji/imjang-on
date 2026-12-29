@@ -33,8 +33,7 @@ export function accessInsight(d: {
   infra: { label: string; count: number }[];
 }): Insight | null {
   const station = d.nearestStation;
-  const infraParts = d.infra.filter((c) => c.count > 0).map((c) => `${c.label} ${c.count}곳`);
-  const hasInfra = infraParts.length >= 2;
+  const hasInfra = d.infra.filter((c) => c.count > 0).length >= 2;
   if (!station && !hasInfra) return null;
   return { key: 'access', text: '' };
 }
