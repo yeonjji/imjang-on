@@ -12,9 +12,9 @@ import {
 import { getNearbyProperties } from '@/lib/nearby';
 import { propertyAddress, metaRegionName, isPropertyIndexable } from '@/lib/property';
 import type { getNearbyInfra } from '@/lib/amenity/nearby';
-import { NearbyInfra } from '@/components/ui/nearby-infra';
-import { NearbySubway } from '@/components/ui/nearby-subway';
 import { LocationViewer } from '@/components/ui/location-viewer';
+import { LocationFacts } from '@/components/ui/location-facts';
+import { NearbySummary } from '@/components/ui/nearby-summary';
 import { AddressLine } from '@/components/ui/address-line';
 import { DetailSection } from '@/components/ui/detail-section';
 import { MainSourceBlock } from '@/components/ui/main-source-block';
@@ -54,7 +54,7 @@ import { robotsFor } from '@/lib/seo/indexable';
 import { detailTitleLocality } from '@/lib/region';
 import { SITE_URL } from '@/lib/site';
 import type { Metadata } from 'next';
-import { BoardBriefingSection } from '../../_components/board-briefing-section';
+import { VILLA_OFFICETEL_GUIDE_SLUGS } from '@/lib/guide/page-category';
 import { RelatedGuides } from '../../_components/related-guides';
 import { Faq } from '../../_components/faq';
 import { composeDetailFaq } from '@/lib/faq/compose';
@@ -188,7 +188,7 @@ export default async function VillaDetailPage({ params }: Params) {
 
   const villaFaq = composeDetailFaq(
     [
-      ...buildAptFaq({ property, areaSummary, unifiedTotalCount: unified.totalCount }),
+      ...buildAptFaq({ property, areaSummary, unifiedTotalCount: unified.totalCount }, { compact: true }),
       buildingFaq(property.name, building),
     ],
   );
@@ -247,6 +247,7 @@ export default async function VillaDetailPage({ params }: Params) {
                 mapId={property.id}
                 name={property.name}
               />
+              <LocationFacts address={addr.display} subway={subway} showAddress={!addr.street} />
             </DetailSection>
           )}
           <UnifiedTransactionTable
@@ -269,16 +270,14 @@ export default async function VillaDetailPage({ params }: Params) {
           <SameFloorObservation id="same-floor" pair={sameFloor} />
           <FloorPremiumView id="floor-premium" data={floorPremium} />
           <TransactionFlagsView id="data-notes" data={flags} />
-          <NearbyPriceComparison id="nearby" items={nearby} slug="villa" />
-          <NearbySubway data={subway} variant="section" />
-          <NearbyInfra categories={infra} variant="section" />
-          <BoardBriefingSection />
-          <RelatedGuides pageKey="villa" variant="section" />
+          <NearbyPriceComparison id="nearby" items={nearby} slug="villa" limit={5} />
+          {coord && <NearbySummary kind="단지" infra={infra} />}
+          <RelatedGuides pageKey="villa" slugs={[...VILLA_OFFICETEL_GUIDE_SLUGS]} variant="section" />
           {villaFaq && <Faq items={villaFaq} variant="block" />}
           <MainSourceBlock id="molit-rtms" variant="section" />
         </main>
         <aside className="mt-2.5 md:mt-9 lg:mt-0">
-          <DetailSidebar property={property} showComplex={showComplex} showDong={dongTx.length > 0} showBuilding={building !== null} />
+          <DetailSidebar property={property} showComplex={showComplex} showDong={dongTx.length > 0} showBuilding={building !== null} nearAnchor />
         </aside>
       </div>
     </>
