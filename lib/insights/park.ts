@@ -1,3 +1,4 @@
+import { splitFacilities } from '@/lib/urban/park-display';
 import { josaName } from '@/lib/seo/josa';
 import { accessInsight, priceContextInsight, assembleNarrative, type Insight, type Narrative } from './shared';
 
@@ -32,6 +33,15 @@ function intro(d: ParkInsightInput): Insight | null {
     return { key: 'intro', text: `면적 ${formatArea(area)}의 ${size}${typeWord}입니다.` };
   }
   return { key: 'intro', text: `${typeWord}입니다.` };
+}
+
+const NO_FACILITY = new Set(['해당없음', '해당 없음', '없음']);
+
+// 시설 목록 문장용 정리. '해당없음'·글자 없는 값('10', '`')은 버린다(splitFacilities 출력은 화면도 쓰므로 여기서만 거른다).
+export function pickParkFacilities(fields: (string | null | undefined)[]): string[] {
+  return Array.from(new Set(fields.flatMap(splitFacilities)))
+    .filter((f) => !NO_FACILITY.has(f) && /[가-힣A-Za-z]/.test(f))
+    .slice(0, 3);
 }
 
 // 공원 고유 값 문장. fired에 들어가지 않는다(게이트는 mods만 본다).

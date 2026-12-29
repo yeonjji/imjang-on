@@ -3,7 +3,7 @@ import { prisma } from '@/lib/db';
 import { getSchoolById } from '@/lib/school';
 import { getNearbyApartments, getNearbyInfra, getNearbySchoolCounts } from '@/lib/amenity/nearby';
 import { getNearbySubwayStations } from '@/lib/subway/nearby';
-import { buildSchoolNarrative } from '@/lib/insights/school';
+import { buildSchoolNarrative, schoolFoundedYear } from '@/lib/insights/school';
 import type { Narrative } from '@/lib/insights/shared';
 
 export const cachedSchoolById = cache(getSchoolById);
@@ -49,7 +49,7 @@ export const loadSchoolInsight = cache(async (id: bigint): Promise<{ narrative: 
       : null,
     infra: infra.map((c) => ({ label: c.label, count: c.items.length })).filter((c) => c.count > 0).slice(0, 5),
     nearbyAptSaleManwon: apts.map((a) => a.saleLastPrice).filter((x): x is number => x != null && x > 0),
-    foundedYear: school.foundedAt ? school.foundedAt.getUTCFullYear() : null,
+    foundedYear: schoolFoundedYear(school.foundedAt),
     specialPurpose: school.specialPurpose,
     hsType: school.hsType,
     latestStat,

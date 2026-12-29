@@ -47,15 +47,25 @@ function district(d: SchoolInsightInput): Insight | null {
 function extras(d: SchoolInsightInput): Insight[] {
   const out: Insight[] = [];
   if (d.foundedYear != null) out.push({ key: 'founded', text: `${d.foundedYear}년 설립됐습니다.` });
-  if (d.specialPurpose) out.push({ key: 'special', text: `${d.specialPurpose} ${d.hsType ?? '특목고'}입니다.` });
+  if (d.specialPurpose) {
+    // '과학계열'은 유형을 덧붙이고, '산업수요 맞춤형 고등학교' 같은 값은 그 자체로 문장이다.
+    const sp = d.specialPurpose;
+    out.push({ key: 'special', text: sp.endsWith('계열') ? `${sp} ${d.hsType ?? '특목고'}입니다.` : `${sp}입니다.` });
+  }
   const st = d.latestStat;
-  if (st && st.students != null && st.perClass != null) {
+  if (st && st.students && st.perClass) {
     out.push({
       key: 'stat',
       text: `${st.year}년 공시 기준 학생 ${st.students.toLocaleString('ko-KR')}명, 학급당 ${st.perClass.toFixed(1)}명입니다.`,
     });
   }
   return out;
+}
+
+// 설립일이 오늘보다 미래인 행(잘못 적재된 값)은 연도를 쓰지 않는다.
+export function schoolFoundedYear(foundedAt: Date | null | undefined, now: Date = new Date()): number | null {
+  if (!foundedAt || foundedAt.getTime() > now.getTime()) return null;
+  return foundedAt.getUTCFullYear();
 }
 
 export function buildSchoolNarrative(d: SchoolInsightInput): Narrative | null {

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { buildSchoolNarrative, type SchoolInsightInput } from '@/lib/insights/school';
+import { buildSchoolNarrative, schoolFoundedYear, type SchoolInsightInput } from '@/lib/insights/school';
 
 const base: SchoolInsightInput = {
   name: '서울중앙중학교',
@@ -94,6 +94,29 @@ describe('buildSchoolNarrative', () => {
     it('latestStat이 null이거나 값이 비면 공시 문장이 없다', () => {
       expect(buildSchoolNarrative({ ...full, latestStat: null })!.text).not.toContain('공시 기준');
       expect(buildSchoolNarrative({ ...full, latestStat: { year: 2026, students: 100, perClass: null } })!.text).not.toContain('공시 기준');
+    });
+  });
+
+  describe('실데이터 값 처리', () => {
+    const full: SchoolInsightInput = { ...base, specialPurpose: '과학계열', hsType: '특목고' };
+    it('계열로 끝나지 않는 specialPurpose는 그대로 한 문장', () => {
+      const t = buildSchoolNarrative({ ...full, specialPurpose: '산업수요 맞춤형 고등학교', hsType: '특성화고' })!.text;
+      expect(t).toContain('산업수요 맞춤형 고등학교입니다.');
+      expect(t).not.toContain('특성화고입니다');
+    });
+    it('0인 학생 수·학급당 인원이면 공시 문장이 없다', () => {
+      for (const latestStat of [
+        { year: 2026, students: 0, perClass: 20 },
+        { year: 2026, students: 100, perClass: 0 },
+      ]) {
+        expect(buildSchoolNarrative({ ...full, latestStat })!.text).not.toContain('공시 기준');
+      }
+    });
+    it('설립일이 미래면 설립연도가 없다', () => {
+      const now = new Date('2026-12-29T00:00:00Z');
+      expect(schoolFoundedYear(new Date('2027-03-01T00:00:00Z'), now)).toBeNull();
+      expect(schoolFoundedYear(new Date('1990-03-01T00:00:00Z'), now)).toBe(1990);
+      expect(schoolFoundedYear(null, now)).toBeNull();
     });
   });
 });

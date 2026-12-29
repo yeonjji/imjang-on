@@ -3,8 +3,7 @@ import type { Park } from '@prisma/client';
 import { getUrbanById, getUrbanLatLng } from '@/lib/urban/detail';
 import { getNearbyApartments, getNearbyInfra } from '@/lib/amenity/nearby';
 import { getNearbySubwayStations } from '@/lib/subway/nearby';
-import { splitFacilities } from '@/lib/urban/park-display';
-import { buildParkNarrative } from '@/lib/insights/park';
+import { buildParkNarrative, pickParkFacilities } from '@/lib/insights/park';
 import type { Narrative } from '@/lib/insights/shared';
 
 export const cachedParkById = cache((id: bigint) => getUrbanById('park', id));
@@ -28,11 +27,7 @@ export const loadParkInsight = cache(
       coord ? cachedNearbySubwayPark(coord.lat, coord.lng) : Promise.resolve({ stations: [], fallback: false }),
     ]);
 
-    const facilities = Array.from(
-      new Set(
-        [park.facilityPlay, park.facilitySport, park.facilityConvenience, park.facilityCulture].flatMap(splitFacilities),
-      ),
-    ).slice(0, 3);
+    const facilities = pickParkFacilities([park.facilityPlay, park.facilitySport, park.facilityConvenience, park.facilityCulture]);
     const narrative = buildParkNarrative({
       name: item.name,
       parkType: park.parkType,

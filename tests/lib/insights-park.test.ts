@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { buildParkNarrative, type ParkInsightInput } from '@/lib/insights/park';
+import { buildParkNarrative, pickParkFacilities, type ParkInsightInput } from '@/lib/insights/park';
 
 const base: ParkInsightInput = {
   name: '중앙근린공원',
@@ -98,6 +98,20 @@ describe('buildParkNarrative', () => {
     });
     it('extras만 있어도 게이트는 그대로(null 여부 불변)', () => {
       expect(buildParkNarrative({ ...full, parkType: null, area: null })).toBeNull();
+    });
+  });
+
+  describe('pickParkFacilities', () => {
+    it('해당없음·없음·글자 없는 항목을 버리고 중복 제거 후 3개까지', () => {
+      expect(
+        pickParkFacilities(['조합놀이대+해당없음', '10', '배드민턴장+없음+`', '해당 없음', '화장실+조합놀이대+벤치+정자']),
+      ).toEqual(['조합놀이대', '배드민턴장', '화장실']);
+    });
+    it('남는 게 없으면 빈 배열', () => {
+      expect(pickParkFacilities(['해당없음', '3', null, undefined])).toEqual([]);
+    });
+    it('영문 항목은 유지', () => {
+      expect(pickParkFacilities(['CCTV'])).toEqual(['CCTV']);
     });
   });
 });
