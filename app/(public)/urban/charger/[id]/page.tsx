@@ -61,7 +61,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const spot = raw.locationDetail?.trim() ? ` ${raw.locationDetail.trim()}` : '';
   return {
     title: qualifiedTitle(item.name, locality, `— ${urbanChargerDescriptor(raw.chargeSpeed)}`),
-    description: `${nameWithAddress(item.name, item.address)}${spot} 전기차충전소(${raw.chargeSpeed} ${raw.chargerCount}기) 실시간 충전기 현황과 도보권 아파트 실거래가. 주변 시세를 공공데이터로 확인하세요.`,
+    description: `${nameWithAddress(item.name, item.address)}${spot} 전기차충전소(${raw.chargeSpeed} ${raw.chargerCount}기) — 충전기 현황과 운영 정보를 공공데이터로 확인하세요.`,
     robots: robotsFor(false),
     alternates: { canonical: `/urban/charger/${id}` },
   };

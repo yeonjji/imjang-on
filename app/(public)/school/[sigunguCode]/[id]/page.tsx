@@ -62,7 +62,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const locality = await resolveSigunguLabelFromAddress(school.address);
   return {
     title: qualifiedTitle(school.name, locality, `— ${schoolDescriptor(school.foundType, school.coeduType, school.schoolKind)}`),
-    description: narrative?.text.slice(0, 150) ?? `${school.name}${tagPart} ${school.schoolKind ?? '학교'} 정보와 도보권 아파트 실거래가. ${regionPart}통학 정보를 공공데이터로 확인하세요.`,
+    description: (narrative?.text || '').slice(0, 150) || `${school.name}${tagPart} ${school.schoolKind ?? '학교'} 정보. ${regionPart}학교 기본정보와 교육환경을 공공데이터로 확인하세요.`,
     robots: robotsFor(indexable),
     alternates: { canonical: `/school/${sigunguCode}/${id}` },
   };

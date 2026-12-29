@@ -54,7 +54,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const locality = await resolveSigunguLabelFromAddress(hospital.address);
   return {
     title: qualifiedTitle(hospital.name, locality, `— ${hospitalDescriptor(hospital.depts, hospital.typeName)}`),
-    description: narrative?.text.slice(0, 150) ?? `${nameWithAddress(hospital.name, hospital.address)} ${hospital.typeName}${docs}. 진료·시설·교통 정보와 도보권 아파트 실거래가를 함께 확인하세요.`,
+    description: (narrative?.text || '').slice(0, 150) || `${nameWithAddress(hospital.name, hospital.address)} ${hospital.typeName}${docs}. 진료과·의료진·시설·진료시간을 공공데이터로 확인하세요.`,
     robots: robotsFor(indexable),
     alternates: { canonical: `/medical/hospital/${hospital.sigunguCode}/${id}` },
   };

@@ -76,8 +76,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     return {
       title: qualifiedTitle(item.name, locality, `— ${urbanParkDescriptor((item.raw as ParkRaw).parkType)}`),
       description:
-        narrative?.text.slice(0, 150) ??
-        `${nameWithAddress(item.name, item.address)} 공원 정보와 도보권 아파트 실거래가. 주변 시세를 공공데이터로 확인하세요.`,
+        (narrative?.text || '').slice(0, 150) ||
+        `${nameWithAddress(item.name, item.address)} ${(item.raw as ParkRaw).parkType ?? '도시공원'} 정보 — 면적·시설·관리기관을 공공데이터로 확인하세요.`,
       robots: robotsFor(indexable),
       alternates: { canonical: `/urban/park/${id}` },
     };
@@ -89,7 +89,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       locality,
       `— ${parkingRaw ? urbanParkingDescriptor(parkingRaw.chargeInfo, parkingRaw.prkplceSe) : def.label}`,
     ),
-    description: `${nameWithAddress(item.name, item.address)} ${def.label} 정보(운영시간·요금)와 도보권 아파트 실거래가. 주변 시세를 공공데이터로 확인하세요.`,
+    description: `${nameWithAddress(item.name, item.address)} ${def.label} 정보 — 운영시간·요금을 공공데이터로 확인하세요.`,
     robots: robotsFor(false),
     alternates: { canonical: `/urban/${def.slug}/${id}` },
   };
