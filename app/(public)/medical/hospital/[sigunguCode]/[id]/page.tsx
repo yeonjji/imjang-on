@@ -11,15 +11,14 @@ import { HospitalSameDept } from './_components/hospital-same-dept';
 import { HospitalCareEnv } from './_components/hospital-care-env';
 import { readHospitalEnvSnapshot } from '@/lib/hospital-env/snapshot';
 import { primaryDept, getSameDeptNearby } from '@/lib/hospital/context';
-import { NearbyApartments } from '@/components/ui/nearby-apartments';
-import { NearbyInfra } from '@/components/ui/nearby-infra';
-import { NearbySubway } from '@/components/ui/nearby-subway';
 import { LocationViewer } from '@/components/ui/location-viewer';
+import { LocationFacts } from '@/components/ui/location-facts';
+import { NearbySummary } from '@/components/ui/nearby-summary';
+import { toSummaryApt } from '@/lib/amenity/nearby-summary';
 import { DetailSection } from '@/components/ui/detail-section';
 import { FacilityDetailLayout } from '@/app/(public)/_components/facility-detail-layout';
 import { SourceCaption } from '@/components/ui/source-caption';
 import { MainSourceBlock } from '@/components/ui/main-source-block';
-import { BoardBriefingSection } from '@/app/(public)/_components/board-briefing-section';
 import { RelatedGuides } from '@/app/(public)/_components/related-guides';
 import { Faq } from '@/app/(public)/_components/faq';
 import { composeDetailFaq } from '@/lib/faq/compose';
@@ -184,12 +183,10 @@ export default async function HospitalDetailPage({ params }: Params) {
               mapId={hospital.id}
               name={hospital.name}
             />
+            <LocationFacts address={hospital.address} subway={subway} />
           </DetailSection>
         )}
-        <NearbyApartments items={apts} variant="section" />
-        {coord && <NearbySubway data={subway} variant="section" />}
-        {coord && <NearbyInfra categories={infra} variant="section" />}
-        <BoardBriefingSection />
+        {coord && <NearbySummary kind="병원" infra={infra} apartments={apts.map(toSummaryApt)} />}
         <RelatedGuides pageKey="medical/hospital" variant="section" />
         {hospitalFaq && <Faq items={hospitalFaq} variant="block" />}
         <MainSourceBlock id="hira" variant="section" />

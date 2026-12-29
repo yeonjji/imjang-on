@@ -9,7 +9,7 @@ const ANCHORS = [
   { href: '#wait-list', label: '입소대기' },
   { href: '#staff', label: '교직원' },
   { href: '#map', label: '위치' },
-  { href: '#apt', label: '주변 아파트' },
+  { href: '#near', label: '주변 시설' },
 ];
 
 export function ChildcareDetailSidebar({ basePath, others }: { basePath: string; others: SidebarItem[] }) {

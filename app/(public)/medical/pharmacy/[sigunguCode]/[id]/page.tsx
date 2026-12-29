@@ -9,15 +9,14 @@ import { PharmacyHours } from './_components/pharmacy-hours';
 import { PharmacySidebar } from './_components/pharmacy-sidebar';
 import { PharmacyNeighborhood } from './_components/pharmacy-neighborhood';
 import { getPharmacyDong, countSundayClinicsNearby, pharmacyYears } from '@/lib/pharmacy/context';
-import { NearbyApartments } from '@/components/ui/nearby-apartments';
-import { NearbyInfra } from '@/components/ui/nearby-infra';
-import { NearbySubway } from '@/components/ui/nearby-subway';
 import { LocationViewer } from '@/components/ui/location-viewer';
+import { LocationFacts } from '@/components/ui/location-facts';
+import { NearbySummary } from '@/components/ui/nearby-summary';
+import { toSummaryApt } from '@/lib/amenity/nearby-summary';
 import { DetailSection } from '@/components/ui/detail-section';
 import { FacilityDetailLayout } from '@/app/(public)/_components/facility-detail-layout';
 import { SourceCaption } from '@/components/ui/source-caption';
 import { MainSourceBlock } from '@/components/ui/main-source-block';
-import { BoardBriefingSection } from '@/app/(public)/_components/board-briefing-section';
 import { RelatedGuides } from '@/app/(public)/_components/related-guides';
 import { JsonLd, placeSchema, breadcrumbSchema } from '@/lib/seo/json-ld';
 import { mapImageUrl } from '@/lib/seo/static-map';
@@ -143,12 +142,10 @@ export default async function PharmacyDetailPage({ params }: Params) {
               mapId={pharmacy.id}
               name={pharmacy.name}
             />
+            <LocationFacts address={pharmacy.address} subway={subway} />
           </DetailSection>
         )}
-        <NearbyApartments items={apts} variant="section" />
-        {coord && <NearbySubway data={subway} variant="section" />}
-        {coord && <NearbyInfra categories={infra} variant="section" />}
-        <BoardBriefingSection />
+        {coord && <NearbySummary kind="약국" infra={infra} apartments={apts.map(toSummaryApt)} />}
         <RelatedGuides pageKey="medical/pharmacy" variant="section" />
         {pharmacyFaq && <Faq items={pharmacyFaq} variant="block" />}
         <MainSourceBlock id="hira" variant="section" />

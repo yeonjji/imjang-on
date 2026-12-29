@@ -13,15 +13,14 @@ import { ChildcareCareEnv } from './_components/childcare-care-env';
 import { readChildcareEnvSnapshot } from '@/lib/childcare-env/snapshot';
 import { ChildcareDetailSidebar } from './_components/childcare-detail-sidebar';
 import { NearbyChildcare } from './_components/nearby-childcare';
-import { NearbyInfra } from '@/components/ui/nearby-infra';
-import { NearbySubway } from '@/components/ui/nearby-subway';
-import { NearbyApartments } from '@/components/ui/nearby-apartments';
 import { LocationViewer } from '@/components/ui/location-viewer';
+import { LocationFacts } from '@/components/ui/location-facts';
+import { NearbySummary } from '@/components/ui/nearby-summary';
+import { toSummaryApt } from '@/lib/amenity/nearby-summary';
 import { DetailSection } from '@/components/ui/detail-section';
 import { FacilityDetailLayout } from '@/app/(public)/_components/facility-detail-layout';
 import { SourceCaption } from '@/components/ui/source-caption';
 import { MainSourceBlock } from '@/components/ui/main-source-block';
-import { BoardBriefingSection } from '@/app/(public)/_components/board-briefing-section';
 import { RelatedGuides } from '@/app/(public)/_components/related-guides';
 import { Faq } from '@/app/(public)/_components/faq';
 import { composeDetailFaq } from '@/lib/faq/compose';
@@ -181,13 +180,11 @@ export default async function ChildcareDetailPage({ params }: Params) {
               mapId={item.id}
               name={item.name}
             />
+            <LocationFacts address={item.address} subway={subway} />
           </DetailSection>
         )}
-        <NearbyApartments items={apts} variant="section" />
+        {coord && <NearbySummary kind="어린이집" infra={infra} apartments={apts.map(toSummaryApt)} />}
         {coord && <NearbyChildcare items={nearbyChildren} />}
-        {coord && <NearbySubway data={subway} variant="section" />}
-        {coord && <NearbyInfra categories={infra} variant="section" />}
-        <BoardBriefingSection />
         <RelatedGuides pageKey="childcare" variant="section" />
         {childcareFaq && <Faq items={childcareFaq} variant="block" />}
         <MainSourceBlock id="childcare" variant="section" />
