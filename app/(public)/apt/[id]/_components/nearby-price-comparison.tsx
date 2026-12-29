@@ -19,16 +19,23 @@ export function NearbyPriceComparison({
   slug,
   id,
   baseline,
+  limit,
 }: {
   items: NearbyProperty[];
   slug: 'apt' | 'officetel' | 'villa';
   id?: string;
   /** 아파트만: 시군구 같은 면적대·같은 연식대 ㎡당 중간값 대비 이 단지 평형(lib/apt-region). */
   baseline?: AgeBaseline | null;
+  /** 처음에 보일 단지 수. 넘기지 않으면 전부 표시. 나머지는 '더 보기'로 펼친다. */
+  limit?: number;
 }) {
   const [tab, setTab] = useState<NearbyTab>('ALL');
+  const [expanded, setExpanded] = useState(false);
 
   if (items.length === 0) return null;
+
+  const shown = limit != null && !expanded ? items.slice(0, limit) : items;
+  const hiddenCount = items.length - shown.length;
 
   return (
     <DetailSection
@@ -58,7 +65,7 @@ export function NearbyPriceComparison({
         </div>
       )}
       <ul>
-        {items.map((it) => (
+        {shown.map((it) => (
           <li key={it.id} className="border-t border-fill first:border-t-0">
             <Link prefetch={false} href={`/${slug}/${it.id}`} className="flex items-center justify-between gap-3 py-3">
               <div className="min-w-0">
@@ -69,15 +76,14 @@ export function NearbyPriceComparison({
               </div>
               {tab === 'ALL' ? (
                 <div className="shrink-0 text-right text-sm font-semibold text-ink tabular-nums">
-                  {/* 데스크톱: 한 줄 */}
-                  <span className="hidden whitespace-nowrap sm:inline">
-                    {formatNearbyPrice(it, 'ALL')}
-                  </span>
-                  {/* 모바일: 세로 분리 */}
-                  <span className="flex flex-col items-end gap-0.5 sm:hidden">
+                  {/* 한 벌: 모바일은 세로, sm 이상은 한 줄(구분점은 CSS) */}
+                  <span className="flex flex-col items-end gap-0.5 sm:flex-row sm:items-baseline sm:gap-0">
                     {formatNearbyParts(it).map((p) => (
-                      <span key={p.label} className="whitespace-nowrap">
-                        <span className="text-[13px] font-medium text-muted">
+                      <span
+                        key={p.label}
+                        className="whitespace-nowrap sm:whitespace-pre sm:before:content-['_·_'] sm:first:before:content-none"
+                      >
+                        <span className="text-[13px] font-medium text-muted sm:text-sm sm:font-semibold sm:text-ink">
                           {p.label}{' '}
                         </span>
                         {p.value}
@@ -94,6 +100,15 @@ export function NearbyPriceComparison({
           </li>
         ))}
       </ul>
+      {hiddenCount > 0 && (
+        <button
+          type="button"
+          onClick={() => setExpanded(true)}
+          className="mt-1 flex min-h-11 w-full items-center justify-center text-sm font-semibold text-brand"
+        >
+          주변 단지 {hiddenCount}곳 더 보기
+        </button>
+      )}
     </DetailSection>
   );
 }
