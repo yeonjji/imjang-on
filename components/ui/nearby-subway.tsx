@@ -1,13 +1,10 @@
 import { Card } from '@/components/ui/card';
 import { DetailSection } from '@/components/ui/detail-section';
 import { SourceCaption } from '@/components/ui/source-caption';
+import { formatStationDistance } from '@/lib/subway/format';
 import { lineBadge } from '@/lib/subway/line-colors';
 import type { NearbySubwayResult, NearbySubwayStation } from '@/lib/subway/nearby';
 import { walkMinutes } from '@/lib/walk-minutes';
-
-function formatDistance(m: number): string {
-  return m < 1000 ? `${m}m` : `${(m / 1000).toFixed(1)}km`;
-}
 
 export function NearbySubway({ data, variant = 'card' }: { data: NearbySubwayResult; variant?: 'card' | 'section' }) {
   if (data.stations.length === 0) return null;
@@ -39,7 +36,7 @@ export function NearbySubway({ data, variant = 'card' }: { data: NearbySubwayRes
       ) : (
         <div className="mb-3 flex gap-2 overflow-x-auto border-b border-[var(--color-line)] pb-3.5">
           <span className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap ${chip}`}>
-            {stations.length}개 역 <span className={accent}>· 최단 {formatDistance(stations[0].distanceMeters)}</span>
+            {stations.length}개 역 <span className={accent}>· 최단 {formatStationDistance(stations[0].distanceMeters)}</span>
           </span>
           {transferCount > 0 && (
             <span className={`flex shrink-0 items-center ${chip}`}>환승역 {transferCount}곳</span>
@@ -98,7 +95,7 @@ function StationRow({ station }: { station: NearbySubwayStation }) {
       </div>
       <div className="flex shrink-0 flex-col items-end gap-0.5">
         <span className="rounded-tag bg-brand-soft px-2.5 py-0.5 text-xs font-bold text-brand">
-          {formatDistance(station.distanceMeters)}
+          {formatStationDistance(station.distanceMeters)}
         </span>
         <span className="text-[11px] text-[var(--color-muted)]">도보 {walkMinutes(station.distanceMeters)}분</span>
       </div>
