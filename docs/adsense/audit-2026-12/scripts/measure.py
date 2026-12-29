@@ -26,6 +26,10 @@ SHARED_PREFIX = re.compile(r'^이 .+ 주변$')
 
 TEMPLATE_PHRASES = ('생활 편의가 양호한 편입니다', '기본 생활 인프라를 갖췄습니다', '도보권 아파트 실거래가는')
 
+# h2가 없는 끝 블록. 여기부터는 앞 섹션에 넣지 않는다(FAQ가 없으면 공용 모듈로 잘못 세어진다)
+OWN_BREAKS = ('메인 데이터 출처',)
+MIN_BODY = 300  # 이보다 짧으면 오류 페이지로 보고 측정하지 않는다
+
 H2_MARK = '␞'  # h2 시작 표시용 문자(본문에 나오지 않는 기호)
 
 
@@ -37,11 +41,14 @@ class Page(HTMLParser):
         self.main_tags = 0
         self.tokens = []  # main 안 텍스트 조각
         self.description = ''
+        self.h1 = 0
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         if tag == 'meta' and a.get('name') == 'description':
             self.description = a.get('content') or ''
+        if tag == 'h1':
+            self.h1 += 1
         if tag == 'main':
             self.main_tags += 1
             self.main_depth += 1
@@ -80,10 +87,14 @@ def measure(path):
         if expect_title:  # h2 제목 자체는 세지 않는다
             title, expect_title = t, False
             continue
+        if t in OWN_BREAKS:
+            title = ''
         total += len(t)
         text.append(t)
         if title and is_shared(title):
             shared += len(t)
+    if p.h1 == 0 or total < MIN_BODY:
+        sys.exit(f'{path}: 상세 페이지가 아닌 것 같다(h1 {p.h1}개, 본문 {total}자). 오류 페이지를 받았는지 확인할 것')
     body = ' '.join(text)
     template = sum(body.count(x) + p.description.count(x) for x in TEMPLATE_PHRASES)
     # 이중 렌더: 구분 기호만 있는 조각을 빼고 8토큰 창이 다시 나오는지 본다
@@ -102,7 +113,7 @@ def main(files):
     print('|---|---:|---:|---:|---:|---:|---:|')
     for f in files:
         total, shared, template, dup, mains = measure(f)
-        ratio = f'{shared * 100 // total}%' if total else '-'
+        ratio = f'{shared * 100 / total:.1f}%'
         name = re.sub(r'\.html$', '', f.rsplit('/', 1)[-1])
         print(f'| {name} | {total:,} | {shared:,} | {ratio} | {template} | {dup} | {mains} |')
 
