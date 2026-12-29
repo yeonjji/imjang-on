@@ -7,7 +7,7 @@ const TAIL = ['id="map"', '<NearbyApartments', '<NearbySubway', '<NearbyInfra', 
 const NEW_TAIL = ['id="map"', '<LocationFacts', '<NearbySummary'];
 const ORDER: Record<keyof typeof PAGE, string[]> = {
   hospital: ['<HospitalHero', '<HospitalSummaryCards', '<HospitalTabs', '<SourceCaption', '<HospitalCareEnv', '<HospitalSameDept', ...NEW_TAIL, '<RelatedGuides', '<Faq', '<MainSourceBlock'],
-  pharmacy: ['<PharmacyHero', '<PharmacyInfo', '<SourceCaption', '<PharmacyHours', '<PharmacyNeighborhood', ...NEW_TAIL, '<RelatedGuides', '<Faq', '<MainSourceBlock'],
+  pharmacy: ['<PharmacyHero', '<PharmacyInfo', '<SourceCaption', '<PharmacyHours', '<PharmacyNeighborhood', ...NEW_TAIL, '<Faq', '<MainSourceBlock'],
   childcare: ['<ChildcareHero', '<ChildcareInfo', '<ChildcareFacility', '<ChildcareCareEnv', '<ChildcareAgeBreakdown', '<ChildcareWaitList', '<ChildcareStaff', '<SourceCaption', ...NEW_TAIL, '<NearbyChildcare', '<RelatedGuides', '<Faq', '<MainSourceBlock'],
   school: ['<SchoolHero', '<SchoolInfo', '<SchoolEduEnv', '<SourceCaption', ...NEW_TAIL, '<NearbyChildcare', '<RelatedGuides', '<Faq', '<MainSourceBlock'],
   urban: ['<UrbanHero', '<ParkInfo', '<ParkCatchment', '<ParkFacilities', '<UrbanInfo', '<ParkingHoursTable', '<ParkingFeeGrid', '<ParkingFeeCompare', '<ParkingExtras', '<SourceCaption', ...NEW_TAIL, '<Faq', '<MainSourceBlock'],
@@ -19,7 +19,8 @@ const SIDEBAR = { hospital: '<HospitalSidebar', pharmacy: '<PharmacySidebar', ch
 const DONE: (keyof typeof PAGE)[] = ['hospital', 'pharmacy', 'childcare', 'school', 'urban', 'charger', 'amenity']; // 각 태스크가 자기 키를 더한다
 
 const SUMMARY: (keyof typeof PAGE)[] = ['hospital', 'pharmacy', 'childcare', 'school', 'urban', 'charger'];
-const GUIDES: (keyof typeof PAGE)[] = ['hospital', 'pharmacy', 'childcare', 'school', 'amenity'];
+// 약국 상세는 가이드 전부가 병원 이야기라 관련 가이드를 두지 않는다
+const GUIDES: (keyof typeof PAGE)[] = ['hospital', 'childcare', 'school', 'amenity'];
 const KIND = { hospital: '"병원"', pharmacy: '"약국"', childcare: '"어린이집"', school: '"학교"', urban: "\\{def\\.slug === 'park' \\? '공원' : '주차장'\\}", charger: '"충전소"' };
 const SIDEBAR_FILE: Partial<Record<keyof typeof PAGE, string>> = { school: 'school/[sigunguCode]/[id]/_components/school-detail-sidebar.tsx', childcare: 'childcare/[sigunguCode]/[id]/_components/childcare-detail-sidebar.tsx' };
 
