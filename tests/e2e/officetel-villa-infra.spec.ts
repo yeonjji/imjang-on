@@ -14,25 +14,25 @@ async function idByName(contains: string): Promise<string> {
   return String(p.id);
 }
 
-test('officetel detail: 주변 생활 인프라 블록이 렌더된다', async ({ page }) => {
+test('officetel detail: "이 단지 주변" 블록이 렌더된다', async ({ page }) => {
   const id = await idByName('센트럴오피스텔');
   await page.goto(`/officetel/${id}`);
 
-  const poi = page.locator('#poi');
-  await expect(poi).toBeVisible();
-  await expect(poi.getByRole('heading', { name: '주변 생활 인프라' })).toBeVisible();
+  const near = page.locator('#near');
+  await expect(near).toBeVisible();
+  await expect(near.getByRole('heading', { name: '이 단지 주변' })).toBeVisible();
   // 시드 주차장 2곳이 반경 500m 내 → '주차장' 카테고리가 노출되어야 함
-  await expect(poi.getByText('주차장').first()).toBeVisible();
+  await expect(near.getByRole('button', { name: /주차장/ })).toBeVisible();
 });
 
-test('villa detail: 주변 생활 인프라 블록이 렌더된다', async ({ page }) => {
+test('villa detail: "이 단지 주변" 블록이 렌더된다', async ({ page }) => {
   const id = await idByName('서초빌라');
   await page.goto(`/villa/${id}`);
 
-  const poi = page.locator('#poi');
-  await expect(poi).toBeVisible();
-  await expect(poi.getByRole('heading', { name: '주변 생활 인프라' })).toBeVisible();
-  await expect(poi.getByText('주차장').first()).toBeVisible();
+  const near = page.locator('#near');
+  await expect(near).toBeVisible();
+  await expect(near.getByRole('heading', { name: '이 단지 주변' })).toBeVisible();
+  await expect(near.getByRole('button', { name: /주차장/ })).toBeVisible();
 });
 
 test('villa detail: 건축물 정보와 근린생활시설 안내', async ({ page }) => {
