@@ -75,4 +75,9 @@ test('주차장: "이 주차장 주변" 칸을 누르면 목록이 모달로 열
     await expect(dialog).toBeVisible({ timeout: 1000 });
   }).toPass({ timeout: 15_000 });
   await expect(dialog.locator('a[href^="/apt/"]').first()).toBeVisible();
+  // 칸과 같은 개수 표기, 닫기 버튼은 이름이 있고, 닫으면 포커스가 눌렀던 칸으로 돌아온다
+  await expect(dialog.getByRole('heading', { name: /^반경 1km 아파트 \d+곳( 이상)?$/ })).toBeVisible();
+  await dialog.getByRole('button', { name: '닫기' }).click();
+  await expect(dialog).toBeHidden();
+  await expect(near.getByRole('button', { name: /아파트 실거래가/ })).toBeFocused();
 });
