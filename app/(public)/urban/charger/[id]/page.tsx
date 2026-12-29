@@ -18,17 +18,15 @@ import { ChargerAccessNotice } from './_components/charger-access-notice';
 import { ChargerGuide } from './_components/charger-guide';
 import { UrbanInfo } from '@/app/(public)/urban/[category]/_components/urban-info';
 import { UrbanDetailSidebar } from '@/app/(public)/urban/[category]/_components/urban-detail-sidebar';
-import { NearbyApartments } from '@/components/ui/nearby-apartments';
 import { LocationViewer } from '@/components/ui/location-viewer';
+import { LocationFacts } from '@/components/ui/location-facts';
+import { NearbySummary } from '@/components/ui/nearby-summary';
+import { toSummaryApt } from '@/lib/amenity/nearby-summary';
 import { DetailSection } from '@/components/ui/detail-section';
 import { Block } from '@/components/ui/block';
 import { FacilityDetailLayout } from '@/app/(public)/_components/facility-detail-layout';
-import { NearbyInfra } from '@/components/ui/nearby-infra';
-import { NearbySubway } from '@/components/ui/nearby-subway';
 import { SourceCaption } from '@/components/ui/source-caption';
 import { MainSourceBlock } from '@/components/ui/main-source-block';
-import { BoardBriefingSection } from '@/app/(public)/_components/board-briefing-section';
-import { RelatedGuides } from '@/app/(public)/_components/related-guides';
 import type { NearbyApartment } from '@/lib/amenity/nearby';
 import { nameWithAddress } from '@/lib/seo/meta-description';
 import { Faq } from '@/app/(public)/_components/faq';
@@ -44,8 +42,7 @@ const CHARGER_ANCHORS = [
   { href: '#status', label: '충전기 현황' },
   { href: '#info',   label: '기본 정보' },
   { href: '#map',    label: '위치' },
-  { href: '#apt',    label: '주변 아파트' },
-  { href: '#poi',    label: '주변 생활 인프라' },
+  { href: '#near',   label: '주변 시설' },
 ];
 
 interface Params { params: Promise<{ id: string }> }
@@ -132,6 +129,7 @@ export default async function ChargerDetailPage({ params }: Params) {
             mapId={item.id}
             name={item.name}
           />
+          <LocationFacts address={item.address} subway={subway} />
         </DetailSection>
       ) : (
         <Block standalone className="md:mt-9 md:p-6">
@@ -140,11 +138,7 @@ export default async function ChargerDetailPage({ params }: Params) {
           </p>
         </Block>
       )}
-      {coord && <NearbyApartments items={apts} variant="section" />}
-      {coord && <NearbySubway data={subway} variant="section" />}
-      {coord && <NearbyInfra categories={infra} variant="section" />}
-      <BoardBriefingSection />
-      <RelatedGuides pageKey="urban" variant="section" />
+      {coord && <NearbySummary kind="충전소" infra={infra} apartments={apts.map(toSummaryApt)} />}
       {chargerFaq && <Faq items={chargerFaq} variant="block" />}
       <MainSourceBlock id="kepco-ev" variant="section" />
     </FacilityDetailLayout>

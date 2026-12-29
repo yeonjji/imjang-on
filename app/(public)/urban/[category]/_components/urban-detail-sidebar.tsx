@@ -7,8 +7,7 @@ const DEFAULT_ANCHORS = [
   { href: '#fee',    label: '요금' },
   { href: '#extras', label: '부대정보' },
   { href: '#map',    label: '위치' },
-  { href: '#apt',    label: '주변 아파트' },
-  { href: '#poi',    label: '주변 생활 인프라' },
+  { href: '#near',   label: '주변 시설' },
 ];
 
 export function UrbanDetailSidebar({
