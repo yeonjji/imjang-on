@@ -42,8 +42,8 @@ export default function AboutPage() {
 
       <InfoSection id="about-operator" title="운영 주체">
         <p className={infoText}>
-          임장ON은 <strong className="font-semibold text-ink">{EDITORIAL.name}</strong>
-          ({EDITORIAL.role}) 1인이 운영합니다. 회원가입·결제 기능은 제공하지 않습니다.
+          임장ON은 공공데이터 수집·정제를 맡은 운영자 1인이 운영합니다(표기명{' '}
+          <strong className="font-semibold text-ink">{EDITORIAL.name}</strong>). 회원가입·결제 기능은 제공하지 않습니다.
           문의는{' '}
           <a href={`mailto:${EDITORIAL.email}`} className="underline hover:text-brand">
             {EDITORIAL.email}
@@ -75,8 +75,8 @@ export default function AboutPage() {
           </li>
           <li>
             <strong className="font-semibold text-ink">게시판 글과 가이드</strong>는 공공기관이 공개한 원문을 근거로
-            언어모델이 초안을 작성하고, 운영자가 사실관계와 출처를 검수한 뒤 게시합니다. 각 글 상단에 이
-            사실을 표기하고, 근거가 된 원문의 출처를 하단에 남깁니다. 검수를 거쳐도 원문 해석에 오류가 있을
+            언어모델이 초안을 작성하고, 운영자가 사실관계와 출처를 검수한 뒤 게시합니다. 게시판 글은 상단에, 가이드는 글 끝의
+            &apos;작성과 검수 방식&apos;에 이 사실을 표기하고, 근거가 된 원문의 출처를 하단에 남깁니다. 검수를 거쳐도 원문 해석에 오류가 있을
             수 있으므로 중요한 사항은 원 출처를 확인해 주세요.
           </li>
         </ul>
