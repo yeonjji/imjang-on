@@ -25,6 +25,9 @@ describe('buildChildcareNarrative', () => {
     expect(n.fired).toContain('wait');
     expect(n.fired).toContain('access');
     expect(n.fired).toContain('price');
+    for (const s of ['인근 지하철역은', '생활 편의가 양호한 편입니다', '기본 생활 인프라를 갖췄습니다', '도보권 아파트 실거래가']) {
+      expect(n.text).not.toContain(s);
+    }
   });
   it('충원율 구간: 57/69=83% → 보통 수준', () => {
     expect(buildChildcareNarrative(base)!.text).toContain('충원율 83%로 보통 수준');

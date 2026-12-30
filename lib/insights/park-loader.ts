@@ -3,7 +3,7 @@ import type { Park } from '@prisma/client';
 import { getUrbanById, getUrbanLatLng } from '@/lib/urban/detail';
 import { getNearbyApartments, getNearbyInfra } from '@/lib/amenity/nearby';
 import { getNearbySubwayStations } from '@/lib/subway/nearby';
-import { buildParkNarrative } from '@/lib/insights/park';
+import { buildParkNarrative, pickParkFacilities } from '@/lib/insights/park';
 import type { Narrative } from '@/lib/insights/shared';
 
 export const cachedParkById = cache((id: bigint) => getUrbanById('park', id));
@@ -27,6 +27,7 @@ export const loadParkInsight = cache(
       coord ? cachedNearbySubwayPark(coord.lat, coord.lng) : Promise.resolve({ stations: [], fallback: false }),
     ]);
 
+    const facilities = pickParkFacilities([park.facilityPlay, park.facilitySport, park.facilityConvenience, park.facilityCulture]);
     const narrative = buildParkNarrative({
       name: item.name,
       parkType: park.parkType,
@@ -36,6 +37,9 @@ export const loadParkInsight = cache(
         : null,
       infra: infra.map((c) => ({ label: c.label, count: c.items.length })).filter((c) => c.count > 0).slice(0, 5),
       nearbyAptSaleManwon: apts.map((a) => a.saleLastPrice).filter((x): x is number => x != null && x > 0),
+      designatedYear: park.designatedAt ? park.designatedAt.getUTCFullYear() : null,
+      facilities,
+      managingOrg: park.managingOrg,
     });
 
     const dateModified = park.referenceDate ? park.referenceDate.toISOString().slice(0, 10) : undefined;

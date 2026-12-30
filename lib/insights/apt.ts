@@ -1,4 +1,4 @@
-import type { DisplayUnit, Insight, Narrative } from './shared';
+import { sentencesWithName, type DisplayUnit, type Insight, type Narrative } from './shared';
 import type { FloorPremium, TransactionFlags } from '@/lib/transaction';
 import type { UnitMix, DensityFacts } from '@/lib/insights/apt-complex';
 import { formatBillion } from '@/lib/format';
@@ -120,7 +120,7 @@ function pPeerRegion(r: AptInsightInput['regionPeer']): Insight | null {
 }
 
 // A: 접근성 — 최근접 역 도보분 + 반경 인프라 밀도
-function aAccess(d: AptInsightInput): Insight | null {
+function aAccess(d: AptInsightInput, accessText = true): Insight | null {
   const station = d.nearestStation;
   const infraParts = d.infra
     .filter((c) => c.count > 0)
@@ -157,7 +157,8 @@ function aAccess(d: AptInsightInput): Insight | null {
         .map((c) => ({ label: c.label, value: `${c.count}${c.capped ? '+' : ''}` })),
     });
   }
-  return { key: 'access', text, display };
+  // 빌라·오피스텔은 문장을 비운다(대시보드 display와 fired는 그대로).
+  return { key: 'access', text: accessText ? text : '', display };
 }
 
 // 규모·연식 — 단지 소개(맨 앞 문장)
@@ -249,9 +250,11 @@ function parkingInsight(d: AptInsightInput): Insight | null {
   return { key: 'parking', text: `${head}${tail}` };
 }
 
-export function buildAptNarrative(d: AptInsightInput): AptNarrative | null {
+export function buildAptNarrative(d: AptInsightInput, opts?: { accessText?: boolean }): AptNarrative | null {
   // 자연스러운 읽기 순서: 규모·연식(소개) → 추세 → 가격 위치 → 입지.
-  const core = [bScale, tTrend, pPeer, aAccess].map((fn) => fn(d)).filter(Boolean) as Insight[];
+  const core = [bScale, tTrend, pPeer, (x: AptInsightInput) => aAccess(x, opts?.accessText ?? true)]
+    .map((fn) => fn(d))
+    .filter(Boolean) as Insight[];
   // 색인 게이트: 발화 ≥3 AND (추세 또는 또래 발화). 미달 → null(=서술 생략+noindex).
   // 게이트는 core 4모듈로만 판정한다(아래 파생 문장은 색인 여부를 바꾸지 않는다).
   if (core.length < 3 || !core.some((m) => m.key === 'trend' || m.key === 'peer')) return null;
@@ -263,8 +266,8 @@ export function buildAptNarrative(d: AptInsightInput): AptNarrative | null {
   const complex = [unitMixInsight, parkingInsight].map((fn) => fn(d)).filter(Boolean) as Insight[];
   const mods = [...core, ...extra];
   const all = [...mods, ...complex];
-  // 첫 문장에만 단지명을 붙인다.
-  const sentences = all.map((m, i) => (i === 0 ? `${josa(d.name, '은', '는')} ${m.text}` : m.text));
+  // 빈 문장은 빼고, 단지명은 첫 비어 있지 않은 문장에만 붙인다.
+  const sentences = sentencesWithName(d.name, all.map((m) => m.text));
   // 화면 전용. fired와 무관하다 — 색인 판정(isPropertyIndexable, lib/property.ts)은 fired를 보지 않는다.
   const display = all.flatMap((m) => m.display ?? []);
   const badges: string[] = [];

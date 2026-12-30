@@ -63,7 +63,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const locality = await resolveSigunguLabelFromAddress(item.address);
   return {
     title: qualifiedTitle(item.name, locality, `— ${item.crType ?? '어린이집'} 정원 ${item.capacity ?? '-'}`),
-    description: narrative?.text.slice(0, 150) ?? `${nameWithAddress(item.name, item.address)}${type}${stat}. 도보권 아파트 실거래가와 보육정보를 한눈에.`,
+    description: (narrative?.text || '').slice(0, 150) || `${nameWithAddress(item.name, item.address)}${type}${stat} — 정원·현원과 보육 정보를 공공데이터로 확인하세요.`,
     robots: robotsFor(indexable),
     alternates: { canonical: `/childcare/${sigunguCode}/${id}` },
   };

@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeAll } from 'vitest';
+import { readFileSync } from 'node:fs';
 import { prisma } from '@/lib/db';
 import { __resetRegionCatalogCacheForTests } from '@/lib/region/from-address';
 import { generateMetadata as hospitalMeta } from '@/app/(public)/medical/hospital/[sigunguCode]/[id]/page';
@@ -127,3 +128,28 @@ describe('시설 상세 generateMetadata description', () => {
   });
 });
 
+describe('시설 상세 폴백 설명문(정적 검사)', () => {
+  const files = [
+    'app/(public)/urban/[category]/[id]/page.tsx',
+    'app/(public)/urban/charger/[id]/page.tsx',
+    'app/(public)/childcare/[sigunguCode]/[id]/page.tsx',
+    'app/(public)/medical/pharmacy/[sigunguCode]/[id]/page.tsx',
+    'app/(public)/medical/hospital/[sigunguCode]/[id]/page.tsx',
+    'app/(public)/school/[sigunguCode]/[id]/page.tsx',
+  ];
+  const withNarrative = files.filter((f) => !f.includes('charger') && !f.includes('pharmacy'));
+  const read = (f: string) => readFileSync(f, 'utf8');
+
+  it.each(files)('%s: 공통 시세 문구가 없다', (f) => {
+    const src = read(f);
+    for (const phrase of ['도보권 아파트 실거래가', '주변 시세를', '주변 생활 인프라를 한눈에']) {
+      expect(src).not.toContain(phrase);
+    }
+  });
+
+  it.each(withNarrative)('%s: 빈 narrative 문장을 폴백으로 처리한다', (f) => {
+    const src = read(f);
+    expect(src).not.toContain('narrative?.text.slice(0, 150) ??');
+    expect(src).toContain("(narrative?.text || '').slice(0, 150) ||");
+  });
+});

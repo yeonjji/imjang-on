@@ -221,4 +221,14 @@ describe('buildAptNarrative — 아파트 지역 비교(lib/apt-region)', () => 
     const tile = n.display!.find((u) => u.key === 'trend') as { sub?: string };
     expect(tile.sub).toContain('의정부시 같은 면적대 +3.2%');
   });
+
+  it("accessText=false면 '인근 지하철역은'이 없고 fired·display는 같다", () => {
+    const on = buildAptNarrative(base)!;
+    const off = buildAptNarrative(base, { accessText: false })!;
+    expect(on.text).toContain('인근 지하철역은');
+    expect(off.text).not.toContain('인근 지하철역은');
+    expect(off.fired).toEqual(on.fired);
+    expect(off.display).toEqual(on.display);
+    expect(off.text.startsWith('광교센트럴아파트는')).toBe(true);
+  });
 });
