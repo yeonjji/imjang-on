@@ -1,0 +1,12 @@
+# 측정 대상 — 배포 전후 같은 목록으로 비교한다. 형식: <이름> <경로>
+home /
+apt /apt/84710
+villa /villa/236473
+subscription /subscription/15861
+hospital /medical/hospital/110001/52916
+park /urban/park/12372
+school /school/11110/778
+guide /guide/%EC%8B%A4%EA%B1%B0%EB%9E%98%EA%B0%80%EC%96%B4%EB%96%BB%EA%B2%8C%EC%9D%BD%EA%B3%A0%ED%99%9C%EC%9A%A9%ED%95%A0%EA%B9%8C
+officetel /officetel/10222
+pharmacy /medical/pharmacy/110001/11507
+childcare /childcare/11110/31
