@@ -3,7 +3,7 @@ import { cn } from '@/lib/cn';
 import { Card } from '@/components/ui/card';
 import { DetailSection } from '@/components/ui/detail-section';
 import { guideCategoryForPage } from '@/lib/guide/page-category';
-import { getGuidesByCategory, type RelatedGuideItem } from '@/lib/guide/queries';
+import { getGuidesByCategory, getGuidesBySlugs, type RelatedGuideItem } from '@/lib/guide/queries';
 
 /**
  * POI/매물 상세 하단 '관련 가이드' 섹션의 순수 표현 뷰.
@@ -114,17 +114,25 @@ export function RelatedGuidesView({
  */
 export async function RelatedGuides({
   pageKey,
+  slugs,
   className,
   limit = 4,
   variant,
 }: {
   pageKey: string;
+  /** 지정하면 카테고리 대신 이 slug들(PUBLISHED만, 지정 순서)을 쓴다. */
+  slugs?: string[];
   className?: string;
   limit?: number;
   variant?: 'card' | 'section' | 'inline';
 }) {
-  const category = guideCategoryForPage(pageKey);
-  if (!category) return null;
-  const items = await getGuidesByCategory(category, limit);
+  let items: RelatedGuideItem[];
+  if (slugs) {
+    items = await getGuidesBySlugs(slugs);
+  } else {
+    const category = guideCategoryForPage(pageKey);
+    if (!category) return null;
+    items = await getGuidesByCategory(category, limit);
+  }
   return <RelatedGuidesView items={items} className={className} variant={variant} />;
 }

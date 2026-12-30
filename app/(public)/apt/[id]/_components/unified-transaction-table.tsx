@@ -124,53 +124,36 @@ export function UnifiedTransactionTable({
         <p className="text-sm text-muted">거래 내역이 없습니다.</p>
       ) : (
         <>
-          {/* 태블릿 이상: 표 */}
-          <table className="hidden w-full text-sm tabular-nums sm:table">
-            <thead>
-              <tr>
-                <th className="border-b border-line px-1.5 py-[9px] text-left text-[13px] font-semibold text-muted">유형</th>
-                <th className="border-b border-line px-1.5 py-[9px] text-left text-[13px] font-semibold text-muted">계약일</th>
-                <th className="border-b border-line px-1.5 py-[9px] text-left text-[13px] font-semibold text-muted">평형</th>
-                <th className="border-b border-line px-1.5 py-[9px] text-left text-[13px] font-semibold text-muted">층</th>
-                <th className="border-b border-line px-1.5 py-[9px] text-right text-[13px] font-semibold text-muted">거래가</th>
+          {/* 한 벌 마크업: 태블릿 이상은 표, 모바일은 CSS로 카드(1줄 유형·계약일 / 2줄 평형·층 / 3줄 거래가) */}
+          <table role="table" className="w-full tabular-nums sm:text-sm max-sm:block">
+            <thead role="rowgroup" className="max-sm:sr-only">
+              <tr role="row">
+                <th role="columnheader" className="border-b border-line px-1.5 py-[9px] text-left text-[13px] font-semibold text-muted">유형</th>
+                <th role="columnheader" className="border-b border-line px-1.5 py-[9px] text-left text-[13px] font-semibold text-muted">계약일</th>
+                <th role="columnheader" className="border-b border-line px-1.5 py-[9px] text-left text-[13px] font-semibold text-muted">평형</th>
+                <th role="columnheader" className="border-b border-line px-1.5 py-[9px] text-left text-[13px] font-semibold text-muted">층</th>
+                <th role="columnheader" className="border-b border-line px-1.5 py-[9px] text-right text-[13px] font-semibold text-muted">거래가</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody role="rowgroup" className="max-sm:block">
               {rows.map((r) => (
-                <tr key={r.id}>
-                  <td className="whitespace-nowrap border-b border-fill px-1.5 py-2.5">
+                <tr
+                  key={r.id}
+                  role="row"
+                  className="max-sm:grid max-sm:grid-cols-[auto_1fr_auto] max-sm:border-b max-sm:border-fill max-sm:py-3 max-sm:first:pt-0 max-sm:last:border-b-0"
+                >
+                  <td role="cell" className="whitespace-nowrap sm:border-b sm:border-fill sm:px-1.5 sm:py-2.5 max-sm:col-span-2">
                     <span className={dealBadgeClass(r.dealType)}>{DEAL_LABEL[r.dealType]}</span>
                     {r.cancelled && <CancelledBadge />}
                   </td>
-                  <td className="whitespace-nowrap border-b border-fill px-1.5 py-2.5">{r.contractDate}</td>
-                  <td className="whitespace-nowrap border-b border-fill px-1.5 py-2.5">{formatPyeong(r.exclusiveArea)}</td>
-                  <td className="whitespace-nowrap border-b border-fill px-1.5 py-2.5">{r.floor ? `${r.floor}층` : '-'}</td>
-                  <td className="border-b border-fill px-1.5 py-2.5 text-right font-bold text-ink"><Price row={r} /></td>
+                  <td role="cell" className="whitespace-nowrap sm:border-b sm:border-fill sm:px-1.5 sm:py-2.5 max-sm:col-start-3 max-sm:self-center max-sm:justify-self-end max-sm:text-[13px] max-sm:text-muted">{r.contractDate}</td>
+                  <td role="cell" className="whitespace-nowrap sm:border-b sm:border-fill sm:px-1.5 sm:py-2.5 max-sm:col-start-1 max-sm:mt-1.5 max-sm:text-[13px] max-sm:text-muted">{formatPyeong(r.exclusiveArea)}</td>
+                  <td role="cell" className="whitespace-nowrap sm:border-b sm:border-fill sm:px-1.5 sm:py-2.5 max-sm:col-span-2 max-sm:col-start-2 max-sm:mt-1.5 max-sm:whitespace-pre max-sm:text-[13px] max-sm:text-muted max-sm:before:content-['_·_']">{r.floor ? `${r.floor}층` : '-'}</td>
+                  <td role="cell" className="sm:border-b sm:border-fill sm:px-1.5 sm:py-2.5 text-right font-bold text-ink max-sm:col-span-3 max-sm:mt-0.5 max-sm:text-left"><Price row={r} /></td>
                 </tr>
               ))}
             </tbody>
           </table>
-
-          {/* 모바일: 카드 리스트 */}
-          <ul className="divide-y divide-fill sm:hidden">
-            {rows.map((r) => (
-              <li key={r.id} className="py-3 first:pt-0">
-                <div className="flex items-center justify-between gap-2">
-                  <span>
-                    <span className={dealBadgeClass(r.dealType)}>{DEAL_LABEL[r.dealType]}</span>
-                    {r.cancelled && <CancelledBadge />}
-                  </span>
-                  <span className="whitespace-nowrap text-[13px] text-muted tabular-nums">
-                    {r.contractDate}
-                  </span>
-                </div>
-                <div className="mt-1.5 text-[13px] text-muted tabular-nums">
-                  {formatPyeong(r.exclusiveArea)} · {r.floor ? `${r.floor}층` : '-'}
-                </div>
-                <div className="mt-0.5 font-bold text-ink tabular-nums"><Price row={r} /></div>
-              </li>
-            ))}
-          </ul>
 
           {showNote && (
             <p className="flex items-start gap-1.5 border-t border-fill pt-2.5 text-sm text-muted">

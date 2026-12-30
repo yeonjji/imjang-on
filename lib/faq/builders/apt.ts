@@ -17,7 +17,11 @@ export interface AptFaqInput {
 }
 
 /** 아파트 상세용 페이지-치환 FAQ(동적 항목만). generic 보강은 composeDetailFaq가 담당. */
-export function buildAptFaq({ property, areaSummary, unifiedTotalCount }: AptFaqInput): FaqItem[] {
+export function buildAptFaq(
+  { property, areaSummary, unifiedTotalCount }: AptFaqInput,
+  opts: { compact?: boolean } = {},
+): FaqItem[] {
+  const { compact = false } = opts;
   const items: FaqItem[] = [];
   const name = property.name;
   const loc = property.region.sido;
@@ -30,7 +34,7 @@ export function buildAptFaq({ property, areaSummary, unifiedTotalCount }: AptFaq
     });
   }
 
-  if (property.saleAvgPrice12m != null) {
+  if (property.saleAvgPrice12m != null && !(compact && property.saleCount12m <= 1)) {
     const pyeong = areaSummary[0]?.area;
     const areaPhrase = pyeong != null ? `대표 ${pyeong}평 기준 ` : '';
     items.push({
@@ -49,11 +53,13 @@ export function buildAptFaq({ property, areaSummary, unifiedTotalCount }: AptFaq
     });
   }
 
-  items.push({
-    q: `${name}의 실거래 정보는 어떤 자료 기준인가요?`,
-    a: `${loc} ${name}의 매매·전세·월세 실거래 총 ${unifiedTotalCount.toLocaleString('ko-KR')}건을 국토교통부 신고 자료 기준으로 정리했습니다. 계약일로부터 30일의 신고 기한이 있어 가장 최근 거래는 일시적으로 누락될 수 있습니다.`,
-    source: MOLIT,
-  });
+  if (!compact) {
+    items.push({
+      q: `${name}의 실거래 정보는 어떤 자료 기준인가요?`,
+      a: `${loc} ${name}의 매매·전세·월세 실거래 총 ${unifiedTotalCount.toLocaleString('ko-KR')}건을 국토교통부 신고 자료 기준으로 정리했습니다. 계약일로부터 30일의 신고 기한이 있어 가장 최근 거래는 일시적으로 누락될 수 있습니다.`,
+      source: MOLIT,
+    });
+  }
 
   return items;
 }

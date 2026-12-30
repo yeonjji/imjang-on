@@ -22,3 +22,6 @@ const PAGE_TO_GUIDE: Record<string, GuideCategory> = {
 export function guideCategoryForPage(pageKey: string): GuideCategory | null {
   return PAGE_TO_GUIDE[pageKey] ?? null;
 }
+
+/** 빌라·오피스텔 상세 '관련 가이드'로 고정 노출하는 가이드 slug. */
+export const VILLA_OFFICETEL_GUIDE_SLUGS = ['빌라오피스텔시세거래가드문집은어떻게판단할까'] as const;
