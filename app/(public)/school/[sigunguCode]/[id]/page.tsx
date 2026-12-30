@@ -9,16 +9,15 @@ import { SchoolInfo } from './_components/school-info';
 import { SchoolEduEnv } from './_components/school-edu-env';
 import { readSchoolEduSnapshot } from '@/lib/school-edu/snapshot';
 import { prisma } from '@/lib/db';
-import { NearbyApartments } from '@/components/ui/nearby-apartments';
-import { NearbyInfra } from '@/components/ui/nearby-infra';
-import { NearbySubway } from '@/components/ui/nearby-subway';
 import { SchoolDetailSidebar } from './_components/school-detail-sidebar';
 import { LocationViewer } from '@/components/ui/location-viewer';
+import { LocationFacts } from '@/components/ui/location-facts';
+import { NearbySummary } from '@/components/ui/nearby-summary';
+import { toSummaryApt } from '@/lib/amenity/nearby-summary';
 import { DetailSection } from '@/components/ui/detail-section';
 import { FacilityDetailLayout } from '@/app/(public)/_components/facility-detail-layout';
 import { SourceCaption } from '@/components/ui/source-caption';
 import { MainSourceBlock } from '@/components/ui/main-source-block';
-import { BoardBriefingSection } from '@/app/(public)/_components/board-briefing-section';
 import { RelatedGuides } from '@/app/(public)/_components/related-guides';
 import { Faq } from '@/app/(public)/_components/faq';
 import { composeDetailFaq } from '@/lib/faq/compose';
@@ -176,13 +175,11 @@ export default async function SchoolDetailPage({ params }: Params) {
               mapId={school.id}
               name={school.name}
             />
+            <LocationFacts address={school.address} subway={subway} />
           </DetailSection>
         )}
-        <NearbyApartments items={apts} variant="section" />
+        {coord && <NearbySummary kind="학교" infra={infra} apartments={apts.map(toSummaryApt)} />}
         {coord && <NearbyChildcare items={nearbyChildren} />}
-        {coord && <NearbySubway data={subway} variant="section" />}
-        {coord && <NearbyInfra categories={infra} variant="section" />}
-        <BoardBriefingSection />
         <RelatedGuides pageKey="school" variant="section" />
         {schoolFaq && <Faq items={schoolFaq} variant="block" />}
         <MainSourceBlock id="neis" variant="section" />

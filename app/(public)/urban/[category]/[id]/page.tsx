@@ -16,17 +16,15 @@ import { ParkingHoursTable } from '../_components/parking-hours-table';
 import { ParkingFeeGrid } from '../_components/parking-fee-grid';
 import { ParkingExtras } from '../_components/parking-extras';
 import { UrbanDetailSidebar } from '../_components/urban-detail-sidebar';
-import { NearbyApartments } from '@/components/ui/nearby-apartments';
 import { LocationViewer } from '@/components/ui/location-viewer';
+import { LocationFacts } from '@/components/ui/location-facts';
+import { NearbySummary } from '@/components/ui/nearby-summary';
+import { toSummaryApt } from '@/lib/amenity/nearby-summary';
 import { DetailSection } from '@/components/ui/detail-section';
 import { Block } from '@/components/ui/block';
 import { FacilityDetailLayout } from '@/app/(public)/_components/facility-detail-layout';
-import { NearbyInfra } from '@/components/ui/nearby-infra';
-import { NearbySubway } from '@/components/ui/nearby-subway';
 import { SourceCaption } from '@/components/ui/source-caption';
 import { MainSourceBlock } from '@/components/ui/main-source-block';
-import { BoardBriefingSection } from '@/app/(public)/_components/board-briefing-section';
-import { RelatedGuides } from '@/app/(public)/_components/related-guides';
 import type { ParkingRaw } from '@/lib/urban/adapters/parking';
 import type { NearbyApartment } from '@/lib/amenity/nearby';
 import { ParkInfo } from '../_components/park-info';
@@ -162,8 +160,7 @@ export default async function UrbanDetailPage({ params }: Params) {
   const PARK_ANCHORS = [
     { href: '#info', label: '공원 정보' },
     { href: '#map',  label: '위치' },
-    { href: '#apt',  label: '주변 아파트' },
-    { href: '#poi',  label: '주변 생활 인프라' },
+    { href: '#near', label: '주변 시설' },
   ];
 
   const breadcrumb = [
@@ -242,17 +239,14 @@ export default async function UrbanDetailPage({ params }: Params) {
               mapId={item.id}
               name={item.name}
             />
+            <LocationFacts address={item.address} subway={subway} />
           </DetailSection>
         ) : (
           <Block standalone className="md:mt-9 md:p-6">
             <p className="py-6 text-center text-sm text-muted">위치 정보가 등록되어 있지 않아 지도와 주변 정보를 표시할 수 없습니다.</p>
           </Block>
         )}
-        {coord && <NearbyApartments items={apts} variant="section" />}
-        {coord && <NearbySubway data={subway} variant="section" />}
-        {coord && <NearbyInfra categories={infra} variant="section" />}
-        <BoardBriefingSection />
-        <RelatedGuides pageKey="urban" variant="section" />
+        {coord && <NearbySummary kind={def.slug === 'park' ? '공원' : '주차장'} infra={infra} apartments={apts.map(toSummaryApt)} />}
         {urbanFaq && <Faq items={urbanFaq} variant="block" />}
         <MainSourceBlock id={URBAN_SOURCE[def.slug]} variant="section" />
       </FacilityDetailLayout>

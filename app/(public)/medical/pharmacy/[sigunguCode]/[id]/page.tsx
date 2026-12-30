@@ -9,16 +9,14 @@ import { PharmacyHours } from './_components/pharmacy-hours';
 import { PharmacySidebar } from './_components/pharmacy-sidebar';
 import { PharmacyNeighborhood } from './_components/pharmacy-neighborhood';
 import { getPharmacyDong, countSundayClinicsNearby, pharmacyYears } from '@/lib/pharmacy/context';
-import { NearbyApartments } from '@/components/ui/nearby-apartments';
-import { NearbyInfra } from '@/components/ui/nearby-infra';
-import { NearbySubway } from '@/components/ui/nearby-subway';
 import { LocationViewer } from '@/components/ui/location-viewer';
+import { LocationFacts } from '@/components/ui/location-facts';
+import { NearbySummary } from '@/components/ui/nearby-summary';
+import { toSummaryApt } from '@/lib/amenity/nearby-summary';
 import { DetailSection } from '@/components/ui/detail-section';
 import { FacilityDetailLayout } from '@/app/(public)/_components/facility-detail-layout';
 import { SourceCaption } from '@/components/ui/source-caption';
 import { MainSourceBlock } from '@/components/ui/main-source-block';
-import { BoardBriefingSection } from '@/app/(public)/_components/board-briefing-section';
-import { RelatedGuides } from '@/app/(public)/_components/related-guides';
 import { JsonLd, placeSchema, breadcrumbSchema } from '@/lib/seo/json-ld';
 import { mapImageUrl } from '@/lib/seo/static-map';
 import { SITE_URL } from '@/lib/site';
@@ -51,7 +49,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     description: `${pharmacy.name} 위치·연락처와 도보권 아파트 실거래가. ${regionPart}주변 생활 인프라를 한눈에 확인하세요.`,
     // 약국 상세는 고유 콘텐츠(이름·주소·시간)가 얇고 나머지는 전 위치 공통 파생이라
     // near-duplicate 색인 부풀림 요인. 로컬 열람용으로 렌더는 유지하되 색인에서만 배제.
-    // follow 유지로 근접 아파트 실거래 링크에쿼티는 전달. (docs/adsense/approval-strategy-2026-07-08.md P0-A)
+    // follow는 유지하지만 근접 아파트 링크는 이제 HTML에 없다(요약 칸에서 눌러야 열림) — 링크 에쿼티 전달 목적이 아니다.
     robots: { index: false, follow: true },
     alternates: { canonical: `/medical/pharmacy/${pharmacy.sigunguCode}/${id}` },
   };
@@ -143,13 +141,10 @@ export default async function PharmacyDetailPage({ params }: Params) {
               mapId={pharmacy.id}
               name={pharmacy.name}
             />
+            <LocationFacts address={pharmacy.address} subway={subway} />
           </DetailSection>
         )}
-        <NearbyApartments items={apts} variant="section" />
-        {coord && <NearbySubway data={subway} variant="section" />}
-        {coord && <NearbyInfra categories={infra} variant="section" />}
-        <BoardBriefingSection />
-        <RelatedGuides pageKey="medical/pharmacy" variant="section" />
+        {coord && <NearbySummary kind="약국" infra={infra} apartments={apts.map(toSummaryApt)} />}
         {pharmacyFaq && <Faq items={pharmacyFaq} variant="block" />}
         <MainSourceBlock id="hira" variant="section" />
       </FacilityDetailLayout>

@@ -59,3 +59,25 @@ test.describe('시설 상세 데스크톱 바로가기', () => {
     await expect(page).toHaveURL(/#hours$/);
   });
 });
+
+test('주차장: "이 주차장 주변" 칸을 누르면 목록이 모달로 열린다', async ({ page }) => {
+  const row = await prisma.parking.findFirst({ where: { sourceId: 'E2E-PRK-1' } });
+  expect(row).toBeTruthy();
+  await page.goto(`/urban/parking/${row!.id}`);
+  const near = page.locator('#near');
+  await expect(near.getByRole('heading', { name: '이 주차장 주변' })).toBeVisible();
+  await expect(page.locator('#map').getByText('가까운 역')).toBeVisible();
+  // 목록은 눌러야 나온다 — 처음 화면에는 개수만 있다
+  await expect(page.locator('a[href^="/apt/"]')).toHaveCount(0);
+  const dialog = page.getByRole('dialog');
+  await expect(async () => {
+    await near.getByRole('button', { name: /아파트 실거래가/ }).click();
+    await expect(dialog).toBeVisible({ timeout: 1000 });
+  }).toPass({ timeout: 15_000 });
+  await expect(dialog.locator('a[href^="/apt/"]').first()).toBeVisible();
+  // 칸과 같은 개수 표기, 닫기 버튼은 이름이 있고, 닫으면 포커스가 눌렀던 칸으로 돌아온다
+  await expect(dialog.getByRole('heading', { name: /^반경 1km 아파트 \d+곳( 이상)?$/ })).toBeVisible();
+  await dialog.getByRole('button', { name: '닫기' }).click();
+  await expect(dialog).toBeHidden();
+  await expect(near.getByRole('button', { name: /아파트 실거래가/ })).toBeFocused();
+});

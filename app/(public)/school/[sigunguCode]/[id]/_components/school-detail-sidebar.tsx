@@ -4,8 +4,7 @@ import type { School } from '@prisma/client';
 const ANCHORS = [
   { href: '#info', label: '학교 정보' },
   { href: '#map', label: '위치' },
-  { href: '#apt', label: '주변 아파트' },
-  { href: '#poi', label: '주변 생활 인프라' },
+  { href: '#near', label: '주변 시설' },
 ];
 
 export function SchoolDetailSidebar({ basePath, others }: { basePath: string; others: School[] }) {
