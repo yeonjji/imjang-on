@@ -43,7 +43,9 @@ describe('FinanceListShell', () => {
     for (const c of ['w-[260px]', 'sticky top-[88px]', 'hidden', 'md:block', 'max-h-[calc(100vh-104px)] overflow-y-auto', 'rounded-section border border-line bg-surface', 'md:items-start']) expect(h).toContain(c);
     expect(h.indexOf('data-m')).toBeLessThan(h.indexOf('data-f'));
     expect(h.indexOf('data-f')).toBeLessThan(h.indexOf('BODY'));
-    expect(h.indexOf('<main')).toBeLessThan(h.indexOf('BODY'));
+    const body = h.indexOf('<div class="min-w-0 flex-1">');
+    expect(body).toBeGreaterThanOrEqual(0);
+    expect(body).toBeLessThan(h.indexOf('BODY'));
   });
 });
 

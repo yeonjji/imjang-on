@@ -12,8 +12,9 @@ describe('상세 페이지 구조', () => {
     expect(idx.every((v) => v >= 0)).toBe(true);
     expect(idx).toEqual([...idx].sort((a, b) => a - b));
     expect(s).toContain('lg:grid-cols-[minmax(0,1fr)_280px]');
-    expect(s).toContain('<main className="flex min-w-0 flex-col">');
-    expect(s.indexOf('<main')).toBeLessThan(s.indexOf(insight));
+    const body = s.indexOf('<div className="flex min-w-0 flex-col">');
+    expect(body).toBeGreaterThanOrEqual(0);
+    expect(body).toBeLessThan(s.indexOf(insight));
     expect(s.indexOf('<PropertyDetailHero')).toBeLessThan(s.indexOf('max-w-[1180px]'));
     expect(s).not.toContain('px-6 py-12'); expect(s).not.toContain('items-start');
   });

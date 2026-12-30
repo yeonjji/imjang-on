@@ -130,7 +130,7 @@ export default async function SubscriptionDetailPage({ params }: Params) {
       />
       <SubscriptionHero notice={notice} />
       <div className="mx-auto max-w-[1180px] pb-16 md:px-6 md:pt-7 lg:grid lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-5">
-        <main className="flex min-w-0 flex-col">
+        <div className="flex min-w-0 flex-col">
           <ScheduleTimeline notice={notice} />
           <UnitSupplyTable
             units={notice.units}
@@ -168,7 +168,7 @@ export default async function SubscriptionDetailPage({ params }: Params) {
           <RelatedGuides pageKey="subscription" variant="section" />
           {subscriptionFaq && <Faq items={subscriptionFaq} variant="block" />}
           <MainSourceBlock id={subscriptionSource(notice.category)} variant="section" />
-        </main>
+        </div>
         <aside className="min-w-0">
           <SubscriptionSidebar notice={notice} />
         </aside>

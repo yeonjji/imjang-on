@@ -52,7 +52,7 @@ export function FacilityDetailLayout({ hero, sidebar, children }: { hero: React.
     <>
       {hero}
       <div className="mx-auto max-w-[1180px] pb-16 md:px-6 md:pt-7 lg:grid lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-5">
-        <main className="flex min-w-0 flex-col">{children}</main>
+        <div className="flex min-w-0 flex-col">{children}</div>
         <aside className="mt-2.5 md:mt-9 lg:mt-0 empty:hidden">{sidebar}</aside>
       </div>
     </>

@@ -158,7 +158,7 @@ describe('상세 페이지 셸(소스)', () => {
   const s = readFileSync(join(process.cwd(), 'app/(public)/subscription/[id]/page.tsx'), 'utf8');
   it('PR4 셸, items-start 없음, 섹션 순서 그대로', () => {
     expect(s).toContain('lg:grid lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-5');
-    expect(s).toContain('<main className="flex min-w-0 flex-col">');
+    expect(s).toContain('<div className="flex min-w-0 flex-col">');
     expect(s).not.toMatch(/items-start|max-w-\[1180px\] px-6 py-12|_320px/);
     const order = ['<ScheduleTimeline', '<UnitSupplyTable', '<SpecialSupplyBreakdown', '<SubscriptionResultsSection', '<PriceComparison', '<SourceCaption', 'id="map"', '<NearbyApartments', '<NearbySubway', '<NearbyInfra', '<BoardBriefingSection', '<RelatedGuides', '<Faq', '<MainSourceBlock', '<SubscriptionSidebar'].map((m) => s.indexOf(m));
     expect(order.every((v) => v >= 0)).toBe(true); expect(order).toEqual([...order].sort((a, b) => a - b));

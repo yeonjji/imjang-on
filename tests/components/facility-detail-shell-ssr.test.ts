@@ -26,9 +26,9 @@ describe('NearbyApartments base', () => {
 describe('FacilityDetailLayout', () => {
   it('PR4 셸 값, items-start 없음, 히어로 → 본문 → 사이드바', () => {
     const h = r(createElement(FacilityDetailLayout, { hero: createElement('header', null, 'H'), sidebar: createElement('div', null, 'S'), children: createElement('section', null, 'M') }));
-    for (const c of ['max-w-[1180px] pb-16 md:px-6 md:pt-7', 'lg:grid-cols-[minmax(0,1fr)_280px]', 'lg:gap-5', '<main class="flex min-w-0 flex-col">', '<aside class="mt-2.5 md:mt-9 lg:mt-0 empty:hidden">']) expect(h).toContain(c);
+    for (const c of ['max-w-[1180px] pb-16 md:px-6 md:pt-7', 'lg:grid-cols-[minmax(0,1fr)_280px]', 'lg:gap-5', '<div class="flex min-w-0 flex-col">', '<aside class="mt-2.5 md:mt-9 lg:mt-0 empty:hidden">']) expect(h).toContain(c);
     expect(h).not.toContain('items-start'); expect(h).not.toContain('_320px');
-    expect(h.indexOf('H')).toBeLessThan(h.indexOf('<main')); expect(h.indexOf('M')).toBeLessThan(h.indexOf('<aside'));
+    expect(h.indexOf('H')).toBeLessThan(h.indexOf('<div class="flex min-w-0 flex-col">')); expect(h.indexOf('M')).toBeLessThan(h.indexOf('<aside'));
   });
 });
 describe('MetaItem', () => {

@@ -35,8 +35,9 @@ describe('진료시간 탭', () => {
   it('시간은 어디에도 없고 심평원 점심·휴진 문구만 있으면 그대로 보인다(기존 화면 유지)', () => {
     const detail = { lunchWeekday: '13:00~14:00', closedSunday: '휴진' } as never;
     const html = renderToStaticMarkup(createElement(HospitalTabOperation, { detail, transits: [], hours: null, tel: null }));
-    expect(html).toContain('점심(평일): 13:00~14:00');
-    expect(html).toContain('일요일: 휴진');
+    const text = html.replace(/<[^>]+>/g, '');
+    expect(text).toContain('점심(평일): 13:00~14:00');
+    expect(text).toContain('일요일: 휴진');
   });
   it('조회일은 한국 날짜(토 19:00 UTC 수집 → 일요일)', () => {
     const html = renderToStaticMarkup(createElement(HospitalTabOperation, {

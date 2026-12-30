@@ -85,7 +85,9 @@ describe('FacilityListLayout', () => {
     const order = ['H', 'data-m', 'data-f', '3개 병원·의원', 'ROW', 'PG', 'SRC', 'FAQ'].map((s) => h.indexOf(s));
     expect(order.every((v) => v >= 0)).toBe(true);
     expect(order).toEqual([...order].sort((a, b) => a - b));
-    expect(h.indexOf('<main')).toBeLessThan(h.indexOf('FAQ'));
+    const body = h.indexOf('<div class="min-w-0 flex-1">');
+    expect(body).toBeGreaterThanOrEqual(0);
+    expect(body).toBeLessThan(h.indexOf('FAQ'));
     for (const bad of ['var(--color-', 'rounded-xl', 'w-[280px]', 'shadow']) expect(h).not.toContain(bad);
   });
   it('빈 결과: 문구만 든 블록, 행·페이지 없음', () => {
